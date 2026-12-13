@@ -95,9 +95,7 @@ internal sealed class ThemeRuntimeAcceptanceProbe(LoopbackCdpDiscovery discovery
             await using var session = new CdpSession();
             await session.ConnectAsync(target.WebSocketDebuggerUrl, cancellationToken);
             var isMain = await session.EvaluateAsync(
-                "!!document.querySelector('main') && " +
-                "!document.documentElement.classList.contains('compact-window') && " +
-                "!new URLSearchParams(location.search).has('initialRoute')",
+                ThemeRuntime.MainWindowExpression,
                 cancellationToken);
             if (isMain.ValueKind == JsonValueKind.True) return target;
         }
@@ -113,17 +111,19 @@ internal sealed class ThemeRuntimeAcceptanceProbe(LoopbackCdpDiscovery discovery
           const html = document.documentElement;
           const runtime = window.__TESSALUME_RUNTIME__;
           const root = document.querySelector('#tessalume-theme-root');
-          const main = document.querySelector('main[data-app-shell-main-surface="default"]') ||
-            document.querySelector('main[class*="MainContentSurface"]') ||
-            document.querySelector('main.main-surface') ||
-            document.querySelector('main');
+          const visible = node => node.checkVisibility({visibilityProperty: true}) &&
+            !node.closest('[hidden],[inert],[aria-hidden="true"]') && node.getBoundingClientRect().width > 0;
+          const firstVisible = selector => Array.from(document.querySelectorAll(selector)).find(visible);
+          const main = firstVisible('main[data-app-shell-main-surface="default"]') ||
+            firstVisible('main[class*="MainContentSurface"]') ||
+            firstVisible('main.main-surface') || firstVisible('main');
           const mainBox = main?.getBoundingClientRect();
           const mainStyle = main ? getComputedStyle(main) : null;
-          const composer = document.querySelector('[data-tessalume-surface="composer"]') ||
-            document.querySelector('.composer-surface-chrome') ||
-            document.querySelector('[data-codex-composer="true"]')?.closest('[class*="ComposerLayoutRoot"], [class*="ComposerLayoutBody"]');
-          const messages = Array.from(document.querySelectorAll(
-            '[data-content-search-unit-key], [data-user-message-bubble="true"]'));
+          const composer = main?.querySelector('[data-tessalume-surface="composer"]') ||
+            main?.querySelector('.composer-surface-chrome') ||
+            main?.querySelector('[data-codex-composer="true"]')?.closest('[class*="ComposerLayoutRoot"], [class*="ComposerLayoutBody"]');
+          const messages = Array.from(main?.querySelectorAll(
+            '[data-content-search-unit-key], [data-user-message-bubble="true"]') || []);
           const messageUnits = Array.from(new Set(messages.map(node =>
             node.closest('[data-content-search-unit-key]') || node)));
           const pageKind = html.classList.contains('tessalume-is-home')

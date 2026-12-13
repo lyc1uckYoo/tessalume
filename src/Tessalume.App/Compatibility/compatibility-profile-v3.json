@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "profileVersion": "3.0.13",
+  "profileVersion": "3.0.14",
   "runtimeContractVersion": 4,
   "selectors": {
     "main": [
@@ -56,6 +56,9 @@
       ".group\\/application-menu-top-bar"
     ],
     "markdownContent": [
+      "[data-markdown-text-style=\"assistant-message\"]",
+      "[class*=\"MarkdownRoot-\"]",
+      "[class*=\"markdownContent-\"]",
       "[class*=\"_MarkdownRoot_\"]",
       "[class*=\"_markdownContent_\"]"
     ],

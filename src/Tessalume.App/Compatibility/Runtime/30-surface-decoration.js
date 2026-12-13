@@ -86,10 +86,20 @@
         setData(node.parentElement, "section", sections[text]);
       });
     };
+    // Plain prompts and attachment-only turns can omit the Markdown root.
+    const messageContentSelector = [
+      ...selectorList("markdownContent", [
+        '[data-markdown-text-style="assistant-message"]', '[class*="MarkdownRoot-"]',
+        '[class*="markdownContent-"]', '[class*="_MarkdownRoot_"]', '[class*="_markdownContent_"]',
+      ]),
+      ...selectorList("userMessageBubble", ['[data-user-message-bubble="true"]']),
+    ].join(",");
     const decorateMarkdownSurface = (content) => {
       if (!content?.isConnected) return null;
-      mark(content, roleClass("markdown"));
-      markSurface(content, "markdown");
+      if (!content.matches('[data-user-message-bubble="true"]')) {
+        mark(content, roleClass("markdown"));
+        markSurface(content, "markdown");
+      }
       if (content.querySelector('table,[role="table"],pre,.katex-display') &&
           content.getAttribute("data-tessalume-wide-content") !== "true") {
         const wideContentAttribute = "data-tessalume-wide-content";
@@ -108,7 +118,8 @@
       )) ||
         /^(?:you|你)\s*(?:said|说)/i.test(label);
       const isAssistantMessage = !isUserMessage &&
-        (/^(?:chatgpt|assistant|助手)\s*(?:said|说)/i.test(label) || /^msg_/i.test(unitId));
+        (content.matches('[data-markdown-text-style="assistant-message"]') ||
+          /^(?:chatgpt|assistant|助手)\s*(?:said|说)/i.test(label) || /^msg_/i.test(unitId));
       if (isAssistantMessage || key.endsWith(":assistant")) {
         mark(unit, roleClass("message-assistant"));
         markMessage(unit, "assistant");
@@ -227,10 +238,7 @@
     };
     const decorateTaskCriticalSurfaces = (mutations) => {
       if (!mutations?.length || !html.classList.contains(roleClass("is-task"))) return;
-      const markdownSelector = selectorList(
-        "markdownContent",
-        ['[class*="_MarkdownRoot_"]', '[class*="_markdownContent_"]'],
-      ).join(",");
+      const markdownSelector = messageContentSelector;
       const contents = new Set();
       const collectMarkdown = (node, includeDescendants = false) => {
         const element = node?.nodeType === Node.ELEMENT_NODE ? node : node?.parentElement;
@@ -282,17 +290,13 @@
       markSurface(windowBar, "window-bar");
       decorateComposerProgressFade();
 
-      let messageIndex = 0;
-      queryAll(
-        document,
-        "markdownContent",
-        ['[class*="_MarkdownRoot_"]', '[class*="_markdownContent_"]'],
-      ).forEach((content) => {
+      const units = new Set();
+      main?.querySelectorAll(messageContentSelector).forEach((content) => {
         const unit = decorateMarkdownSurface(content);
-        if (unit) {
-          setData(unit, "message", String(++messageIndex).padStart(2, "0"));
-        }
+        if (unit) units.add(unit);
       });
+      let messageIndex = 0;
+      units.forEach((unit) => setData(unit, "message", String(++messageIndex).padStart(2, "0")));
 
       decorateOutputPanels();
       const outputOpen = Array.from(document.querySelectorAll(`.${roleClass("output-panel")}`)).some((panel) => {
@@ -338,7 +342,7 @@
     const schedule = (routeStateIsCurrent = false) => {
       if (themeDisposed) return;
       if (!routeStateIsCurrent) syncRouteState();
-      if (ensureTimer) window.clearTimeout(ensureTimer);
+      if (ensureTimer) return; // Continuous streaming must not postpone layout repair indefinitely.
       ensureTimer = window.setTimeout(ensure, spec.debounceMilliseconds ?? 96);
     };
     const onDocumentMutations = (mutations) => {

@@ -151,10 +151,12 @@
       const reviewOpen = html.classList.contains("tessalume-code-review-open");
       const summaryPanel = Array.from(document.querySelectorAll(
         '[data-summary-panel-variant="summary"] [data-tessalume-surface="output-panel"]',
-      )).find((node) => node.getBoundingClientRect().width > 0);
+      )).find(isVisibleSurface);
       const summaryBox = summaryPanel?.getBoundingClientRect();
       const stageBox = stage.getBoundingClientRect();
-      const navigation = document.querySelector('[data-thread-user-message-navigation-rail-list="true"]');
+      const navigation = Array.from(main?.querySelectorAll(
+        '[data-thread-user-message-navigation-rail-list="true"]',
+      ) || []).find(isVisibleSurface);
       const navigationBox = navigation?.getBoundingClientRect();
       const leftInset = navigationBox?.width > 0 && navigationBox.height > 0
         ? Math.max(4, Math.ceil(navigationBox.right - stageBox.left + 8))
@@ -239,17 +241,19 @@
     const syncLiveLayout = (decorate = false) => {
       if (themeDisposed) return "";
       const main = findMain();
-      const aside = queryFirst(document, "sidebar", ["aside.app-shell-left-panel"]);
+      const aside = queryAll(document, "sidebar", ["aside.app-shell-left-panel"]).find(isVisibleSurface);
       const home = syncRouteState();
       const stage = findStage();
       const workspace = adaptiveLayout
         ? findTaskWorkspace(main)
         : null;
       const composer = findComposerSurface();
-      const summaryPanel = document.querySelector(
+      const summaryPanel = Array.from(document.querySelectorAll(
         '[data-summary-panel-variant="summary"] [data-tessalume-surface="output-panel"]',
-      );
-      const messageNavigation = document.querySelector('[data-thread-user-message-navigation-rail-list="true"]');
+      )).find(isVisibleSurface);
+      const messageNavigation = Array.from(main?.querySelectorAll(
+        '[data-thread-user-message-navigation-rail-list="true"]',
+      ) || []).find(isVisibleSurface);
 
       syncLayoutObservers(adaptiveLayout
         ? [main, workspace, composer, summaryPanel, messageNavigation]

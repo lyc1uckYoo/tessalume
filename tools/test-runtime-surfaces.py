@@ -129,7 +129,7 @@ HOME_HTML = """<!doctype html><html><head><style>
 <div class="banner" aria-hidden="false"><div class="banner-inner"><div class="native-title"><div class="icon-wrapper">
 <div data-testid="home-icon" aria-hidden="true"></div><h1>What would you like to build?</h1>
 </div></div></div></div></div></div></div>
-<div class="home-composer z-20 pb-4"><div class="ComposerLayoutRoot"><div data-codex-composer="true" contenteditable="true"></div></div></div>
+<div class="home-composer z-20 pb-4"><div class="ComposerLayoutRoot"><div data-composer-body style="background:#333"><div data-codex-composer="true" contenteditable="true"></div></div></div></div>
 </div></div></main></body></html>"""
 
 HOME_PROBE = """(() => {
@@ -158,15 +158,16 @@ FOOTER_HTML = """<!doctype html><html><head><style>
 .composer-carrier{position:absolute;bottom:0;left:25%;width:50%;height:100px}
 .ComposerLayoutRoot{height:100px;background:rgb(43,53,63)}[data-codex-composer]{height:70px}
 #footer-action{position:absolute;right:0;bottom:0;width:90px;height:50px;background:rgb(54,64,74)}
+#footer-wrap::before,#footer-wrap::after{content:"";position:absolute;background:linear-gradient(red,blue)}
 #unrelated-floor{height:120px;top:0;bottom:auto;background:rgb(65,75,85)}
 </style></head><body><main data-app-shell-main-surface="default"><div data-app-shell-main-content-layout="thread-edge-scroll">
 <div class="thread-scroll-container"><div id="unrelated-floor" aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 bg-surface"></div>
-<div id="new-sibling-fade" aria-hidden="true" class="pointer-events-none absolute inset-x-0 from-surface"></div>
+<div id="footer-wrap" class="pointer-events-none"><div id="new-sibling-fade" aria-hidden="true" class="pointer-events-none absolute inset-x-0 from-surface"></div>
 <div id="current-sibling-fade" class="pointer-events-none absolute inset-x-0 from-surface"></div>
 <div id="footer" data-thread-scroll-footer="true"><div id="native-floor" aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 mt-8 bg-surface"></div>
 <div class="composer-carrier"><div id="editor-surface" class="ComposerLayoutRoot"><div data-codex-composer="true" contenteditable="true"></div></div></div>
 <button id="footer-action" class="absolute bottom-0 bg-surface">Action</button>
-</div></div></div></main></body></html>"""
+</div></div></div></div></main></body></html>"""
 
 FOOTER_PROBE = """(() => {
  const paint=id=>{let n=document.getElementById(id),s=getComputedStyle(n);return {background:s.backgroundColor,image:s.backgroundImage,marked:n.classList.contains('tessalume-composer-native-fade')}};
@@ -268,6 +269,14 @@ def run_case(cdp, source, width, dark):
     assert blocked, "The cross-origin WindowProxy fixture did not reproduce Codex 26.1103."
     cdp.evaluate(source)
     cdp.settle()
+    cdp.evaluate("""document.querySelector('.thread-scroll-container').insertAdjacentHTML('afterbegin', `
+      <div data-content-search-unit-key="a"><div data-user-message-bubble="true">Prompt</div></div>
+      <div data-content-search-unit-key="b"><div data-markdown-text-style="assistant-message">Reply</div></div>
+      <div data-content-search-unit-key="c:msg_1"><div class="MarkdownRoot-abc">Reply</div></div>
+      <div data-content-search-unit-key="d:msg_2"><div class="_MarkdownRoot_old">Reply</div></div>`)""")
+    cdp.settle()
+    assert cdp.evaluate("""Array.from(document.querySelectorAll('[data-content-search-unit-key]'),
+      e=>e.dataset.tessalumeMessage)""") == ["user", "assistant", "assistant", "assistant"]
     chat = cdp.evaluate(PROBE)
     assert chat["task"] and chat["backdrop"] and chat["kind"] == "task" and chat["chromeCount"] == 1, chat
     assert abs(chat["stage"]["width"] - chat["pane"]["width"]) < 1, chat
@@ -325,6 +334,7 @@ def run_home_case(cdp, source, width, dark):
     load_fixture(cdp, HOME_HTML, width, dark)
     cdp.evaluate(source)
     cdp.settle()
+    assert cdp.evaluate("""getComputedStyle(document.querySelector('#home [data-composer-body]')).backgroundColor""") == "rgba(0, 0, 0, 0)"
     states = {}
 
     def check_visible(name):
@@ -382,6 +392,8 @@ def run_footer_case(cdp, source, width, dark):
     assert "linear-gradient" in before["currentSiblingFade"]["image"], before
     cdp.evaluate(source)
     cdp.settle()
+    assert cdp.evaluate("""["::before","::after"].every(p =>
+      getComputedStyle(document.getElementById("footer-wrap"),p).backgroundImage === "none")""")
     after = cdp.evaluate(FOOTER_PROBE)
     assert after["kind"] == "task", after
     assert after["floor"]["marked"] and after["floor"]["background"] == "rgba(0, 0, 0, 0)" and after["floor"]["image"] == "none", after
@@ -551,7 +563,7 @@ def main():
     submit_results = []
     pending_cards_results = []
     with tempfile.TemporaryDirectory(prefix="runtime-surface-", dir=args.output.resolve()) as profile:
-        process = subprocess.Popen([str(browser), "--headless=new", "--disable-gpu", "--no-first-run", "--no-default-browser-check",
+        process = subprocess.Popen([str(browser), "--headless=new", "--disable-background-timer-throttling", "--disable-renderer-backgrounding", "--disable-backgrounding-occluded-windows", "--disable-gpu", "--no-first-run", "--no-default-browser-check",
             f"--remote-debugging-port={port}", f"--user-data-dir={profile}", "about:blank"],
             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=subprocess.CREATE_NO_WINDOW)
         cdp = None

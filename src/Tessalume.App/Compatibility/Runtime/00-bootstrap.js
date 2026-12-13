@@ -140,6 +140,17 @@ html.tessalume-theme-active :is(main,[role="main"]):has(.composer-surface-chrome
   pointer-events:none!important;
   z-index:0!important;
 }
+/* Home no longer sets data-composer-utility-bar-variant. Only clear the
+   body paint inside the active home shell, preserving buttons and controls. */
+html.tessalume-theme-active.tessalume-is-home [data-tessalume-surface="home"] .composer-surface-chrome > [data-composer-body] {
+  background:transparent!important;
+  box-shadow:none!important;
+}
+/* Codex 26.1209 moved both backdrop layers onto the footer wrapper. */
+html.tessalume-theme-active .thread-scroll-container .pointer-events-none:has(> [data-thread-scroll-footer="true"])::before,
+html.tessalume-theme-active .thread-scroll-container .pointer-events-none:has(> [data-thread-scroll-footer="true"])::after {
+  background:transparent!important;
+}
 /* The solid footer backdrop can be replaced independently of the composer.
    Clear only its empty decoration from its first paint, without a JS marker. */
 html.tessalume-theme-active .thread-scroll-container [data-thread-scroll-footer="true"] > [aria-hidden="true"].pointer-events-none.absolute:empty {

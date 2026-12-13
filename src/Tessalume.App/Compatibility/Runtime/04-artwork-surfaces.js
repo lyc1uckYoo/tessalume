@@ -36,7 +36,7 @@
       return { element: region === "memory" ? card : card?.querySelector('[data-theme-part="task-card-art"]'), pseudo: null };
     }
     if (region === "sidebar") {
-      return { element: document.querySelector('[data-tessalume-surface="sidebar"]'), pseudo: "::after" };
+      return { element: Array.from(document.querySelectorAll('[data-tessalume-surface="sidebar"]')).find(isArtworkSurfaceVisible), pseudo: "::after" };
     }
     if (region === "chat") {
       const main = Array.from(document.querySelectorAll('main[data-tessalume-surface="main"]'))
@@ -48,11 +48,11 @@
       };
     }
     return {
-      element: document.querySelector(
+      element: Array.from(document.querySelectorAll(
         '[data-tessalume-home-part="banner"]',
-      ) || document.querySelector(
+      )).find(isArtworkSurfaceVisible) || Array.from(document.querySelectorAll(
         '[data-tessalume-surface="home"]>div:first-child>div:first-child>div:first-child',
-      ),
+      )).find(isArtworkSurfaceVisible),
       pseudo: "::before",
     };
   };

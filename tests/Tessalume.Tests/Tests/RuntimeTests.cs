@@ -395,10 +395,10 @@ internal static partial class TestSuite
             "Runtime",
             "ThemeRuntimeAcceptanceProbe.cs"));
         Ensure(acceptanceProbe.Contains(
-                "document.querySelector('main[data-app-shell-main-surface=\"default\"]') ||",
+                "firstVisible('main[data-app-shell-main-surface=\"default\"]') ||",
                 StringComparison.Ordinal) &&
                acceptanceProbe.Contains(
-                "document.querySelector('main[class*=\"MainContentSurface\"]') ||",
+                "firstVisible('main[class*=\"MainContentSurface\"]') ||",
                 StringComparison.Ordinal),
             "Runtime acceptance must preserve selector priority instead of using document order across a selector list.");
         Ensure(payload.Contains("validateTemplateStructure", StringComparison.Ordinal) &&

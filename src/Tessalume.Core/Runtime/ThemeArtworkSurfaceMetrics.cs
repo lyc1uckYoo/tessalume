@@ -79,9 +79,11 @@ public sealed partial class ThemeRuntime
                 var value = await session.EvaluateAsync($$"""
                     (() => {
                       const runtime = window.__TESSALUME_RUNTIME__;
-                      if (runtime?.themeId !== {{themeIdJson}}) return null;
+                      if (runtime?.themeId !== {{themeIdJson}} || !({{ThemeRuntime.MainWindowExpression}})) return null;
                       const inspect = (region, selector, pseudo) => {
-                        const element = document.querySelector(selector);
+                        const element = Array.from(document.querySelectorAll(selector)).find(node =>
+                          !node.closest('[hidden],[inert],[aria-hidden="true"]') &&
+                          node.checkVisibility({visibilityProperty: true}) && node.getBoundingClientRect().width > 0);
                         if (!element) {
                           return {
                             available: false,
@@ -128,7 +130,7 @@ public sealed partial class ThemeRuntime
                         viewportHeight: window.innerHeight,
                         hero: inspect(
                           "hero",
-                          '[data-tessalume-surface="home"]>div:first-child>div:first-child>div:first-child',
+                          '[data-tessalume-home-part="banner"]',
                           "::before"),
                         sidebar: inspect(
                           "sidebar",

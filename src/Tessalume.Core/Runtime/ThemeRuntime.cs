@@ -6,6 +6,17 @@ namespace Tessalume.Core.Runtime;
 
 public sealed partial class ThemeRuntime : IAsyncDisposable
 {
+    // The auxiliary ChatGPT window also has a main element and no initialRoute.
+    internal const string MainWindowExpression = """
+        !!document.querySelector('main[data-app-shell-main-surface],main.main-surface,main[class*="MainContentSurface"],main:has(.thread-scroll-container),main:has([data-testid="home-icon"])') &&
+        !document.documentElement.classList.contains('compact-window') &&
+        !new URLSearchParams(location.search).has('initialRoute')
+        """;
+    private const string CurrentAppearanceExpression = """
+        (document.documentElement.getAttribute('data-theme') ||
+         (document.documentElement.classList.contains('electron-dark') ? 'dark' :
+          window.electronBridge?.getSystemThemeVariant?.() || 'light'))
+        """;
     public const int ContractVersion = 4;
     private static readonly TimeSpan TargetReconciliationInterval = TimeSpan.FromMilliseconds(750);
     private const int KnownTargetVerificationInterval = 8;
@@ -224,9 +235,7 @@ public sealed partial class ThemeRuntime : IAsyncDisposable
                 await using var session = new CdpSession();
                 await session.ConnectAsync(target.WebSocketDebuggerUrl, cancellationToken);
                 var isMain = await session.EvaluateAsync(
-                    "!!document.querySelector('main') && " +
-                    "!document.documentElement.classList.contains('compact-window') && " +
-                    "!new URLSearchParams(location.search).has('initialRoute')",
+                    ThemeRuntime.MainWindowExpression,
                     cancellationToken);
                 if (isMain.ValueKind == JsonValueKind.True)
                 {
@@ -240,7 +249,7 @@ public sealed partial class ThemeRuntime : IAsyncDisposable
             await using var mainSession = new CdpSession();
             await mainSession.ConnectAsync(mainTarget.WebSocketDebuggerUrl, cancellationToken);
             var result = await mainSession.EvaluateAsync(
-                "window.electronBridge?.getSystemThemeVariant?.() === 'dark'",
+                CurrentAppearanceExpression + " === 'dark'",
                 cancellationToken);
             if (result.ValueKind is not (JsonValueKind.True or JsonValueKind.False))
             {
@@ -301,9 +310,7 @@ public sealed partial class ThemeRuntime : IAsyncDisposable
                 await using var session = new CdpSession();
                 await session.ConnectAsync(target.WebSocketDebuggerUrl, cancellationToken);
                 var isMain = await session.EvaluateAsync(
-                    "!!document.querySelector('main') && " +
-                    "!document.documentElement.classList.contains('compact-window') && " +
-                    "!new URLSearchParams(location.search).has('initialRoute')",
+                    ThemeRuntime.MainWindowExpression,
                     cancellationToken);
                 if (isMain.ValueKind == JsonValueKind.True)
                 {
@@ -317,14 +324,11 @@ public sealed partial class ThemeRuntime : IAsyncDisposable
             await using var mainSession = new CdpSession();
             await mainSession.ConnectAsync(mainTarget.WebSocketDebuggerUrl, cancellationToken);
             var result = await mainSession.EvaluateAsync(
-                """
+                $$"""
                 (async () => {
                   const bridge = window.electronBridge;
-                  if (typeof bridge?.getSystemThemeVariant !== 'function') {
-                    throw new Error('当前 Codex 版本未提供原生外观设置接口');
-                  }
-
-                  const current = bridge.getSystemThemeVariant() === 'dark' ? 'dark' : 'light';
+                  const resolvedTheme = () => {{CurrentAppearanceExpression}};
+                  const current = resolvedTheme();
                   const next = current === 'dark' ? 'light' : 'dark';
                   const findSettingsService = async () => {
                     for (const script of Array.from(document.scripts)) {
@@ -423,14 +427,10 @@ public sealed partial class ThemeRuntime : IAsyncDisposable
                   await queryClient.refetchQueries({ queryKey: settingsKey, exact: true, type: 'active' });
 
                   const deadline = Date.now() + 5000;
-                  const resolvedTheme = () => document.documentElement.getAttribute('data-theme') ||
-                    (document.documentElement.classList.contains('electron-dark') ? 'dark' : 'light');
-                  while ((resolvedTheme() !== next ||
-                          bridge.getSystemThemeVariant() !== next) && Date.now() < deadline) {
+                  while (resolvedTheme() !== next && Date.now() < deadline) {
                     await new Promise(resolve => setTimeout(resolve, 50));
                   }
-                  if (resolvedTheme() !== next ||
-                      bridge.getSystemThemeVariant() !== next) {
+                  if (resolvedTheme() !== next) {
                     throw new Error('Codex 未完成原生外观切换');
                   }
                   // Application versions before 1.0.2 wrote this inline value directly.

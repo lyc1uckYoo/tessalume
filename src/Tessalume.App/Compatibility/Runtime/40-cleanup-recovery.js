@@ -75,7 +75,7 @@
     validateTemplateStructure();
     context.observe(document.documentElement, {
       childList:true, subtree:true, attributes:true,
-      attributeFilter:["aria-hidden", "hidden", "inert", "data-app-shell-workspace-layout", "data-app-shell-unified-tab-strip"],
+      attributeFilter:["aria-hidden", "hidden", "inert", "data-app-shell-active-page", "data-app-shell-main-content-layout", "data-app-shell-workspace-layout", "data-app-shell-unified-tab-strip"],
     }, onDocumentMutations);
     context.on(window, "resize", () => {
       syncLiveLayout();
