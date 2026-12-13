@@ -2,7 +2,7 @@
   "$schema": "../../schemas/theme-artwork-defaults-v1.schema.json",
   "schemaVersion": 1,
   "themeId": "aemeath.star-voyage",
-  "defaultsVersion": "1.1.4",
+  "defaultsVersion": "1.1.5",
   "slots": {
     "hero": {
       "light": {
@@ -151,12 +151,12 @@
         "asset": "sidebar-light",
         "placement": {
           "size": {
-            "width": "185%",
+            "width": "215.5953257269047%",
             "height": "auto"
           },
           "position": {
-            "x": "63.20689655172414%",
-            "y": "-105.64701260633247px"
+            "x": "56.292287439760315%",
+            "y": "0px"
           },
           "scale": 1,
           "origin": {
@@ -199,12 +199,12 @@
         "asset": "sidebar-dark",
         "placement": {
           "size": {
-            "width": "192.50000000000003%",
+            "width": "215.5953257269047%",
             "height": "auto"
           },
           "position": {
-            "x": "83.96458527493012%",
-            "y": "-178.93730074388964px"
+            "x": "85.85835202820762%",
+            "y": "0px"
           },
           "scale": 1,
           "origin": {

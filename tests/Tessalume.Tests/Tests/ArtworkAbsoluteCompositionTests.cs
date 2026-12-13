@@ -38,10 +38,10 @@ internal static partial class TestSuite
         Ensure(sidebar.AssetKey == "sidebar-dark" &&
                sidebar.Adjustment.ThemeAssetKey == "sidebar-dark" &&
                placement.SizeMode == ThemeArtworkSizeMode.Explicit &&
-               placement.Width == ThemeArtworkLength.Percent(228.0320211d) &&
+               placement.Width == ThemeArtworkLength.Percent(255.3846153846154d) &&
                placement.Height == ThemeArtworkLength.Auto &&
-               placement.PositionX == ThemeArtworkPositionValue.Percent(60.3131712d) &&
-               placement.PositionY == ThemeArtworkPositionValue.Pixels(-129.6463036525212d),
+               placement.PositionX == ThemeArtworkPositionValue.Percent(60.8886999300453d) &&
+               placement.PositionY == ThemeArtworkPositionValue.Pixels(0d),
             "Cartethyia dark sidebar must resolve the promoted user framing exactly.");
         Ensure(sidebar.Adjustment.CompositionMode == ThemeArtworkCompositionMode.Theme &&
                sidebar.Adjustment.Zoom == 100d &&
@@ -71,10 +71,10 @@ internal static partial class TestSuite
                    runtimeSidebar.GetProperty("offsetY").GetDouble() == 0d &&
                    runtimePlacement.GetProperty("sizeMode").GetString() == "Explicit" &&
                    runtimePlacement.GetProperty("width").GetProperty("unit").GetString() == "Percent" &&
-                   runtimePlacement.GetProperty("width").GetProperty("value").GetDouble() == 228.0320211d &&
+                   runtimePlacement.GetProperty("width").GetProperty("value").GetDouble() == 255.3846153846154d &&
                    runtimePlacement.GetProperty("height").GetProperty("unit").GetString() == "Auto" &&
-                   runtimePlacement.GetProperty("positionX").GetProperty("value").GetDouble() == 60.3131712d &&
-                   runtimePlacement.GetProperty("positionY").GetProperty("value").GetDouble() == -129.6463036525212d,
+                   runtimePlacement.GetProperty("positionX").GetProperty("value").GetDouble() == 60.8886999300453d &&
+                   runtimePlacement.GetProperty("positionY").GetProperty("value").GetDouble() == 0d,
                 "The renderer payload must receive Cartethyia's final typed placement directly, with neutral legacy transforms.");
         }
 
@@ -82,10 +82,10 @@ internal static partial class TestSuite
             placement,
             new ArtworkSize(1024d, 1536d),
             new ArtworkSize(340d, 984d));
-        EnsureAlmostEqual(projected.RenderedImage.Width, 775.30887174d, "Cartethyia rendered width");
-        EnsureAlmostEqual(projected.RenderedImage.Height, 1162.96330761d, "Cartethyia rendered height");
-        EnsureAlmostEqual(projected.RenderedImage.X, -262.5485850613346d, "Cartethyia rendered X");
-        EnsureAlmostEqual(projected.RenderedImage.Y, -129.6463036525212d, "Cartethyia rendered Y");
+        EnsureAlmostEqual(projected.RenderedImage.Width, 868.3076923076923d, "Cartethyia rendered width");
+        EnsureAlmostEqual(projected.RenderedImage.Height, 1302.4615384615383d, "Cartethyia rendered height");
+        EnsureAlmostEqual(projected.RenderedImage.X, -321.6796854765778d, "Cartethyia rendered X");
+        EnsureAlmostEqual(projected.RenderedImage.Y, 0d, "Cartethyia rendered Y");
         Ensure(projected.CoversSurface && !projected.IsDistorted,
             "Cartethyia page-effect projection must cover without distorting the source.");
 

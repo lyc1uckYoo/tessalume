@@ -2,7 +2,7 @@
   "$schema": "../../schemas/theme-artwork-defaults-v1.schema.json",
   "schemaVersion": 1,
   "themeId": "xin.moonfox-sovereign",
-  "defaultsVersion": "1.1.2",
+  "defaultsVersion": "1.1.3",
   "slots": {
     "hero": {
       "light": {
@@ -151,12 +151,12 @@
         "asset": "sidebar-light",
         "placement": {
           "size": {
-            "width": "162.88066422741346%",
+            "width": "215.5953257269047%",
             "height": "auto"
           },
           "position": {
-            "x": "100%",
-            "y": "-0.00000000000010924594562311542px"
+            "x": "96.29783108780205%",
+            "y": "0px"
           },
           "scale": 1,
           "origin": {
@@ -199,12 +199,12 @@
         "asset": "sidebar-dark",
         "placement": {
           "size": {
-            "width": "171.93814160482194%",
+            "width": "215.5953257269047%",
             "height": "auto"
           },
           "position": {
-            "x": "100%",
-            "y": "-54.71832879393387px"
+            "x": "89.59268227634021%",
+            "y": "0px"
           },
           "scale": 1,
           "origin": {

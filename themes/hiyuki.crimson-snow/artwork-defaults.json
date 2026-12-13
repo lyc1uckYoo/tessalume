@@ -2,7 +2,7 @@
   "$schema": "../../schemas/theme-artwork-defaults-v1.schema.json",
   "schemaVersion": 1,
   "themeId": "hiyuki.crimson-snow",
-  "defaultsVersion": "1.1.2",
+  "defaultsVersion": "1.1.3",
   "slots": {
     "hero": {
       "light": {
@@ -151,12 +151,12 @@
         "asset": "sidebar-light",
         "placement": {
           "size": {
-            "width": "165.19807205000006%",
+            "width": "215.5953257269047%",
             "height": "auto"
           },
           "position": {
-            "x": "44.751838284584906%",
-            "y": "-5.6682464454977435px"
+            "x": "42.97429914887468%",
+            "y": "0px"
           },
           "scale": 1,
           "origin": {
@@ -199,12 +199,12 @@
         "asset": "sidebar-dark",
         "placement": {
           "size": {
-            "width": "208.101993745248%",
+            "width": "215.5953257269047%",
             "height": "auto"
           },
           "position": {
-            "x": "46.83598303413347%",
-            "y": "-4.663507109004699px"
+            "x": "47.64249746709867%",
+            "y": "0px"
           },
           "scale": 1,
           "origin": {

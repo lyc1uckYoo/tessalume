@@ -37,17 +37,18 @@ internal static partial class TestSuite
             ThemeArtworkDefaultsValidator.Validate(defaults.Defaults);
             var expectedVersion = package.Manifest.Id switch
             {
-                "aemeath.star-voyage" => "1.1.4",
-                "cartethyia.gale-tide-crown" => "1.1.1",
-                "danya.bubble-void-duality" => "1.1.2",
-                "hiyuki.crimson-snow" => "1.1.2",
-                "iuno.moonbow-defiance" => "1.1.1",
-                "qingxiao.cloudsword-gate" => "1.1.2",
-                "shorekeeper.tethys-reverie" => "1.1.2",
-                "sigrika.semantic-sunrise" => "1.1.1",
-                "suisui.inkscape-dawn" => "1.1.2",
-                "xin.moonfox-sovereign" => "1.1.2",
-                "yangyang.xuanling-echo" => "1.1.2",
+                "aemeath.star-voyage" => "1.1.5",
+                "cartethyia.gale-tide-crown" => "1.1.2",
+                "danya.bubble-void-duality" => "1.1.3",
+                "hiyuki.crimson-snow" => "1.1.3",
+                "iuno.moonbow-defiance" => "1.1.2",
+                "qingxiao.cloudsword-gate" => "1.1.3",
+                "shorekeeper.tethys-reverie" => "1.1.3",
+                "sigrika.semantic-sunrise" => "1.1.2",
+                "suisui.inkscape-dawn" => "1.1.3",
+                "xin.moonfox-sovereign" => "1.1.3",
+                "yangyang.xuanling-echo" => "1.1.3",
+                "mornye.first-star-observatory" => "1.1.1",
                 _ => "1.1.0",
             };
             Ensure(defaults.Defaults.DefaultsVersion == expectedVersion,
@@ -145,8 +146,8 @@ internal static partial class TestSuite
             documents["xin.moonfox-sovereign"],
             heroLight: ("30.54872742%", 1d, "center", "30.54872742%"),
             heroDark: ("center", 1d, "73%", "50%"),
-            sidebarLight: ("162.88066422741346%", "100%", "-0.00000000000010924594562311542px"),
-            sidebarDark: ("171.93814160482194%", "100%", "-54.71832879393387px"),
+            sidebarLight: ("215.5953257269047%", "96.29783108780205%", "0px"),
+            sidebarDark: ("215.5953257269047%", "89.59268227634021%", "0px"),
             chatLight: ("23.09063744%", "100%", 1.1664d, "23.09063744%", "100%"),
             chatDark: ("41.13820796%", "89.79151689%", 1.1664d, "41.13820796%", "89.79151689%"),
             "flagship");
@@ -154,8 +155,8 @@ internal static partial class TestSuite
             documents["mornye.first-star-observatory"],
             heroLight: ("46.71728261%", 1d, "center", "46.71728261%"),
             heroDark: ("46.94176244%", 1d, "center", "46.94176244%"),
-            sidebarLight: ("181.45454545%", "57.016783%", "0px"),
-            sidebarDark: ("219.82803594%", "69.60847826%", "0px"),
+            sidebarLight: ("191.53846153846152%", "56.5657098932951%", "0px"),
+            sidebarDark: ("232.0444698765634%", "68.87018443458189%", "-0.000000000000055289106626332796px"),
             chatLight: ("center", "center", 1d, "50%", "50%"),
             chatDark: ("center", "center", 1d, "50%", "50%"),
             "Mornye");
@@ -183,10 +184,10 @@ internal static partial class TestSuite
                 dimensions.Width,
                 dimensions.Height),
             new Tessalume.App.Features.Personalization.ArtworkWorkbench.Domain.ArtworkSize(340, 984));
-        EnsureAlmostEqual(projection.RenderedImage.Width, 775.30887174d, "Cartethyia exact rendered width");
-        EnsureAlmostEqual(projection.RenderedImage.Height, 1162.96330761d, "Cartethyia exact rendered height");
-        EnsureAlmostEqual(projection.RenderedImage.X, -262.5485850613346d, "Cartethyia exact rendered X");
-        EnsureAlmostEqual(projection.RenderedImage.Y, -129.6463036525212d, "Cartethyia exact rendered Y");
+        EnsureAlmostEqual(projection.RenderedImage.Width, 868.3076923076923d, "Cartethyia exact rendered width");
+        EnsureAlmostEqual(projection.RenderedImage.Height, 1302.4615384615383d, "Cartethyia exact rendered height");
+        EnsureAlmostEqual(projection.RenderedImage.X, -321.6796854765778d, "Cartethyia exact rendered X");
+        EnsureAlmostEqual(projection.RenderedImage.Y, 0d, "Cartethyia exact rendered Y");
     }
 
     private static IEnumerable<(
@@ -280,17 +281,17 @@ internal static partial class TestSuite
             "Cartethyia dark hero");
         AssertPlacement(
             document.Slots.Sidebar.Light,
-            "211.34117647%",
+            "255.3846153846154%",
             "auto",
-            "49.06123953%",
-            "-87.84px",
+            "49.68593305558948%",
+            "0px",
             "Cartethyia light sidebar");
         AssertPlacement(
             document.Slots.Sidebar.Dark,
-            "228.0320211%",
+            "255.3846153846154%",
             "auto",
-            "60.3131712%",
-            "-129.6463036525212px",
+            "60.8886999300453%",
+            "0px",
             "Cartethyia dark sidebar");
         AssertPlacement(
             document.Slots.Chat.Dark,

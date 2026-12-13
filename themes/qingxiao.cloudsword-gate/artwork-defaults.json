@@ -2,7 +2,7 @@
   "$schema": "../../schemas/theme-artwork-defaults-v1.schema.json",
   "schemaVersion": 1,
   "themeId": "qingxiao.cloudsword-gate",
-  "defaultsVersion": "1.1.2",
+  "defaultsVersion": "1.1.3",
   "slots": {
     "hero": {
       "light": {
@@ -113,12 +113,12 @@
         "asset": "sidebar-light",
         "placement": {
           "size": {
-            "width": "171.18635294%",
+            "width": "191.53846153846152%",
             "height": "auto"
           },
           "position": {
-            "x": "52%",
-            "y": "-144.0672px"
+            "x": "53.72598627073092%",
+            "y": "0px"
           },
           "scale": 1,
           "origin": {
@@ -161,12 +161,12 @@
         "asset": "sidebar-dark",
         "placement": {
           "size": {
-            "width": "184.88126117303992%",
+            "width": "191.53846153846152%",
             "height": "auto"
           },
           "position": {
-            "x": "38.25425586025385%",
-            "y": "-32.64454976303316px"
+            "x": "39.317716703041064%",
+            "y": "0px"
           },
           "scale": 1,
           "origin": {
@@ -291,12 +291,12 @@
             "height": "auto"
           },
           "position": {
-            "x": "48.27846921508979%",
+            "x": "33.57292521447953%",
             "y": "center"
           },
           "scale": 1,
           "origin": {
-            "x": "48.27846921508979%",
+            "x": "33.57292521447953%",
             "y": "center"
           },
           "mirrorX": false,
