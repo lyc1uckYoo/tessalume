@@ -12,7 +12,7 @@ public partial class MainWindow
         object? sender,
         ArtworkChooseImageEventArgs e)
     {
-        var sourcePath = ArtworkWorkbenchFileDialogs.ChooseImage(
+        var sourcePath = e.SourcePath ?? ArtworkWorkbenchFileDialogs.ChooseImage(
             this,
             GetArtworkRegionDisplayName(e.Region),
             GetArtworkModeDisplayName(e.Mode));
@@ -101,7 +101,7 @@ public partial class MainWindow
                 existing,
                 e.Mode,
                 e.Region,
-                adjustment => adjustment with { CustomImagePath = storedPath }));
+                adjustment => ArtworkSettingsReducer.ReplaceImage(adjustment, storedPath)));
         var preferencesRevision = MarkPreferencesDirty();
         try
         {

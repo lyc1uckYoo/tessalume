@@ -56,12 +56,9 @@ public partial class ArtworkWorkbenchView
             GetRegionDisplayName(_region),
             GetModeDisplayName(_mode));
         CanvasTitleText.Text = $"{GetRegionDisplayName(_region)} · {GetModeDisplayName(_mode)}";
-        CanvasHintText.Text = _region switch
-        {
-            ArtworkRegion.Sidebar => "左栏固定宽度缩放；窗口高度变化时只调整纵向取景",
-            ArtworkRegion.Chat => "拖动调整人物焦点，滚轮等比缩放；窗口变化自动保持原图比例",
-            _ => "拖动调整人物焦点，滚轮等比缩放；窗口变化自动保持原图比例",
-        };
+        CanvasHintText.Text = _region == ArtworkRegion.Sidebar
+            ? "拖入图片更换左栏 · 滚轮缩放，拖动取景"
+            : "拖入图片更换当前区域 · 滚轮缩放，拖动调整焦点";
         RenderMappingHint();
         RenderSourceSummary();
         RenderCompositionSource(adjustment);

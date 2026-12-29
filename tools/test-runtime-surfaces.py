@@ -280,6 +280,18 @@ def run_case(cdp, source, width, dark):
     chat = cdp.evaluate(PROBE)
     assert chat["task"] and chat["backdrop"] and chat["kind"] == "task" and chat["chromeCount"] == 1, chat
     assert abs(chat["stage"]["width"] - chat["pane"]["width"]) < 1, chat
+    fades = cdp.evaluate("""(() => {
+      const top = document.createElement('div');
+      top.setAttribute('aria-hidden','true');
+      top.dataset.appShellFade = 'true';
+      top.className = 'top-0';
+      top.style.backgroundImage = 'linear-gradient(white, transparent)';
+      const bottom = top.cloneNode();
+      bottom.className = 'bottom-0';
+      document.querySelector('#pane').append(top, bottom);
+      return [top, bottom].map(node => getComputedStyle(node).backgroundImage);
+    })()""")
+    assert fades[0] == "none" and fades[1] != "none", fades
     assert chat["headerMarked"], chat
     cdp.evaluate("""document.querySelector('header').setAttribute('data-app-shell-tab-row','true');
       document.querySelector('header').className='native-react-rerender';
@@ -439,6 +451,26 @@ def run_titlebar_case(cdp, source, width, dark):
       document.querySelector('#pane').style.width='100%';document.querySelector('#viewer').style.width='0';""")
     cdp.settle()
     check("restored_task_title", True)
+    # Codex 26.1218 uses the same button class for the title and adjacent actions.
+    cdp.evaluate("""(() => {
+      const toolbar = document.querySelector('.title');
+      toolbar.removeAttribute('data-app-shell-titlebar-content');
+      toolbar.setAttribute('data-app-shell-header-toolbar','true');
+      toolbar.innerHTML = '<button class="conversation-header-control"><span class="truncate">Chat</span></button>'
+        + '<button class="conversation-header-control">+</button>';
+    })()""")
+    cdp.settle()
+    modern = cdp.evaluate("""(() => {
+      const [title, action] = document.querySelectorAll('header button');
+      const hit = node => {
+        const b = node.getBoundingClientRect();
+        return node.contains(document.elementFromPoint(b.left+b.width/2,b.top+b.height/2));
+      };
+      return {title: title.dataset.tessalumeSurface, action: action.dataset.tessalumeSurface || null,
+        hit: hit(title) && hit(action), fullBar: !!document.querySelector('header [data-tessalume-surface="task-header"]')};
+    })()""")
+    assert modern == {"title": "task-title", "action": None, "hit": True, "fullBar": False}, modern
+    states["conversation_toolbar"] = modern
     return {"width": width, "dark": dark, "states": states}
 
 

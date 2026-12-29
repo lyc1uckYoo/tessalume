@@ -14,6 +14,8 @@ internal sealed class UnsupportedUiPreferencesSchemaException(
     public int SupportedVersion { get; } = supportedVersion;
 }
 
+internal sealed record QuickBarPosition(double Left, double Top);
+
 internal sealed record UiPreferences
 {
     public const int CurrentSchemaVersion = 7;
@@ -25,6 +27,8 @@ internal sealed record UiPreferences
     public bool OnboardingCompleted { get; init; }
 
     public bool AutomaticUpdateChecks { get; init; } = true;
+
+    public QuickBarPosition? QuickSwitchPosition { get; init; }
 
     public bool QuickSwitchVisible { get; init; } = true;
 

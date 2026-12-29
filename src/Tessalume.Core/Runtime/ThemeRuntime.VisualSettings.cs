@@ -99,7 +99,8 @@ public sealed partial class ThemeRuntime
                 }
             }
 
-            if (!applied)
+            if (applied) _watcherSettings?.Update(port, themeId, visualPayload);
+            else
             {
                 throw new InvalidOperationException("当前 Codex 页面尚未加载对应的 Tessalume 主题");
             }

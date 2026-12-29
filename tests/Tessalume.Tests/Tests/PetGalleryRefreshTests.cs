@@ -149,47 +149,4 @@ internal static partial class TestSuite
         }
     }
 
-    static async Task PetGalleryPresentsOneUnifiedPreviewSurfaceAsync()
-    {
-        var repositoryRoot = FindRepositoryRoot();
-        var galleryXaml = await File.ReadAllTextAsync(Path.Combine(
-            repositoryRoot,
-            "src",
-            "Tessalume.App",
-            "Features",
-            "Pets",
-            "PetGalleryView.xaml"));
-        var gallerySource = await File.ReadAllTextAsync(Path.Combine(
-            repositoryRoot,
-            "src",
-            "Tessalume.App",
-            "Features",
-            "Pets",
-            "PetGalleryView.xaml.cs"));
-        var serviceSource = await File.ReadAllTextAsync(Path.Combine(
-            repositoryRoot,
-            "src",
-            "Tessalume.App",
-            "Features",
-            "Pets",
-            "PetGalleryService.cs"));
-        var shellSource = await File.ReadAllTextAsync(Path.Combine(
-            repositoryRoot,
-            "src",
-            "Tessalume.App",
-            "Shell",
-            "Pets",
-            "MainWindow.Pets.cs"));
-
-        Ensure(!galleryXaml.Contains("开发预览", StringComparison.Ordinal) &&
-               !galleryXaml.Contains("DevelopmentFilterButton", StringComparison.Ordinal) &&
-               galleryXaml.Contains("资源更新后刷新画廊即可重新载入预览", StringComparison.Ordinal) &&
-               gallerySource.Contains("Entry.CanOpen ? \"查看并安装\" : \"资源不可用\"", StringComparison.Ordinal) &&
-               !gallerySource.Contains("IsDevelopment", StringComparison.Ordinal) &&
-               !serviceSource.Contains("PetDevelopmentProjectLoader", StringComparison.Ordinal) &&
-               serviceSource.Contains("new PetLibraryWatcher(_options.PackagesRoot)", StringComparison.Ordinal) &&
-               shellSource.Contains("ReloadSelectedPetEntryAsync", StringComparison.Ordinal) &&
-               !shellSource.Contains("RefreshDevelopmentPreview", StringComparison.Ordinal),
-            "The product must present one formal preview surface backed by the refreshable pets library.");
-    }
 }

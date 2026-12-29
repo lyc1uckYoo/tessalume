@@ -669,9 +669,9 @@ internal static partial class TestSuite
                     var loaded = await new ThemePackageLoader().LoadAsync(
                         Path.Combine(repositoryRoot, "themes", "cartethyia.gale-tide-crown"));
                     var package = loaded.Package ?? throw new InvalidOperationException(FormatIssues(loaded.Validation));
-                    var service = (ArtworkLibraryService)(typeof(MainWindow).GetField(
-                        "_artworkLibraryService", BindingFlags.Instance | BindingFlags.NonPublic)?.GetValue(window)
-                        ?? throw new MissingFieldException(nameof(MainWindow), "_artworkLibraryService"));
+                    Ensure(window.ArtworkLibraryHost.Child is null, "The image library must be lazy.");
+                    InvokeMainWindowMethod(window, "NavigateTo", AppRoute.ArtworkLibrary);
+                    var service = window.LibraryService;
                     await service.LoadAsync([package], GetArtworkLibrarySettings(window));
                     var firstPath = Path.Combine(root, "portrait.png");
                     var secondPath = Path.Combine(root, "landscape.png");
@@ -686,7 +686,6 @@ internal static partial class TestSuite
                         package.Manifest.Id, ArtworkRegion.Hero, ArtworkColorMode.Light);
                     await window.ArtworkLibraryPage.RefreshAsync();
                     await window.ArtworkLibraryPage.OpenCharacterAsync(character.Id);
-                    InvokeMainWindowMethod(window, "NavigateTo", AppRoute.ArtworkLibrary);
                     ArrangeMainSurface(window, new Size(1440, 900));
                     CompletePageAnimation(window.InfoPage);
                     await Dispatcher.Yield(DispatcherPriority.Background);

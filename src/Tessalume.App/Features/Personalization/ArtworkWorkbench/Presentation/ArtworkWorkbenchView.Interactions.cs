@@ -262,6 +262,24 @@ public partial class ArtworkWorkbenchView
         Notify("已切换主题原始资产，并使用完整图片、居中构图与中性效果 · 可撤销");
     }
 
+    private void PreviewCanvas_DragOver(object sender, DragEventArgs e)
+    {
+        e.Effects = CanEdit() && e.Data.GetData(DataFormats.FileDrop) is string[] { Length: 1 }
+            ? e.AllowedEffects & DragDropEffects.Copy
+            : DragDropEffects.None;
+        e.Handled = true;
+    }
+
+    private void PreviewCanvas_Drop(object sender, DragEventArgs e)
+    {
+        e.Handled = true;
+        e.Effects = DragDropEffects.None;
+        if (!CanEdit() || !e.AllowedEffects.HasFlag(DragDropEffects.Copy) ||
+            e.Data.GetData(DataFormats.FileDrop) is not string[] { Length: 1 } files) return;
+        e.Effects = DragDropEffects.Copy;
+        ChooseImageRequested?.Invoke(this, new ArtworkChooseImageEventArgs(_themeId!, _mode, _region, files[0]));
+    }
+
     private void Inspector_ChooseImageRequested(object? sender, EventArgs e)
     {
         if (!CanEdit()) return;
@@ -280,7 +298,7 @@ public partial class ArtworkWorkbenchView
             return;
         }
         _ = TrySetCustomImagePath(_themeId!, _mode, _region, null);
-        Notify($"{GetRegionDisplayName(_region)}已使用主题原图 · 参数保持不变");
+        Notify($"{GetRegionDisplayName(_region)}已恢复原图构图 · 保留调色");
     }
 
     private void Region_Click(object sender, RoutedEventArgs e)

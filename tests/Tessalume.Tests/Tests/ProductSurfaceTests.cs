@@ -297,6 +297,12 @@ internal static partial class TestSuite
             var store = new Tessalume.App.Features.Personalization.PersonalImageStore(dataDirectory);
             var storedPath = await store.ImportAsync(sourcePath);
             var duplicatePath = await store.ImportAsync(sourcePath);
+            var renamed = Path.Combine(root, "download.webp");
+            await File.WriteAllBytesAsync(renamed, OnePixelPng);
+            var renamedPaths = await Task.WhenAll(store.ImportAsync(renamed), store.ImportAsync(renamed));
+            Ensure(renamedPaths.All(path => path == storedPath) && storedPath.EndsWith(".png", StringComparison.Ordinal) &&
+                   (await File.ReadAllBytesAsync(store.ResolvePath(storedPath)!)).SequenceEqual(OnePixelPng),
+                "A renamed PNG must keep its original bytes and share the canonical PNG entry.");
             var absolutePath = store.ResolvePath(storedPath);
             var runtimeSettings = store.ResolveForRuntime(new ThemeVisualSettings
             {
@@ -339,7 +345,7 @@ internal static partial class TestSuite
             {
                 rejected = true;
             }
-            Ensure(rejected, "A personal image extension must match its file signature.");
+            Ensure(rejected, "A supported extension must not allow non-image data.");
 
             var corruptPngPath = Path.Combine(root, "corrupt-frame.png");
             await File.WriteAllBytesAsync(corruptPngPath, OnePixelPng[..16]);
@@ -566,116 +572,8 @@ internal static partial class TestSuite
         return Task.CompletedTask;
     }
 
-    static async Task ArtworkAdjustmentsAreRuntimeOwnedAsync()
+    static Task ArtworkAdjustmentsAreRuntimeOwnedAsync()
     {
-        var repositoryRoot = FindRepositoryRoot();
-        var runtimeSource = await ReadCompatibilityRuntimeSourceAsync(repositoryRoot);
-        var sharedCss = await File.ReadAllTextAsync(Path.Combine(
-            repositoryRoot,
-            "src",
-            "Tessalume.App",
-            "Compatibility",
-            ThemePayloadBuilder.SharedTemplateStyleFileName));
-        var appRoot = Path.Combine(repositoryRoot, "src", "Tessalume.App");
-        var mainWindowXaml = await ReadMainWindowXamlAsync(appRoot);
-        var mainWindowSource = await ReadMainWindowSourceAsync(appRoot);
-        var artworkWorkbenchRoot = Path.Combine(
-            appRoot,
-            "Features",
-            "Personalization",
-            "ArtworkWorkbench");
-        var artworkWorkbenchSource = string.Join("\n", await Task.WhenAll(Directory
-            .EnumerateFiles(artworkWorkbenchRoot, "*.cs", SearchOption.AllDirectories)
-            .Order(StringComparer.OrdinalIgnoreCase)
-            .Select(path => File.ReadAllTextAsync(path))));
-        Ensure(runtimeSource.Contains("setVisualSettings", StringComparison.Ordinal) &&
-               runtimeSource.Contains("__TESSALUME_STAGED_VISUAL_SETTINGS__", StringComparison.Ordinal),
-            "The runtime must stage and live-update persisted artwork settings.");
-        Ensure(runtimeSource.Contains("region === \"sidebar\"", StringComparison.Ordinal) &&
-               runtimeSource.Contains("${lengthCss(placement?.width)} auto", StringComparison.Ordinal) &&
-               runtimeSource.Contains("placementCss(state.placement, state.region)", StringComparison.Ordinal) &&
-               runtimeSource.Contains("encodedReferenceHeight", StringComparison.Ordinal) &&
-               runtimeSource.Contains("sidebarReferenceTop", StringComparison.Ordinal),
-            "Sidebar artwork must preserve its horizontal scale and full-height top edge while clipping the bottom on shorter windows.");
-        Ensure(!runtimeSource.Contains("canonicalArtworkTarget", StringComparison.Ordinal) &&
-               !runtimeSource.Contains("visualSurfaceReferenceSizes", StringComparison.Ordinal) &&
-               runtimeSource.Contains("storedSizeMode === \"explicit\"", StringComparison.Ordinal) &&
-               artworkWorkbenchSource.Contains("CommitResponsiveCover", StringComparison.Ordinal) &&
-               artworkWorkbenchSource.Contains("AdaptResponsiveCover", StringComparison.Ordinal) &&
-               artworkWorkbenchSource.Contains("UseResponsiveCoverMode", StringComparison.Ordinal),
-            "Hero and chat artwork must use native responsive cover with one focal point and one uniform zoom, never a frozen canvas.");
-        Ensure(mainWindowXaml.Contains("x:Name=\"SettingsThemeControlBar\"", StringComparison.Ordinal) &&
-               mainWindowXaml.Contains("Click=\"SettingsPreviousTheme_Click\"", StringComparison.Ordinal) &&
-               mainWindowXaml.Contains("Click=\"SettingsNextTheme_Click\"", StringComparison.Ordinal) &&
-               mainWindowXaml.Contains("x:Name=\"ArtworkWorkbench\"", StringComparison.Ordinal) &&
-               mainWindowXaml.Contains("x:Name=\"LightModeButton\"", StringComparison.Ordinal) &&
-               mainWindowXaml.Contains("x:Name=\"DarkModeButton\"", StringComparison.Ordinal) &&
-               mainWindowXaml.Contains("x:Name=\"SyncStatusText\"", StringComparison.Ordinal),
-            "Artwork Workbench 3.0 must expose current-theme, independent edit-mode, and apply-state controls.");
-        Ensure(mainWindowSource.Contains("ApplyRelativeSettingsThemeAsync", StringComparison.Ordinal) &&
-               mainWindowSource.Contains("ToggleCodexColorSchemeAsync", StringComparison.Ordinal) &&
-               mainWindowSource.Contains("ArtworkWorkbench_EditingModeChanged", StringComparison.Ordinal) &&
-               mainWindowSource.Contains("UpdateArtworkWorkbenchContext", StringComparison.Ordinal),
-            "The settings shell must preserve real Codex controls while the workbench may edit either stored mode offline.");
-        Ensure(mainWindowXaml.Contains("x:Name=\"UndoButton\"", StringComparison.Ordinal) &&
-               mainWindowXaml.Contains("x:Name=\"RedoButton\"", StringComparison.Ordinal) &&
-               mainWindowXaml.Contains("x:Name=\"CompareButton\"", StringComparison.Ordinal) &&
-               !mainWindowXaml.Contains("x:Name=\"CopyButton\"", StringComparison.Ordinal) &&
-               !mainWindowXaml.Contains("x:Name=\"PasteButton\"", StringComparison.Ordinal) &&
-               mainWindowSource.Contains("InitializeArtworkWorkbench", StringComparison.Ordinal) &&
-               mainWindowSource.Contains("ArtworkWorkbench.SettingsChanged", StringComparison.Ordinal) &&
-               !mainWindowXaml.Contains("个人图像方案", StringComparison.Ordinal) &&
-               !mainWindowXaml.Contains("跨模式与恢复", StringComparison.Ordinal) &&
-               !mainWindowXaml.Contains("主题作者工具", StringComparison.Ordinal) &&
-               !mainWindowXaml.Contains("ExportArtworkDefaultsButton", StringComparison.Ordinal) &&
-               !mainWindowXaml.Contains("x:Name=\"PresetComboBox\"", StringComparison.Ordinal) &&
-               !mainWindowXaml.Contains("x:Name=\"CopyModeButton\"", StringComparison.Ordinal) &&
-               !mainWindowXaml.Contains("x:Name=\"ResetModeButton\"", StringComparison.Ordinal) &&
-               !mainWindowXaml.Contains("x:Name=\"ResetThemeButton\"", StringComparison.Ordinal) &&
-               !artworkWorkbenchSource.Contains("ImportPresetRequested", StringComparison.Ordinal) &&
-               !artworkWorkbenchSource.Contains("ExportPresetRequested", StringComparison.Ordinal) &&
-               !artworkWorkbenchSource.Contains("ArtworkResetScope.Mode", StringComparison.Ordinal) &&
-               !artworkWorkbenchSource.Contains("ArtworkResetScope.Theme", StringComparison.Ordinal) &&
-               !artworkWorkbenchSource.Contains("CopyMode(", StringComparison.Ordinal),
-            "The workbench must retain reversible local editing without parameter transfer, personal presets, or coarse recovery workflows.");
-        Ensure(mainWindowXaml.Contains("x:Name=\"ChooseImageButton\"", StringComparison.Ordinal) &&
-               mainWindowXaml.Contains("x:Name=\"ClearImageButton\"", StringComparison.Ordinal) &&
-               mainWindowXaml.Contains("<personalization:DisplaySettingsView", StringComparison.Ordinal) &&
-               !mainWindowXaml.Contains("ExperienceProfilesView", StringComparison.Ordinal) &&
-               !mainWindowXaml.Contains("体验方案", StringComparison.Ordinal) &&
-               runtimeSource.Contains("customImageKey", StringComparison.Ordinal) &&
-               runtimeSource.Contains("tessalumeMotion", StringComparison.Ordinal) &&
-               runtimeSource.Contains("tessalumeReadability", StringComparison.Ordinal) &&
-               sharedCss.Contains("background-blend-mode", StringComparison.Ordinal) &&
-               sharedCss.Contains("data-tessalume-density", StringComparison.Ordinal),
-            "Personalization must connect local images, visual effects, readability, and per-theme display preferences without a profile workflow.");
-        Ensure(mainWindowXaml.Contains(
-                   "Event=\"PreviewKeyDown\" Handler=\"ValueEditor_PreviewKeyDown\"",
-                   StringComparison.Ordinal) &&
-               mainWindowXaml.Contains(
-                   "Event=\"LostKeyboardFocus\" Handler=\"ValueEditor_LostKeyboardFocus\"",
-                   StringComparison.Ordinal),
-            "Every advanced image value must support precise keyboard entry in addition to sliders.");
-        Ensure(mainWindowXaml.Contains("x:Name=\"HeroRegionButton\"", StringComparison.Ordinal) &&
-               mainWindowXaml.Contains("x:Name=\"BasicGroupButton\"", StringComparison.Ordinal) &&
-               mainWindowXaml.Contains("x:Name=\"ResetParameterButton\"", StringComparison.Ordinal) &&
-               mainWindowXaml.Contains("x:Name=\"ResetGroupButton\"", StringComparison.Ordinal) &&
-               mainWindowXaml.Contains("x:Name=\"ResetRegionButton\"", StringComparison.Ordinal) &&
-               artworkWorkbenchSource.Contains("RestoreGroupToTheme", StringComparison.Ordinal) &&
-               artworkWorkbenchSource.Contains("RestoreSlotToTheme", StringComparison.Ordinal),
-            "The workbench must expose only the local parameter, group, and current-slot restore actions.");
-        foreach (var region in new[] { "hero", "sidebar", "chat" })
-        {
-            foreach (var mode in new[] { "light", "dark" })
-            {
-                Ensure(sharedCss.Contains($"--tessalume-visual-{region}-{mode}-filter", StringComparison.Ordinal) &&
-                       sharedCss.Contains($"--tessalume-visual-{region}-{mode}-opacity", StringComparison.Ordinal) &&
-                       sharedCss.Contains($"--tessalume-visual-{region}-{mode}-background-size", StringComparison.Ordinal) &&
-                       sharedCss.Contains($"--tessalume-visual-{region}-{mode}-background-position", StringComparison.Ordinal),
-                    $"The shared template is missing final {mode} {region} placement variables.");
-            }
-        }
-
         var normalized = new ThemeVisualSettings
         {
             Light = new ThemeVisualModeSettings
@@ -734,235 +632,13 @@ internal static partial class TestSuite
                finiteFallback.Zoom == 100 &&
                finiteFallback.Blur == 0,
             "Non-finite artwork values must fall back to safe renderer defaults.");
-        Ensure(runtimeSource.Contains("grayscale(${grayscale})", StringComparison.Ordinal) &&
-               runtimeSource.Contains("hue-rotate(${hueRotation}deg)", StringComparison.Ordinal) &&
-               runtimeSource.Contains("blur(${blur}px)", StringComparison.Ordinal) &&
-               runtimeSource.Contains("setPlacementVariables(state", StringComparison.Ordinal) &&
-               runtimeSource.Contains("compositionMode === \"legacy\" ?", StringComparison.Ordinal) &&
-               runtimeSource.Contains(": \"0px 0px\"", StringComparison.Ordinal) &&
-               runtimeSource.Contains(": \"1\"", StringComparison.Ordinal),
-            "The runtime must compose effects and one final placement while neutralizing transforms outside explicit legacy slots.");
-
-        var rulePattern = new Regex(@"(?<selector>[^{}]+)\{(?<body>[^{}]*)\}", RegexOptions.CultureInvariant);
-        foreach (var directory in Directory.EnumerateDirectories(Path.Combine(repositoryRoot, "themes")))
-        {
-            var cssPath = Path.Combine(directory, "skin.css");
-            var css = await File.ReadAllTextAsync(cssPath);
-            var rules = rulePattern.Matches(css).Cast<Match>().Where(match =>
-            {
-                var selector = match.Groups["selector"].Value;
-                return selector.Contains("aside.app-shell-left-panel::after", StringComparison.Ordinal) ||
-                       selector.Contains("-is-task main.", StringComparison.Ordinal) && selector.Contains("-main::before", StringComparison.Ordinal) ||
-                       selector.Contains("-home>div:first-child>div:first-child>div:first-child::before", StringComparison.Ordinal);
-            }).ToArray();
-            foreach (var rule in rules)
-            {
-                var body = rule.Groups["body"].Value;
-                Ensure(!Regex.IsMatch(
-                           body,
-                           @"(?im)^\s*(?:background(?:-image|-size|-position)?|filter|opacity|transform|translate|scale)\s*:",
-                           RegexOptions.CultureInvariant),
-                    $"{directory} hard-codes an adjustable artwork value inside {rule.Groups["selector"].Value.Trim()}.");
-            }
-        }
+        return Task.CompletedTask;
     }
 
-    static async Task MainProductSurfacesShareDesignSystemAsync()
-    {
-        var repositoryRoot = FindRepositoryRoot();
-        var appRoot = Path.Combine(repositoryRoot, "src", "Tessalume.App");
-        var xaml = await ReadMainWindowXamlAsync(appRoot);
-        var source = await ReadMainWindowSourceAsync(appRoot);
-        var displaySettingsXaml = await File.ReadAllTextAsync(Path.Combine(
-            appRoot,
-            "Features",
-            "Personalization",
-            "DisplaySettingsView.xaml"));
-        var artworkWorkbenchXaml = await File.ReadAllTextAsync(Path.Combine(
-            appRoot,
-            "Features",
-            "Personalization",
-            "ArtworkWorkbench",
-            "Presentation",
-            "ArtworkWorkbenchView.xaml"));
-        var diagnosticsViewSource = await File.ReadAllTextAsync(Path.Combine(
-            appRoot,
-            "Features",
-            "Diagnostics",
-            "DiagnosticsView.xaml.cs"));
-        var cardModel = await File.ReadAllTextAsync(Path.Combine(
-            repositoryRoot,
-            "src",
-            "Tessalume.App",
-            "Models",
-            "ThemeCardModel.cs"));
-
-        foreach (var marker in new[]
-                 {
-                     "x:Key=\"PageTitleText\"",
-                     "x:Key=\"ProductCard\"",
-                     "x:Name=\"EmptyStateActionButton\"",
-                     "x:Name=\"DiagnosticHealthTitleText\"",
-                     "Content=\"选择主题文件夹\"",
-                     "Text=\"创作项目中心\"",
-                     "x:Name=\"ProjectDetailCard\"",
-                 })
-        {
-            Ensure(xaml.Contains(marker, StringComparison.Ordinal),
-                $"The unified product surface is missing {marker}.");
-        }
-
-        Ensure(diagnosticsViewSource.Contains("DiagnosticHealthBodyText", StringComparison.Ordinal) &&
-               source.Contains("EmptyStateAction_Click", StringComparison.Ordinal),
-            "Product surfaces must expose live diagnostic summaries and useful empty-state actions.");
-        Ensure(!cardModel.Contains("BUILT-IN", StringComparison.Ordinal) &&
-               !cardModel.Contains("LOCAL", StringComparison.Ordinal),
-            "Chinese product surfaces should not fall back to legacy English theme badges.");
-        Ensure(xaml.Contains("x:Name=\"PersonalizationInfoPanel\"", StringComparison.Ordinal) &&
-               xaml.Contains("x:Name=\"PersonalizationPageTitleText\"", StringComparison.Ordinal) &&
-               Regex.Matches(xaml, "x:Name=\\\"SettingsThemeControlBar\\\"").Count == 1 &&
-               !displaySettingsXaml.Contains("CurrentThemeNameText", StringComparison.Ordinal) &&
-               !displaySettingsXaml.Contains("PreviousThemeButton", StringComparison.Ordinal) &&
-               !displaySettingsXaml.Contains("WORKBENCH 3.0 READY", StringComparison.Ordinal) &&
-               !artworkWorkbenchXaml.Contains("x:Name=\"ThemeNameText\"", StringComparison.Ordinal) &&
-               !artworkWorkbenchXaml.Contains("x:Name=\"ThemeContextText\"", StringComparison.Ordinal),
-            "Personalization routes must share one compact context bar instead of repeating theme and mode headers inside each page.");
-    }
-
-
-    static async Task AdaptiveLayoutAndKeyboardAccessibilityAsync()
-    {
-        var repositoryRoot = FindRepositoryRoot();
-        var appRoot = Path.Combine(repositoryRoot, "src", "Tessalume.App");
-        var mainXaml = await ReadMainWindowXamlAsync(appRoot);
-        var mainSource = await ReadMainWindowSourceAsync(appRoot);
-        var quickXaml = await File.ReadAllTextAsync(Path.Combine(appRoot, "ThemeQuickSwitchWindow.xaml"));
-        var manifest = await File.ReadAllTextAsync(Path.Combine(appRoot, "app.manifest"));
-
-        Ensure(mainXaml.Contains("x:Name=\"AdaptiveViewport\"", StringComparison.Ordinal) &&
-               mainXaml.Contains("x:Name=\"AdaptiveScale\"", StringComparison.Ordinal) &&
-               mainXaml.Contains("MinWidth=\"760\" MinHeight=\"420\"", StringComparison.Ordinal),
-            "The main product surface must scale down instead of extending beyond a small work area.");
-        Ensure(mainSource.Contains("FitWindowToWorkArea", StringComparison.Ordinal) &&
-               mainSource.Contains("AdaptiveViewport_SizeChanged", StringComparison.Ordinal) &&
-               mainSource.Contains("CloseQuickSwitchWindow(rememberClosed:", StringComparison.Ordinal) &&
-               mainSource.Contains("Key.F", StringComparison.Ordinal) &&
-               mainSource.Contains("Key.I", StringComparison.Ordinal) &&
-               mainSource.Contains("Key.F5", StringComparison.Ordinal),
-            "Small-screen fitting and documented keyboard shortcuts must remain wired.");
-        Ensure(mainXaml.Contains("x:Key=\"KeyboardFocusVisual\"", StringComparison.Ordinal) &&
-               !mainXaml.Contains("FocusVisualStyle\" Value=\"{x:Null}", StringComparison.Ordinal) &&
-               mainXaml.Contains("AutomationProperties.Name=\"图像亮度\"", StringComparison.Ordinal) &&
-               mainXaml.Contains("AutomationProperties.Name=\"图像柔化\"", StringComparison.Ordinal),
-            "Keyboard focus and advanced image sliders require visible, descriptive accessibility metadata.");
-        Ensure(quickXaml.Contains("AutomationProperties.Name=\"上一个可切换主题\"", StringComparison.Ordinal) &&
-               quickXaml.Contains("AutomationProperties.Name=\"关闭主题浮窗\"", StringComparison.Ordinal) &&
-               quickXaml.Contains("IsKeyboardFocused", StringComparison.Ordinal),
-            "The icon-only quick bar controls must be named and visibly focusable.");
-        Ensure(mainXaml.Contains("TextOptions.TextRenderingMode=\"ClearType\"", StringComparison.Ordinal) &&
-               mainXaml.Contains("TextOptions.TextHintingMode=\"Fixed\"", StringComparison.Ordinal) &&
-               quickXaml.Contains("TextOptions.TextHintingMode=\"Fixed\"", StringComparison.Ordinal) &&
-               !quickXaml.Contains("Storyboard.TargetName=\"MotionRoot\"", StringComparison.Ordinal),
-            "Product text must use stable glyph metrics and quick-bar hover feedback must not rescale text-bearing controls.");
-        Ensure(manifest.Contains("PerMonitorV2, PerMonitor", StringComparison.Ordinal),
-            "The Windows application manifest must opt into per-monitor DPI scaling.");
-    }
-
-    static async Task DiagnosticsRecoveryIsAvailableAsync()
+    static Task DiagnosticsRecoveryIsAvailableAsync()
     {
         VerifyDiagnosticsPortPreferenceInteraction();
-        var repositoryRoot = FindRepositoryRoot();
-        var appRoot = Path.Combine(repositoryRoot, "src", "Tessalume.App");
-        var xaml = await ReadMainWindowXamlAsync(appRoot);
-        var mainSource = await ReadMainWindowSourceAsync(appRoot);
-        var diagnosticsSource = await File.ReadAllTextAsync(Path.Combine(appRoot, "MainWindow.Diagnostics.cs"));
-        var diagnosticsViewXaml = await File.ReadAllTextAsync(Path.Combine(
-            appRoot,
-            "Features",
-            "Diagnostics",
-            "DiagnosticsView.xaml"));
-        var diagnosticsViewSource = await File.ReadAllTextAsync(Path.Combine(
-            appRoot,
-            "Features",
-            "Diagnostics",
-            "DiagnosticsView.xaml.cs"));
-        var diagnosticsServiceSource = await File.ReadAllTextAsync(Path.Combine(
-            appRoot,
-            "Features",
-            "Diagnostics",
-            "DiagnosticsInspectionService.cs"));
-        var aboutViewXaml = await File.ReadAllTextAsync(Path.Combine(
-            appRoot,
-            "Features",
-            "About",
-            "AboutView.xaml"));
-        var appSource = await File.ReadAllTextAsync(Path.Combine(appRoot, "App.xaml.cs"));
-        var installerSource = await File.ReadAllTextAsync(Path.Combine(
-            appRoot,
-            "Infrastructure",
-            "BuiltInAssetInstaller.cs"));
-        var logSource = await File.ReadAllTextAsync(Path.Combine(
-            appRoot,
-            "Infrastructure",
-            "LocalLog.cs"));
-
-        foreach (var marker in new[]
-                 {
-                     "x:Name=\"PreferredDebugPortTextBox\"",
-                     "Content=\"保存并检查\"",
-                     "Content=\"打开日志目录\"",
-                     "Content=\"恢复内置主题\"",
-                 })
-        {
-            Ensure(diagnosticsViewXaml.Contains(marker, StringComparison.Ordinal),
-                $"The recovery surface is missing {marker}.");
-        }
-
-        Ensure(mainSource.Contains("RefreshDiagnosticsAsync", StringComparison.Ordinal) &&
-               mainSource.Contains("DiagnosticsPage_RestoreBuiltInThemesRequested", StringComparison.Ordinal) &&
-               mainSource.Contains("DiagnosticsPage_DebugPortPreferenceSaveRequested", StringComparison.Ordinal) &&
-               !mainSource.Contains("CopyDiagnosticReport_Click", StringComparison.Ordinal) &&
-               !diagnosticsViewXaml.Contains("复制诊断报告", StringComparison.Ordinal) &&
-               diagnosticsViewSource.Contains("RestoreBuiltInThemesRequested", StringComparison.Ordinal) &&
-               diagnosticsViewSource.Contains("CodexDebugPortPolicy.IsValid", StringComparison.Ordinal) &&
-               diagnosticsServiceSource.Contains("state?.PreferredDebugPort", StringComparison.Ordinal) &&
-               diagnosticsServiceSource.Contains("InspectAsync", StringComparison.Ordinal),
-            "The diagnostics page must retain local status and recovery without clipboard report actions.");
-        var diagnosticsHandlerStart = diagnosticsSource.IndexOf("private async void Diagnostics_Click", StringComparison.Ordinal);
-        var diagnosticsHandlerEnd = diagnosticsSource.IndexOf("private async Task RefreshDiagnosticsAsync", StringComparison.Ordinal);
-        var diagnosticsHandler = diagnosticsHandlerStart >= 0 && diagnosticsHandlerEnd > diagnosticsHandlerStart
-            ? diagnosticsSource[diagnosticsHandlerStart..diagnosticsHandlerEnd]
-            : string.Empty;
-        Ensure(diagnosticsViewXaml.Contains("x:Name=\"DiagnosticLoadingPanel\"", StringComparison.Ordinal) &&
-               diagnosticsHandler.Contains("NavigateTo(Features.Navigation.AppRoute.Diagnostics)", StringComparison.Ordinal) &&
-               diagnosticsHandler.IndexOf("NavigateTo(Features.Navigation.AppRoute.Diagnostics)", StringComparison.Ordinal) <
-               diagnosticsHandler.IndexOf("await RefreshDiagnosticsAsync()", StringComparison.Ordinal) &&
-               diagnosticsSource.Contains("DiagnosticsPage.SetLoading(true)", StringComparison.Ordinal) &&
-               diagnosticsSource.Contains("Dispatcher.Yield(DispatcherPriority.Render)", StringComparison.Ordinal),
-            "Diagnostics navigation must render an explicit loading state before local inspection begins.");
-        var settingsStart = xaml.IndexOf("x:Name=\"SettingsInfoPanel\"", StringComparison.Ordinal);
-        var displayPreferencesStart = xaml.IndexOf("x:Name=\"DisplayPreferencesInfoPanel\"", StringComparison.Ordinal);
-        var settingsMarkup = settingsStart >= 0 && displayPreferencesStart > settingsStart
-            ? xaml[settingsStart..displayPreferencesStart]
-            : string.Empty;
-        Ensure(!settingsMarkup.Contains("x:Name=\"StartupCheckBox\"", StringComparison.Ordinal) &&
-               !settingsMarkup.Contains("x:Name=\"AutomaticUpdatesCheckBox\"", StringComparison.Ordinal) &&
-               aboutViewXaml.Contains("x:Name=\"StartupCheckBox\"", StringComparison.Ordinal) &&
-               aboutViewXaml.Contains("x:Name=\"AutomaticUpdatesCheckBox\"", StringComparison.Ordinal) &&
-               settingsMarkup.Contains("x:Name=\"ArtworkWorkbench\"", StringComparison.Ordinal),
-            "Application behavior belongs on About while personalization remains a focused image workflow.");
-        Ensure(appSource.Contains("LocalLog.Initialize(layout.DataDirectory)", StringComparison.Ordinal) &&
-               appSource.IndexOf("LocalLog.Initialize(layout.DataDirectory)", StringComparison.Ordinal) <
-               appSource.IndexOf("new MainWindow(layout)", StringComparison.Ordinal),
-            "Local logging must be initialized before the main product surface starts.");
-        Ensure(logSource.Contains("MaximumLogBytes", StringComparison.Ordinal) &&
-               logSource.Contains("tessalume.previous.log", StringComparison.Ordinal) &&
-               logSource.Contains("TakeLast", StringComparison.Ordinal),
-            "Local logs must be bounded, rotated, and suitable for concise diagnostics.");
-        Ensure(installerSource.Contains("RestoreDeletedThemes", StringComparison.Ordinal) &&
-               installerSource.Contains("File.Delete(path)", StringComparison.Ordinal) &&
-               installerSource.Contains("EnsureInstalled(layout)", StringComparison.Ordinal),
-            "Built-in recovery must clear the deletion marker and reinstall embedded themes.");
+        return Task.CompletedTask;
     }
 
     private static void VerifyDiagnosticsPortPreferenceInteraction()

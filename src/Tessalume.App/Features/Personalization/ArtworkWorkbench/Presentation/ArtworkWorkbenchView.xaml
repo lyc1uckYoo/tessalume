@@ -198,7 +198,9 @@
                         </StackPanel>
                     </Grid>
 
-                    <local:ArtworkCanvasControl x:Name="PreviewCanvas" Grid.Row="4" MinHeight="340" />
+                    <local:ArtworkCanvasControl x:Name="PreviewCanvas" Grid.Row="4" MinHeight="340"
+                                                AllowDrop="True" DragOver="PreviewCanvas_DragOver"
+                                                Drop="PreviewCanvas_Drop" />
 
                     <Grid Grid.Row="6">
                         <Grid.ColumnDefinitions>

@@ -8,17 +8,25 @@ public partial class MainWindow
 {
     private async Task ResolveThemeArtworkDefaultsAsync(CancellationToken cancellationToken = default)
     {
-        SnapshotVisualOverrides();
-        var packages = _themes
-            .Select(theme => theme.CatalogItem.Package)
+        ApplyArtworkDefaults(await LoadArtworkDefaultsAsync(
+            _themes.Select(theme => theme.CatalogItem.Package), cancellationToken));
+    }
+
+    private Task<(ThemePackage Package, ArtworkThemeDefaultsLoadResult Result)[]> LoadArtworkDefaultsAsync(
+        IEnumerable<ThemePackage?> themes, CancellationToken cancellationToken = default)
+    {
+        var packages = themes
             .Where(package => package is not null)
             .Cast<ThemePackage>()
             .ToArray();
-        var loaded = await Task.WhenAll(packages.Select(async package =>
+        return Task.WhenAll(packages.Select(async package =>
             (Package: package, Result: await _artworkDefaultsStore.LoadAsync(
                 package,
                 cancellationToken))));
+    }
 
+    private void ApplyArtworkDefaults((ThemePackage Package, ArtworkThemeDefaultsLoadResult Result)[] loaded)
+    {
         _themeArtworkDefaults.Clear();
         _themeArtworkDefaultLoads.Clear();
         _themeVisualResolutions.Clear();
@@ -35,26 +43,6 @@ public partial class MainWindow
             _themeVisualResolutions[themeId] = resolution;
             _themeVisualSettings[themeId] = resolution.Settings;
         }
-    }
-
-    private Dictionary<string, ThemeVisualSettingsOverride> SnapshotVisualOverrides()
-    {
-        foreach (var (themeId, settings) in _themeVisualSettings)
-        {
-            _themeArtworkDefaults.TryGetValue(themeId, out var defaults);
-            var sparse = ThemeArtworkSettingsResolver.CreateSparseOverride(
-                defaults ?? CreateStandardArtworkDefaults(themeId),
-                settings);
-            if (sparse.IsEmpty)
-            {
-                _themeVisualOverrides.Remove(themeId);
-            }
-            else
-            {
-                _themeVisualOverrides[themeId] = sparse;
-            }
-        }
-        return _themeVisualOverrides;
     }
 
     private ThemeVisualSettingsResolution ResolveVisualSettings(

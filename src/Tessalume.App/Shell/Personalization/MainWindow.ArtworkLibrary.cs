@@ -17,16 +17,19 @@ public partial class MainWindow
     private readonly SemaphoreSlim _artworkLibraryOperation = new(1, 1);
     private string? _personalizationThemeOverride;
 
-    private void InitializeArtworkLibrary()
+    internal ArtworkLibraryView ArtworkLibraryPage => (ArtworkLibraryView)ArtworkLibraryHost.Child;
+    internal ArtworkLibraryService LibraryService => _artworkLibraryService ??= new ArtworkLibraryService(_layout.DataDirectory);
+
+    private void EnsureArtworkLibrary()
     {
-        _artworkLibraryService = new ArtworkLibraryService(_layout.DataDirectory);
+        if (ArtworkLibraryHost.Child is not null) return;
+        ArtworkLibraryHost.Child = (ArtworkLibraryView)ArtworkLibraryHost.Resources["Page"];
         ArtworkLibraryPage.ApplyRequested += ArtworkLibrary_ApplyRequested;
         ArtworkLibraryPage.ImportRequested += ArtworkLibrary_ImportRequested;
         ArtworkLibraryPage.DeleteRequested += ArtworkLibrary_DeleteRequested;
         ArtworkLibraryPage.RestoreRequested += ArtworkLibrary_RestoreRequested;
         ArtworkLibraryPage.UndoRequested += ArtworkLibrary_UndoRequested;
         ArtworkLibraryPage.WorkbenchRequested += ArtworkLibrary_WorkbenchRequested;
-        ArtworkWorkbench.ChooseLibraryImageRequested += ArtworkWorkbench_ChooseLibraryImageRequested;
     }
 
     private async void ArtworkLibrary_Click(object sender, RoutedEventArgs e) =>
@@ -43,13 +46,13 @@ public partial class MainWindow
         ArtworkRegion region = ArtworkRegion.Hero,
         ArtworkColorMode? mode = null, bool preserveEntryTarget = false)
     {
-        if (_artworkLibraryService is null || Volatile.Read(ref _disposeStarted) != 0) return;
+        if (Volatile.Read(ref _disposeStarted) != 0) return;
         var initialCharacterThemeId = themeId;
         themeId ??= GetVisualAdjustmentTheme()?.ThemeId;
         var packages = _themes.Where(theme => theme.IsValid && theme.CatalogItem.Package is not null)
             .Select(theme => theme.CatalogItem.Package!).ToArray();
         NavigateTo(AppRoute.ArtworkLibrary);
-        ArtworkLibraryPage.Configure(_artworkLibraryService, packages, CaptureLibrarySettings(),
+        ArtworkLibraryPage.Configure(LibraryService, packages, CaptureLibrarySettings(),
             themeId ?? string.Empty, region,
             mode ?? (_codexDarkMode ?? _darkMode ? ArtworkColorMode.Dark : ArtworkColorMode.Light),
             preserveEntryTarget, initialCharacterThemeId);
@@ -63,11 +66,10 @@ public partial class MainWindow
 
     private async void ArtworkLibrary_ImportRequested(object? sender, ArtworkLibraryImportEventArgs e)
     {
-        if (_artworkLibraryService is null) return;
         var dialog = new OpenFileDialog
         {
             Title = $"导入图片 · {e.CharacterName}",
-            Filter = "图片文件|*.png;*.jpg;*.jpeg;*.webp;*.gif;*.bmp",
+            Filter = Features.Personalization.PersonalImageStore.ImageFilter,
             Multiselect = true,
             CheckFileExists = true,
         };
@@ -82,7 +84,7 @@ public partial class MainWindow
                 ArtworkLibraryPage.SetStatus($"正在导入 {imported + failures.Count + 1}/{dialog.FileNames.Length}…");
                 try
                 {
-                    await _artworkLibraryService.ImportAsync(path, e.CharacterId, e.CharacterName,
+                    await LibraryService.ImportAsync(path, e.CharacterId, e.CharacterName,
                         e.Region, e.Mode, _personalizationCancellation.Token);
                     imported++;
                 }
@@ -135,7 +137,7 @@ public partial class MainWindow
 
     private async Task DisposeArtworkLibraryAsync()
     {
-        ArtworkLibraryPage?.Dispose();
+        if (ArtworkLibraryHost?.Child is ArtworkLibraryView view) view.Dispose();
         await _artworkLibraryOperation.WaitAsync();
         _artworkLibraryOperation.Release();
         if (_artworkLibraryService is not null) await _artworkLibraryService.DisposeAsync();

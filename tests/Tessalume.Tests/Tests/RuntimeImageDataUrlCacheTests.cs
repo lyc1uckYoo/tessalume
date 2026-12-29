@@ -101,7 +101,7 @@ internal static partial class TestSuite
                 "Runtime",
                 "ThemeRuntime.cs"));
             Ensure(runtimeSource.Contains(
-                       "Task.WhenAll(targetsToApply.Select(target => ApplyTargetAsync(",
+                       "Task.WhenAll(targets.Select(target => ApplyTargetAsync(",
                        StringComparison.Ordinal) &&
                    runtimeSource.Contains(
                        "var stagedAssetsExpression = BuildStagedAssetsExpressionAsync(",

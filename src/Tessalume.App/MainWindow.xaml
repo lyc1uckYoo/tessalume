@@ -695,11 +695,23 @@
                         </Border>
                     </StackPanel>
 
-                    <creator:CreatorCenterView x:Name="CreatorCenter" Visibility="Collapsed" VerticalAlignment="Top" />
+                    <Border x:Name="CreatorCenterHost" Visibility="Collapsed" VerticalAlignment="Top">
+                        <Border.Resources>
+                            <creator:CreatorCenterView x:Key="Page" />
+                        </Border.Resources>
+                    </Border>
 
-                    <pets:PetCenterView x:Name="PetCenterPage" Visibility="Collapsed" VerticalAlignment="Top" />
+                    <Border x:Name="PetCenterPageHost" Visibility="Collapsed" VerticalAlignment="Top">
+                        <Border.Resources>
+                            <pets:PetCenterView x:Key="Page" />
+                        </Border.Resources>
+                    </Border>
 
-                    <library:ArtworkLibraryView x:Name="ArtworkLibraryPage" Visibility="Collapsed" VerticalAlignment="Top" />
+                    <Border x:Name="ArtworkLibraryHost" Visibility="Collapsed" VerticalAlignment="Top">
+                        <Border.Resources>
+                            <library:ArtworkLibraryView x:Key="Page" />
+                        </Border.Resources>
+                    </Border>
 
                     <Grid x:Name="PersonalizationInfoPanel" Visibility="Collapsed" VerticalAlignment="Top" Margin="0,0,0,4">
                         <Grid.ColumnDefinitions>

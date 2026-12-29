@@ -5,14 +5,12 @@ namespace Tessalume.App.Features.Personalization.ArtworkWorkbench.Infrastructure
 
 internal static class ArtworkWorkbenchFileDialogs
 {
-    private const string ImageFilter =
-        "图片文件 (*.png;*.jpg;*.jpeg;*.webp;*.gif;*.bmp)|*.png;*.jpg;*.jpeg;*.webp;*.gif;*.bmp";
     public static string? ChooseImage(Window owner, string regionName, string modeName)
     {
         var dialog = new OpenFileDialog
         {
-            Title = $"为{regionName}的{modeName}参数选择本地图片",
-            Filter = ImageFilter,
+            Title = $"为{regionName}选择{modeName}图片",
+            Filter = PersonalImageStore.ImageFilter,
             Multiselect = false,
             CheckFileExists = true,
         };

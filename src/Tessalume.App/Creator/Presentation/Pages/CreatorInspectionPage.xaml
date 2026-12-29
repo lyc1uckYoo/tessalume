@@ -13,8 +13,34 @@
                     <Button Grid.Column="1" Style="{DynamicResource SecondaryActionButton}" Content="重新体检" IsEnabled="{Binding CanRevalidateSelectedProject}" Click="RevalidateProject_Click" />
                     <Button x:Name="RepairPromptButton" Grid.Column="3" Style="{DynamicResource PrimaryActionButton}" Content="{Binding SelectedProject.RepairPromptButtonText}" IsEnabled="{Binding SelectedProject.CanCopyRepairPrompt}" Click="CopyRepairPrompt_Click" AutomationProperties.Name="复制当前主题修复提示词" Visibility="Collapsed" />
                 </Grid>
-                <Border Background="{DynamicResource InfoSurface}" BorderBrush="{DynamicResource InfoBorder}" BorderThickness="1" CornerRadius="11" Padding="12,9" Margin="0,13,0,4"><TextBlock Text="错误会阻止应用和导出；体检会单独检查六槽原图推荐值，并阻止 CSS 重新写死裁切、滤镜、透明度、遮罩或图片动效。点击“定位”可直接打开相关文件。" Foreground="{DynamicResource MutedText}" FontSize="10" TextWrapping="Wrap" /></Border>
+                <TextBlock Text="全部通过，无需修复" Foreground="{DynamicResource PrimaryText}" Margin="0,12,0,0">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding SelectedProject.CanCopyRepairPrompt}" Value="False">
+                                    <Setter Property="Visibility" Value="Visible" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+                <CheckBox x:Name="ShowPassed" Content="显示已通过的检查项" Margin="0,14,0,4"
+                          Foreground="{DynamicResource PrimaryText}" FontSize="11" />
                 <ItemsControl ItemsSource="{Binding HealthGroups}">
+                    <ItemsControl.ItemContainerStyle>
+                        <Style TargetType="ContentPresenter">
+                            <Style.Triggers>
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding HasProblems}" Value="False" />
+                                        <Condition Binding="{Binding IsChecked, ElementName=ShowPassed}" Value="False" />
+                                    </MultiDataTrigger.Conditions>
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                </MultiDataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ItemsControl.ItemContainerStyle>
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
                             <Border Background="{DynamicResource SurfaceAlt}" BorderBrush="{DynamicResource Border}" BorderThickness="1" CornerRadius="12" Padding="13,11" Margin="0,8,0,0">

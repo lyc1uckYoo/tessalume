@@ -19,6 +19,7 @@ public partial class MainWindow
     private PetGalleryEntry? _selectedPetEntry;
     private PetCenterPresentationState? _petCenterState;
     private bool _petOperationInProgress;
+    private bool _petGalleryDirty = true;
 
     private PetApplicationService PetService => _petApplicationService
         ?? throw new InvalidOperationException("Codex 宠物画廊尚未初始化。");
@@ -33,7 +34,7 @@ public partial class MainWindow
             _petOptions ?? PetApplicationServiceOptions.ForCurrentUser(_layout.DataDirectory));
         _petGalleryService = new PetGalleryService(_layout, _petGalleryOptions);
         _petGalleryService.PackagesChanged += PetGalleryService_PackagesChanged;
-        PetCenterPage.ShowGalleryLoading();
+        _petGalleryService.SetWatching(true);
         PetCenterPage.PetRequested += PetCenterPage_PetRequested;
         PetCenterPage.GalleryRefreshRequested += PetCenterPage_GalleryRefreshRequested;
         PetCenterPage.BackToGalleryRequested += PetCenterPage_BackToGalleryRequested;
@@ -48,11 +49,16 @@ public partial class MainWindow
         PetCenterPage.RestoreBackupRequested += PetCenterPage_RestoreBackupRequested;
     }
 
-    private async void Pets_Click(object sender, RoutedEventArgs e)
+    private async void Pets_Click(object sender, RoutedEventArgs e) => await ShowPetGalleryAsync();
+
+    private async Task ShowPetGalleryAsync()
     {
         NavigateTo(Features.Navigation.AppRoute.Pets);
+        _selectedPetEntry = null;
+        _petCenterState = null;
         PetCenterPage.ShowGallery();
-        await RefreshPetGalleryAsync(showGallery: true);
+        if (_petGalleryDirty || _petGallerySnapshot is null)
+            await RefreshPetGalleryAsync(showGallery: true);
     }
 
     private async void PetCenterPage_PetRequested(object? sender, PetGalleryEntry entry)
@@ -67,10 +73,8 @@ public partial class MainWindow
             return;
         }
 
-        await RefreshPetGalleryAsync(showGallery: false);
-        entry = _petGallerySnapshot?.Entries.FirstOrDefault(candidate =>
-            string.Equals(candidate.EntryKey, entry.EntryKey, StringComparison.OrdinalIgnoreCase)) ??
-            entry;
+        // RefreshAsync validates the selected package. Re-reading every other
+        // package here just repeats the gallery scan on each click.
         if (!entry.CanOpen)
         {
             return;
@@ -79,15 +83,13 @@ public partial class MainWindow
         _selectedPetEntry = entry;
         PetService.SelectEntry(entry);
         _petCenterState = null;
-        RenderPetState(PetService.CreateLoadingState(
-            detail: "正在读取最新宠物资源并校验安装状态…"));
         await RefreshPetCenterAsync();
     }
 
     private async Task OpenRecommendedCompanionPetAsync()
     {
-        PetCenterPage.ShowGallery();
-        await RefreshPetGalleryAsync(showGallery: true);
+        await ShowPetGalleryAsync();
+        if (_currentRoute != Features.Navigation.AppRoute.Pets) return;
         var officialEntry = _petGallerySnapshot?.Entries.FirstOrDefault(entry =>
             string.Equals(
                 entry.PetId,
@@ -118,15 +120,20 @@ public partial class MainWindow
         }
 
         _petOperationInProgress = true;
-        if (showGallery)
+        _petGalleryDirty = false;
+        if (showGallery && _petGallerySnapshot is null)
         {
             PetCenterPage.ShowGalleryLoading();
         }
         try
         {
-            var snapshot = await Task.Run(
-                () => PetGalleryService.ScanAsync(_petCancellation.Token),
-                CancellationToken.None);
+            var token = _petCancellation.Token;
+            var snapshot = await Task.Run(async () =>
+            {
+                var scanned = await PetGalleryService.ScanAsync(token);
+                return scanned with { Cards = PetGalleryView.PrepareCards(scanned.Entries, token) };
+            }, token);
+            token.ThrowIfCancellationRequested();
             _petGallerySnapshot = snapshot;
             if (showGallery)
             {
@@ -137,7 +144,8 @@ public partial class MainWindow
             {
                 PetCenterPage.UpdateGalleryData(snapshot);
             }
-            SetStatus($"宠物画廊：{snapshot.Entries.Count} 个角色伙伴");
+            if (_currentRoute == Features.Navigation.AppRoute.Pets)
+                SetStatus($"宠物画廊：{snapshot.Entries.Count} 个角色伙伴");
         }
         catch (OperationCanceledException) when (_petCancellation.IsCancellationRequested)
         {
@@ -154,8 +162,15 @@ public partial class MainWindow
         }
         finally
         {
-            _petOperationInProgress = false;
+            FinishPetOperation();
         }
+    }
+
+    private void FinishPetOperation()
+    {
+        _petOperationInProgress = false;
+        if (_petGalleryDirty && !_petCancellation.IsCancellationRequested)
+            _ = Dispatcher.InvokeAsync(RefreshPetResourcesAsync);
     }
 
     private void PetGalleryService_PackagesChanged(object? sender, EventArgs e)
@@ -164,12 +179,17 @@ public partial class MainWindow
         {
             return;
         }
-        _ = Dispatcher.InvokeAsync(RefreshPetResourcesAsync);
+        _ = Dispatcher.InvokeAsync(() =>
+        {
+            _petGalleryDirty = true;
+            return RefreshPetResourcesAsync();
+        });
     }
 
     private async Task RefreshPetResourcesAsync()
     {
-        if (_currentRoute != Features.Navigation.AppRoute.Pets || _petOperationInProgress)
+        if (!_petGalleryDirty || _petCancellation.IsCancellationRequested ||
+            _currentRoute != Features.Navigation.AppRoute.Pets || _petOperationInProgress)
         {
             return;
         }
@@ -188,12 +208,12 @@ public partial class MainWindow
         var selectedKey = _selectedPetEntry?.EntryKey;
         if (selectedKey is null)
         {
-            await RefreshPetCenterAsync();
+            await RefreshPetGalleryAsync(showGallery: true);
             return;
         }
 
         await RefreshPetGalleryAsync(showGallery: false);
-        if (_petGallerySnapshot is null)
+        if (_petGallerySnapshot is null || _selectedPetEntry?.EntryKey != selectedKey)
         {
             return;
         }
@@ -202,6 +222,10 @@ public partial class MainWindow
             string.Equals(entry.EntryKey, selectedKey, StringComparison.OrdinalIgnoreCase));
         if (refreshed is null || !refreshed.CanOpen)
         {
+            _selectedPetEntry = null;
+            _petCenterState = null;
+            PetCenterPage.ShowGallery();
+            SetStatus("当前宠物已移除或不可用，请重新选择");
             return;
         }
 
@@ -250,7 +274,7 @@ public partial class MainWindow
         }
         finally
         {
-            _petOperationInProgress = false;
+            FinishPetOperation();
         }
     }
 
@@ -442,7 +466,7 @@ public partial class MainWindow
         }
         finally
         {
-            _petOperationInProgress = false;
+            FinishPetOperation();
         }
     }
 
@@ -615,6 +639,7 @@ public partial class MainWindow
 
     private void RenderPetState(PetCenterPresentationState state)
     {
+        if (_selectedPetEntry is null || _currentRoute != Features.Navigation.AppRoute.Pets) return;
         _petCenterState = state;
         PetCenterPage.Render(state);
         SetStatus($"{state.DisplayName}：{state.StatusTitle}");

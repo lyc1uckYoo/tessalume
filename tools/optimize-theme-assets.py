@@ -28,16 +28,6 @@ def discover_theme_roots(source_root: Path) -> list[Path]:
     )
 
 
-def replace_png_references(value: object) -> object:
-    if isinstance(value, str):
-        return value.replace(".png", ".webp")
-    if isinstance(value, list):
-        return [replace_png_references(item) for item in value]
-    if isinstance(value, dict):
-        return {key: replace_png_references(item) for key, item in value.items()}
-    return value
-
-
 def write_if_changed(path: Path, content: bytes) -> bool:
     if path.is_file() and path.read_bytes() == content:
         return False
@@ -126,6 +116,7 @@ def main() -> None:
     parser.add_argument("themes", type=Path, help="Source PNG theme library. It is never modified.")
     parser.add_argument("--output", type=Path, required=True, help="Persistent optimized theme library.")
     parser.add_argument("--quality", type=int, default=90)
+    parser.add_argument("--keep-originals", action="store_true")
     args = parser.parse_args()
 
     source_root = args.themes.resolve()
@@ -145,11 +136,14 @@ def main() -> None:
     manifests: dict[Path, dict[str, object]] = {}
     declared_sources: set[Path] = set()
     preview_jobs: dict[str, tuple[Path, bool]] = {}
+    converted: set[Path] = set()
+    cards: dict[Path, Path] = {}
     for theme_root in theme_roots:
         manifest_path = theme_root / "manifest.json"
         document = json.loads(manifest_path.read_text(encoding="utf-8"))
         manifests[manifest_path] = document
         declared_sources.add(manifest_path)
+        package_files: set[Path] = set()
         for section_name in ("entryPoints", "previews", "assets"):
             section = document.get(section_name)
             if not isinstance(section, dict):
@@ -172,18 +166,35 @@ def main() -> None:
                     )
                 if not source.is_file():
                     raise FileNotFoundError(f"Missing declared theme file: {source}")
-                declared_sources.add(source)
+                package_files.add(source)
+        declared_sources.update(package_files)
+        if args.keep_originals:
+            continue
+
+        # Preserve literal file references in code and styles without rewriting user text.
+        text = "\n".join(path.read_text(encoding="utf-8").lower()
+                         for path in package_files if path.suffix.lower() in TEXT_EXTENSIONS)
+        converted.update(path for path in package_files
+                         if path.suffix.lower() == ".png" and path.name.lower() not in text
+                         and not path.with_suffix(".webp").exists())
         previews = document.get("previews")
         if not isinstance(previews, dict):
             continue
         for mode in ("light", "dark"):
             relative = previews.get(mode)
-            if not isinstance(relative, str) or not relative.lower().endswith(".png"):
+            if not isinstance(relative, str) or Path(relative).suffix.lower() not in {".png", ".jpeg", ".jpg", ".webp"}:
                 continue
             source = (manifest_path.parent / relative).resolve()
             if not source.is_file():
                 raise FileNotFoundError(f"Missing preview source: {source}")
+            if source in cards:
+                continue
             card = source.with_name(f"{source.stem}-card.jpg")
+            if card.exists() or card in cards.values():
+                card = source.with_name(f"{source.name}-card.jpg")
+                if card.exists() or card in cards.values():
+                    continue
+            cards[source] = card
             card_relative = card.relative_to(source_root).as_posix()
             preview_jobs.setdefault(card_relative, (source, mode == "dark"))
 
@@ -194,7 +205,7 @@ def main() -> None:
     original_total = 0
     optimized_total = 0
 
-    for source in sorted(path for path in declared_sources if path.suffix.lower() == ".png"):
+    for source in sorted(converted):
         relative = source.relative_to(source_root)
         key = relative.as_posix()
         destination_relative = relative.with_suffix(".webp")
@@ -219,6 +230,7 @@ def main() -> None:
         expected_files.add(card_relative)
         signature: dict[str, object] = {
             **source_signature(source),
+            "source": source.name,
             "dark": dark,
             "width": 720,
             "height": 480,
@@ -234,35 +246,27 @@ def main() -> None:
     copied_count = 0
     rewritten_count = 0
     for source in sorted(declared_sources):
-        if (
-            not source.is_file()
-            or source.suffix.lower() == ".png"
-        ):
+        if source in converted:
             continue
         relative = source.relative_to(source_root)
         destination = output_root / relative
         expected_files.add(relative.as_posix())
         if source.name == "manifest.json":
-            original_document = manifests[source]
-            document = replace_png_references(original_document)
-            if not isinstance(document, dict):
-                raise TypeError(f"Theme manifest root must be an object: {source}")
-            previews = document.get("previews")
-            original_previews = original_document.get("previews")
-            if isinstance(previews, dict) and isinstance(original_previews, dict):
-                for mode in ("light", "dark"):
-                    configured = original_previews.get(mode)
-                    if not isinstance(configured, str) or not configured.lower().endswith(".png"):
+            document = manifests[source]
+            for section_name in ("assets", "previews", "entryPoints"):
+                section = document.get(section_name)
+                if not isinstance(section, dict):
+                    continue
+                for key, value in section.items():
+                    if not isinstance(value, str):
                         continue
-                    preview_source = (source.parent / configured).resolve()
-                    card = preview_source.with_name(f"{preview_source.stem}-card.jpg")
-                    previews[mode] = card.relative_to(source.parent).as_posix()
+                    asset = (source.parent / value).resolve()
+                    if section_name == "previews" and asset in cards:
+                        section[key] = cards[asset].relative_to(source.parent).as_posix()
+                    elif asset in converted:
+                        section[key] = Path(value).with_suffix(".webp").as_posix()
             content = (json.dumps(document, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
             if write_if_changed(destination, content):
-                rewritten_count += 1
-        elif source.suffix.lower() in TEXT_EXTENSIONS:
-            content = source.read_text(encoding="utf-8").replace(".png", ".webp")
-            if write_if_changed(destination, content.encode("utf-8")):
                 rewritten_count += 1
         elif copy_if_changed(source, destination):
             copied_count += 1

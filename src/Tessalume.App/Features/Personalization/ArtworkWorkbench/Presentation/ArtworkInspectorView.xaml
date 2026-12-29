@@ -349,8 +349,8 @@
             <Button x:Name="ChooseLibraryImageButton" Style="{StaticResource InspectorAccentActionButton}" Content="从角色图库选择" Click="ChooseLibraryImage_Click" Margin="0,0,0,8" AutomationProperties.Name="从角色图库预览并选择图片" />
             <Grid>
                 <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="8" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
-                <Button x:Name="ChooseImageButton" Style="{StaticResource InspectorAccentActionButton}" Content="更换本地图片" Click="ChooseImage_Click" ToolTip="替换当前区域与亮暗模式的图片" AutomationProperties.Name="选择本地替换图片" />
-                <Button x:Name="ClearImageButton" Grid.Column="2" Style="{StaticResource InspectorActionButton}" Content="切回主题原图" Click="ClearImage_Click" ToolTip="使用主题原图并保留参数" AutomationProperties.Name="使用主题原图" />
+                <Button x:Name="ChooseImageButton" Style="{StaticResource InspectorAccentActionButton}" Content="更换本地图片" Click="ChooseImage_Click" ToolTip="也可把图片拖到画布。保留原文件和调色，自动居中铺满当前区域" AutomationProperties.Name="选择本地替换图片" />
+                <Button x:Name="ClearImageButton" Grid.Column="2" Style="{StaticResource InspectorActionButton}" Content="切回主题原图" Click="ClearImage_Click" ToolTip="恢复主题原图和默认构图，保留调色" AutomationProperties.Name="使用主题原图" />
             </Grid>
 
             <TextBlock Text="恢复" Foreground="{DynamicResource PrimaryText}" FontSize="10.5" FontWeight="SemiBold" Margin="1,12,0,7" />

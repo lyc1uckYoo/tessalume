@@ -7,6 +7,10 @@ page recognition, adaptive layout, surface decoration, and cleanup/recovery resp
 fixed `runtime-bundle.json` order is assembled into `theme-runtime-v2.js` when built-in resources are
 installed or an official compatibility pack is created.
 
+Compatibility 3.0.16 removes the native top scroll gradient from themed chats.
+
+Compatibility 3.0.15 recognizes the conversation title button in Codex 26.1218 while preserving native tab strips and adjacent actions.
+
 Compatibility 3.0.14 restores message decoration, home composer styling and
 transparent footer layers on Codex 26.1209. Layout tracking now ignores hidden
 sidebars and navigation rails. Native appearance switching and updated artwork
@@ -21,7 +25,7 @@ The ZIP still contains only `compatibility-pack.json`, assembled `theme-runtime-
 `compatibility-profile-v3.json`. Build it with:
 
 ```powershell
-.\tools\New-CompatibilityPack.ps1 -Version 3.0.14
+.\tools\New-CompatibilityPack.ps1 -Version 3.0.16
 ```
 
 Compatibility releases must be created with GitHub's “latest” flag disabled so they never replace

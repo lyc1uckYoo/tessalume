@@ -2,6 +2,10 @@
 
 `Tessalume.Tests` 是面向 Windows 产品工程、不依赖第三方测试框架的回归套件，由项目的一键构建流程直接运行。测试项目正式引用 `Tessalume.Core` 与 `Tessalume.App`，不重复链接编译产品源码。
 
+## 内置主题
+
+测试与打包按 `themes/*/manifest.json` 发现主题，忽略以点开头的目录。增删主题无需改测试清单。校验覆盖主题 ID 唯一性、资源引用、构图解析、图库索引和创作导出。具体版本号、角色数量和美术参数由主题声明。
+
 ## 结构
 
 - `Program.cs`：唯一入口，仅启动测试套件。
@@ -11,13 +15,13 @@
 - `Tests/BackupTests.cs`：用户数据备份、内容摘要、哈希校验、内置主题保护、取消、事务恢复和回滚。
 - `Tests/CompatibilityTests.cs`：Codex/运行时兼容性基线、失败阶段持久化和诊断页接线。
 - `Tests/ReleaseCandidateTests.cs`：覆盖 1.2 配置迁移、项目发现、体检、分享 ZIP、干净导入、用户数据备份与事务恢复的隔离端到端流程。
-- `Tests/TemplateContractTests.cs`：Template 1.0、冻结几何和内置主题契约。
+- `Tests/ArtworkThemeDefaultsContractTests.cs`：按主题声明验证默认构图和资源。
 - `Tests/AppLifecycleTests.cs`：配置迁移、启动、恢复和自动更新接线。
 - `Tests/ProductSurfaceTests.cs`：主界面、设置、诊断、无障碍、个人图片与视觉调节边界。
 - `Tests/ThemeLibraryExperienceTests.cs`：主题最近使用排序、版本比较、拖放来源判断、详情交互和配置持久化。
 - `Tests/CreatorWorkflowTests.cs`：Codex 角色提示词、草稿持久化、创作者工作区版本契约、安全升级与主题创作交接。
 - `Tests/CreatorProjectTests.cs`：最近工作区、结构化创作体检、稳定文件监听、健康门控自动应用和确定性主题导出。
-- `Tests/ReleaseEngineeringTests.cs`：源码边界、构建入口和发布资产约定。
+- `Tests/ReleaseEngineeringTests.cs`：发布说明提取和兼容包可重复构建。
 - `Tests/UpdateTests.cs`：Release 检查、校验、替换、回滚和用户数据保留。
 - `RuntimeProbeCommands.cs`：面向实际 Codex 会话的命令行运行时探针。
 - `CreatorSnapshotCommands.cs`：创作项目中心亮色、提示词编辑器、滚动详情和暗色界面截图验收。

@@ -2,7 +2,7 @@
   "$schema": "../../schemas/theme-artwork-defaults-v1.schema.json",
   "schemaVersion": 1,
   "themeId": "__THEME_ID__",
-  "defaultsVersion": "1.0.0",
+  "defaultsVersion": "1.0.1",
   "slots": {
     "hero": {
       "light": {
@@ -76,7 +76,7 @@
       "light": {
         "asset": "sidebar-light",
         "placement": {
-          "size": { "width": "contain", "height": "auto" },
+          "size": { "width": "cover", "height": "auto" },
           "position": { "x": "center", "y": "center" },
           "scale": 1,
           "origin": { "x": "50%", "y": "50%" },
@@ -109,7 +109,7 @@
       "dark": {
         "asset": "sidebar-dark",
         "placement": {
-          "size": { "width": "contain", "height": "auto" },
+          "size": { "width": "cover", "height": "auto" },
           "position": { "x": "center", "y": "center" },
           "scale": 1,
           "origin": { "x": "50%", "y": "50%" },
@@ -161,7 +161,39 @@
           "blur": 0,
           "blendMode": "normal",
           "overlay": { "color": "#000000", "opacity": 0 },
-          "gradientVeil": { "enabled": false, "strength": 0, "layers": [] },
+          "gradientVeil": {
+            "enabled": true,
+            "strength": 50,
+            "layers": [
+              {
+                "directionDeg": 90,
+                "start": 0,
+                "end": 100,
+                "stops": [
+                  {
+                    "position": 0,
+                    "opacity": 28,
+                    "color": "#fff7ed"
+                  },
+                  {
+                    "position": 28,
+                    "opacity": 80,
+                    "color": "#fff7ed"
+                  },
+                  {
+                    "position": 66,
+                    "opacity": 80,
+                    "color": "#fff7ed"
+                  },
+                  {
+                    "position": 100,
+                    "opacity": 28,
+                    "color": "#fff7ed"
+                  }
+                ]
+              }
+            ]
+          },
           "vignette": 0,
           "readabilityVeil": {
             "enabled": false,
@@ -194,7 +226,39 @@
           "blur": 0,
           "blendMode": "normal",
           "overlay": { "color": "#000000", "opacity": 0 },
-          "gradientVeil": { "enabled": false, "strength": 0, "layers": [] },
+          "gradientVeil": {
+            "enabled": false,
+            "strength": 0,
+            "layers": [
+              {
+                "directionDeg": 90,
+                "start": 0,
+                "end": 100,
+                "stops": [
+                  {
+                    "position": 0,
+                    "opacity": 28,
+                    "color": "#13080e"
+                  },
+                  {
+                    "position": 28,
+                    "opacity": 80,
+                    "color": "#13080e"
+                  },
+                  {
+                    "position": 66,
+                    "opacity": 80,
+                    "color": "#13080e"
+                  },
+                  {
+                    "position": 100,
+                    "opacity": 28,
+                    "color": "#13080e"
+                  }
+                ]
+              }
+            ]
+          },
           "vignette": 0,
           "readabilityVeil": {
             "enabled": false,

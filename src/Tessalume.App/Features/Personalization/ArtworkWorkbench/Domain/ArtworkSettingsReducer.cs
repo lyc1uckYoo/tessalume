@@ -4,6 +4,20 @@ namespace Tessalume.App.Features.Personalization.ArtworkWorkbench.Domain;
 
 internal static class ArtworkSettingsReducer
 {
+    // A crop belongs to one image. Preserve the slot's colour treatment, but
+    // start a replacement at centered cover instead of reusing the old subject's crop.
+    public static ThemeArtworkAdjustment ReplaceImage(
+        ThemeArtworkAdjustment current, string? storedPath, ThemeArtworkAdjustment? original = null) =>
+        current with
+        {
+            CustomImagePath = storedPath,
+            CompositionMode = storedPath is null ? ThemeArtworkCompositionMode.Theme : ThemeArtworkCompositionMode.Custom,
+            Placement = storedPath is null ? original?.Placement : new ThemeArtworkPlacementSpec(),
+            Zoom = 100d,
+            OffsetX = 0d,
+            OffsetY = 0d,
+        };
+
     public static ThemeVisualSettings SetCustomPlacement(
         ThemeVisualSettings settings,
         ArtworkColorMode mode,

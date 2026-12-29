@@ -34,6 +34,12 @@ public partial class MainWindow
                 ShowMainInterface,
                 CloseQuickSwitchAndShowMainInterface,
                 () => _usageReader.ReadAsync());
+            _quickSwitchWindow.SavedPosition = _quickSwitchPosition;
+            _quickSwitchWindow.DragCompleted += position =>
+            {
+                _quickSwitchPosition = position;
+                _ = SaveQuickSwitchVisibilityAsync();
+            };
             _quickSwitchWindow.SetShellTheme(_darkMode);
             _quickSwitchWindow.Closed += QuickSwitchWindow_Closed;
             RefreshQuickSwitchWindow();
@@ -134,11 +140,24 @@ public partial class MainWindow
         _mainContentLoaded = true;
         try
         {
-            await ReloadThemesAsync(_activeThemeId, loadPreviews: true);
+            if (_themes.Count == 0)
+            {
+                await ReloadThemesAsync(_activeThemeId, loadPreviews: true);
+            }
+            else
+            {
+                UpdateLibraryMetrics();
+                foreach (var theme in _themes.ToArray())
+                {
+                    await theme.LoadPreviewsAsync();
+                    theme.SetDarkMode(_darkMode);
+                }
+            }
             _ = RefreshCodexColorSchemeAsync();
         }
         catch (Exception exception)
         {
+            _mainContentLoaded = false;
             StatusText.Text = exception.Message;
         }
     }

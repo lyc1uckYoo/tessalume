@@ -2,6 +2,10 @@ internal static partial class TestSuite
 {
     static async Task CompatibilityHealthStateIsDurableAsync()
     {
+        Ensure(CodexPackageLauncher.CodexVersion("OpenAI.Codex_26.1209.5187.0_x64__2p2nqsd0c76g0") == "26.1209.5187.0" &&
+               CodexPackageLauncher.CodexVersion("OpenAI.ChatGPT_26.1209.5187.0_x64__2p2nqsd0c76g0") is null &&
+               CodexPackageLauncher.CodexVersion("OpenAI.Codex_26.1209.5187.0_x64__other") is null,
+            "Only the official Codex package should be targeted by restart.");
         var data = Path.Combine(Path.GetTempPath(), $"tessalume-compatibility-{Guid.NewGuid():N}");
         Directory.CreateDirectory(data);
         try

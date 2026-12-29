@@ -34,9 +34,21 @@ public partial class MainWindow
         var normalized = ThemeLibraryState.NormalizeSort(selected);
         if (string.Equals(_themeLibrarySort, normalized, StringComparison.OrdinalIgnoreCase)) return;
 
+        var previous = _themeLibrarySort;
         _themeLibrarySort = normalized;
         ApplyThemeLibraryFilter();
-        await SavePreferencesAsync();
+        try
+        {
+            await SavePreferencesAsync();
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or InvalidOperationException)
+        {
+            if (_themeLibrarySort != normalized) return;
+            _themeLibrarySort = previous;
+            ThemeSortComboBox.SelectedValue = previous;
+            ApplyThemeLibraryFilter();
+            SetStatus($"排序未保存：{exception.Message}");
+        }
     }
 
     private async Task RecordThemeUsageAsync(string themeId)
@@ -113,7 +125,6 @@ public partial class MainWindow
     private async void ThemeDetailPanel_CompanionPetRequested(object? sender, EventArgs e)
     {
         CloseThemeDetailPanel();
-        NavigateTo(Features.Navigation.AppRoute.Pets);
         await OpenRecommendedCompanionPetAsync();
     }
 

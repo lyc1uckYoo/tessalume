@@ -1,11 +1,6 @@
 using System.Windows;
-using System.Windows.Media;
-using System.Windows.Media.Animation;
 using System.Windows.Input;
-using System.Windows.Threading;
-using System.Globalization;
 using Tessalume.App.Infrastructure;
-using Tessalume.App.Models;
 
 namespace Tessalume.App;
 
@@ -21,28 +16,40 @@ public partial class ThemeQuickSwitchWindow
         _closeAndShowHome();
     }
 
+    internal QuickBarPosition? SavedPosition { get; set; }
+    internal event Action<QuickBarPosition>? DragCompleted;
+
     private void WindowDrag_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
     {
-        var source = e.OriginalSource as DependencyObject;
-        while (source is not null)
-        {
-            if (source is System.Windows.Controls.Button)
-            {
-                return;
-            }
+        // Buttons handle the press before it bubbles to the bar.
+        if (e.LeftButton != MouseButtonState.Pressed || e.Source is System.Windows.Controls.Primitives.ButtonBase)
+            return;
 
-            source = VisualTreeHelper.GetParent(source);
-        }
-
-        if (e.LeftButton == MouseButtonState.Pressed)
-        {
-            DragMove();
-        }
+        e.Handled = true;
+        var origin = new Point(Left, Top);
+        DragMove();
+        if (Left == origin.X && Top == origin.Y) return;
+        SavedPosition = new QuickBarPosition(Left, Top);
+        DragCompleted?.Invoke(SavedPosition);
     }
 
-    private void PositionAtTopCenter()
+    private void RestorePosition()
     {
-        Left = SystemParameters.WorkArea.Left + (SystemParameters.WorkArea.Width - ActualWidth) / 2;
-        Top = SystemParameters.WorkArea.Top + 18;
+        if (SavedPosition is { } position)
+        {
+            var desktop = new Rect(SystemParameters.VirtualScreenLeft, SystemParameters.VirtualScreenTop,
+                SystemParameters.VirtualScreenWidth, SystemParameters.VirtualScreenHeight);
+            var visible = Rect.Intersect(desktop, new Rect(position.Left, position.Top, ActualWidth, ActualHeight));
+            if (visible.Width >= 80 && visible.Height >= 32)
+            {
+                Left = position.Left;
+                Top = position.Top;
+                return;
+            }
+        }
+
+        var area = SystemParameters.WorkArea;
+        Left = area.Left + (area.Width - ActualWidth) / 2;
+        Top = area.Top + 18;
     }
 }

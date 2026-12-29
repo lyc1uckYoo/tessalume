@@ -56,7 +56,7 @@
       const primary = Array.from(document.querySelectorAll(
         '[data-tessalume-surface="task-title"]',
       )).find((node) => isVisibleSurface(node) &&
-        (node.matches('[data-app-shell-titlebar-content="true"]') || node.querySelector("button.truncate")));
+        (node.matches('[data-app-shell-titlebar-content="true"],button.conversation-header-control') || node.querySelector("button.truncate")));
       if (!primary?.isConnected) {
         if (taskTitleWidthManaged) {
           if (taskTitleWidthPrevious) html.style.setProperty("--tessalume-task-title-primary-width", taskTitleWidthPrevious);
@@ -74,7 +74,7 @@
       const secondary = Array.from(header?.querySelectorAll(
         '[data-tessalume-surface="task-title"]',
       ) || []).find((node) => node !== primary &&
-        !node.matches('[data-app-shell-titlebar-content="true"]') &&
+        !node.matches('[data-app-shell-titlebar-content="true"],button.conversation-header-control') &&
         !node.querySelector("button.truncate"));
       const boundaries = [identity, secondary]
         .map((node) => node?.getBoundingClientRect())

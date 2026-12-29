@@ -4,7 +4,9 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import mmap
 import math
 import re
 import sys
@@ -49,6 +51,7 @@ LEGACY_TOKENS = (
     "Moonheart Fox sovereign", "Requiem Stage",
 )
 DRAFT_TOKENS = (
+    "-draft-composer-edge",
     "data-theme-draft=", "assets/placeholder.svg", "assets/placeholder.png",
     "在这里填写", "亮色主标题", "暗色主标题", "角色挂件",
 )
@@ -413,6 +416,85 @@ def selector_targets_outer(selector: str, outer_classes: set[str]) -> bool:
     return False
 
 
+def check_standard_defaults(theme: Path) -> list[str]:
+    """Opt in for new themes and explicit migrations, never reset legacy defaults."""
+    slots = json.loads((theme / "artwork-defaults.json").read_text(encoding="utf-8"))["slots"]
+    errors = []
+    for mode, strength in (("light", 50), ("dark", 0)):
+        sidebar = slots["sidebar"][mode]
+        placement = sidebar["placement"]
+        if (placement["size"] != {"width": "cover", "height": "auto"}
+                or placement["scale"] != 1
+                or any(v not in ("center", "50%") for v in placement["position"].values())):
+            errors.append(f"{theme.name}: sidebar-{mode} should be centered cover at scale 1")
+        chat = slots["chat"][mode]["effects"]
+        mask = chat["gradientVeil"]
+        if (mask["strength"] != strength or mask["enabled"] != bool(strength)
+                or not mask["layers"] or chat["overlay"]["opacity"] != 0
+                or chat["readabilityVeil"]["enabled"]):
+            errors.append(f"{theme.name}: chat-{mode} needs a single adjustable gradient at {strength}")
+    return errors
+
+
+def verify_portable(repo_root: Path, theme: Path, manifest: dict) -> None:
+    """Check the official single-file build without starting or unpacking the app."""
+    output = repo_root / "dist" / "portable-win-x64"
+    optimized = repo_root / "optimized-themes" / theme.name
+    executable = output / "Tessalume.exe"
+    sums = (output / "SHA256SUMS.txt").read_text(encoding="utf-8-sig").splitlines()
+    digest = next((line.split()[0] for line in sums
+                   if len(line.split()) == 2 and line.split()[1].lstrip("*") == executable.name), None)
+    packed = json.loads((optimized / "manifest.json").read_text(encoding="utf-8-sig"))
+    cache = json.loads((optimized.parent / ".optimizer-cache.json").read_text(encoding="utf-8"))
+    for doc in (manifest, packed):
+        if not isinstance(doc, dict):
+            raise ValueError("invalid manifest")
+    def metadata(doc):
+        return {k: v for k, v in doc.items() if k not in ("assets", "previews")}
+    if metadata(manifest) != metadata(packed):
+        raise ValueError("optimized manifest metadata does not match source")
+
+    def local(root, name):
+        file = (root / name).resolve()
+        file.relative_to(root.resolve())
+        return file
+
+    files = {optimized / "manifest.json"}
+    for group in ("entryPoints", "assets", "previews"):
+        if set(packed[group]) != set(manifest[group]):
+            raise ValueError(f"optimized {group} keys differ")
+        for key, name in manifest[group].items():
+            source = local(theme, name)
+            target = local(optimized, packed[group][key])
+            files.add(target)
+            if name == packed[group][key]:
+                if source.read_bytes() != target.read_bytes():
+                    raise ValueError(f"stale file: {name}")
+            else:
+                original = Path(name)
+                stat = source.stat()
+                signature = {"size": stat.st_size, "mtime_ns": stat.st_mtime_ns}
+                if group == "previews":
+                    valid = {original.with_name(stem + "-card.jpg")
+                             for stem in (original.stem, original.name)}
+                    signature["source"] = original.name
+                    cached = cache["previews"].get((Path(theme.name) / packed[group][key]).as_posix(), {})
+                else:
+                    valid = {original.with_suffix(".webp")} if original.suffix.lower() == ".png" else set()
+                    cached = cache["png"].get((Path(theme.name) / name).as_posix(), {})
+                if Path(packed[group][key]) not in valid:
+                    raise ValueError(f"unexpected optimized mapping for {key}")
+                if any(cached.get(k) != v for k, v in signature.items()):
+                    raise ValueError(f"stale optimized source: {name}")
+    with executable.open("rb") as stream, mmap.mmap(stream.fileno(), 0, access=mmap.ACCESS_READ) as binary:
+        if hashlib.sha256(binary).hexdigest() != digest:
+            raise ValueError("EXE checksum mismatch or missing entry")
+        for file in files:
+            data = file.read_bytes()
+            if not data or binary.find(data) < 0:
+                raise ValueError(f"missing embedded bytes: {file.name}")
+
+
 def validate_theme(
     repo_root: Path,
     theme: Path,
@@ -566,6 +648,15 @@ def validate_theme(
                 match.group(1).lower()
                 for match in re.finditer(r"(?:^|;)\s*([\w-]+)\s*:", body)
             }
+            # A full-panel foreground veil also fades navigation text and icons.
+            # Small, positioned ::before ornaments (e.g. Moonfox) remain valid.
+            if ("aside.app-shell-left-panel::before" in normalized_selector
+                    and re.search(r"(?:^|;)\s*inset\s*:\s*0(?:px)?\s*(?:!important\s*)?(?:;|$)", body, re.I)
+                    and properties & {"background", "background-image", "background-color"}):
+                errors.append(
+                    f"{label}: full sidebar foreground veil on {normalized_selector}; "
+                    "configure sidebar effects in artwork-defaults.json instead"
+                )
             artwork_layer = None
             if "aside.app-shell-left-panel::after" in normalized_selector:
                 artwork_layer = "sidebar"
@@ -655,19 +746,11 @@ def validate_theme(
             if match:
                 errors.append(f"{label}: skin owns {match.group(1)} on shared outer slot: {selector.strip()}")
 
-    portable = repo_root / "dist" / "portable-win-x64" / "themes" / theme.name
-    if check_portable and portable.is_dir():
-        for name in (
-            manifest["entryPoints"]["script"],
-            manifest["entryPoints"]["css"],
-            manifest["entryPoints"]["artworkDefaults"],
-        ):
-            source = theme / name
-            target = portable / name
-            if not target.is_file():
-                errors.append(f"{label}: portable {name} is not synchronized")
-            elif source.read_text(encoding="utf-8").replace("\r\n", "\n") != target.read_text(encoding="utf-8").replace("\r\n", "\n"):
-                errors.append(f"{label}: portable {name} is not synchronized")
+    if check_portable and not errors:
+        try:
+            verify_portable(repo_root, theme, manifest)
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            errors.append(f"{label}: portable verification failed: {exc}")
 
     return errors
 
@@ -678,15 +761,20 @@ def main() -> int:
     parser.add_argument("--repo-root", type=Path, default=Path.cwd())
     parser.add_argument("--author")
     parser.add_argument("--check-portable", action="store_true")
+    parser.add_argument("--check-defaults", action="store_true",
+                        help="Check standard sidebar and chat recommendations on new or migrated themes")
     args = parser.parse_args()
     errors: list[str] = []
     for theme in args.themes:
-        errors.extend(validate_theme(
+        issues = validate_theme(
             args.repo_root.resolve(),
             theme,
             args.author,
             args.check_portable,
-        ))
+        )
+        if args.check_defaults and not issues:
+            issues.extend(check_standard_defaults(theme))
+        errors.extend(issues)
     if errors:
         print("\n".join(f"ERROR {error}" for error in errors), file=sys.stderr)
         return 1

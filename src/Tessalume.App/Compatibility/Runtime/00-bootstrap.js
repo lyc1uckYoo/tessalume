@@ -146,6 +146,10 @@ html.tessalume-theme-active.tessalume-is-home [data-tessalume-surface="home"] .c
   background:transparent!important;
   box-shadow:none!important;
 }
+/* The native scroll fade paints a surface-colored band below the task toolbar. */
+html.tessalume-theme-active.tessalume-task-backdrop main[data-tessalume-surface="main"] [data-app-shell-fade="true"][aria-hidden="true"].top-0 {
+  background-image:none!important;
+}
 /* Codex 26.1209 moved both backdrop layers onto the footer wrapper. */
 html.tessalume-theme-active .thread-scroll-container .pointer-events-none:has(> [data-thread-scroll-footer="true"])::before,
 html.tessalume-theme-active .thread-scroll-container .pointer-events-none:has(> [data-thread-scroll-footer="true"])::after {
@@ -163,6 +167,12 @@ html.tessalume-theme-active:is(.tessalume-is-task,.tessalume-task-backdrop) main
   left:var(--tessalume-chat-canvas-left,0px)!important;
   right:auto!important;
   width:var(--tessalume-chat-canvas-width,100%)!important;
+}
+html.tessalume-theme-active.tessalume-is-task body button.conversation-header-control[data-tessalume-surface="task-title"] {
+  max-width:min(100%,var(--tessalume-task-title-primary-width,100%))!important;
+}
+html.tessalume-theme-active.tessalume-is-task body button.conversation-header-control[data-tessalume-surface="task-title"] > span:not(.truncate) {
+  flex:none!important;
 }
 html.tessalume-theme-active.tessalume-is-task body [data-tessalume-surface="task-title"][data-app-shell-titlebar-content="true"] {
   max-width:var(--tessalume-task-title-primary-width,calc(100vw - 24px))!important;

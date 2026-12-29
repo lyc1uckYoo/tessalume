@@ -89,13 +89,15 @@ internal sealed class UiPreferencesStore(string dataDirectory) : IDisposable
         {
             throw new InvalidOperationException(reason);
         }
-        preferences = UiPreferencesMigration.PrepareForSave(preferences);
-        await _saveGate.WaitAsync();
+        await _saveGate.WaitAsync().ConfigureAwait(false);
         var temporaryPath = _path + ".tmp";
         try
         {
             Directory.CreateDirectory(Path.GetDirectoryName(_path)!);
-            await File.WriteAllTextAsync(temporaryPath, JsonSerializer.Serialize(preferences, _options));
+            var bytes = await Task.Run(() =>
+                JsonSerializer.SerializeToUtf8Bytes(UiPreferencesMigration.PrepareForSave(preferences), _options))
+                .ConfigureAwait(false);
+            await File.WriteAllBytesAsync(temporaryPath, bytes).ConfigureAwait(false);
             File.Move(temporaryPath, _path, overwrite: true);
         }
         finally

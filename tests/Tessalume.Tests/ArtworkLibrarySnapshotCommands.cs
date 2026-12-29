@@ -90,11 +90,11 @@ internal static partial class TestSuite
                     var packages = catalog.Where(item => item.Validation.IsValid && item.Package is not null)
                         .Select(item => item.Package!).ToArray();
                     var settings = GetArtworkLibrarySettings(window);
-                    await using var service = new ArtworkLibraryService(data);
+                    InvokeMainWindowMethod(window, "NavigateTo", AppRoute.ArtworkLibrary);
+                    var service = window.LibraryService;
                     var view = window.ArtworkLibraryPage;
                     view.Configure(service, packages, settings,
                         "cartethyia.gale-tide-crown", ArtworkRegion.Hero, ArtworkColorMode.Light);
-                    InvokeMainWindowMethod(window, "NavigateTo", AppRoute.ArtworkLibrary);
                     await view.RefreshAsync();
                     if (paths.CharactersLight is not null)
                         await RenderArtworkLibrarySurfaceAsync(window, false, new Size(1280, 820),

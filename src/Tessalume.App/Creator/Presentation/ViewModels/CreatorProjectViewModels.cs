@@ -51,8 +51,9 @@ internal sealed record ThemeProjectItemViewModel
         Snapshot = snapshot;
         HealthGroups = snapshot.Health.Checks
             .GroupBy(check => check.Group)
-            .OrderBy(group => group.Key)
             .Select(group => new ThemeHealthGroupViewModel(group.Key, group))
+            .OrderByDescending(group => group.HasProblems)
+            .ThenBy(group => group.Group)
             .ToArray();
     }
 

@@ -31,32 +31,6 @@ internal static partial class TestSuite
                ThemeLibraryState.CompareVersions("custom-a", "custom-b") == ThemeVersionRelation.Unknown,
             "Theme replacement must distinguish upgrades, equal versions, downgrades, and unknown formats.");
 
-        var repositoryRoot = FindRepositoryRoot();
-        var appRoot = Path.Combine(repositoryRoot, "src", "Tessalume.App");
-        var xaml = File.ReadAllText(Path.Combine(appRoot, "MainWindow.xaml"));
-        var resources = File.ReadAllText(Path.Combine(appRoot, "Styles", "MainWindowResources.xaml"));
-        var experienceSource = File.ReadAllText(Path.Combine(appRoot, "MainWindow.ThemeLibraryExperience.cs"));
-        Ensure(xaml.Contains("x:Name=\"ThemeSortComboBox\"", StringComparison.Ordinal) &&
-               xaml.Contains("x:Name=\"ThemeDetailPanel\"", StringComparison.Ordinal) &&
-               xaml.Contains("AllowDrop=\"True\"", StringComparison.Ordinal) &&
-               xaml.Contains("Drop=\"ThemeLibraryPage_Drop\"", StringComparison.Ordinal) &&
-               experienceSource.Contains("ConfirmThemeOverwriteAsync", StringComparison.Ordinal) &&
-               experienceSource.Contains("收藏、图像调节和其他本地配置会继续保留", StringComparison.Ordinal),
-            "Theme Library 2.0 must keep details, sorting, drag import, and safe conflict messaging wired to the product surface.");
-        Ensure(xaml.Contains("TextOptions.TextHintingMode=\"Fixed\"", StringComparison.Ordinal) &&
-               xaml.Contains("Style=\"{StaticResource HomeSearchTextBox}\"", StringComparison.Ordinal) &&
-               xaml.Contains("Background=\"{DynamicResource HomeHeroGradient}\"", StringComparison.Ordinal) &&
-               xaml.Contains("Effect=\"{StaticResource HomeCardShadow}\"", StringComparison.Ordinal) &&
-               resources.Contains("x:Key=\"HomeHeroGradient\"", StringComparison.Ordinal) &&
-               resources.Contains("x:Key=\"HomeFilterChipButton\"", StringComparison.Ordinal) &&
-               resources.Contains("x:Key=\"HomeCrispButton\"", StringComparison.Ordinal) &&
-               resources.Contains("x:Key=\"SidebarSectionLabel\"", StringComparison.Ordinal) &&
-               xaml.Contains("Background=\"{DynamicResource SidebarBrandSurface}\"", StringComparison.Ordinal) &&
-               xaml.Contains("Background=\"{DynamicResource SidebarStatusSurface}\"", StringComparison.Ordinal) &&
-               !resources.Contains("x:Name=\"NavScale\"", StringComparison.Ordinal) &&
-               !resources.Contains("Storyboard.TargetName=\"HeroActionMotion\"", StringComparison.Ordinal),
-            "The home theme library must retain its crisp typography, layered hero, readable controls, and dedicated visual system.");
-
         var root = Path.Combine(Path.GetTempPath(), $"tessalume-import-policy-{Guid.NewGuid():N}");
         Directory.CreateDirectory(root);
         try

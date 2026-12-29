@@ -262,7 +262,7 @@ internal sealed partial class CreatorCenterViewModel : INotifyPropertyChanged, I
 
     public bool CanRelocateWorkspace => SelectedWorkspace is not null && !WorkspaceExists;
 
-    public bool CanExportSelectedProject => SelectedProject?.CanExport == true && !IsBusy;
+    public bool CanExportSelectedProject => SelectedProject?.CanExport == true && !IsBusy && !IsDevelopmentBusy;
 
     public bool CanRevalidateSelectedProject =>
         SelectedProject is not null && !IsBusy && !IsDevelopmentBusy;

@@ -66,7 +66,6 @@ public partial class ThemeQuickSwitchWindow : Window
         }
         if (IsLoaded)
         {
-            _ = Dispatcher.InvokeAsync(PositionAtTopCenter, DispatcherPriority.Loaded);
             _ = RefreshColorModeAsync();
         }
         RestoreIconPath.Data = System.Windows.Media.Geometry.Parse(_isDefaultAppearance

@@ -98,23 +98,36 @@ internal static partial class TestSuite
         Ensure(package.IsAdvanced, "The representative theme must use the open advanced lifecycle.");
     }
 
+    private static IEnumerable<string> PublishedThemeDirectories()
+    {
+        var root = Path.Combine(FindRepositoryRoot(), "themes");
+        return Directory.Exists(root)
+            ? Directory.EnumerateDirectories(root)
+                .Where(path => !Path.GetFileName(path).StartsWith('.') && File.Exists(Path.Combine(path, "manifest.json")))
+                .Order(StringComparer.OrdinalIgnoreCase)
+            : [];
+    }
+
     static async Task PublishedThemeLibraryLoadsAndBuildsAsync()
     {
         var repositoryRoot = FindRepositoryRoot();
-        var themesRoot = Path.Combine(repositoryRoot, "themes");
-        if (!Directory.Exists(themesRoot))
-        {
-            return;
-        }
-
         var discoveredIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-
-        var catalog = await new ThemeCatalog(new ThemePackageLoader()).ScanAsync(themesRoot);
-        foreach (var item in catalog)
+        var loader = new ThemePackageLoader();
+        foreach (var directory in PublishedThemeDirectories())
         {
-            Ensure(item.Validation.IsValid, $"{Path.GetFileName(item.Directory)}: {FormatIssues(item.Validation)}");
+            var item = await loader.LoadAsync(directory);
+            Ensure(item.Validation.IsValid, $"{Path.GetFileName(directory)}: {FormatIssues(item.Validation)}");
             var package = item.Package
-                ?? throw new InvalidOperationException($"{Path.GetFileName(item.Directory)} did not load.");
+                ?? throw new InvalidOperationException($"{Path.GetFileName(directory)} did not load.");
+            if (package.IsAdvanced)
+            {
+                Ensure(package.Manifest.UsesSharedTemplateV1, $"{package.Manifest.Id} must use the shared template.");
+                var script = await File.ReadAllTextAsync(package.ScriptPath!);
+                Ensure(Regex.IsMatch(script, @"\bcontext\s*\.\s*mountCanonicalTheme\s*\("),
+                    $"{package.Manifest.Id} must mount through the shared theme runtime.");
+            }
+            if (package.Manifest.UsesSharedTemplateV1 || package.ArtworkDefaultsPath is not null)
+                await VerifyPublishedArtworkAsync(package);
             Ensure(discoveredIds.Add(package.Manifest.Id), $"Duplicate bundled theme id: {package.Manifest.Id}");
             var payload = await BuildPayloadAsync(repositoryRoot, package);
             Ensure(payload.Contains(package.Manifest.Id, StringComparison.Ordinal),

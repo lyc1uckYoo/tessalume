@@ -78,6 +78,17 @@ public sealed partial class ThemeRuntime : IAsyncDisposable
     private readonly ThemeRuntimeAcceptanceProbe _acceptanceProbe;
     private CancellationTokenSource? _watcherCancellation;
     private Task? _watcherTask;
+    private sealed class WatcherSettings(int port, string themeId, VisualSettingsPayload current)
+    {
+        public VisualSettingsPayload Current { get; private set; } = current;
+
+        public void Update(int targetPort, string targetThemeId, VisualSettingsPayload value)
+        {
+            if (port == targetPort && themeId == targetThemeId) Current = value;
+        }
+    }
+
+    private WatcherSettings? _watcherSettings;
     private int _disposeStarted;
     private bool _disposed;
     private static readonly JsonSerializerOptions VisualSettingsJsonOptions = new(JsonSerializerDefaults.Web);
@@ -116,12 +127,12 @@ public sealed partial class ThemeRuntime : IAsyncDisposable
             await StopWatcherCoreAsync();
 
             var processedTargets = new HashSet<string>(StringComparer.Ordinal);
+            var settings = new WatcherSettings(port, package.Manifest.Id, visualSettingsPayload);
             await ApplyToAllAsync(
                 port,
                 package,
                 payload,
-                visualSettingsPayload,
-                force: true,
+                settings,
                 processedTargets,
                 cancellationToken);
 
@@ -131,7 +142,7 @@ public sealed partial class ThemeRuntime : IAsyncDisposable
                 port,
                 package,
                 payload,
-                visualSettingsPayload,
+                settings,
                 processedTargets,
                 watcherCancellation.Token);
         }
@@ -497,28 +508,8 @@ public sealed partial class ThemeRuntime : IAsyncDisposable
         int port,
         ThemePackage package,
         string payload,
-        VisualSettingsPayload visualSettings,
-        bool force,
-        HashSet<string>? processedTargets,
-        CancellationToken cancellationToken)
-        => await ApplyToAllAsync(
-            port,
-            package,
-            payload,
-            visualSettings,
-            force,
-            processedTargets,
-            skipKnownTargets: false,
-            cancellationToken);
-
-    private async Task ApplyToAllAsync(
-        int port,
-        ThemePackage package,
-        string payload,
-        VisualSettingsPayload visualSettings,
-        bool force,
-        HashSet<string>? processedTargets,
-        bool skipKnownTargets,
+        WatcherSettings settings,
+        HashSet<string> processedTargets,
         CancellationToken cancellationToken)
     {
         await _applyLock.WaitAsync(cancellationToken);
@@ -533,31 +524,20 @@ public sealed partial class ThemeRuntime : IAsyncDisposable
                     $"本机端口 {port} 已打开，但没有发现可注入的 Codex 页面。");
             }
 
-            if (processedTargets is not null)
-            {
-                var currentTargetKeys = targets.Select(GetTargetKey).ToHashSet(StringComparer.Ordinal);
-                processedTargets.IntersectWith(currentTargetKeys);
-            }
-
-            var targetsToApply = targets.Where(target =>
-                force || !skipKnownTargets ||
-                processedTargets?.Contains(GetTargetKey(target)) != true).ToArray();
-            if (targetsToApply.Length > 0)
-            {
-                var stagedAssetsExpression = BuildStagedAssetsExpressionAsync(
-                    package.AssetPaths,
-                    _themeAssetDataUrlCache,
-                    cancellationToken);
-                await Task.WhenAll(targetsToApply.Select(target => ApplyTargetAsync(
-                    target,
-                    package,
-                    payload,
-                    visualSettings,
-                    force,
-                    processedTargets,
-                    stagedAssetsExpression,
-                    cancellationToken)));
-            }
+            var stagedAssetsExpression = BuildStagedAssetsExpressionAsync(
+                package.AssetPaths,
+                _themeAssetDataUrlCache,
+                cancellationToken);
+            await Task.WhenAll(targets.Select(target => ApplyTargetAsync(
+                target,
+                package,
+                payload,
+                settings.Current,
+                force: true,
+                processedTargets,
+                stagedAssetsExpression,
+                cancellationToken)));
+            _watcherSettings = settings;
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {

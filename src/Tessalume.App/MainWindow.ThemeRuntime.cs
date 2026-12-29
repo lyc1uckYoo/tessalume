@@ -40,13 +40,40 @@ public partial class MainWindow
             CancellationToken.None);
         if (result.Succeeded)
         {
-            await RecordThemeUsageAsync(package.Manifest.Id);
+            try
+            {
+                await RecordThemeUsageAsync(package.Manifest.Id);
+            }
+            catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or InvalidOperationException)
+            {
+                LocalLog.Write("Could not save recent theme usage.", exception);
+                SetStatus("主题已应用，但最近使用记录未保存");
+            }
             ScheduleCompanionPetSuggestion(package.Manifest.Id);
         }
         return result.Succeeded;
     }
 
+    private readonly SemaphoreSlim _themeChangeGate = new(1, 1);
+
     private async Task<ThemeApplicationResult> ApplyPackageAsync(
+        ThemePackage package,
+        bool allowCodexStart,
+        bool showFailureDialog,
+        CancellationToken cancellationToken)
+    {
+        await _themeChangeGate.WaitAsync(cancellationToken);
+        try
+        {
+            return await ApplyPackageCoreAsync(package, allowCodexStart, showFailureDialog, cancellationToken);
+        }
+        finally
+        {
+            _themeChangeGate.Release();
+        }
+    }
+
+    private async Task<ThemeApplicationResult> ApplyPackageCoreAsync(
         ThemePackage package,
         bool allowCodexStart,
         bool showFailureDialog,
@@ -58,7 +85,7 @@ public partial class MainWindow
         try
         {
             previousState = await _stateStore.LoadAsync(cancellationToken);
-            var port = await ResolveThemeRuntimePortAsync(allowCodexStart, cancellationToken);
+            var port = await ResolveThemeRuntimePortAsync(allowCodexStart, cancellationToken, previousState);
             if (port is null)
             {
                 var unavailableMessage = allowCodexStart
@@ -120,7 +147,7 @@ public partial class MainWindow
                 ShowToast($"兼容规则已自动回退到 {fallback.PackVersionLabel}");
             }
             await LegacyInjectorMigrator.TryStopAsync(cancellationToken);
-            await _stateStore.SaveAsync((previousState ?? new StudioState()) with
+            var saved = await SaveAppliedStateAsync((previousState ?? new StudioState()) with
             {
                 Port = port.Value,
                 ThemeId = package.Manifest.Id,
@@ -134,7 +161,7 @@ public partial class MainWindow
                 LastFailureStage = ThemeRuntimeFailureStage.None,
                 LastFailureMessage = null,
                 LastFailureAt = null,
-            }, cancellationToken);
+            });
             _activePort = port.Value;
             _artworkCodexConnectionVerified = true;
             _activeThemeId = package.Manifest.Id;
@@ -142,7 +169,7 @@ public partial class MainWindow
             _lastThemeId = _activeThemeId;
             UpdateAppliedThemeState();
             SetEngineState($"运行中 · 本机 {port.Value}");
-            var message = $"{package.Manifest.Name} 已应用，可继续实时切换";
+            var message = saved ? $"{package.Manifest.Name} 已应用，可继续实时切换" : "主题已应用，但未能保存启动状态";
             SetStatus(message);
             LocalLog.Write($"Applied theme {package.Manifest.Id} on port {port.Value}.");
             RefreshQuickSwitchWindow();
@@ -177,7 +204,6 @@ public partial class MainWindow
         finally
         {
             SetBusy(false, null);
-            IdleMemoryTrimmer.Schedule();
         }
     }
 
@@ -227,9 +253,24 @@ public partial class MainWindow
         return ThemeRuntimeFailureStage.RuntimeInjectionFailed;
     }
 
+    private async Task<bool> SaveAppliedStateAsync(StudioState state)
+    {
+        try
+        {
+            await _stateStore.SaveAsync(state);
+            return true;
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+        {
+            LocalLog.Write("Could not persist the active Codex appearance.", exception);
+            return false;
+        }
+    }
+
     private async Task<int?> ResolveThemeRuntimePortAsync(
         bool allowCodexStart,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken,
+        StudioState? knownState = null)
     {
         if (_activePort is { } activePort)
         {
@@ -241,7 +282,7 @@ public partial class MainWindow
             _activePort = null;
         }
 
-        var state = await _stateStore.LoadAsync(cancellationToken);
+        var state = knownState ?? await _stateStore.LoadAsync(cancellationToken);
         var port = await _launcher.FindRunningDebugPortAsync(
             [state?.PreferredDebugPort, state?.Port],
             cancellationToken) ?? 0;
@@ -391,6 +432,19 @@ public partial class MainWindow
 
     private async Task<bool> RestoreDefaultAsync()
     {
+        await _themeChangeGate.WaitAsync();
+        try
+        {
+            return await RestoreDefaultCoreAsync();
+        }
+        finally
+        {
+            _themeChangeGate.Release();
+        }
+    }
+
+    private async Task<bool> RestoreDefaultCoreAsync()
+    {
         var state = await _stateStore.LoadAsync();
         var port = _activePort ?? state?.Port;
         if (port is null || !await _launcher.IsDebugPortReadyAsync(port.Value))
@@ -404,7 +458,7 @@ public partial class MainWindow
         {
             await LegacyInjectorMigrator.TryStopAsync();
             await _runtime.RemoveAsync(port.Value);
-            await _stateStore.SaveAsync((state ?? new StudioState()) with
+            var saved = await SaveAppliedStateAsync((state ?? new StudioState()) with
             {
                 Port = port.Value,
                 ThemeId = _selectedTheme?.CatalogItem.Package?.Manifest.Id ?? state?.ThemeId ?? string.Empty,
@@ -418,7 +472,7 @@ public partial class MainWindow
             }
             _activeThemeId = null;
             UpdateAppliedThemeState();
-            SetStatus("本地主题已移除，Codex 安装文件未被修改");
+            SetStatus(saved ? "本地主题已移除，Codex 安装文件未被修改" : "已恢复默认外观，但未能保存启动状态");
             RefreshQuickSwitchWindow();
             UpdateVisualAdjustmentControls();
             return true;

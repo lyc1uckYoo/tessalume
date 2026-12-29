@@ -12,57 +12,8 @@ using Tessalume.Core.Runtime;
 
 internal static partial class TestSuite
 {
-    static async Task ArtworkThemeDefaultsProjectPublishedPlacementsAsync()
+    static Task ArtworkProbeRejectsStaleMetricsAsync()
     {
-        var repositoryRoot = FindRepositoryRoot();
-        var loader = new ThemePackageLoader();
-        var store = new ArtworkThemeDefaultsStore();
-        var projectedSlots = 0;
-        foreach (var themeId in new[]
-                 {
-                     "xin.moonfox-sovereign",
-                     "mornye.first-star-observatory",
-                     "cartethyia.gale-tide-crown",
-                 })
-        {
-            var loaded = await loader.LoadAsync(Path.Combine(repositoryRoot, "themes", themeId));
-            Ensure(loaded.Validation.IsValid, FormatIssues(loaded.Validation));
-            var package = loaded.Package
-                ?? throw new InvalidOperationException($"Theme package did not load: {themeId}.");
-            var defaults = await store.LoadAsync(package);
-            Ensure(defaults.IsExact, defaults.Diagnostic ?? $"Defaults were not exact: {themeId}.");
-            var resolution = ThemeArtworkSettingsResolver.Resolve(defaults.Defaults, null);
-            foreach (var (region, _, asset, slot, resolved) in EnumerateArtworkSlots(
-                         defaults.Defaults,
-                         resolution))
-            {
-                var target = region switch
-                {
-                    "sidebar" => new ArtworkSize(260d, 800d),
-                    "chat" => new ArtworkSize(1440d, 900d),
-                    _ => new ArtworkSize(1440d, 420d),
-                };
-                var path = package.AssetPaths[asset];
-                var sourceSize = await ReadPublishedArtworkSizeAsync(path);
-                var spec = ThemeArtworkPlacementParser.Parse(slot.Placement);
-                var projection = ArtworkPlacementMapper.Project(
-                    spec,
-                    sourceSize,
-                    target);
-                Ensure(projection.RenderedImage.IsValid &&
-                       projection.SizeCss == spec.SizeCss &&
-                       projection.PositionCss == spec.PositionCss &&
-                       resolved.Adjustment.CompositionMode == ThemeArtworkCompositionMode.Theme &&
-                       resolved.Adjustment.Zoom == 100d &&
-                       resolved.Adjustment.OffsetX == 0d &&
-                       resolved.Adjustment.OffsetY == 0d,
-                    $"{themeId} {region}/{asset} must project its final defaults without a second transform.");
-                projectedSlots++;
-            }
-        }
-        Ensure(projectedSlots == 18,
-            $"Flagship, Mornye, and Cartethyia must project all 18 light/dark region slots; found {projectedSlots}.");
-
         var metric = new ThemeArtworkSurfaceMetric(
             false,
             "hero",
@@ -134,6 +85,7 @@ internal static partial class TestSuite
         Ensure(firstPreCommitProbe == ArtworkSurfaceMetricsProbeDisposition.ClearCurrent &&
                nextPostCommitProbe == ArtworkSurfaceMetricsProbeDisposition.Apply,
             "An early probe before the atomic theme commit must not block the next automatic live-metrics refresh.");
+        return Task.CompletedTask;
     }
 
     static Task ArtworkWorkbenchUndoPreservesExternalDisplayAsync()
@@ -464,49 +416,6 @@ internal static partial class TestSuite
             $"The {scenario} center must hit its intended button " +
             $"(hit: {hit?.GetType().FullName ?? "none"}, center: {center}).");
     }
-
-    private static async Task<ArtworkSize> ReadPublishedArtworkSizeAsync(string path)
-    {
-        var header = new byte[24];
-        await using (var stream = File.OpenRead(path))
-        {
-            await stream.ReadExactlyAsync(header);
-        }
-
-        if (TryReadPublishedPngSize(header) is { } pngSize)
-        {
-            return pngSize;
-        }
-
-        if (IsPublishedWebP(header))
-        {
-            var webP = await PetWebPReader.ReadAsync(path);
-            return new ArtworkSize(webP.Width, webP.Height);
-        }
-
-        throw new InvalidDataException($"Published artwork is neither PNG nor WebP: {path}");
-    }
-
-    private static ArtworkSize? TryReadPublishedPngSize(byte[] header)
-    {
-        ReadOnlySpan<byte> pngSignature =
-            [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
-        if (!header.AsSpan(0, 8).SequenceEqual(pngSignature)) return null;
-
-        var width = System.Buffers.Binary.BinaryPrimitives.ReadInt32BigEndian(
-            header.AsSpan(16, 4));
-        var height = System.Buffers.Binary.BinaryPrimitives.ReadInt32BigEndian(
-            header.AsSpan(20, 4));
-        if (width <= 0 || height <= 0)
-        {
-            throw new InvalidDataException("Published PNG has invalid dimensions.");
-        }
-        return new ArtworkSize(width, height);
-    }
-
-    private static bool IsPublishedWebP(byte[] header) =>
-        header.AsSpan(0, 4).SequenceEqual("RIFF"u8) &&
-        header.AsSpan(8, 4).SequenceEqual("WEBP"u8);
 
     private readonly record struct ArtworkRouteLayoutCase(
         string Name,

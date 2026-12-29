@@ -10,7 +10,50 @@ namespace Tessalume.Core.Runtime;
 [SupportedOSPlatform("windows")]
 public sealed class CodexPackageLauncher(LoopbackCdpDiscovery discovery)
 {
-    public static bool IsCodexRunning() => Process.GetProcessesByName("ChatGPT").Length > 0;
+    [DllImport("kernel32.dll", ExactSpelling = true, CharSet = CharSet.Unicode)]
+    private static extern int GetPackageFullName(
+        Microsoft.Win32.SafeHandles.SafeProcessHandle process, ref uint length, [Out] char[] name);
+
+    internal static string? CodexVersion(string fullName)
+    {
+        var parts = fullName.Split('_');
+        return parts.Length == 5 && parts[0] == "OpenAI.Codex" && parts[4] == "2p2nqsd0c76g0" &&
+               Version.TryParse(parts[1], out var version) ? version.ToString() : null;
+    }
+
+    private static string? InspectCodexProcesses(Action<Process>? visit = null)
+    {
+        using var current = Process.GetCurrentProcess();
+        var session = current.SessionId;
+        var processes = Process.GetProcessesByName("ChatGPT");
+        string? found = null;
+        try
+        {
+            foreach (var process in processes)
+            {
+                try
+                {
+                    if (process.SessionId != session) continue;
+                    uint length = 128;
+                    var name = new char[length];
+                    if (GetPackageFullName(process.SafeHandle, ref length, name) != 0 ||
+                        CodexVersion(new string(name, 0, (int)length - 1)) is not { } version) continue;
+                    if (visit is null) return version;
+                    found = version;
+                    visit(process);
+                }
+                catch (InvalidOperationException) when (process.HasExited) { }
+                catch (System.ComponentModel.Win32Exception error) when (error.NativeErrorCode == 5 || process.HasExited) { }
+            }
+            return found;
+        }
+        finally
+        {
+            foreach (var process in processes) process.Dispose();
+        }
+    }
+
+    public static bool IsCodexRunning() => InspectCodexProcesses() is not null;
 
     public static async Task<bool> IsCodexInstalledAsync(CancellationToken cancellationToken = default)
     {
@@ -31,7 +74,7 @@ public sealed class CodexPackageLauncher(LoopbackCdpDiscovery discovery)
 
     public static async Task<string> FindInstalledVersionAsync(
         CancellationToken cancellationToken = default) =>
-        (await FindPackageInfoAsync(cancellationToken)).Version;
+        InspectCodexProcesses() ?? (await FindPackageInfoAsync(cancellationToken)).Version;
 
     /// <summary>
     /// Opens the installed Codex package without adding theme-runtime debugging
@@ -72,22 +115,20 @@ public sealed class CodexPackageLauncher(LoopbackCdpDiscovery discovery)
 
     public static async Task CloseCodexAsync(CancellationToken cancellationToken = default)
     {
-        var processes = Process.GetProcessesByName("ChatGPT");
-        foreach (var process in processes.Where(process => process.MainWindowHandle != IntPtr.Zero))
+        cancellationToken.ThrowIfCancellationRequested();
+        InspectCodexProcesses(process =>
         {
-            process.CloseMainWindow();
-        }
+            if (process.MainWindowHandle != IntPtr.Zero) process.CloseMainWindow();
+        });
 
         var deadline = DateTimeOffset.UtcNow.AddSeconds(5);
-        while (DateTimeOffset.UtcNow < deadline && Process.GetProcessesByName("ChatGPT").Length > 0)
+        while (DateTimeOffset.UtcNow < deadline && IsCodexRunning())
         {
             await Task.Delay(250, cancellationToken);
         }
 
-        foreach (var process in Process.GetProcessesByName("ChatGPT"))
-        {
-            process.Kill(entireProcessTree: true);
-        }
+        cancellationToken.ThrowIfCancellationRequested();
+        InspectCodexProcesses(process => process.Kill());
     }
 
     public async Task LaunchAndWaitAsync(int port, CancellationToken cancellationToken = default)

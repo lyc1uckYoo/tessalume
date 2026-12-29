@@ -9,8 +9,7 @@ public partial class MainWindow
     {
         _currentRoute = AppRoute.ThemeLibrary;
         SetArtworkConnectionMonitoring(false);
-        _petGalleryService?.SetWatching(false);
-        PetCenterPage.SetPageActive(false);
+        if (PetCenterPageHost.Child is not null) PetCenterPage.SetPageActive(false);
         ThemeLibraryPage.Visibility = Visibility.Visible;
         InfoPage.Visibility = Visibility.Collapsed;
         UpdateCategoryButtons();
@@ -32,15 +31,21 @@ public partial class MainWindow
             _ => 940,
         };
         SetArtworkConnectionMonitoring(route == AppRoute.ArtworkStudio);
-        _petGalleryService?.SetWatching(route == AppRoute.Pets);
+        if (route == AppRoute.CreatorCenter) EnsureCreatorCenter();
+        if (route == AppRoute.Pets && PetCenterPageHost.Child is null)
+        {
+            PetCenterPageHost.Child = (Features.Pets.PetCenterView)PetCenterPageHost.Resources["Page"];
+            InitializePetCenterFeature();
+        }
+        if (route == AppRoute.ArtworkLibrary) EnsureArtworkLibrary();
         var isPersonalization = route is AppRoute.ArtworkStudio or AppRoute.DisplayPreferences;
         ThemeLibraryPage.Visibility = Visibility.Collapsed;
         InfoPage.Visibility = Visibility.Visible;
         ImportInfoPanel.Visibility = route == AppRoute.ImportTheme ? Visibility.Visible : Visibility.Collapsed;
-        CreatorCenter.Visibility = route == AppRoute.CreatorCenter ? Visibility.Visible : Visibility.Collapsed;
-        PetCenterPage.Visibility = route == AppRoute.Pets ? Visibility.Visible : Visibility.Collapsed;
-        PetCenterPage.SetPageActive(route == AppRoute.Pets);
-        ArtworkLibraryPage.Visibility = route == AppRoute.ArtworkLibrary ? Visibility.Visible : Visibility.Collapsed;
+        CreatorCenterHost.Visibility = route == AppRoute.CreatorCenter ? Visibility.Visible : Visibility.Collapsed;
+        PetCenterPageHost.Visibility = route == AppRoute.Pets ? Visibility.Visible : Visibility.Collapsed;
+        if (PetCenterPageHost.Child is not null) PetCenterPage.SetPageActive(route == AppRoute.Pets);
+        ArtworkLibraryHost.Visibility = route == AppRoute.ArtworkLibrary ? Visibility.Visible : Visibility.Collapsed;
         PersonalizationInfoPanel.Visibility = isPersonalization ? Visibility.Visible : Visibility.Collapsed;
         SettingsInfoPanel.Visibility = route == AppRoute.ArtworkStudio ? Visibility.Visible : Visibility.Collapsed;
         DisplayPreferencesInfoPanel.Visibility = route == AppRoute.DisplayPreferences ? Visibility.Visible : Visibility.Collapsed;

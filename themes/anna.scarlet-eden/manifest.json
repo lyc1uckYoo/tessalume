@@ -1,0 +1,81 @@
+{
+  "$schema": "../../schemas/theme-manifest-v2.schema.json",
+  "schemaVersion": 2,
+  "id": "anna.scarlet-eden",
+  "name": "安娜 · 猩红旧伊甸",
+  "version": "1.0",
+  "author": "Tessalume",
+  "description": "安娜在旧伊甸等你。晨光穿过玫瑰花窗，夜幕下，最后一枚筹码仍在她指尖。",
+  "engineVersion": 2,
+  "type": "advanced",
+  "template": {
+    "id": "flagship",
+    "version": "1.0",
+    "style": "shared"
+  },
+  "capabilities": {
+    "light": true,
+    "dark": true
+  },
+  "entryPoints": {
+    "css": "skin.css",
+    "script": "theme.js",
+    "artworkDefaults": "artwork-defaults.json"
+  },
+  "previews": {
+    "light": "assets/hero-light.png",
+    "dark": "assets/hero-dark.png"
+  },
+  "assets": {
+    "hero-light": "assets/hero-light.png",
+    "hero-dark": "assets/hero-dark.png",
+    "sidebar-light": "assets/sidebar-light.png",
+    "sidebar-dark": "assets/sidebar-dark.png",
+    "chat-light": "assets/chat-light.png",
+    "chat-dark": "assets/chat-dark.png",
+    "task-left": "assets/task-left.png",
+    "task-right-secondary": "assets/task-right-secondary.png",
+    "task-right-primary": "assets/task-right-primary.png",
+    "memory-light": "assets/memory-light.png",
+    "memory-dark": "assets/memory-dark.png"
+  },
+  "config": {
+    "qualityGate": "flagship-complete-1",
+    "title": "安娜 · 猩红旧伊甸",
+    "subtitle": "贪婪是最好的开胃酒。诸位，多谢款待。",
+    "status": "ANNA / OLD EDEN",
+    "kickerLight": "OLD EDEN   /   ANNA",
+    "kickerDark": "SCARLET NIGHT   /   ANNA",
+    "headingLight": "欢迎光临",
+    "headingLightAccent": "旧伊甸",
+    "headingDark": "今夜，",
+    "headingDarkAccent": "请下注",
+    "motionLabel": "荆棘与余烬",
+    "noteLabel": "ANNA  ·  热熔",
+    "noteLight": "白蔷薇盛开时",
+    "noteDark": "沉溺猩红夜色",
+    "leftCardTitle": "旧伊甸 · 掌局者",
+    "leftCardMeta": "ANNA / OLD EDEN",
+    "secondaryCardTitle": "筹码 · 微醺",
+    "secondaryCardMeta": "A TOAST / 02",
+    "primaryCardTitle": "魇欲 · 绽放",
+    "primaryCardMeta": "IN BLOOM / 03",
+    "memoryLabel": "旧伊甸私人账簿",
+    "memory": "今夜的账单上，只有一朵玫瑰。安娜合上账簿，把最后一枚筹码推到你面前。",
+    "syncLabel": "OLD EDEN",
+    "syncTitle": "欲念契约",
+    "syncValue": "玖",
+    "syncTotal": "玖",
+    "syncCore": "蔷薇",
+    "syncCoreLabel": "印契",
+    "syncStateLabel": "热熔",
+    "syncState": "盛放",
+    "accessorySymbol": "红宝石",
+    "accessoryLabel": "EDEN",
+    "pinnedSection": "珍藏筹码",
+    "projectSection": "旧伊甸"
+  },
+  "compatibility": {
+    "petOverlay": false
+  }
+}

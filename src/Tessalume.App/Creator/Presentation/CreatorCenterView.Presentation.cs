@@ -63,10 +63,21 @@ public partial class CreatorCenterView
         RenderGuidance();
     }
 
-    private void ViewModel_PropertyChanged(object? sender, PropertyChangedEventArgs e) => RenderState();
+    private bool _renderPending;
+
+    private void ViewModel_PropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (_renderPending) return;
+        _renderPending = true;
+        Dispatcher.InvokeAsync(() =>
+        {
+            if (_renderPending) RenderState();
+        }, System.Windows.Threading.DispatcherPriority.DataBind);
+    }
 
     private void RenderState()
     {
+        _renderPending = false;
         if (_viewModel is null) return;
         WorkspacePage.Render(_viewModel);
         WorkflowPage.Render(_viewModel);

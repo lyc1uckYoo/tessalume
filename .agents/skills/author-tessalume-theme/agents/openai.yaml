@@ -1,4 +1,4 @@
 interface:
   display_name: "Tessalume Flagship Theme Author"
-  short_description: "Author complete themes with versioned artwork defaults"
-  default_prompt: "Use $author-tessalume-theme to create or repair a Tessalume Flagship Template 1.0 character theme with eleven finished assets, versioned six-slot artwork defaults, CSS ownership isolation, blocking validation, build, and runtime QA."
+  short_description: "Create, upgrade and verify flagship themes in place"
+  default_prompt: "Use $author-tessalume-theme to create, upgrade in place or repair a Tessalume Flagship Template 1.0 character theme with eleven finished assets, versioned six-slot artwork defaults, CSS ownership isolation, blocking validation, build, and runtime QA."

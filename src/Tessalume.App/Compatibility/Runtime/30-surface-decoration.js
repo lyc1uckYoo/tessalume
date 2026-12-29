@@ -153,7 +153,20 @@
         const currentTitle = header.querySelector('[data-app-shell-titlebar-content="true"]');
         const containsTabs = Boolean(header.querySelector('[role="tab"],[role="tablist"]'));
         if (!html.classList.contains("tessalume-is-task") || !isVisibleSurface(header) ||
-            header.closest('[data-app-shell-tab-row="true"]') || containsTabs || !currentTitle) return;
+            header.closest('[data-app-shell-tab-row="true"]') || containsTabs) return;
+        if (!currentTitle) {
+          // Codex 26.1218 puts the conversation name and actions in one full-width toolbar.
+          // Decorate only the name button. The toolbar must keep its native geometry.
+          const button = header.querySelector(
+            '[data-app-shell-header-toolbar="true"] button.conversation-header-control:has(.truncate)',
+          );
+          if (button && isVisibleSurface(button)) {
+            mark(button, roleClass("task-title"));
+            markSurface(button, "task-title");
+            activeTitles.add(button);
+          }
+          return;
+        }
         const titleButton = header.querySelector("span > button.truncate");
         const title = titleButton?.parentElement?.parentElement ||
           header.querySelector("span > span.truncate")?.parentElement;

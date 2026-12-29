@@ -62,4 +62,6 @@ internal sealed record PetGallerySnapshot(
     IReadOnlyList<PetGalleryEntry> Entries,
     string PackagesRoot,
     DateTimeOffset RefreshedAt)
-;
+{
+    internal IReadOnlyList<PetGalleryCardViewModel>? Cards { get; init; }
+}

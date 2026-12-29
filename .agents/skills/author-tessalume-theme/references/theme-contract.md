@@ -114,15 +114,15 @@ Use these attributes even when class names and artwork differ:
 | `data-theme-role="hero"` | 1 | Home hero copy/effects host |
 | `data-theme-role="identity"` | 1 | Top-center theme identity |
 | `data-theme-role="task-left"` | 1 | Left task portrait |
-| `data-theme-role="task-right"` | 1+ | Right task portrait(s) |
+| `data-theme-role="task-right"` | 2 | Primary and secondary right task portraits |
 | `data-theme-role="memory"` | 1 | Left memory card |
 | `data-theme-role="composer-accessory"` | 1 | Composer-side themed object |
-| `data-theme-role="sync-panel"` | 0–1 | Optional canonical panel above right cards |
+| `data-theme-role="sync-panel"` | 1 | Secondary canonical panel above right cards |
 
 Template 1.0 requires exactly two right cards, one primary and one secondary,
 plus one secondary sync panel. Its baseline is: identity at top center, left
 portrait at `4px/72px` with `146×234`, memory at `4px/334px` with `146px`
-width, and two `188×334` right portraits at the bottom-right. The complete
+width, and two `156×278` right portraits at the bottom-right. The complete
 geometry and stable `data-theme-part` names live in
 [template-v1.md](template-v1.md).
 

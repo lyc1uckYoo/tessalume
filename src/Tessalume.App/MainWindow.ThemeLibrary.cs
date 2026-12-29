@@ -20,6 +20,8 @@ namespace Tessalume.App;
 
 public partial class MainWindow
 {
+    private int _catalogRevision;
+
     private async Task ReloadThemesAsync(string? preferredId = null, bool? loadPreviews = null)
     {
         if (_uiInitialized)
@@ -27,11 +29,9 @@ public partial class MainWindow
             StatusText.Text = "正在验证本地主题包…";
         }
 
+        var revision = ++_catalogRevision;
         preferredId ??= _selectedTheme?.CatalogItem.Package?.Manifest.Id;
         var shouldLoadPreviews = loadPreviews ?? _uiInitialized;
-        var favoriteIds = new HashSet<string>(_favoriteThemeIds, StringComparer.OrdinalIgnoreCase);
-        var darkMode = _darkMode;
-        var activeThemeId = _activeThemeId;
         // Package validation and especially BitmapImage decoding can take noticeable
         // time on a cold disk. Build only frozen, cross-thread-safe models here, then
         // publish the completed collection on the dispatcher below.
@@ -40,29 +40,22 @@ public partial class MainWindow
             var catalog = await new ThemeCatalog(new ThemePackageLoader())
                 .ScanAsync(_layout.ThemesDirectory)
                 .ConfigureAwait(false);
-            return catalog.Select(item =>
-            {
-                var themeId = item.Package?.Manifest.Id;
-                var theme = new ThemeCardModel(
-                    item,
-                    themeId is not null && favoriteIds.Contains(themeId),
-                    shouldLoadPreviews);
-                theme.SetDarkMode(darkMode);
-                theme.IsApplied = string.Equals(
-                    themeId,
-                    activeThemeId,
-                    StringComparison.OrdinalIgnoreCase);
-                return theme;
-            }).ToArray();
+            return catalog.Select(item => new ThemeCardModel(item, false, shouldLoadPreviews)).ToArray();
         });
+
+        var defaults = await LoadArtworkDefaultsAsync(loadedThemes.Select(theme => theme.CatalogItem.Package));
+        if (revision != _catalogRevision) return;
 
         _themes.Clear();
         foreach (var theme in loadedThemes)
         {
+            theme.IsFavorite = theme.ThemeId is { } id && _favoriteThemeIds.Contains(id);
+            theme.SetDarkMode(_darkMode);
+            theme.IsApplied = theme.ThemeId is not null &&
+                string.Equals(theme.ThemeId, _activeThemeId, StringComparison.OrdinalIgnoreCase);
             _themes.Add(theme);
         }
-
-        await ResolveThemeArtworkDefaultsAsync();
+        ApplyArtworkDefaults(defaults);
 
         if (!_uiInitialized)
         {
@@ -291,7 +284,7 @@ public partial class MainWindow
             return;
         }
 
-        if (await ApplyThemeAsync(theme))
+        if ((await ApplyPackageAsync(theme.CatalogItem.Package, true, true, CancellationToken.None)).Succeeded)
         {
             SetStatus($"{theme.Name} 已恢复为上次关闭时运行的主题");
         }
@@ -345,7 +338,18 @@ public partial class MainWindow
             _favoriteThemeIds.Remove(themeId);
         }
 
-        await SavePreferencesAsync();
+        try
+        {
+            await SavePreferencesAsync();
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or InvalidOperationException)
+        {
+            theme.IsFavorite = !theme.IsFavorite;
+            if (theme.IsFavorite) _favoriteThemeIds.Add(themeId);
+            else _favoriteThemeIds.Remove(themeId);
+            SetStatus($"收藏未保存：{exception.Message}");
+            return;
+        }
         if (_showFavorites && !theme.IsFavorite)
         {
             ShowFavorites();
@@ -532,7 +536,6 @@ public partial class MainWindow
         finally
         {
             SetBusy(false, null);
-            IdleMemoryTrimmer.Schedule();
         }
     }
 

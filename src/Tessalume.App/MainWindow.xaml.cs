@@ -77,6 +77,7 @@ public partial class MainWindow : Window, IAsyncDisposable
     private int? _activePort;
     private bool _showFavorites;
     private bool _darkMode;
+    private QuickBarPosition? _quickSwitchPosition;
     private bool _quickSwitchVisible = true;
     private bool _suppressQuickSwitchPreferenceChange;
     private bool? _codexDarkMode;
@@ -108,7 +109,8 @@ public partial class MainWindow : Window, IAsyncDisposable
     internal MainWindow(
         PortableLayout? layout = null,
         PetApplicationServiceOptions? petOptions = null,
-        PetGalleryServiceOptions? petGalleryOptions = null)
+        PetGalleryServiceOptions? petGalleryOptions = null,
+        bool assetsInstalled = false)
     {
         _layout = layout ?? PortableLayout.Create();
         _petOptions = petOptions;
@@ -117,7 +119,7 @@ public partial class MainWindow : Window, IAsyncDisposable
         _stateStore = new StudioStateStore(_layout.DataDirectory);
         _preferencesStore = new UiPreferencesStore(_layout.DataDirectory);
         _launcher = new CodexPackageLauncher(_launcherDiscovery);
-        BuiltInAssetInstaller.EnsureCompatibilityInstalled(_layout);
+        if (!assetsInstalled) BuiltInAssetInstaller.EnsureCompatibilityInstalled(_layout);
         _compatibilityPacks = new CompatibilityPackStore(
             Path.Combine(_layout.RootDirectory, "Compatibility"),
             _layout.DataDirectory,
@@ -142,6 +144,7 @@ public partial class MainWindow : Window, IAsyncDisposable
         _darkMode = preferences.DarkMode;
         _onboardingCompleted = preferences.OnboardingCompleted || hadSavedPreferences;
         _automaticUpdateChecks = preferences.AutomaticUpdateChecks;
+        _quickSwitchPosition = preferences.QuickSwitchPosition;
         _quickSwitchVisible = preferences.QuickSwitchVisible;
         _lastUpdateCheckAt = preferences.LastUpdateCheckAt;
         _themeLibrarySort = ThemeLibraryState.NormalizeSort(preferences.ThemeLibrarySort);
@@ -171,29 +174,15 @@ public partial class MainWindow : Window, IAsyncDisposable
         Closed += MainWindow_Closed;
     }
 
-    private void EnsureMainUiInitialized()
-    {
-        if (_uiInitialized) return;
+    // These large WPF trees are created only on the first visit. Retain each
+    // page so a navigation round trip preserves search, selection and drafts.
+    internal CreatorCenterView CreatorCenter => (CreatorCenterView)CreatorCenterHost.Child;
+    internal PetCenterView PetCenterPage => (PetCenterView)PetCenterPageHost.Child;
 
-        InitializeComponent();
-        InitializePetCenterFeature();
-        InitializeArtworkWorkbench();
-        InitializeArtworkLibrary();
-        DiagnosticsPage.RefreshRequested += DiagnosticsPage_RefreshRequested;
-        DiagnosticsPage.DebugPortPreferenceSaveRequested +=
-            DiagnosticsPage_DebugPortPreferenceSaveRequested;
-        DiagnosticsPage.OpenLogDirectoryRequested += DiagnosticsPage_OpenLogDirectoryRequested;
-        DiagnosticsPage.RestoreBuiltInThemesRequested += DiagnosticsPage_RestoreBuiltInThemesRequested;
-        AboutPage.OpenRootDirectoryRequested += AboutPage_OpenRootDirectoryRequested;
-        AboutPage.OpenDataDirectoryRequested += AboutPage_OpenDataDirectoryRequested;
-        AboutPage.BackupRequested += AboutPage_BackupRequested;
-        AboutPage.RestoreRequested += AboutPage_RestoreRequested;
-        AboutPage.StartupSettingChanged += AboutPage_StartupSettingChanged;
-        AboutPage.AutomaticUpdateSettingChanged += AboutPage_AutomaticUpdateSettingChanged;
-        AboutPage.CheckForUpdatesRequested += AboutPage_CheckForUpdatesRequested;
-        AboutPage.RollbackRequested += AboutPage_RollbackRequested;
-        ThemeSortComboBox.SelectedValue = _themeLibrarySort;
-        _uiInitialized = true;
+    private void EnsureCreatorCenter()
+    {
+        if (CreatorCenterHost.Child is not null) return;
+        CreatorCenterHost.Child = (CreatorCenterView)CreatorCenterHost.Resources["Page"];
         CreatorCenter.Configure(
             _layout.RootDirectory,
             _creatorWorkspaces,
@@ -211,6 +200,30 @@ public partial class MainWindow : Window, IAsyncDisposable
                 RunCreatorAcceptanceAsync),
             () => _darkMode,
             message => ShowToast(message));
+    }
+
+    private void EnsureMainUiInitialized()
+    {
+        if (_uiInitialized) return;
+
+        InitializeComponent();
+        InitializeArtworkWorkbench();
+        ArtworkWorkbench.ChooseLibraryImageRequested += ArtworkWorkbench_ChooseLibraryImageRequested;
+        DiagnosticsPage.RefreshRequested += DiagnosticsPage_RefreshRequested;
+        DiagnosticsPage.DebugPortPreferenceSaveRequested +=
+            DiagnosticsPage_DebugPortPreferenceSaveRequested;
+        DiagnosticsPage.OpenLogDirectoryRequested += DiagnosticsPage_OpenLogDirectoryRequested;
+        DiagnosticsPage.RestoreBuiltInThemesRequested += DiagnosticsPage_RestoreBuiltInThemesRequested;
+        AboutPage.OpenRootDirectoryRequested += AboutPage_OpenRootDirectoryRequested;
+        AboutPage.OpenDataDirectoryRequested += AboutPage_OpenDataDirectoryRequested;
+        AboutPage.BackupRequested += AboutPage_BackupRequested;
+        AboutPage.RestoreRequested += AboutPage_RestoreRequested;
+        AboutPage.StartupSettingChanged += AboutPage_StartupSettingChanged;
+        AboutPage.AutomaticUpdateSettingChanged += AboutPage_AutomaticUpdateSettingChanged;
+        AboutPage.CheckForUpdatesRequested += AboutPage_CheckForUpdatesRequested;
+        AboutPage.RollbackRequested += AboutPage_RollbackRequested;
+        ThemeSortComboBox.SelectedValue = _themeLibrarySort;
+        _uiInitialized = true;
         FitWindowToWorkArea();
         SourceInitialized += (_, _) => NativeTitleBar.Apply(this, _darkMode);
         ThemeItems.ItemsSource = _visibleThemes;
@@ -314,6 +327,21 @@ public partial class MainWindow : Window, IAsyncDisposable
             e.Handled = true;
         }
     }
+
+#if DEBUG
+    internal async Task ShowSourcePreviewAsync()
+    {
+        _startupInitialized = true;
+        _mainContentLoaded = true;
+        EnsureMainUiInitialized();
+        Title = "Tessalume · 源码预览";
+        Show();
+        Activate();
+        SetEngineState("源码预览");
+        await ReloadThemesAsync(loadPreviews: true);
+        await ShowPetGalleryAsync();
+    }
+#endif
 
     internal async Task StartInQuickModeAsync()
     {
@@ -431,9 +459,9 @@ public partial class MainWindow : Window, IAsyncDisposable
             _petApplicationService = null;
         }
         _petCancellation.Dispose();
-        PetCenterPage?.Dispose();
+        if (PetCenterPageHost?.Child is PetCenterView pets) pets.Dispose();
         _aboutUpdateService.Dispose();
-        if (CreatorCenter is not null)
+        if (CreatorCenterHost?.Child is not null)
         {
             await CreatorCenter.FlushPendingPromptDraftAsync();
             CreatorCenter.Dispose();

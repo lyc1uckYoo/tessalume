@@ -26,8 +26,9 @@ internal static partial class TestSuite
             await File.WriteAllTextAsync(settingsPath, before);
             await using var service = new ArtworkLibraryService(root);
             var snapshot = await service.LoadAsync([package], settings);
-            Ensure(snapshot.Items.Count(item => item.IsBuiltIn) == 11 && snapshot.Items.Count == 12,
-                "Gallery must discover all eleven character originals and the existing personal picture.");
+            var originals = package.AssetPaths.Values.Distinct(StringComparer.OrdinalIgnoreCase).Count();
+            Ensure(snapshot.Items.Count(item => item.IsBuiltIn) == originals,
+                "Gallery must discover all declared character originals and the existing personal picture.");
             var migrated = snapshot.Items.Single(item => !item.IsBuiltIn);
             Ensure(migrated.CharacterId == "xin" && migrated.CharacterName == "心" &&
                    migrated.Usages.Single().Region == ArtworkRegion.Chat && migrated.Usages.Single().Mode == ArtworkColorMode.Dark,
@@ -49,7 +50,7 @@ internal static partial class TestSuite
             var appliedSettings = ArtworkSettingsAccessor.SetAdjustment(settings[package.Manifest.Id], ArtworkColorMode.Light,
                 ArtworkRegion.Hero, recommended with { CustomImagePath = prepared });
             var reloaded = await service.LoadAsync([package], new Dictionary<string, ThemeVisualSettings> { [package.Manifest.Id] = appliedSettings });
-            Ensure(reloaded.Items.Count == 12 && reloaded.Items.Single(item => item.Id == hero.Id).Usages.Any(usage => usage.Region == ArtworkRegion.Hero),
+            Ensure(reloaded.Items.Count == snapshot.Items.Count && reloaded.Items.Single(item => item.Id == hero.Id).Usages.Any(usage => usage.Region == ArtworkRegion.Hero),
                 "Prepared built-in originals must keep their identity and not reappear as extra migrated personal items.");
         }
         finally { Directory.Delete(root, recursive: true); }

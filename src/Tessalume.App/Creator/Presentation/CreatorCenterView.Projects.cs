@@ -72,31 +72,39 @@ public partial class CreatorCenterView
         }
     }
 
-    private async void ExportProject_Click(object sender, RoutedEventArgs e)
+    private async void ExportLocal_Click(object sender, RoutedEventArgs e) =>
+        await ExportProjectAsync(local: true);
+
+    private async void ExportProject_Click(object sender, RoutedEventArgs e) =>
+        await ExportProjectAsync(local: false);
+
+    private async Task ExportProjectAsync(bool local)
     {
         if (_viewModel?.SelectedProject is not { } project) return;
         var safeId = string.Concat(project.ThemeId.Select(character =>
             Path.GetInvalidFileNameChars().Contains(character) ? '-' : character));
         var dialog = new SaveFileDialog
         {
-            Title = "导出 Tessalume 主题分享包",
+            Title = local ? "保存本地主题副本" : "导出 Tessalume 主题分享包",
             Filter = "ZIP 主题包 (*.zip)|*.zip",
             DefaultExt = ".zip",
             AddExtension = true,
-            FileName = $"{safeId}-{project.VersionText.TrimStart('v')}.zip",
+            FileName = $"{safeId}-{project.VersionText.TrimStart('v')}{(local ? "-local" : "")}.zip",
         };
         if (dialog.ShowDialog(GetOwner()) != true) return;
 
         await RunOperationAsync(async () =>
         {
-            var result = await _viewModel.ExportSelectedProjectAsync(dialog.FileName);
+            var result = local
+                ? await _viewModel.ExportLocalCopyAsync(dialog.FileName)
+                : await _viewModel.ExportSelectedProjectAsync(dialog.FileName);
             ShowMessage(
-                "主题分享包已导出",
+                local ? "本地副本已导出" : "主题分享包已导出",
                 $"{result.ThemeId} · v{result.ThemeVersion}\n" +
                 $"文件：{result.FileCount} 个 · {FormatBytes(result.CompressedBytes)}\n" +
                 $"SHA-256：{result.Sha256}\n\n{result.ArchivePath}",
                 ProductDialogKind.Information);
-        }, "无法导出主题分享包");
+        }, "无法导出主题包");
     }
 
     private void OpenHealthPath_Click(object sender, RoutedEventArgs e)

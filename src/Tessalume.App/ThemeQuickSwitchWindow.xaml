@@ -96,10 +96,10 @@
         </Style>
     </Window.Resources>
 
-    <Border x:Name="QuickBarRoot" Margin="5" Background="{StaticResource BarGradient}" BorderBrush="#61815B8C" BorderThickness="1"
+    <Border x:Name="QuickBarRoot" MouseLeftButtonDown="WindowDrag_MouseLeftButtonDown" Margin="5" Background="{StaticResource BarGradient}" BorderBrush="#61815B8C" BorderThickness="1"
             CornerRadius="20" Effect="{StaticResource BarShadow}" SnapsToDevicePixels="True">
         <Border.RenderTransform><TranslateTransform Y="0" /></Border.RenderTransform>
-        <Grid MouseLeftButtonDown="WindowDrag_MouseLeftButtonDown">
+        <Grid Background="Transparent">
             <Border x:Name="QuickBarTopSheen" Height="1" Margin="20,0" VerticalAlignment="Top" Background="#38FFFFFF" CornerRadius="1" />
             <Grid Margin="10,0">
                 <Grid.ColumnDefinitions>
@@ -158,7 +158,7 @@
                     </Canvas></Viewbox>
                 </Button>
 
-                <Border x:Name="CurrentThemePanel" Grid.Column="8" Height="44" MinWidth="172" MaxWidth="290"
+                <Border x:Name="CurrentThemePanel" Cursor="SizeAll" ToolTip="按住并拖动浮窗" Grid.Column="8" Height="44" MinWidth="172" MaxWidth="290"
                         BorderBrush="{DynamicResource QuickPanelBorder}" BorderThickness="1"
                         CornerRadius="14" Padding="12,0" VerticalAlignment="Center">
                     <Border.Background>

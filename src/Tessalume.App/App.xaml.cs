@@ -59,6 +59,20 @@ public partial class App : Application, IDisposable
             return;
         }
 
+#if DEBUG
+        if (e.Args is ["--preview"])
+        {
+            base.OnStartup(e);
+            var previewLayout = PortableLayout.Create();
+            LocalLog.Initialize(previewLayout.DataDirectory);
+            await Task.Run(() => BuiltInAssetInstaller.EnsureInstalled(previewLayout));
+            var preview = new MainWindow(previewLayout, assetsInstalled: true);
+            MainWindow = preview;
+            await preview.ShowSourcePreviewAsync();
+            return;
+        }
+#endif
+
         _singleInstance = new Mutex(initiallyOwned: true, SingleInstanceName, out var createdNew);
         if (!createdNew)
         {
@@ -83,8 +97,8 @@ public partial class App : Application, IDisposable
                 _ = UpdateBootstrapper.CleanupStaleArtifactsAsync(layout);
             }
             _ = StartupRegistration.TryCleanLegacyRegistration();
-            BuiltInAssetInstaller.EnsureInstalled(layout);
-            var mainWindow = new MainWindow(layout);
+            await Task.Run(() => BuiltInAssetInstaller.EnsureInstalled(layout));
+            var mainWindow = new MainWindow(layout, assetsInstalled: true);
             mainWindow.SetStartupUpdateResult(startupUpdateResult);
             mainWindow.SetStartupHealthToken(startupHealthToken);
             MainWindow = mainWindow;

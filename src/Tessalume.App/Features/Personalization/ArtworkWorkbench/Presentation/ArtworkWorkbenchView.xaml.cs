@@ -79,8 +79,11 @@ internal sealed class ArtworkEditingModeChangedEventArgs(ArtworkColorMode mode) 
 internal sealed class ArtworkChooseImageEventArgs(
     string themeId,
     ArtworkColorMode mode,
-    ArtworkRegion region) : EventArgs
+    ArtworkRegion region,
+    string? sourcePath = null) : EventArgs
 {
+    public string? SourcePath { get; } = sourcePath;
+
     public string ThemeId { get; } = themeId;
 
     public ArtworkColorMode Mode { get; } = mode;
@@ -346,7 +349,8 @@ public partial class ArtworkWorkbenchView : UserControl, IDisposable
                 settings,
                 mode,
                 region,
-                adjustment => adjustment with { CustomImagePath = storedPath }),
+                adjustment => ArtworkSettingsReducer.ReplaceImage(
+                    adjustment, storedPath, GetSlotResolution(mode, region)?.ThemeDefaultAdjustment)),
             string.IsNullOrWhiteSpace(storedPath) ? "使用主题原图" : "更换本地图片",
             reloadSource: true);
     }

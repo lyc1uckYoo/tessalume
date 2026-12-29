@@ -16,8 +16,8 @@ internal sealed class ThemeCardModel : INotifyPropertyChanged
     private bool _isFavorite;
     private bool _isApplied;
     private BitmapImage? _preview;
-    private readonly BitmapImage? _lightPreview;
-    private readonly BitmapImage? _darkPreview;
+    private BitmapImage? _lightPreview;
+    private BitmapImage? _darkPreview;
     private string? _storageSummary;
 
     public ThemeCardModel(
@@ -84,6 +84,16 @@ internal sealed class ThemeCardModel : INotifyPropertyChanged
         (false, true) => "仅暗色",
         _ => "未声明",
     };
+
+    public async Task LoadPreviewsAsync()
+    {
+        if (HasPreview) return;
+        var package = CatalogItem.Package;
+        (_lightPreview, _darkPreview) = await Task.Run(() =>
+            (CreatePreview(package?.PreviewLightPath), CreatePreview(package?.PreviewDarkPath)));
+        OnPropertyChanged(nameof(LightPreview));
+        OnPropertyChanged(nameof(DarkPreview));
+    }
 
     public BitmapImage? LightPreview => _lightPreview;
 

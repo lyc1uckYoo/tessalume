@@ -57,7 +57,7 @@ public partial class ThemeQuickSwitchWindow
 
     private async void ThemeQuickSwitchWindow_Loaded(object sender, RoutedEventArgs e)
     {
-        PositionAtTopCenter();
+        RestorePosition();
         Opacity = 0;
         if (QuickBarRoot.RenderTransform is TranslateTransform entranceTransform)
         {
@@ -127,7 +127,6 @@ public partial class ThemeQuickSwitchWindow
             {
                 EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
             });
-        _ = Dispatcher.InvokeAsync(PositionAtTopCenter, DispatcherPriority.Loaded);
     }
 
     private static void AnimateIconRotation(FrameworkElement icon, double angle)

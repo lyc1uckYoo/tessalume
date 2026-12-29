@@ -22,11 +22,18 @@
             <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
             <StackPanel>
                 <TextBlock Text="主题创作助手" Foreground="{DynamicResource PrimaryText}" FontSize="28" FontWeight="Bold" />
-                <TextBlock Text="告诉 Tessalume 你想做谁，剩下的每一步都会根据项目状态自动提醒。" Foreground="{DynamicResource MutedText}" FontSize="12" Margin="1,6,0,0" />
+                <TextBlock Text="打开工作区，选择项目即可预览、检查或打包。" Foreground="{DynamicResource MutedText}" FontSize="12" Margin="1,6,0,0" />
             </StackPanel>
-            <Border Grid.Column="1" Background="{DynamicResource AccentSoft}" BorderBrush="{DynamicResource Accent}" BorderThickness="1" CornerRadius="11" Padding="11,6" VerticalAlignment="Center">
-                <StackPanel Orientation="Horizontal"><Ellipse Width="6" Height="6" Fill="{DynamicResource Positive}" Margin="0,0,7,0" /><TextBlock Text="CREATOR TOOLCHAIN 2.0" Foreground="{DynamicResource Accent}" FontSize="10" FontWeight="SemiBold" /></StackPanel>
-            </Border>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                <Button Style="{DynamicResource PrimaryActionButton}" Margin="0,0,8,0"
+                        Content="应用到 Codex" Click="ApplyProjectToCodex_Click"
+                        IsEnabled="{Binding CanApplySelectedProject}" />
+                <Button Style="{DynamicResource QuietActionButton}"
+                        Content="导出本地 ZIP" Click="ExportLocal_Click"
+                        IsEnabled="{Binding CanExportSelectedProject}"
+                        ToolTip="项目结构检查通过即可保存本地副本，无需连接 Codex。分享前建议完成运行验收。"
+                        ToolTipService.ShowOnDisabled="True" />
+            </StackPanel>
         </Grid>
 
         <Border x:Name="CreatorGuidanceCard" Background="{DynamicResource InfoSurface}" BorderBrush="{DynamicResource InfoBorder}" BorderThickness="1" CornerRadius="14" Padding="14,12" Margin="0,15,0,0">

@@ -89,6 +89,14 @@ internal static partial class TestSuite
         Ensure(projected.CoversSurface && !projected.IsDistorted,
             "Cartethyia page-effect projection must cover without distorting the source.");
 
+        var replacement = ArtworkSettingsReducer.ReplaceImage(
+            sidebar.Adjustment with { Brightness = 82 }, "personalization/images/local.png");
+        Ensure(replacement.Placement == new ThemeArtworkPlacementSpec() &&
+               replacement.CompositionMode == ThemeArtworkCompositionMode.Custom &&
+               replacement.Brightness == 82 &&
+               ArtworkSettingsReducer.ReplaceImage(replacement, null, sidebar.Adjustment).Placement == placement,
+            "A replacement starts centered and switching back restores the authored crop without losing colour.");
+
         var customSpec = ArtworkPlacementMapper.CommitCrop(
             new ThemeArtworkSourcePlacement
             {

@@ -19,7 +19,13 @@ internal sealed partial class CreatorCenterViewModel
             return;
         }
 
-        if (SelectedWorkspace is not null) await ScanSelectedWorkspaceAsync();
+        // Keep the selected project's watcher and acceptance results when returning.
+        // Explicit refresh still discovers projects added elsewhere in the workspace.
+        if (IsBusy || IsDevelopmentBusy) return;
+        if (IsWatching && SelectedProject is not null)
+            await RefreshCodexStatusAsync();
+        else if (SelectedWorkspace is not null)
+            await ScanSelectedWorkspaceAsync();
     }
 
     public async Task AddWorkspaceAsync(string directoryPath, string? displayName = null)
@@ -88,22 +94,21 @@ internal sealed partial class CreatorCenterViewModel
         return ScanSelectedWorkspaceAsync();
     }
 
-    public async Task<ThemeArchiveExportResult> ExportSelectedProjectAsync(
-        string archivePath,
-        CancellationToken cancellationToken = default)
+    public Task<ThemeArchiveExportResult> ExportSelectedProjectAsync(
+        string archivePath, CancellationToken cancellationToken = default)
+    {
+        if (!CanReleaseSelectedProject)
+            throw new InvalidDataException("分享前请完成项目检查和运行验收。");
+        return ExportLocalCopyAsync(archivePath, cancellationToken);
+    }
+
+    public Task<ThemeArchiveExportResult> ExportLocalCopyAsync(
+        string archivePath, CancellationToken cancellationToken = default)
     {
         ThrowIfDisposed();
-        var project = SelectedProject
-            ?? throw new InvalidOperationException("尚未选择要导出的主题项目。");
-        if (!project.CanExport)
-        {
-            throw new InvalidDataException("主题项目仍有阻断错误，暂时不能导出。");
-        }
-        if (!_acceptance.Passed)
-        {
-            throw new InvalidDataException("亮暗、输入框、消息框和多视口运行验收尚未全部通过，暂时不能导出。");
-        }
-        return await _projectExport.ExportAsync(project.DirectoryPath, archivePath, cancellationToken);
+        if (!CanExportSelectedProject || SelectedProject is not { } project)
+            throw new InvalidDataException("请选择已完成结构检查且没有阻断错误的项目。");
+        return _projectExport.ExportAsync(project.DirectoryPath, archivePath, cancellationToken);
     }
 
     private async Task ScanSelectedWorkspaceAsync()

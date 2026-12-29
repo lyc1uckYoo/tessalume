@@ -213,8 +213,7 @@ internal static partial class TestSuite
                starter.Health.Checks.Any(check => check.Code == "creator.draft.unresolved"),
             "The starter template must not be mistaken for a publishable finished theme.");
 
-        var publishedRoot = Path.Combine(FindRepositoryRoot(), "themes");
-        foreach (var directory in Directory.EnumerateDirectories(publishedRoot))
+        foreach (var directory in PublishedThemeDirectories())
         {
             var published = await scanner.ScanProjectAsync(directory);
             Ensure(published.Health.CanExport,
@@ -547,6 +546,11 @@ internal static partial class TestSuite
                    attentionExportRejected &&
                    viewModel.AcceptanceSummaryText.Contains("待复验", StringComparison.Ordinal),
                 "An unobserved composer or message surface must keep both UI and application-service export gates closed.");
+
+            var localCopy = Path.Combine(root, "local-copy.zip");
+            await viewModel.ExportLocalCopyAsync(localCopy);
+            Ensure(File.Exists(localCopy) && !viewModel.CanReleaseSelectedProject,
+                "Local ZIP export must not depend on a live Codex session or grant release readiness.");
 
             acceptanceMode = "passed";
             await viewModel.RunAcceptanceAsync();

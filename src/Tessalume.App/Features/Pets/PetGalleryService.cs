@@ -44,9 +44,12 @@ internal sealed class PetGalleryService : IDisposable
         var entries = new List<PetGalleryEntry>();
 
         var scanner = new PetCatalogScanner(_packageLoader);
-        foreach (var candidate in await scanner.ScanAsync(
-                     _options.PackagesRoot,
-                     cancellationToken))
+        var candidates = await scanner.ScanAsync(_options.PackagesRoot, cancellationToken);
+        var paths = candidates.Select(candidate => candidate.DirectoryPath).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        foreach (var removed in _lastGoodEntries.Keys.Where(path => !paths.Contains(path)).ToArray())
+            _lastGoodEntries.Remove(removed);
+
+        foreach (var candidate in candidates)
         {
             cancellationToken.ThrowIfCancellationRequested();
             var entry = CreateEntry(candidate);

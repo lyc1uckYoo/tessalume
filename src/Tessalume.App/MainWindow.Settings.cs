@@ -79,15 +79,13 @@ public partial class MainWindow
         OnboardingCompleted = _onboardingCompleted,
         AutomaticUpdateChecks = _automaticUpdateChecks,
         QuickSwitchVisible = _quickSwitchVisible,
+        QuickSwitchPosition = _quickSwitchPosition,
         LastUpdateCheckAt = _lastUpdateCheckAt,
         RecentCreatorWorkspaces = _creatorWorkspaces.Snapshot(),
         CreatorPromptDrafts = _creatorPromptDrafts.Snapshot(),
         FavoriteThemeIds = _favoriteThemeIds.Order(StringComparer.OrdinalIgnoreCase).ToList(),
         ThemeLibrarySort = ThemeLibraryState.NormalizeSort(_themeLibrarySort),
         RecentThemeUsage = ThemeLibraryState.NormalizeUsage(_themeUsage.Values),
-        ThemeVisualOverrides = SnapshotVisualOverrides().ToDictionary(
-            pair => pair.Key,
-            pair => pair.Value.Normalize(),
-            StringComparer.OrdinalIgnoreCase),
+        ThemeVisualOverrides = new(_themeVisualOverrides, StringComparer.OrdinalIgnoreCase),
     });
 }

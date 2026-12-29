@@ -9,7 +9,7 @@ public sealed partial class ThemeRuntime
         int port,
         ThemePackage package,
         string payload,
-        VisualSettingsPayload visualSettings,
+        WatcherSettings visualSettings,
         HashSet<string> processedTargets,
         CancellationToken cancellationToken)
     {
@@ -18,7 +18,7 @@ public sealed partial class ThemeRuntime
         {
             while (true)
             {
-                await Task.Delay(TargetReconciliationInterval, cancellationToken);
+                await Task.Delay(TargetReconciliationInterval, cancellationToken).ConfigureAwait(false);
                 iteration++;
                 await ReconcileTargetsAsync(
                     port,
@@ -39,7 +39,7 @@ public sealed partial class ThemeRuntime
         int port,
         ThemePackage package,
         string payload,
-        VisualSettingsPayload visualSettings,
+        WatcherSettings visualSettings,
         HashSet<string> processedTargets,
         bool verifyKnownTargets,
         CancellationToken cancellationToken)
@@ -65,7 +65,7 @@ public sealed partial class ThemeRuntime
                         target,
                         package,
                         payload,
-                        visualSettings,
+                        visualSettings.Current,
                         force: false,
                         processedTargets,
                         stagedAssetsExpression: null,
@@ -107,6 +107,7 @@ public sealed partial class ThemeRuntime
         var task = _watcherTask;
         _watcherCancellation = null;
         _watcherTask = null;
+        _watcherSettings = null;
         if (cancellation is null) return;
 
         cancellation.Cancel();

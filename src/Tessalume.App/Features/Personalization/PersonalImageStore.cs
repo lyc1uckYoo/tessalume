@@ -35,65 +35,53 @@ internal sealed class PersonalImageStore
         _imagesDirectory = Path.Combine(_dataDirectory, "personalization", "images");
     }
 
-    public async Task<string> ImportAsync(
+    public const string ImageFilter =
+        "图片文件|*.png;*.jpg;*.jpeg;*.jfif;*.jpe;*.webp;*.gif;*.bmp|所有文件|*.*";
+
+    public Task<string> ImportAsync(
         string sourcePath,
         CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(sourcePath);
-        var source = Path.GetFullPath(sourcePath);
-        var extension = Path.GetExtension(source).ToLowerInvariant();
-        if (!SupportedExtensions.Contains(extension))
-        {
-            throw new InvalidDataException("请选择 PNG、JPG、WebP、GIF 或 BMP 图片。");
-        }
+        return Task.Run(() => Import(sourcePath, cancellationToken), cancellationToken);
+    }
 
-        var info = new FileInfo(source);
-        if (!info.Exists)
-        {
-            throw new FileNotFoundException("找不到选择的图片。", source);
-        }
-        if (info.Length is <= 0 or > MaximumImageBytes)
-        {
+    private string Import(string sourcePath, CancellationToken cancellationToken)
+    {
+        // Hold one read handle so the inspected, hashed and saved bytes agree.
+        using var input = File.OpenRead(sourcePath);
+        if (input.Length is <= 0 or > MaximumImageBytes)
             throw new InvalidDataException("个人图片必须大于 0 B 且不超过 32 MiB。");
-        }
-        await EnsureSupportedImageSignatureAsync(source, extension, cancellationToken);
-        await ValidateDecodableImageAsync(source, cancellationToken);
 
-        var hash = await ComputeHashAsync(source, cancellationToken);
-        var fileName = $"{hash[..24].ToLowerInvariant()}{extension}";
-        var relativePath = Path.Combine("personalization", "images", fileName)
-            .Replace('\\', '/');
-        var destination = Path.Combine(_imagesDirectory, fileName);
+        Span<byte> header = stackalloc byte[12];
+        var count = input.ReadAtLeast(header, header.Length, throwOnEndOfStream: false);
+        var extension = DetectExtension(header[..count]);
+        input.Position = 0;
+        var hash = Convert.ToHexString(SHA256.HashData(input))[..24].ToLowerInvariant();
+        cancellationToken.ThrowIfCancellationRequested();
+        var name = hash + extension;
+        var destination = Path.Combine(_imagesDirectory, name);
+        if (File.Exists(destination)) return $"personalization/images/{name}";
+        if (extension == ".jpg" && File.Exists(Path.Combine(_imagesDirectory, hash + ".jpeg")))
+            return $"personalization/images/{hash}.jpeg";
+
+        input.Position = 0;
+        ValidateImage(input, cancellationToken);
+        input.Position = 0;
         Directory.CreateDirectory(_imagesDirectory);
-        if (File.Exists(destination)) return relativePath;
-
         var temporary = destination + $".{Guid.NewGuid():N}.tmp";
         try
         {
-            await using (var input = new FileStream(
-                             source,
-                             FileMode.Open,
-                             FileAccess.Read,
-                             FileShare.Read,
-                             81920,
-                             FileOptions.Asynchronous | FileOptions.SequentialScan))
-            await using (var output = new FileStream(
-                             temporary,
-                             FileMode.CreateNew,
-                             FileAccess.Write,
-                             FileShare.None,
-                             81920,
-                             FileOptions.Asynchronous | FileOptions.SequentialScan))
-            {
-                await input.CopyToAsync(output, cancellationToken);
-                await output.FlushAsync(cancellationToken);
-            }
-            File.Move(temporary, destination);
-            return relativePath;
+            using (var output = new FileStream(temporary, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+                input.CopyTo(output);
+            cancellationToken.ThrowIfCancellationRequested();
+            try { File.Move(temporary, destination); }
+            catch (IOException) when (File.Exists(destination)) { /* Concurrent import of the same bytes. */ }
+            return $"personalization/images/{name}";
         }
         finally
         {
-            if (File.Exists(temporary)) File.Delete(temporary);
+            File.Delete(temporary);
         }
     }
 
@@ -143,69 +131,21 @@ internal sealed class PersonalImageStore
     private ThemeArtworkAdjustment ResolveAdjustment(ThemeArtworkAdjustment adjustment) =>
         adjustment with { CustomImagePath = ResolvePath(adjustment.CustomImagePath) };
 
-    private static async Task<string> ComputeHashAsync(
-        string path,
-        CancellationToken cancellationToken)
+    private static string DetectExtension(ReadOnlySpan<byte> header)
     {
-        await using var stream = new FileStream(
-            path,
-            FileMode.Open,
-            FileAccess.Read,
-            FileShare.Read,
-            81920,
-            FileOptions.Asynchronous | FileOptions.SequentialScan);
-        var hash = await SHA256.HashDataAsync(stream, cancellationToken);
-        return Convert.ToHexString(hash);
+        if (header.StartsWith(new byte[] { 137, 80, 78, 71, 13, 10, 26, 10 })) return ".png";
+        if (header.StartsWith(new byte[] { 0xFF, 0xD8, 0xFF })) return ".jpg";
+        if (header.StartsWith("RIFF"u8) && header.Length >= 12 && header[8..].StartsWith("WEBP"u8)) return ".webp";
+        if (header.StartsWith("GIF87a"u8) || header.StartsWith("GIF89a"u8)) return ".gif";
+        if (header.StartsWith("BM"u8)) return ".bmp";
+        throw new InvalidDataException("无法识别图片内容，请选择 PNG、JPEG、WebP、GIF 或 BMP 图片。");
     }
 
-    private static async Task EnsureSupportedImageSignatureAsync(
-        string path,
-        string extension,
-        CancellationToken cancellationToken)
-    {
-        var signature = new byte[12];
-        await using var stream = new FileStream(
-            path,
-            FileMode.Open,
-            FileAccess.Read,
-            FileShare.Read,
-            signature.Length,
-            FileOptions.Asynchronous | FileOptions.SequentialScan);
-        var length = await stream.ReadAsync(signature, cancellationToken);
-        var valid = extension switch
-        {
-            ".png" => length >= 8 && signature.AsSpan(0, 8).SequenceEqual(
-                new byte[] { 137, 80, 78, 71, 13, 10, 26, 10 }),
-            ".jpg" or ".jpeg" => length >= 3 &&
-                signature[0] == 0xFF && signature[1] == 0xD8 && signature[2] == 0xFF,
-            ".webp" => length >= 12 &&
-                signature.AsSpan(0, 4).SequenceEqual("RIFF"u8) &&
-                signature.AsSpan(8, 4).SequenceEqual("WEBP"u8),
-            ".gif" => length >= 6 &&
-                (signature.AsSpan(0, 6).SequenceEqual("GIF87a"u8) ||
-                 signature.AsSpan(0, 6).SequenceEqual("GIF89a"u8)),
-            ".bmp" => length >= 2 && signature[0] == (byte)'B' && signature[1] == (byte)'M',
-            _ => false,
-        };
-        if (!valid)
-        {
-            throw new InvalidDataException("图片内容与文件扩展名不匹配，或文件已经损坏。");
-        }
-    }
-
-    private static async Task ValidateDecodableImageAsync(
-        string path,
-        CancellationToken cancellationToken)
+    private static void ValidateImage(Stream stream, CancellationToken cancellationToken)
     {
         try
         {
-            await Task.Run(
-                () => ValidateDecodableImage(path, cancellationToken),
-                cancellationToken);
-        }
-        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
-        {
-            throw;
+            ValidateDecodableImage(stream, cancellationToken);
         }
         catch (Exception exception) when (exception is
             FileFormatException or
@@ -220,18 +160,9 @@ internal sealed class PersonalImageStore
         }
     }
 
-    private static void ValidateDecodableImage(
-        string path,
-        CancellationToken cancellationToken)
+    private static void ValidateDecodableImage(Stream stream, CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
-        using var stream = new FileStream(
-            path,
-            FileMode.Open,
-            FileAccess.Read,
-            FileShare.Read,
-            4096,
-            FileOptions.SequentialScan);
         var decoder = BitmapDecoder.Create(
             stream,
             BitmapCreateOptions.PreservePixelFormat | BitmapCreateOptions.DelayCreation,

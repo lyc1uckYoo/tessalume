@@ -54,6 +54,7 @@ internal sealed partial class CreatorCenterViewModel
     private void NotifyDevelopmentCommandsChanged()
     {
         OnPropertyChanged(nameof(CanRevalidateSelectedProject));
+        OnPropertyChanged(nameof(CanExportSelectedProject));
         OnPropertyChanged(nameof(CanApplySelectedProject));
         OnPropertyChanged(nameof(CanToggleCodexMode));
         OnPropertyChanged(nameof(CanRunAcceptance));

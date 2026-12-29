@@ -9,6 +9,8 @@ param(
     [ValidateRange(1, 100)]
     [int]$ThemeImageQuality = 90,
 
+    [switch]$KeepOriginalImages,
+
     [switch]$NoLaunch,
 
     [switch]$FullValidation
@@ -737,7 +739,9 @@ if ($localThemeManifests.Count -gt 0) {
         throw 'Python Pillow is required to optimize built-in theme images. Run: python -m pip install Pillow'
     }
 
-    & $python $themeOptimizer $sourceThemes --output $optimizedThemes --quality $ThemeImageQuality
+    $imageOptions = @()
+    if ($KeepOriginalImages) { $imageOptions += '--keep-originals' }
+    & $python $themeOptimizer $sourceThemes --output $optimizedThemes --quality $ThemeImageQuality @imageOptions
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
     # Only direct children of themes/ are publishable packages. Verify the

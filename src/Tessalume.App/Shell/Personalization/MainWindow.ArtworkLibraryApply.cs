@@ -20,20 +20,20 @@ public partial class MainWindow
     private Task ApplyArtworkLibraryAsync(ArtworkLibraryApplyEventArgs request) =>
         RunArtworkLibraryOperationAsync(async () =>
         {
-            if (_artworkLibraryService is null || !HasLibraryTarget(request.ThemeId)) return;
+            if (!HasLibraryTarget(request.ThemeId)) return;
             EnsureLibraryTargetSupported(request);
             var token = _personalizationCancellation.Token;
             ArtworkLibraryPage.SetStatus("正在准备原图并保存构图…");
-            var storedPath = await _artworkLibraryService.PrepareImageAsync(request.Item, token);
+            var storedPath = await LibraryService.PrepareImageAsync(request.Item, token);
             var before = ArtworkSettingsAccessor.GetAdjustment(
                 GetVisualSettings(request.ThemeId), request.Mode, request.Region);
             var previousItem = FindCurrentLibraryItem(request.ThemeId, request.Region, request.Mode, before);
             if (previousItem is not null && previousItem.Id != request.Item.Id)
             {
-                await _artworkLibraryService.SaveCompositionAsync(previousItem.Id, request.ThemeId,
+                await LibraryService.SaveCompositionAsync(previousItem.Id, request.ThemeId,
                     request.Region, request.Mode, before, token);
             }
-            await _artworkLibraryService.SaveCompositionAsync(request.Item.Id, request.ThemeId,
+            await LibraryService.SaveCompositionAsync(request.Item.Id, request.ThemeId,
                 request.Region, request.Mode, request.Adjustment, token);
             var adjustment = request.Adjustment with { CustomImagePath = storedPath };
             await CommitArtworkLibrarySlotAsync(request, adjustment.Normalize());
@@ -43,7 +43,7 @@ public partial class MainWindow
         string themeId, ArtworkRegion region, ArtworkColorMode mode, ThemeArtworkAdjustment current)
     {
         var package = _themes.FirstOrDefault(theme => theme.ThemeId == themeId)?.CatalogItem.Package;
-        var source = package is null ? null : _artworkLibraryService?.ResolveTargetSource(package, region, mode, current);
+        var source = package is null ? null : LibraryService.ResolveTargetSource(package, region, mode, current);
         if (source is not null)
         {
             var resolved = ArtworkLibraryPage.Items.FirstOrDefault(item =>
@@ -72,9 +72,9 @@ public partial class MainWindow
             var current = ArtworkSettingsAccessor.GetAdjustment(
                 GetVisualSettings(target.ThemeId), target.Mode, target.Region);
             var outgoing = FindCurrentLibraryItem(target.ThemeId, target.Region, target.Mode, current);
-            if (_artworkLibraryService is not null && outgoing is not null)
+            if (outgoing is not null)
             {
-                await _artworkLibraryService.SaveCompositionAsync(outgoing.Id, target.ThemeId,
+                await LibraryService.SaveCompositionAsync(outgoing.Id, target.ThemeId,
                     target.Region, target.Mode, current, _personalizationCancellation.Token);
             }
             var defaults = _themeArtworkDefaults.GetValueOrDefault(target.ThemeId)

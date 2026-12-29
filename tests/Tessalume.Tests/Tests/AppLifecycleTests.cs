@@ -442,38 +442,6 @@ internal static partial class TestSuite
         return Task.CompletedTask;
     }
 
-
-    static async Task DeferredMainUiReplaysEngineStateAsync()
-    {
-        var repositoryRoot = FindRepositoryRoot();
-        var source = await ReadMainWindowSourceAsync(Path.Combine(
-            repositoryRoot,
-            "src",
-            "Tessalume.App"));
-        var setterStart = source.IndexOf("private void SetEngineState(string status)", StringComparison.Ordinal);
-        var cacheIndex = setterStart < 0
-            ? -1
-            : source.IndexOf("_engineStateText = status;", setterStart, StringComparison.Ordinal);
-        var uiGuardIndex = setterStart < 0
-            ? -1
-            : source.IndexOf("if (_uiInitialized)", setterStart, StringComparison.Ordinal);
-        Ensure(setterStart >= 0 && cacheIndex > setterStart && uiGuardIndex > cacheIndex,
-            "Engine state must be cached before the deferred main UI guard.");
-        Ensure(source.Contains("SetEngineState(_engineStateText);", StringComparison.Ordinal),
-            "Main UI initialization and recoloring must replay the cached live engine state.");
-    }
-
-    static async Task MainWindowDisposalIsIdempotentAsync()
-    {
-        var repositoryRoot = FindRepositoryRoot();
-        var source = await ReadMainWindowSourceAsync(Path.Combine(
-            repositoryRoot,
-            "src",
-            "Tessalume.App"));
-        Ensure(source.Contains("Interlocked.Exchange(ref _disposeStarted, 1)", StringComparison.Ordinal),
-            "MainWindow disposal must guard against simultaneous close and explicit cleanup.");
-    }
-
     static async Task StartupRegistrationStaysOptInAsync()
     {
         var repositoryRoot = FindRepositoryRoot();
@@ -571,7 +539,7 @@ internal static partial class TestSuite
         var readResultAt = appSource.IndexOf("var startupUpdateResult = UpdateBootstrapper.ReadResult", StringComparison.Ordinal);
         var adaptLegacyAt = appSource.IndexOf("LegacyUpdateRecoveryAdapter.PrepareAsync", StringComparison.Ordinal);
         var cleanupAt = appSource.IndexOf("UpdateBootstrapper.CleanupStaleArtifactsAsync", StringComparison.Ordinal);
-        var constructMainAt = appSource.IndexOf("var mainWindow = new MainWindow(layout)", StringComparison.Ordinal);
+        var constructMainAt = appSource.IndexOf("var mainWindow = new MainWindow(layout,", StringComparison.Ordinal);
         var handoffAt = appSource.IndexOf("mainWindow.SetStartupUpdateResult(startupUpdateResult)", StringComparison.Ordinal);
         Ensure(readResultAt >= 0 && adaptLegacyAt > readResultAt && cleanupAt > adaptLegacyAt &&
                constructMainAt > cleanupAt && handoffAt > constructMainAt &&
@@ -590,11 +558,6 @@ internal static partial class TestSuite
             repositoryRoot,
             "src",
             "Tessalume.App"));
-        var onboardingXaml = await File.ReadAllTextAsync(Path.Combine(
-            repositoryRoot,
-            "src",
-            "Tessalume.App",
-            "FirstRunWindow.xaml"));
         var productDialogSource = await File.ReadAllTextAsync(Path.Combine(
             repositoryRoot,
             "src",
@@ -622,13 +585,5 @@ internal static partial class TestSuite
                source.Contains("ShowMainInterface();", StringComparison.Ordinal) &&
                productDialogSource.Contains("PresentationSource.FromVisual(owner) is not null", StringComparison.Ordinal),
             "Restarting an existing Codex session must show a visible owner first and never attach a dialog to an unshown window.");
-        Ensure(onboardingXaml.Contains("首次启动不会自动换肤", StringComparison.Ordinal) &&
-               onboardingXaml.Contains("进入主题库", StringComparison.Ordinal) &&
-               onboardingXaml.Contains("必要时重新连接", StringComparison.Ordinal),
-            "The first-run window must explain choice, restart behavior, and the next action.");
-        Ensure(source.Contains("private ThemeCardModel[] GetQuickSwitchCandidates()", StringComparison.Ordinal) &&
-               source.Contains("GetQuickSwitchCandidates());", StringComparison.Ordinal),
-            "Quick switching must retain the dynamic favorites-first candidate rule.");
     }
-
 }

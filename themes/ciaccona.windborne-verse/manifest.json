@@ -1,0 +1,77 @@
+{
+  "$schema": "../../schemas/theme-manifest-v2.schema.json",
+  "schemaVersion": 2,
+  "id": "ciaccona.windborne-verse",
+  "name": "夏空 · 风吟诗篇",
+  "version": "1.0",
+  "author": "lyc1uckYoo",
+  "description": "夏空在黎那汐塔的旅途中收集故事。晴昼海风与夜色水城之间，羽笔记下诗句，号角唤起三重合奏。",
+  "engineVersion": 2,
+  "type": "advanced",
+  "template": {
+    "id": "flagship",
+    "version": "1.0",
+    "style": "shared"
+  },
+  "capabilities": {
+    "light": true,
+    "dark": true
+  },
+  "entryPoints": {
+    "css": "skin.css",
+    "script": "theme.js",
+    "artworkDefaults": "artwork-defaults.json"
+  },
+  "previews": {
+    "light": "assets/hero-light.png",
+    "dark": "assets/hero-dark.png"
+  },
+  "assets": {
+    "hero-light": "assets/hero-light.png",
+    "hero-dark": "assets/hero-dark.png",
+    "sidebar-light": "assets/sidebar-light.png",
+    "sidebar-dark": "assets/sidebar-dark.png",
+    "chat-light": "assets/chat-light.png",
+    "chat-dark": "assets/chat-dark.png",
+    "task-left": "assets/task-left.png",
+    "task-right-secondary": "assets/task-right-secondary.png",
+    "task-right-primary": "assets/task-right-primary.png",
+    "memory-light": "assets/memory-light.png",
+    "memory-dark": "assets/memory-dark.png"
+  },
+  "config": {
+    "qualityGate": "flagship-complete-1",
+    "title": "夏空 · 风吟诗篇",
+    "subtitle": "把你的故事讲给我听吧，下一段就唱给风。",
+    "status": "CIACCONA  /  RINASCITA",
+    "kickerLight": "CIACCONA   ·   AERO   /   I",
+    "kickerDark": "CIACCONA   ·   NOTTURNO   /   II",
+    "headingLight": "夏空",
+    "headingLightAccent": "风吟诗篇",
+    "headingDark": "夏空",
+    "headingDarkAccent": "水城夜曲",
+    "motionLabel": "海风中的蝶与五线谱",
+    "noteLabel": "旅行诗集",
+    "noteLight": "第一章 · 海岸来信",
+    "noteDark": "第二章 · 灯下和声",
+    "leftCardTitle": "听风的人",
+    "leftCardMeta": "I   /   CANTABILE",
+    "secondaryCardTitle": "林间的咏叹",
+    "secondaryCardMeta": "II   /   ALLEGRO",
+    "primaryCardTitle": "长风奏鸣",
+    "primaryCardMeta": "III   /   FINALE",
+    "memoryLabel": "羽笔手记",
+    "memory": "渡船靠岸时，卖花人又哼起那首小调。我把最后一行留白，等你来写。",
+    "syncLabel": "ENSEMBLE",
+    "syncTitle": "合奏声部",
+    "syncValue": "03",
+    "syncTotal": "03",
+    "syncStateLabel": "AERO",
+    "syncState": "和声中",
+    "pinnedSection": "珍藏诗页",
+    "projectSection": "旅途诗集"
+  },
+  "compatibility": {
+    "petOverlay": false
+  }
+}

@@ -48,10 +48,10 @@ Finish all eleven standard slots. Do not reuse one crop everywhere.
 | `chat-light` | Wide task scene; character centered so the chat viewport retains the full subject |
 | `chat-dark` | Distinct centered task scene; readable contrast without mandatory dimming |
 | `task-left` | Portrait crop designed for `146x234`; clear face and silhouette |
-| `task-right-secondary` | Portrait crop designed for `188x334`; distinct pose/form |
-| `task-right-primary` | Portrait crop designed for `188x334`; distinct pose/form |
-| `memory-light` | Quiet texture or symbolic scene that supports overlaid text |
-| `memory-dark` | Distinct dark texture or symbolic scene with restrained contrast |
+| `task-right-secondary` | Portrait crop designed for `156x278` and `138x246`; distinct pose/form |
+| `task-right-primary` | Portrait crop designed for `156x278` and `138x246`; distinct pose/form |
+| `memory-light` | Distinct 3:2 light scene with a clear focal object in the top 75%, visible above the text |
+| `memory-dark` | Independent 3:2 dark scene with a readable focal object above the text; a plain texture is insufficient |
 
 When a character has multiple forms, distribute them across surfaces and both
 color modes. “Alternate forms” means the mode does not permanently own one
@@ -88,7 +88,10 @@ checklist in working notes, not in the publishable theme package.
 ### Home
 
 - Both light and dark banners select the correct asset and copy treatment.
-- Title, accent, kicker, subtitle and note remain readable in both modes.
+- Check computed home type sizes in both modes. Keep the kicker and note label
+  at least 13px, subtitle 16px, note value 15px, identity name 13px and status
+  11px. Check wrapping at laptop widths and keep the two identity lines inside
+  the shared 38px badge. Preserve the shared narrow-window visibility rules.
 - If the banner image itself breathes or drifts, encode only relative motion
   deltas in `artwork-defaults.json`; keep absolute crop and image keyframes out
   of CSS, and verify full/reduced/off behavior.
@@ -100,8 +103,11 @@ checklist in working notes, not in the publishable theme package.
 
 ### Sidebar
 
+- Default both sidebar images to centered cover at scale 1. Do not bake a viewport-specific width into a new theme.
+
 - Style `aside.app-shell-left-panel` itself in light and dark mode, not only its
   child rows.
+- Never cover the navigation with a full-panel `::before` background. Test both modes with the sidebar overlay at zero and confirm that text and icons remain unobscured.
 - Let the shared runtime own the sidebar artwork and veil layer. Use separate
   theme decoration layers for edge lighting, symbols and navigation treatment.
 - Verify project rows, thread rows, active/hover states, section headings and
@@ -109,6 +115,8 @@ checklist in working notes, not in the publishable theme package.
 - Preserve a large, visible character without using an opaque wash to hide it.
 
 ### Stable task canvas
+
+- Default chat gradient strength to 50 in light mode and 0 (disabled) in dark mode. Keep adjustable stops for both, without a second overlay.
 
 - Let the shared runtime paint the resolved character on isolated `main::before`
   and the resolved readability veil on `main::after`.
@@ -141,7 +149,10 @@ checklist in working notes, not in the publishable theme package.
 
 ### Composer
 
-- Style the surface, focus ring, text, placeholder and editor states.
+- Give the composer itself a character-specific edge motif and focus treatment.
+  Replace the starter edge and its keyframes. Keep decoration in the empty trim,
+  pointer-transparent, with reduced/off motion support. Verify it on home and
+  task pages in both modes alongside placeholder text and multiline input.
 - Style the footer row: add button, permission badge, model picker, context
   indicator, microphone and send button, including hover/active/disabled states.
 - The accessory is a recognizable weapon, sigil or character object. A generic
@@ -155,6 +166,11 @@ checklist in working notes, not in the publishable theme package.
   state. It must not be only a scanning border plus a small ball.
 - Give home motion, memory, sync and accessory separate animation rhythms.
   Respect `prefers-reduced-motion`.
+
+Keep the three portrait cards clipped to the shared asymmetric corners with an
+inset frame. Preserve the left card float and opposite-phase right card floats
+in full motion, and check reduced/off modes. Keep both memory illustrations at
+their natural aspect ratio above the copy. Verify the actual rendered crop.
 
 ## 5. First-build gate
 
@@ -173,10 +189,29 @@ Before building, search for and remove:
   shipped recommendation whose `defaultsVersion` was not incremented.
 
 The contract validator catches objective remnants. Qualitative checks still
-require human judgment. Runtime screenshots are optional unless the user asks
-for them; the user may perform final visual testing and request later tuning.
+require visual review. Use the live app when available or the local fixture below.
+Never infer success from a manifest, CSS selector or screenshot file alone.
 
 ## 6. Runtime QA matrix
+
+In a repository checkout, `scripts/preview_theme.py` runs the shared runtime in
+a temporary browser context against synthetic page markup. Use Python Playwright
+with local Chrome, Edge or Chromium. Save outputs outside the theme. Inspect the
+four images plus the computed metrics. Use a second viewport for typography or
+adaptive-layout changes. The fixture does not reproduce Codex itself, user
+overrides, WPF resolution or all native editor states. Check these separately.
+Never write personal settings or use Computer Use for these checks.
+
+- Inspect actual rendered type sizes and wrapping, especially at 1366×768.
+- Check the sidebar at two aspect ratios. Neutralize image effects in a fixture
+  to distinguish an unwanted foreground wash from an intended artwork veil.
+- Verify a short user bubble, long reply, code and file output. Empty backgrounds
+  still need directional frames. Confirm both title and environment controls.
+- Check each card at two animation phases. Ensure the meter has nonzero dimensions.
+  Review both memory scenes at displayed size. Confirm the accessory and sync
+  panel clear the editor and moving cards. Confirm motion-off and OS reduction.
+- Test an empty editor, focused multiline input and active generation. Decorations
+  must leave caret, text, controls, menus and click targets clear.
 
 Check all four primary states: home light, home dark, task light and task dark.
 Then test task-to-task, task-to-home and home-to-task navigation, environment

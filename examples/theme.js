@@ -23,7 +23,7 @@ registerTheme({
             <strong class="example-light-only">${config.noteLight}</strong>
             <strong class="example-dark-only">${config.noteDark}</strong>
           </div>` },
-        identity: { tag: "div", className: "example-identity", html: `<span data-theme-part="identity-emblem"></span>
+        identity: { tag: "div", className: "example-identity", html: `<span data-theme-part="identity-emblem" data-theme-draft="replace-identity-emblem"></span>
           <div data-theme-part="identity-copy"><b>${config.title}</b><small>${config.status}</small></div>
           <i data-theme-part="identity-status"></i>` },
         taskLeft: { tag: "aside", className: "example-task-card example-task-card-left", html: `<i data-theme-part="task-card-art"></i>
@@ -40,7 +40,7 @@ registerTheme({
           <b>${config.syncTitle} <strong>${config.syncValue}</strong><em>/${config.syncTotal}</em></b>
         </span>
         <span class="example-sync-core" data-theme-part="sync-core" data-theme-draft="replace-sync-instrument"><i></i><b>${config.syncCore}</b><small>${config.syncCoreLabel}</small></span>
-        <span class="example-sync-meter" data-theme-part="sync-meter">${Array.from({length:9},(_,i)=>`<i style="--i:${i};--h:${8 + (i % 5) * 3}px"></i>`).join("")}</span>
+        <span class="example-sync-meter" data-theme-part="sync-meter" data-theme-draft="replace-sync-meter">${Array.from({length:9},(_,i)=>`<i style="--i:${i};--h:${8 + (i % 5) * 3}px"></i>`).join("")}</span>
         <span class="example-sync-state" data-theme-part="sync-state"><small>${config.syncStateLabel}</small><b><i></i>${config.syncState}</b></span>` },
         composerAccessory: { tag: "div", className: "example-composer-accessory", html: `<i data-theme-draft="replace-character-accessory"></i><b>${config.accessorySymbol}</b><small>${config.accessoryLabel}</small>` },
       });

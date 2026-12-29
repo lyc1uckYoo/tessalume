@@ -4,7 +4,7 @@
 
 Tessalume 是一款开源、便携、以本机为中心的 Windows 主题与伴侣工作室。它可以统一管理 Codex 的完整角色主题、主题图片、阅读体验与官方 Pets 资产，也能让你直接借助 Codex 创建、体检和导出自己的主题。
 
-![Release](https://img.shields.io/badge/release-2.2.3-6C5CE7?style=flat-square)
+![Release](https://img.shields.io/github/v/release/lyc1uckYoo/tessalume?style=flat-square&color=6C5CE7)
 ![Platform](https://img.shields.io/badge/platform-Windows%20x64-2563EB?style=flat-square)
 ![Local first](https://img.shields.io/badge/data-local%20first-0F9D87?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square)
@@ -19,7 +19,7 @@ Tessalume 是一款开源、便携、以本机为中心的 Windows 主题与伴�
 
 ## 一个软件，完成整套主题体验
 
-Tessalume 内置 12 套同时支持亮色与暗色的完整角色主题。你可以搜索、筛选、收藏和预览主题，再一键应用到 Codex；日常使用时，也能通过顶部浮窗快速切换主题、亮暗模式和默认外观。
+内置角色主题均支持亮色与暗色。你可以搜索、筛选、收藏和预览主题，再一键应用到 Codex。按住浮窗的主题名称即可拖动，重新打开时会恢复上次的位置。
 
 | 能力 | 你可以做什么 |
 |---|---|
@@ -35,7 +35,7 @@ Tessalume 内置 12 套同时支持亮色与暗色的完整角色主题。你可
 
 ## 个性化不再需要手改 CSS
 
-图像工作台把 12 套主题原先写死在 CSS 中的裁切、亮度、遮罩和静态变换提取为可版本化的“主题推荐值”。角色图库支持七个换图位置：**首页横幅、左栏图片、聊天背景、左侧角色卡、记忆卡、右侧副卡、右侧主卡**。每个位置的亮色和暗色分别设置，可以使用主题原图或自己的图片；主题未提供的卡片位置不会开放替换。
+图像工作台按主题保存裁切、亮度、遮罩与变换。拖入一张图片即可替换，原图文件会完整保留。角色图库支持七个换图位置：**首页横幅、左栏图片、聊天背景、左侧角色卡、记忆卡、右侧副卡、右侧主卡**。每个位置的亮色和暗色分别设置，可以使用主题原图或自己的图片；主题未提供的卡片位置不会开放替换。
 
 编辑器支持真实页面尺寸、拖动与滚轮缩放、精确 CSS 长度、适合/填充/居中、原图对比、亮度/对比度/饱和度/透明度、叠色、渐变、暗角、混合模式和可读性保护。修改可撤销，参数恢复只作用于选定范围。
 
@@ -121,6 +121,8 @@ Tessalume 会先查找已经运行的 Codex 页面，再决定是否自行启动
 ```powershell
 powershell -ExecutionPolicy Bypass -File ".\一键构建EXE.ps1"
 ```
+
+默认构建会将适合转换的内置 PNG 打包为 WebP，并生成主题卡片缩略图。需要保留原始格式和字节时，在构建命令末尾添加 `-KeepOriginalImages`。工作台导入的个人图片始终保留原始字节，扩展名按实际格式确定。
 
 脚本会完成还原、格式检查、自动化测试、主题资源优化和 Windows x64 单文件发布，产物位于 `dist/portable-win-x64/`。
 

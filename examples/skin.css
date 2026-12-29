@@ -94,15 +94,6 @@ html.example-theme aside.app-shell-left-panel>* {
   z-index:1;
 }
 
-html.example-theme aside.app-shell-left-panel::before {
-  content:"";
-  position:absolute;
-  z-index:2;
-  inset:0;
-  pointer-events:none;
-  background:linear-gradient(90deg,color-mix(in srgb,var(--example-sidebar) 82%,transparent),transparent 72%);
-}
-
 html.example-theme aside.app-shell-left-panel::after {
   content:"";
   position:absolute;
@@ -180,13 +171,19 @@ html.example-theme aside :is([data-sidebar-section-heading],[class*="sectionHead
   color:var(--example-text);
 }
 
+.example-hero-copy {text-shadow:0 1px 3px var(--example-solid),0 0 6px var(--example-solid)}
 .example-hero-kicker {
+  display:flex;
+  align-items:center;
+  gap:9px;
   color:var(--example-accent);
-  font:700 8px/1 var(--example-mono);
-  letter-spacing:.17em;
+  font:700 clamp(13px,.85vw,15px)/1.35 var(--example-mono);
+  letter-spacing:.1em;
 }
 
 .example-hero-kicker i {
+  width:7px;
+  height:7px;
   border:1px solid var(--example-accent-2);
   border-radius:50%;
   background:var(--example-accent);
@@ -210,11 +207,15 @@ html.example-theme aside :is([data-sidebar-section-heading],[class*="sectionHead
   max-width:500px;
   margin:0;
   color:var(--example-text-2);
-  font-size:clamp(13px,.82vw,16px);
+  font-size:clamp(16px,1.05vw,18px);
+  font-weight:500;
   line-height:1.55;
 }
 
+.example-hero-motion {display:flex;align-items:center}
 .example-hero-motion i {
+  width:10px;
+  height:10px;
   border:1px solid var(--example-gold);
   border-radius:50%;
   background:radial-gradient(circle,var(--example-solid),var(--example-accent));
@@ -222,16 +223,24 @@ html.example-theme aside :is([data-sidebar-section-heading],[class*="sectionHead
   animation:example-pulse calc(1.8s + var(--i)*.12s) ease-in-out infinite;
 }
 
+.example-hero-note {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:5px 12px;
+}
+
 .example-hero-note small {
   color:var(--example-gold);
-  font:700 10px/1 var(--example-serif);
-  letter-spacing:.15em;
+  font:700 clamp(13px,.85vw,15px)/1.35 var(--example-serif);
+  letter-spacing:.08em;
 }
 
 .example-hero-note strong {
+  padding-left:12px;
   border-left:2px solid var(--example-accent);
   color:var(--example-text);
-  font:700 13px/1 var(--example-serif);
+  font:700 clamp(15px,1vw,17px)/1.35 var(--example-serif);
 }
 
 /* 05 Identity skin */
@@ -265,17 +274,22 @@ html.example-theme .example-window-bar {
 
 .example-identity [data-theme-part="identity-copy"] b {
   color:var(--example-text);
-  font-size:10px;
+  display:block;
+  font-size:13px;
+  line-height:1.15;
 }
 
 .example-identity [data-theme-part="identity-copy"] small {
-  margin-top:3px;
+  display:block;
+  margin-top:1px;
   color:var(--example-text-3);
-  font:700 6px/1 var(--example-mono);
+  font:700 11px/1.1 var(--example-mono);
   letter-spacing:.09em;
 }
 
 .example-identity [data-theme-part="identity-status"] {
+  width:7px;
+  height:7px;
   margin-left:auto;
   border-radius:50%;
   background:var(--example-accent-2);
@@ -286,6 +300,7 @@ html.example-theme .example-window-bar {
 /* 06 Task-card skin */
 /* 06 任务卡皮肤：左卡与右侧双任务卡。 */
 .example-task-card {
+  overflow:hidden;
   border:1px solid var(--example-line-strong);
   background:var(--example-panel);
   box-shadow:0 22px 56px rgba(0,0,0,.29);
@@ -314,6 +329,20 @@ html.example-theme .example-window-bar {
   background-position:50% 18%;
 }
 
+.example-task-card::before {
+  content:"";
+  position:absolute;
+  z-index:2;
+  inset:8px;
+  border:1px solid color-mix(in srgb,var(--example-gold) 64%,transparent);
+  border-radius:inherit;
+  pointer-events:none;
+}
+
+.example-task-card-secondary::before {
+  border-color:color-mix(in srgb,var(--example-accent) 62%,transparent);
+}
+
 .example-task-card::after {
   content:"";
   position:absolute;
@@ -334,7 +363,7 @@ html.example-theme .example-window-bar {
 .example-task-card [data-theme-part="task-card-caption"] small {
   margin-top:5px;
   color:#c9d5ff;
-  font:700 6px/1 var(--example-mono);
+  font:700 8px/1.2 var(--example-mono);
   letter-spacing:.1em;
 }
 
@@ -365,8 +394,8 @@ html.example-theme .example-window-bar {
   content:"";
   position:absolute;
   z-index:0;
-  inset:52px 0 0;
-  background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--example-solid) 98%,transparent) 35%);
+  inset:56px 0 0;
+  background:linear-gradient(180deg,transparent,var(--example-solid) 30px);
 }
 
 .example-memory>* {
@@ -376,13 +405,13 @@ html.example-theme .example-window-bar {
 
 .example-memory>small {
   color:var(--example-accent);
-  font:700 6px/1 var(--example-mono);
+  font:700 8px/1.2 var(--example-mono);
   letter-spacing:.09em;
 }
 
 .example-memory>p {
   color:var(--example-text-2);
-  font-size:8px;
+  font-size:9px;
   line-height:1.55;
 }
 
@@ -425,7 +454,9 @@ html.example-theme .example-window-bar {
 
 .example-sync-copy small,.example-sync-state small {
   color:var(--example-text-3);
-  font:700 5.5px/1 var(--example-mono);
+  display:block;
+  margin-bottom:3px;
+  font:700 8px/1.2 var(--example-mono);
 }
 
 .example-sync-copy b {
@@ -445,6 +476,7 @@ html.example-theme .example-window-bar {
 }
 
 .example-sync-core {
+  display:grid;
   place-items:center;
   border:1px solid var(--example-gold);
   border-radius:50%;
@@ -466,10 +498,20 @@ html.example-theme .example-window-bar {
 
 .example-sync-core small {
   color:#fff;
-  font:700 4px/1 var(--example-serif);
+  font:700 7px/1 var(--example-serif);
+}
+
+.example-sync-meter {
+  display:flex;
+  align-items:center;
+  gap:3px;
 }
 
 .example-sync-meter i {
+  display:block;
+  width:6px;
+  height:var(--h,12px);
+  transform-origin:center;
   border-radius:999px;
   background:linear-gradient(var(--example-gold),var(--example-accent),var(--example-accent-2));
   animation:example-meter calc(1.35s + var(--i)*.035s) ease-in-out calc(var(--i)*-.11s) infinite alternate;
@@ -481,6 +523,10 @@ html.example-theme .example-window-bar {
 }
 
 .example-sync-state b i {
+  display:inline-block;
+  width:6px;
+  height:6px;
+  margin-right:4px;
   border-radius:50%;
   background:var(--example-accent-2);
   box-shadow:0 0 8px var(--example-accent-2);
@@ -513,6 +559,27 @@ html.example-theme .example-task-title button:focus-visible {
   color:var(--example-accent)!important;
 }
 
+html.example-theme .example-task-header {
+  background:linear-gradient(105deg,var(--example-solid),color-mix(in srgb,var(--example-accent) 9%,var(--example-solid)),var(--example-solid))!important;
+  box-shadow:inset 0 -1px var(--example-line-strong),0 6px 18px color-mix(in srgb,var(--example-accent) 12%,transparent);
+}
+
+html.example-theme .example-task-title svg {
+  color:var(--example-gold)!important;
+  filter:drop-shadow(0 1px 3px var(--example-line));
+}
+
+html.example-theme .example-task-title :is([role="status"],[class*="badge"]) {
+  color:var(--example-gold)!important;
+  border:1px solid var(--example-line);
+  border-radius:3px 9px;
+}
+
+html.example-theme .example-task-title button:focus-visible {
+  outline:2px solid var(--example-accent);
+  outline-offset:2px;
+}
+
 .example-message-assistant .example-markdown {
   padding:21px 34px 38px!important;
   color:var(--example-text)!important;
@@ -525,6 +592,7 @@ html.example-theme .example-task-title button:focus-visible {
   padding:28px 30px 22px!important;
   color:var(--example-text)!important;
   border:1px solid var(--example-line-strong)!important;
+  border-right:3px double var(--example-gold)!important;
   border-radius:24px 6px 24px 24px!important;
 }
 
@@ -566,6 +634,33 @@ html.example-theme .example-task-title button:focus-visible {
   border-color:var(--example-line-strong)!important;
 }
 
+.example-message-assistant .example-markdown,
+.example-message-user [data-user-message-bubble="true"] {
+  position:relative;
+  text-shadow:0 0 2px var(--example-solid),0 0 4px var(--example-solid),0 1px 3px var(--example-solid);
+  box-shadow:0 8px 24px color-mix(in srgb,var(--example-accent) 10%,transparent)!important;
+}
+
+.example-message-assistant .example-markdown :is(pre,code),
+.example-message-user [data-user-message-bubble="true"] code {text-shadow:none}
+
+.example-output-panel>div>section>header {
+  background:linear-gradient(105deg,var(--example-line),transparent 85%);
+  box-shadow:inset 3px 0 var(--example-gold);
+}
+
+.example-output-panel :is([data-slot="thread-summary-panel-item"],[data-slot="thread-summary-panel-item-link"]) {
+  color:var(--example-text-2)!important;
+  border-radius:3px 10px;
+}
+
+.example-output-panel :is([data-slot="thread-summary-panel-item-button"],[data-slot="thread-summary-panel-item-link"]):is(:hover,:focus-visible) {
+  background:color-mix(in srgb,var(--example-accent) 10%,var(--example-solid))!important;
+  box-shadow:inset 2px 0 var(--example-accent);
+}
+
+.example-output-panel [data-slot="thread-summary-panel-item-button"] svg {color:var(--example-gold)!important}
+
 /* 10 Composer skin */
 /* 10 输入框皮肤：输入区、占位文字与发送控件。 */
 .example-composer-accessory {
@@ -598,22 +693,37 @@ html.example-theme .example-task-title button:focus-visible {
   right:-12px;
   bottom:-15px;
   color:var(--example-text-3);
-  font:700 6px/1 var(--example-mono);
+  font:700 8px/1.2 var(--example-mono);
   text-align:center;
   white-space:nowrap;
 }
 
 html.example-theme .composer-surface-chrome {
+  --rim:color-mix(in srgb,var(--example-accent) 68%,var(--example-gold));
+  --metal:var(--example-gold);
   color:var(--example-text)!important;
-  border:1px solid var(--example-line-strong)!important;
+  border:1px solid var(--rim)!important;
   border-radius:24px 4px 24px 4px!important;
-  background:color-mix(in srgb,var(--example-solid) 96%,transparent)!important;
-  box-shadow:var(--example-shadow)!important;
+  background:linear-gradient(115deg,color-mix(in srgb,var(--example-solid) 92%,var(--example-accent)),var(--example-solid) 42%,color-mix(in srgb,var(--example-solid) 91%,var(--example-gold)))!important;
+  box-shadow:inset 3px 0 var(--rim),inset 0 1px var(--example-line),0 0 0 1px var(--example-line),var(--example-shadow)!important;
+  transition:border-color .24s,box-shadow .24s;
 }
 
 html.example-theme .composer-surface-chrome:focus-within {
-  border-color:var(--example-accent-2)!important;
-  box-shadow:0 0 0 3px color-mix(in srgb,var(--example-accent-2) 12%,transparent),var(--example-shadow)!important;
+  border-color:var(--metal)!important;
+  box-shadow:inset 3px 0 var(--rim),0 0 0 2px var(--example-line),0 0 22px var(--example-line-strong),var(--example-shadow)!important;
+}
+
+/* Replace this starter edge with the character's own motif and focus state. */
+html.example-theme .composer-surface-chrome::after {
+  content:"";
+  position:absolute;
+  z-index:2;
+  pointer-events:none;
+  inset:5px 6% auto;
+  height:2px;
+  background:linear-gradient(90deg,transparent,var(--rim),var(--metal),var(--rim),transparent);
+  animation:example-draft-composer-edge 5s ease-in-out infinite alternate;
 }
 
 html.example-theme .composer-surface-chrome :is(textarea,input,[contenteditable="true"],[class*="placeholder"]) {
@@ -661,12 +771,46 @@ html.example-theme .composer-surface-chrome :is(button[aria-label*="发送"],but
   background:linear-gradient(145deg,var(--example-accent-2),var(--example-accent))!important;
 }
 
+html.example-theme .composer-surface-chrome [class*="_footer_"] {
+  border-top:1px solid var(--example-line);
+  background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--example-gold) 6%,transparent),transparent);
+}
+html.example-theme .composer-surface-chrome [class*="_footer_"] button:is(:hover,:focus-visible) {
+  box-shadow:inset 0 -2px var(--example-gold);
+  color:var(--example-accent)!important;
+}
+html.example-theme .composer-surface-chrome button:is([aria-label*="停止"],[aria-label*="Stop" i],[aria-label*="发送"],[aria-label*="send" i]) {
+  background:linear-gradient(145deg,color-mix(in srgb,var(--example-accent) 70%,black),color-mix(in srgb,var(--example-accent-2) 55%,black))!important;
+  color:white!important;
+  box-shadow:inset 0 0 0 1px var(--example-gold),0 2px 9px var(--example-line-strong);
+}
+
+html.example-theme .composer-surface-chrome :is([class*="_footer_"] button,button:has([class*="_ModelPickerTrigger"]),button[aria-label*="添加"],button[aria-label*="听写"]) {
+  border-color:var(--example-line-strong)!important;
+  transition:box-shadow .18s,border-color .18s,filter .18s;
+}
+html.example-theme .composer-surface-chrome :is(button,[role="button"]):not(:disabled,[aria-disabled="true"]):is(:hover,:focus-visible) {
+  border-color:var(--metal)!important;
+  box-shadow:0 0 9px var(--example-line-strong),inset 0 0 0 1px var(--example-line);
+}
+html.example-theme .composer-surface-chrome button:enabled:active {filter:brightness(.86)}
+html.example-theme .composer-surface-chrome button:is(:disabled,[aria-disabled="true"]) {filter:saturate(.45);box-shadow:none!important}
+html.example-theme .composer-surface-chrome [role="img"][aria-label*="%"] svg {filter:drop-shadow(0 0 3px var(--rim))}
+html.example-theme .composer-surface-chrome :is(textarea,input)::placeholder {color:var(--example-text-2)!important}
+
 /* 11 Character components */
 /* 11 角色专属组件：角色专属装饰与组件。 */
 
 /* 12 Theme-only media behavior */
 /* 12 主题专属响应式与动效降级：尺寸适配与减少动效。 */
+html[data-tessalume-motion="off"].example-theme .composer-surface-chrome::before,
+html[data-tessalume-motion="off"].example-theme .composer-surface-chrome::after,
+html[data-tessalume-motion="reduced"].example-theme .composer-surface-chrome::before,
+html[data-tessalume-motion="reduced"].example-theme .composer-surface-chrome::after {animation:none}
+
 @media (prefers-reduced-motion:reduce) {
+  html.example-theme .composer-surface-chrome::before,
+  html.example-theme .composer-surface-chrome::after {animation:none}
   #tessalume-theme-root[data-tessalume-template-version="1.0"] * {
     animation:none!important;
   }
@@ -674,6 +818,11 @@ html.example-theme .composer-surface-chrome :is(button[aria-label*="发送"],but
 
 /* 13 Character keyframes */
 /* 13 角色专属关键帧：主题动画时间轴。 */
+@keyframes example-draft-composer-edge {
+  from {opacity:.65;transform:scaleX(.88)}
+  to {opacity:1;transform:scaleX(1)}
+}
+
 @keyframes example-pulse {
   0%,100% {
     opacity:.55;

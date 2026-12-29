@@ -55,6 +55,8 @@ def main() -> int:
     print(f"Created {destination}")
     print("Template version: 1.0")
     print("Complete character research and the eleven-slot art matrix before accepting assets.")
+    print("Keep the card floats and clipping. Design two 3:2 memory scenes, identity, sync meter, editor trim and accessory.")
+    print("Use centered cover at 1x for sidebars and chat gradient 50 light / 0 dark. Verify with --check-defaults.")
     print("Replace every placeholder, data-theme-draft marker, sample component and keyframe.")
     print("Complete all six same-named original-asset recommendations in artwork-defaults.json.")
     print("Keep crop/effects/veils/image motion out of CSS; bump defaultsVersion when recommendations change.")

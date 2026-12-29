@@ -13,7 +13,7 @@ public partial class MainWindow
 
     internal Task DeleteArtworkLibraryItemAsync(ArtworkLibraryItem item)
     {
-        if (_artworkLibraryService is null || !item.CanDelete) return Task.CompletedTask;
+        if (!item.CanDelete) return Task.CompletedTask;
         return RunArtworkLibraryOperationAsync(async () =>
         {
             var current = ArtworkLibraryPage.Items.FirstOrDefault(candidate => candidate.Id == item.Id);
@@ -26,7 +26,7 @@ public partial class MainWindow
             if (!confirmed) return;
             try
             {
-                await _artworkLibraryService.DeleteImportedImageAsync(current.Id, _personalizationCancellation.Token);
+                await LibraryService.DeleteImportedImageAsync(current.Id, _personalizationCancellation.Token);
             }
             catch (OperationCanceledException) when (_personalizationCancellation.IsCancellationRequested) { return; }
             catch (Exception exception)
