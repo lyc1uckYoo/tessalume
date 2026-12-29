@@ -15,5 +15,4 @@ internal enum AppRoute
     Diagnostics,
     DataAndUpdates,
     About,
-    CreatorCenter,
 }

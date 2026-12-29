@@ -148,14 +148,6 @@ html.ae3-theme aside.app-shell-left-panel> :first-child {
   z-index:1;
 }
 
-html.ae3-theme aside.app-shell-left-panel .sidebar-navigation {
-  background:linear-gradient(90deg,rgba(255,250,253,.12),rgba(255,250,253,.05) 76%,rgba(255,250,253,.15))!important;
-}
-
-html.ae3-theme.electron-dark aside.app-shell-left-panel .sidebar-navigation {
-  background:linear-gradient(90deg,rgba(4,8,19,.24),rgba(4,8,19,.10) 76%,rgba(4,8,19,.20))!important;
-}
-
 html.ae3-theme aside.app-shell-left-panel::before {
   content:"STARTORCH · RA2362-G";
   position:absolute;
@@ -393,7 +385,7 @@ html.ae3-theme aside [data-app-action-sidebar-thread-row][aria-current="page"],h
   align-items:center;
   gap:10px;
   color:var(--ae3-pink);
-  font:750 clamp(10px,.72vw,11px)/1.2 "Cascadia Code",Consolas,monospace;
+  font:750 13px/1.2 "Cascadia Code",Consolas,monospace;
   letter-spacing:.14em;
 }
 
@@ -459,7 +451,7 @@ html.ae3-theme.electron-dark .ae3-hero-copy h1.ae3-dark-only em {
   margin:0;
   max-width:430px;
   color:var(--ae3-text2);
-  font-size:clamp(14px,1vw,16px);
+  font-size:16px;
   font-weight:600;
   line-height:1.68;
   letter-spacing:.025em;
@@ -618,14 +610,14 @@ html.ae3-theme.electron-dark .ae3-route-track {
 
 .ae3-mode small {
   color:var(--ae3-pink);
-  font:750 11px/1.25 "Microsoft YaHei UI",sans-serif;
+  font:750 13px/1.25 "Microsoft YaHei UI",sans-serif;
   letter-spacing:.12em;
 }
 
 .ae3-mode strong {
   padding-left:13px;
   border-left:2px solid var(--ae3-cyan);
-  font-size:clamp(13px,.9vw,15px);
+  font-size:15px;
   font-weight:700;
   line-height:1.4;
   letter-spacing:.025em;
@@ -680,13 +672,13 @@ html.ae3-theme.electron-dark .ae3-window-bar {
 }
 
 .ae3-identity b {
-  font-size:10px;
+  font-size:13px;
 }
 
 .ae3-identity small {
   margin-top:3px;
   color:var(--ae3-text3);
-  font:700 6px/1 "Cascadia Code",Consolas,monospace;
+  font:700 11px/1.15 "Cascadia Code",Consolas,monospace;
   letter-spacing:.09em;
 }
 
@@ -732,7 +724,7 @@ html.ae3-theme.electron-dark .ae3-window-bar {
   position:absolute;
   z-index:1;
   inset:0;
-  background:linear-gradient(180deg,transparent 48%,rgba(5,9,23,.95) 100%);
+  background:linear-gradient(180deg,transparent 72%,rgba(5,9,23,.94) 95%);
 }
 
 .ae3-task-card>div {
@@ -743,6 +735,7 @@ html.ae3-theme.electron-dark .ae3-window-bar {
   bottom:14px;
   display:flex;
   flex-direction:column;
+  align-items:flex-start;
   color:#fff7fd;
   text-shadow:0 2px 9px rgba(0,0,0,.58);
 }
@@ -753,10 +746,13 @@ html.ae3-theme.electron-dark .ae3-window-bar {
 }
 
 .ae3-task-card small {
-  margin-top:5px;
+  position:absolute;
+  right:0;
+  bottom:0;
+  margin:0;
   color:#bdebf2;
-  font:700 6px/1 "Cascadia Code",Consolas,monospace;
-  letter-spacing:.1em;
+  font:700 10px/1.2 "Cascadia Code",Consolas,monospace;
+  letter-spacing:.08em;
 }
 
 .ae3-task-left {
@@ -766,7 +762,7 @@ html.ae3-theme.electron-dark .ae3-window-bar {
 
 .ae3-task-left>i {
   background-image:var(--ae3-task-left-art);
-  background-position:50% 18%;
+  background-position:50% 78%;
 }
 
 .ae3-task-right {
@@ -786,58 +782,57 @@ html.ae3-theme.electron-dark .ae3-window-bar {
 /* 07 Memory skin */
 /* 07 记忆组件皮肤：记忆卡、心印 SVG 与相关动效样式。 */
 .ae3-memory {
-  border:1px solid var(--ae3-line);
+  --ae3-cloud:#fff4fb;
+  --ae3-orbit:#a24382;
+  --ae3-sky:#b1e5ff;
+  border:1px solid color-mix(in srgb,var(--ae3-pink) 46%,var(--ae3-line-cyan));
   border-radius:20px 5px 20px 5px;
-  background:var(--ae3-memory-art) center top/100% auto no-repeat,color-mix(in srgb,var(--ae3-solid) 95%,transparent);
+  background:var(--ae3-memory-art) 48% top/120% auto no-repeat,var(--ae3-cloud);
   box-shadow:var(--ae3-shadow);
-  backdrop-filter:blur(14px);
   overflow:hidden;
+}
+
+.electron-dark .ae3-memory {
+  --ae3-cloud:#131737;
+  --ae3-orbit:#91eaff;
+  --ae3-sky:#5357ca;
 }
 
 .ae3-memory::after {
   content:"";
   position:absolute;
-  z-index:0;
-  inset:54px 0 0;
-  background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--ae3-solid) 98%,transparent) 35%);
-}
-
-.electron-dark .ae3-memory::after {
-  background:linear-gradient(180deg,transparent,rgba(8,14,30,.98) 37%);
-}
-
-.ae3-memory>* {
-  position:relative;
-  z-index:1;
-}
-
-.ae3-memory small {
-  display:block;
-  padding-bottom:6px;
-  border-bottom:1px solid var(--ae3-line-cyan);
-  color:var(--ae3-pink);
-  font:700 6px/1 "Cascadia Code",Consolas,monospace;
-  letter-spacing:.09em;
-}
-
-.ae3-memory p {
-  margin:9px 0;
-  color:var(--ae3-text2);
-  font-size:8px;
-  line-height:1.55;
-}
-
-html.ae3-theme:not(.electron-dark) .ae3-memory>.ae3-light-only,
-html.ae3-theme.electron-dark .ae3-memory>.ae3-dark-only {
-  display:block!important;
+  inset:91px 0 0;
+  pointer-events:none;
+  background:linear-gradient(transparent,var(--ae3-cloud) 23px),
+    linear-gradient(transparent,var(--ae3-sky));
 }
 
 .ae3-memory .ae3-heart-resonator {
+  position:relative;
+  z-index:1;
   display:block;
-  width:122px;
+  color:var(--ae3-orbit);
+  width:100%;
   height:38px;
-  margin:-3px auto -7px;
+  margin:24px auto 0;
   overflow:visible;
+}
+
+.ae3-memory .ae3-orbit-wing {
+  fill:currentColor;
+  opacity:.85;
+}
+
+.ae3-memory .ae3-orbit-star {
+  fill:currentColor;
+  transform-box:fill-box;
+  transform-origin:center;
+  animation:ae3-orbit-twinkle 3.6s ease-in-out infinite alternate;
+}
+
+@keyframes ae3-orbit-twinkle {
+  from { opacity:.48; transform:scale(.78); }
+  to { opacity:1; transform:scale(1.08); }
 }
 
 .ae3-heart-resonator svg {
@@ -849,17 +844,17 @@ html.ae3-theme.electron-dark .ae3-memory>.ae3-dark-only {
 }
 
 .ae3-memory .ae3-heart-sigil {
-  transform:scale(1.22);
+  transform:scale(1.08);
   transform-origin:center;
   filter:drop-shadow(0 0 6px rgba(255,91,164,.30));
   overflow:visible;
 }
 
 html.ae3-theme.electron-dark .ae3-heart-sigil {
-  filter:drop-shadow(0 0 12px rgba(255,42,174,.78)) hue-rotate(64deg) saturate(1.5)!important;
+  filter:drop-shadow(0 0 12px rgba(255,42,174,.78)) hue-rotate(-32deg) saturate(1.12)!important;
 }
 
-.ae3-heart-sigil>* {
+.ae3-heart-sigil>path {
   transform-box:fill-box;
   transform-origin:center;
 }
@@ -1124,7 +1119,7 @@ html.ae3-theme .ae3-task-title[data-tessalume-surface="task-title"],html.ae3-the
   box-shadow:inset 3px 0 var(--ae3-pink),0 5px 18px color-mix(in srgb,var(--ae3-cyan) 15%,transparent)!important;
 }
 
-html.ae3-theme .ae3-task-title[data-tessalume-surface="task-title"]:has(button.truncate) {
+html.ae3-theme .ae3-task-title[data-tessalume-surface="task-title"].tessalume-title-wrap {
   width:max-content!important;
   max-width:var(--tessalume-task-title-primary-width,min(680px,max(160px,calc(50vw - 330px))))!important;
 }
@@ -1208,14 +1203,14 @@ html.ae3-theme.electron-dark .ae3-task-title::after {
 }
 
 @media (max-width:920px) {
-  html.ae3-theme .ae3-task-title[data-tessalume-surface="task-title"]:has(button.truncate) {
+  html.ae3-theme .ae3-task-title[data-tessalume-surface="task-title"].tessalume-title-wrap {
     width:max-content!important;
     max-width:var(--tessalume-task-title-primary-width,max(160px,calc(100vw - 390px)))!important;
   }
 }
 
 @media (max-width:600px) {
-  html.ae3-theme .ae3-task-title[data-tessalume-surface="task-title"]:has(button.truncate) {
+  html.ae3-theme .ae3-task-title[data-tessalume-surface="task-title"].tessalume-title-wrap {
     width:max-content!important;
     max-width:var(--tessalume-task-title-primary-width,calc(100vw - 180px))!important;
   }
@@ -1250,22 +1245,12 @@ html.ae3-theme.electron-dark .ae3-task-title::after {
   letter-spacing:.11em;
 }
 
-.ae3-message-user .ae3-markdown {
+.ae3-message-user:not(.tessalume-bubble-wrap) .ae3-markdown {
   position:relative;
   padding:17px 23px 28px!important;
   border:1px solid color-mix(in srgb,var(--ae3-pink) 48%,var(--ae3-line-cyan))!important;
   border-radius:6px 6px 19px 6px!important;
   box-shadow:0 11px 29px color-mix(in srgb,var(--ae3-pink) 12%,transparent),inset 0 -9px color-mix(in srgb,var(--ae3-cyan) 5%,transparent)!important;
-}
-
-.ae3-message-user .ae3-markdown::after {
-  content:"PAPER PLANE / " attr(data-ae3-message);
-  position:absolute;
-  right:13px;
-  bottom:8px;
-  color:var(--ae3-text3);
-  font:700 6px/1 "Cascadia Code",Consolas,monospace;
-  letter-spacing:.13em;
 }
 
 .ae3-chat-paper {
@@ -1320,6 +1305,10 @@ html.ae3-theme .ae3-message-assistant .ae3-markdown {
   margin-left:148px!important;
 }
 
+html.ae3-theme.electron-dark .ae3-chat-paper :is(.ae3-markdown,[data-user-message-bubble="true"]) {
+  text-shadow:0 1px 2px #090d26,0 0 4px #090d26;
+}
+
 html.ae3-theme .ae3-message-user {
   position:relative;
   background:transparent!important;
@@ -1327,7 +1316,14 @@ html.ae3-theme .ae3-message-user {
   box-shadow:none!important;
 }
 
-html.ae3-theme .ae3-message-user [data-user-message-bubble="true"] {
+/* Native bubble exists before the runtime marks the message row. */
+html.ae3-theme [data-user-message-bubble="true"]:not([data-tessalume-message="user"] *) {
+  background:transparent!important;
+  backdrop-filter:none!important;
+}
+
+html.ae3-theme [data-user-message-bubble="true"] {
+  transition:none!important;
   position:relative;
   isolation:isolate;
   overflow:visible;
@@ -1341,8 +1337,11 @@ html.ae3-theme .ae3-message-user [data-user-message-bubble="true"] {
   box-shadow:inset -3px 0 color-mix(in srgb,var(--ae3-cyan) 55%,transparent),0 12px 32px color-mix(in srgb,var(--ae3-pink) 15%,transparent)!important;
 }
 
-html.ae3-theme .ae3-message-user [data-user-message-bubble="true"]::before {
-  content:"✦  SIGNAL  ◇  PAPER PLANE  ◇  VOYAGE";
+html.ae3-theme [data-user-message-bubble="true"]::before {
+  content:"✦";
+  white-space:nowrap;
+  overflow:hidden;
+  pointer-events:none;
   position:absolute;
   z-index:1;
   left:18px;
@@ -1351,12 +1350,11 @@ html.ae3-theme .ae3-message-user [data-user-message-bubble="true"]::before {
   height:12px;
   color:color-mix(in srgb,var(--ae3-pink) 78%,var(--ae3-cyan));
   border-bottom:1px solid color-mix(in srgb,var(--ae3-line-cyan) 72%,transparent);
-  font:700 7px/1 "Cascadia Code",Consolas,monospace;
-  letter-spacing:.15em;
+  font:700 11px/1 sans-serif;
   text-align:right;
 }
 
-html.ae3-theme .ae3-message-user [data-user-message-bubble="true"]::after {
+html.ae3-theme [data-user-message-bubble="true"]::after {
   content:"";
   position:absolute;
   z-index:-1;
@@ -1370,16 +1368,16 @@ html.ae3-theme .ae3-message-user [data-user-message-bubble="true"]::after {
   transform:skewX(-18deg) rotate(5deg);
 }
 
-html.ae3-theme .ae3-message-user [data-user-message-bubble="true"].ae3-markdown,html.ae3-theme .ae3-message-user [data-user-message-bubble="true"] .ae3-markdown {
+html.ae3-theme [data-user-message-bubble="true"] .ae3-markdown {
   border:0!important;
   box-shadow:none!important;
 }
 
-html.ae3-theme .ae3-message-user [data-user-message-bubble="true"] .ae3-markdown::after {
+html.ae3-theme [data-user-message-bubble="true"] .ae3-markdown::after {
   content:none!important;
 }
 
-html.ae3-theme.electron-dark .ae3-message-user [data-user-message-bubble="true"] {
+html.ae3-theme.electron-dark [data-user-message-bubble="true"] {
   color:#f7f1fb!important;
   border-color:rgba(91,215,235,.48)!important;
   box-shadow:inset -3px 0 rgba(91,215,235,.56),0 14px 38px rgba(0,0,0,.44)!important;
@@ -1591,13 +1589,27 @@ html.ae3-theme.electron-dark .composer-surface-chrome {
   box-shadow:0 0 0 1px rgba(255,104,178,.14),0 23px 63px rgba(0,0,0,.71),inset 0 1px rgba(255,255,255,.08)!important;
 }
 
+/* The star and single wing sit above the typing area. */
+.ae3-theme .composer-surface-chrome::before {
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  top:1px;
+  left:calc(50% - 42px);
+  width:84px;
+  height:12px;
+  background:linear-gradient(105deg,var(--ae3-cyan),var(--ae3-pink) 50%,var(--ae3-cyan));
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 12'%3E%3Cpath fill='white' d='M42 0Q43 5 48 6Q43 7 42 12Q41 7 36 6Q41 5 42 0M0 6L22 5L26 3L28 7L30 5H35V6H31L27 9L26 5L23 7ZM49 6Q55 1 66 2Q62 5 56 6Q61 6 64 5Q60 10 49 6M66 6L84 5L66 7Z'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+
 .ae3-theme .composer-surface-chrome::after {
   content:"";
   position:absolute;
   left:18px;
   right:18px;
   top:0;
-  border-top:2px solid var(--ae3-cyan);
+  height:2px;
+  background:linear-gradient(90deg,transparent,var(--ae3-cyan) 25%,var(--ae3-pink) 50%,var(--ae3-cyan) 75%,transparent);
   transform-origin:center;
   box-shadow:0 -2px 13px color-mix(in srgb,var(--ae3-cyan) 50%,transparent);
   animation:ae3-signal-line 5s ease-in-out infinite;
@@ -1643,19 +1655,19 @@ html.ae3-theme.electron-dark .composer-surface-chrome {
   box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ae3-gold) 16%,transparent),0 4px 13px var(--ae3-composer-control-glow)!important;
 }
 
-.ae3-theme .composer-surface-chrome button:has([class*="_labelXs_"]) {
+.ae3-theme .composer-surface-chrome button.tessalume-label-button {
   color:var(--ae3-gold)!important;
   background:var(--ae3-composer-control-strong)!important;
   border-color:color-mix(in srgb,var(--ae3-gold) 58%,var(--ae3-pink))!important;
   box-shadow:inset 0 1px color-mix(in srgb,var(--ae3-gold) 32%,transparent),0 4px 15px var(--ae3-composer-control-glow)!important;
 }
 
-.ae3-theme .composer-surface-chrome button:has([class*="_labelXs_"]) :is(svg,[class*="_labelXs_"]) {
+.ae3-theme .composer-surface-chrome button.tessalume-label-button :is(svg,[class*="_labelXs_"]) {
   color:var(--ae3-gold)!important;
   -webkit-text-fill-color:currentColor!important;
 }
 
-.ae3-theme .composer-surface-chrome :is([role="img"][aria-label*="上下文"],[role="img"][aria-label*="%"]):has(svg) {
+.ae3-theme .composer-surface-chrome :is([role="img"][aria-label*="上下文"],[role="img"][aria-label*="%"]).tessalume-context-icon {
   color:var(--ae3-gold)!important;
   background:conic-gradient(from 215deg,var(--ae3-cyan),var(--ae3-gold),var(--ae3-pink),var(--ae3-cyan));
   border:1px solid color-mix(in srgb,var(--ae3-gold) 58%,transparent);
@@ -1663,25 +1675,25 @@ html.ae3-theme.electron-dark .composer-surface-chrome {
   box-shadow:0 0 12px var(--ae3-composer-control-glow),inset 0 0 0 2px color-mix(in srgb,var(--ae3-solid) 82%,transparent);
 }
 
-.ae3-theme .composer-surface-chrome :is([role="img"][aria-label*="上下文"],[role="img"][aria-label*="%"]):has(svg) svg {
+.ae3-theme .composer-surface-chrome :is([role="img"][aria-label*="上下文"],[role="img"][aria-label*="%"]).tessalume-context-icon svg {
   color:var(--ae3-solid)!important;
   transform:scale(.76);
 }
 
-.ae3-theme .composer-surface-chrome button:has([class*="_ModelPickerTrigger"]) {
+.ae3-theme .composer-surface-chrome button.tessalume-model-button {
   color:var(--ae3-text)!important;
   background:var(--ae3-composer-control)!important;
   border-color:var(--ae3-composer-control-line)!important;
   box-shadow:inset 0 1px color-mix(in srgb,var(--ae3-gold) 28%,transparent),0 4px 14px var(--ae3-composer-control-glow)!important;
 }
 
-.ae3-theme .composer-surface-chrome button:has([class*="_ModelPickerTrigger"]) [class*="ModelText"] {
+.ae3-theme .composer-surface-chrome button.tessalume-model-button :is([class*="ModelText"],[class*="ModelPickerTriggerModelLabel"]) {
   color:var(--ae3-text)!important;
   -webkit-text-fill-color:currentColor!important;
   font-weight:650;
 }
 
-.ae3-theme .composer-surface-chrome button:has([class*="_ModelPickerTrigger"]) :is([class*="EffortLabel"],svg) {
+.ae3-theme .composer-surface-chrome button.tessalume-model-button :is([class*="EffortLabel"],svg) {
   color:var(--ae3-gold)!important;
   -webkit-text-fill-color:currentColor!important;
 }

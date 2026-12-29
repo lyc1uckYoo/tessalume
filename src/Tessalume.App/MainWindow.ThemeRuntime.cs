@@ -9,7 +9,6 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Threading;
-using Tessalume.App.Creator;
 using Tessalume.App.Features.Diagnostics;
 using Tessalume.App.Infrastructure;
 using Tessalume.App.Models;
@@ -118,14 +117,13 @@ public partial class MainWindow
                     SetStatus(compatibility.RequiresPreflight
                         ? "检测到 Codex 或主题运行时版本变化，正在重新预检…"
                         : "正在完成首次兼容性预检…");
-                    await _runtime.PreflightAsync(port.Value, package, cancellationToken);
                 }
-
-                SetStatus("正在应用本地主题…");
+                else SetStatus("正在应用本地主题…");
                 await _runtime.StartAsync(
                     port.Value,
                     package,
                     GetVisualSettings(package.Manifest.Id),
+                    requiresPreflight,
                     cancellationToken);
             }
             catch (ThemeRuntimeException exception) when (
@@ -138,11 +136,11 @@ public partial class MainWindow
                     $"rolled back to {fallback.PackVersionLabel}.",
                     exception);
                 SetStatus($"兼容补丁运行失败，已自动回退到 {fallback.PackVersionLabel} 并重新验证…");
-                await _runtime.PreflightAsync(port.Value, package, cancellationToken);
                 await _runtime.StartAsync(
                     port.Value,
                     package,
                     GetVisualSettings(package.Manifest.Id),
+                    preflight: true,
                     cancellationToken);
                 ShowToast($"兼容规则已自动回退到 {fallback.PackVersionLabel}");
             }
@@ -310,95 +308,6 @@ public partial class MainWindow
         SetStatus($"正在本机端口 {port} 启动 Codex…");
         await _launcher.LaunchAndWaitAsync(port, cancellationToken);
         return port;
-    }
-
-    private async Task<CreatorRuntimeActionResult> ApplyCreatorProjectAsync(
-        string projectDirectory,
-        bool automatic,
-        CancellationToken cancellationToken)
-    {
-        try
-        {
-            var loadResult = await new ThemePackageLoader().LoadAsync(projectDirectory, cancellationToken);
-            if (!loadResult.Validation.IsValid || loadResult.Package is not { } package)
-            {
-                var issue = loadResult.Validation.Issues.FirstOrDefault(item =>
-                    item.Severity == ThemeValidationSeverity.Error);
-                var message = issue is null
-                    ? "主题项目未能生成可应用的运行时包。"
-                    : $"{issue.Message}{(string.IsNullOrWhiteSpace(issue.Path) ? string.Empty : $"\n{issue.Path}")}";
-                return new CreatorRuntimeActionResult(
-                    false,
-                    await ReadCreatorRuntimeStatusAsync(cancellationToken),
-                    message);
-            }
-
-            var result = await ApplyPackageAsync(
-                package,
-                allowCodexStart: !automatic,
-                showFailureDialog: false,
-                cancellationToken);
-            return new CreatorRuntimeActionResult(
-                result.Succeeded,
-                await ReadCreatorRuntimeStatusAsync(cancellationToken),
-                result.Message);
-        }
-        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
-        {
-            throw;
-        }
-        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or InvalidDataException)
-        {
-            return new CreatorRuntimeActionResult(
-                false,
-                CreatorRuntimeStatus.Disconnected(exception.Message),
-                exception.Message);
-        }
-    }
-
-    private async Task<CreatorRuntimeStatus> ReadCreatorRuntimeStatusAsync(
-        CancellationToken cancellationToken)
-    {
-        try
-        {
-            var port = await ResolveThemeRuntimePortAsync(
-                allowCodexStart: false,
-                cancellationToken);
-            if (port is null)
-            {
-                return CreatorRuntimeStatus.Disconnected();
-            }
-
-            _activePort = port.Value;
-            try
-            {
-                var dark = await _runtime.ReadColorSchemeAsync(port.Value, cancellationToken);
-                _codexDarkMode = dark;
-                UpdateCodexModeButton();
-                return new CreatorRuntimeStatus(true, port.Value, dark);
-            }
-            catch (Exception exception) when (exception is not OperationCanceledException)
-            {
-                return new CreatorRuntimeStatus(true, port.Value, null, exception.Message);
-            }
-        }
-        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
-        {
-            throw;
-        }
-        catch (Exception exception)
-        {
-            return CreatorRuntimeStatus.Disconnected(exception.Message);
-        }
-    }
-
-    private async Task<CreatorRuntimeStatus> ToggleCreatorRuntimeColorSchemeAsync(
-        CancellationToken cancellationToken)
-    {
-        var dark = await ToggleCodexColorSchemeAsync(showFailureDialog: false, cancellationToken);
-        return dark is null
-            ? await ReadCreatorRuntimeStatusAsync(cancellationToken)
-            : new CreatorRuntimeStatus(true, _activePort, dark);
     }
 
     private async void RestoreTheme_Click(object sender, RoutedEventArgs e)

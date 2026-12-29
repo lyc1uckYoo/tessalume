@@ -9,7 +9,6 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Threading;
-using Tessalume.App.Creator;
 using Tessalume.App.Features.About;
 using Tessalume.App.Features.Diagnostics;
 using Tessalume.App.Features.Navigation;
@@ -41,7 +40,6 @@ public partial class MainWindow : Window, IAsyncDisposable
     private readonly ObservableCollection<ThemeCardModel> _visibleThemes = [];
     private readonly StudioStateStore _stateStore;
     private readonly UiPreferencesStore _preferencesStore;
-    private readonly CreatorWorkspaceStore _creatorWorkspaces;
     private readonly AboutDataService _aboutDataService;
     private readonly LoopbackCdpDiscovery _launcherDiscovery = new();
     private readonly CodexPackageLauncher _launcher;
@@ -68,7 +66,6 @@ public partial class MainWindow : Window, IAsyncDisposable
         new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<string, ThemeVisualSettingsResolution> _themeVisualResolutions =
         new(StringComparer.OrdinalIgnoreCase);
-    private readonly CreatorPromptDraftStore _creatorPromptDrafts;
     private ThemeCardModel? _selectedTheme;
     private ThemeQuickSwitchWindow? _quickSwitchWindow;
     private string? _activeThemeId;
@@ -148,10 +145,6 @@ public partial class MainWindow : Window, IAsyncDisposable
         _quickSwitchVisible = preferences.QuickSwitchVisible;
         _lastUpdateCheckAt = preferences.LastUpdateCheckAt;
         _themeLibrarySort = ThemeLibraryState.NormalizeSort(preferences.ThemeLibrarySort);
-        _creatorWorkspaces = new CreatorWorkspaceStore(preferences.RecentCreatorWorkspaces);
-        _creatorPromptDrafts = new CreatorPromptDraftStore(
-            preferences.CreatorPromptDrafts,
-            preferences.CreatorPromptDraft);
         _aboutDataService = new AboutDataService(
             _layout.RootDirectory,
             _layout.DataDirectory,
@@ -176,31 +169,7 @@ public partial class MainWindow : Window, IAsyncDisposable
 
     // These large WPF trees are created only on the first visit. Retain each
     // page so a navigation round trip preserves search, selection and drafts.
-    internal CreatorCenterView CreatorCenter => (CreatorCenterView)CreatorCenterHost.Child;
     internal PetCenterView PetCenterPage => (PetCenterView)PetCenterPageHost.Child;
-
-    private void EnsureCreatorCenter()
-    {
-        if (CreatorCenterHost.Child is not null) return;
-        CreatorCenterHost.Child = (CreatorCenterView)CreatorCenterHost.Resources["Page"];
-        CreatorCenter.Configure(
-            _layout.RootDirectory,
-            _creatorWorkspaces,
-            SavePreferencesAsync,
-            workspacePath => _creatorPromptDrafts.Get(workspacePath),
-            (workspacePath, draft) =>
-            {
-                _creatorPromptDrafts.Set(workspacePath, draft);
-                return SavePreferencesAsync();
-            },
-            new CreatorRuntimeBridge(
-                ApplyCreatorProjectAsync,
-                ReadCreatorRuntimeStatusAsync,
-                ToggleCreatorRuntimeColorSchemeAsync,
-                RunCreatorAcceptanceAsync),
-            () => _darkMode,
-            message => ShowToast(message));
-    }
 
     private void EnsureMainUiInitialized()
     {
@@ -418,6 +387,7 @@ public partial class MainWindow : Window, IAsyncDisposable
     {
         if (Interlocked.Exchange(ref _disposeStarted, 1) != 0) return;
 
+        _downloadCancellation?.Cancel();
         CloseQuickSwitchWindow(rememberClosed: false);
         _quickSwitchWindow = null;
         _runtime.StatusChanged -= Runtime_StatusChanged;
@@ -461,11 +431,6 @@ public partial class MainWindow : Window, IAsyncDisposable
         _petCancellation.Dispose();
         if (PetCenterPageHost?.Child is PetCenterView pets) pets.Dispose();
         _aboutUpdateService.Dispose();
-        if (CreatorCenterHost?.Child is not null)
-        {
-            await CreatorCenter.FlushPendingPromptDraftAsync();
-            CreatorCenter.Dispose();
-        }
         DisposeArtworkWorkbench();
         if (visualSettingsPending && !_userDataRestoreCompleted)
         {

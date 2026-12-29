@@ -168,7 +168,6 @@ internal static partial class TestSuite
                      window.DisplayPreferencesInfoPanel,
                      window.DiagnosticsPage,
                      window.AboutPage,
-                     window.CreatorCenter,
                  })
         {
             panel.Visibility = ReferenceEquals(panel, visiblePanel)

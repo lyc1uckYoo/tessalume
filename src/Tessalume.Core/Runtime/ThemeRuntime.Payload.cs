@@ -100,7 +100,7 @@ public sealed partial class ThemeRuntime
         {
             foreach (var (key, path) in visualSettings.ImagePaths)
             {
-                var image = await _visualImageDataUrlCache.GetPayloadAsync(path, cancellationToken);
+                var image = await _imageCache.GetPayloadAsync(path, cancellationToken);
                 if (!string.Equals(image.Key, key, StringComparison.Ordinal))
                 {
                     throw new IOException("本地图像在主题应用期间发生变化，请重试。");
@@ -156,7 +156,7 @@ public sealed partial class ThemeRuntime
             var expression = stagedAssetsExpression is null
                 ? await BuildStagedAssetsExpressionAsync(
                     assetPaths,
-                    _themeAssetDataUrlCache,
+                    _imageCache,
                     cancellationToken)
                 : await stagedAssetsExpression.WaitAsync(cancellationToken);
             await session.EvaluateAsync(expression, cancellationToken);
@@ -184,17 +184,19 @@ public sealed partial class ThemeRuntime
     {
         ArgumentNullException.ThrowIfNull(assetPaths);
         ArgumentNullException.ThrowIfNull(cache);
-        var pending = assetPaths.Select(async item => new KeyValuePair<string, string>(
-            item.Key,
-            await cache.GetAsync(item.Value, cancellationToken))).ToArray();
-        var loaded = await Task.WhenAll(pending);
-        var assets = new Dictionary<string, string>(StringComparer.Ordinal);
-        foreach (var item in loaded)
+        var items = assetPaths.ToArray();
+        var values = new string[items.Length];
+        await Parallel.ForEachAsync(Enumerable.Range(0, items.Length),
+            new ParallelOptions { MaxDegreeOfParallelism = 4, CancellationToken = cancellationToken },
+            async (i, token) => values[i] = await cache.GetAsync(items[i].Value, token));
+        // Data URLs contain only a fixed MIME prefix and base64. Escape keys separately.
+        var script = new System.Text.StringBuilder(values.Sum(v => v.Length) + 128 + items.Length * 48);
+        script.Append("window.__TESSALUME_STAGED_ASSETS__ = Object.assign(Object.create(null), {");
+        for (var i = 0; i < items.Length; i++)
         {
-            assets.Add(item.Key, item.Value);
+            if (i != 0) script.Append(',');
+            script.Append(JsonSerializer.Serialize(items[i].Key)).Append(":\"").Append(values[i]).Append('"');
         }
-        var payload = JsonSerializer.Serialize(assets);
-        return $"window.__TESSALUME_STAGED_ASSETS__ = " +
-            $"Object.assign(Object.create(null), {payload}); true";
+        return script.Append("}); true").ToString();
     }
 }

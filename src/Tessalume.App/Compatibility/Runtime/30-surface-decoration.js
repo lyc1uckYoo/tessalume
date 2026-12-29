@@ -127,6 +127,7 @@
       if (isUserMessage || key.endsWith(":user")) {
         mark(unit, roleClass("message-user"));
         markMessage(unit, "user");
+        if (unit?.querySelector('[data-user-message-bubble="true"]')) mark(unit, "tessalume-bubble-wrap");
       }
       if (isAssistantMessage || isUserMessage ||
         key.endsWith(":assistant") || key.endsWith(":user")) {
@@ -238,8 +239,7 @@
         markSurface(panel, "output-panel");
       });
     };
-    const decorateComposerProgressFade = () => {
-      const composer = findComposerSurface();
+    const decorateComposerProgressFade = (composer) => {
       if (!composer) return;
       markSurface(composer, "composer");
       const composerRoot = composer.closest('[data-codex-composer-root]');
@@ -275,19 +275,77 @@
       }
 
       contents.forEach(decorateMarkdownSurface);
-      // Codex commonly reuses the header node and replaces its class/text during
-      // task navigation, so the tiny header query is safer than relying only on
-      // added nodes. This path performs no layout reads or whole-page scans.
       decorateTaskHeaders();
-      // Mark the environment panel immediately as well. Deferring this work to
-      // the debounced repair can starve while live counters keep mutating.
       decorateOutputPanels();
-      // The fixed progress row adds its own surface-colored fade behind the
-      // status badge. Mark that full-width layer immediately so it cannot paint
-      // a dark rectangle over theme chat artwork.
-      decorateComposerProgressFade();
+      const composer = findComposerSurface();
+      decorateComposerProgressFade(composer);
+      syncRelationships(composer);
     };
-    const decorateSharedSurfaces = (main, aside, home) => {
+
+    // Reconcile the small set of native wrappers, removing stale aliases when
+    // React moves a control or reuses a node. No geometry reads in this pass.
+    let related = new Map();
+    const syncRelationships = (composer) => {
+      const next = new Map();
+      const flag = (node, name) => {
+        if (!node) return;
+        if (!next.has(node)) next.set(node, new Set());
+        next.get(node).add(name);
+      };
+      for (let node = composer?.parentElement; node; node = node.parentElement) {
+        if (node.matches('main,[role="main"],.thread-scroll-container,.bottom-0'))
+          flag(node, "tessalume-composer-host");
+      }
+      composer?.querySelectorAll('[class*="_labelXs_"],[class*="ModelPickerTrigger"]').forEach((node) => {
+        const button = node.parentElement?.closest("button");
+        if (!button || !composer.contains(button)) return;
+        if (node.matches('[class*="_labelXs_"]')) flag(button, "tessalume-label-button");
+        if (node.matches('[class*="ModelPickerTrigger"]')) flag(button, "tessalume-model-button");
+      });
+      composer?.querySelectorAll('[role="img"] svg,[data-testid*="context"] svg').forEach((svg) =>
+        flag(svg.closest('[role="img"],[data-testid*="context"]'), "tessalume-context-icon"));
+      document.querySelectorAll('[data-thread-scroll-footer="true"]').forEach((node) =>
+        flag(node.parentElement, "tessalume-scroll-floor"));
+      document.querySelectorAll('[data-tessalume-surface="task-title"] button.truncate').forEach((button) => {
+        for (let node = button.parentElement; node; node = node.parentElement)
+          if (node.matches('[data-tessalume-surface="task-title"]')) flag(node, "tessalume-title-wrap");
+      });
+      document.querySelectorAll('[data-tessalume-surface="task-header"]').forEach((node) =>
+        flag(node.closest('header[data-app-shell-titlebar="true"]'), "tessalume-titlebar"));
+      document.querySelectorAll('[class~="group/turn-diff-header"]').forEach((node) => {
+        flag(node.parentElement, "tessalume-diff-parent");
+        flag(node.parentElement?.closest('[class*="bg-token-dropdown-background"]'), "tessalume-diff-wrap");
+      });
+      if (html.classList.contains("tessalume-is-home")) {
+        document.querySelectorAll('[class~="group/title"],[class~="group/home-suggestions"]').forEach((node) =>
+          flag(node.parentElement, "tessalume-home-group"));
+        const toggle = document.querySelector('[data-tessalume-home-part="mode-toggle"]');
+        if (toggle && !toggle.querySelector('button,a,input,select,[role="button"],[role="tab"]'))
+          flag(toggle, "tessalume-empty-toggle");
+      }
+      for (const [node, classes] of related)
+        for (const name of classes) if (!next.get(node)?.has(name)) node.classList.remove(name);
+      for (const [node, classes] of next)
+        for (const name of classes) if (!node.classList.contains(name)) node.classList.add(name);
+      related = next;
+      syncRail();
+    };
+    const tracksEditorFocus = cssText.includes(":has(.composer-surface-chrome:focus-within)");
+    const rail = '[data-thread-user-message-navigation-rail-list="true"]';
+    const syncRail = () => {
+      const show = document.querySelector(
+        `${rail}:is(:hover,:focus-within,[data-state="open"]),[role="tooltip"]:not([hidden]):not([aria-hidden="true"]) [data-thread-user-message-navigation-tooltip-preview="true"]`);
+      html.classList.toggle("tessalume-rail-preview", Boolean(show));
+    };
+    for (const event of ["pointerover", "pointerout", "focusin", "focusout"]) {
+      context.on(document, event, (e) => {
+        if (e.target?.closest?.(rail)) queueMicrotask(() => { if (!themeDisposed) syncRail(); });
+        if (tracksEditorFocus && event.startsWith("focus") &&
+            e.target?.closest?.(".composer-surface-chrome"))
+          html.classList.toggle("tessalume-editor-focused", event === "focusin");
+      });
+    }
+    const decorateSharedSurfaces = (main, aside, home, composer) => {
       mark(main, roleClass("main"));
       mark(aside, roleClass("sidebar"));
       mark(home, roleClass("home"));
@@ -301,7 +359,7 @@
       markSurface(aside, "sidebar");
       markSurface(home, "home");
       markSurface(windowBar, "window-bar");
-      decorateComposerProgressFade();
+      decorateComposerProgressFade(composer);
 
       const units = new Set();
       main?.querySelectorAll(messageContentSelector).forEach((content) => {
@@ -327,6 +385,7 @@
         setData(button, "card", String(index + 1).padStart(2, "0"));
       });
       decorateTaskHeaders();
+      syncRelationships(composer);
       decorateSidebar(aside);
     };
 
@@ -358,9 +417,22 @@
       if (ensureTimer) return; // Continuous streaming must not postpone layout repair indefinitely.
       ensureTimer = window.setTimeout(ensure, spec.debounceMilliseconds ?? 96);
     };
+    let mutationFrame = 0;
+    let pendingMutations = [];
     const onDocumentMutations = (mutations) => {
       if (themeDisposed) return;
-      syncRouteState();
-      decorateTaskCriticalSurfaces(mutations);
-      schedule(true);
+      for (const change of mutations) {
+        if (isMenuMutation(change) || root.contains(change.target)) continue;
+        pendingMutations.push(change);
+      }
+      if (mutationFrame || !pendingMutations.length) return;
+      mutationFrame = requestAnimationFrame(() => {
+        mutationFrame = 0;
+        const changes = pendingMutations;
+        pendingMutations = [];
+        if (themeDisposed) return;
+        syncRouteState();
+        decorateTaskCriticalSurfaces(changes);
+        schedule(true);
+      });
     };

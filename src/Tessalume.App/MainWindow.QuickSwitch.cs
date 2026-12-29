@@ -149,7 +149,7 @@ public partial class MainWindow
                 UpdateLibraryMetrics();
                 foreach (var theme in _themes.ToArray())
                 {
-                    await theme.LoadPreviewsAsync();
+                    await theme.LoadPreviewAsync(_darkMode);
                     theme.SetDarkMode(_darkMode);
                 }
             }

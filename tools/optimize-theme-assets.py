@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import shutil
 from pathlib import Path
@@ -52,9 +53,16 @@ def copy_if_changed(source: Path, destination: Path) -> bool:
     return True
 
 
-def source_signature(path: Path) -> dict[str, int]:
+def source_signature(path: Path, previous) -> dict:
     stat = path.stat()
-    return {"size": stat.st_size, "mtime_ns": stat.st_mtime_ns}
+    stamp = {"size": stat.st_size, "mtime_ns": stat.st_mtime_ns}
+    if previous and all(previous.get(k) == v for k, v in stamp.items()) and "sha256" in previous:
+        return {**stamp, "sha256": previous["sha256"]}
+    return {**stamp, "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+
+
+def matches(previous, current):
+    return previous and all(previous.get(k) == v for k, v in current.items() if k != "mtime_ns")
 
 
 def load_cache(path: Path, quality: int) -> dict[str, object]:
@@ -211,11 +219,11 @@ def main() -> None:
         destination_relative = relative.with_suffix(".webp")
         destination = output_root / destination_relative
         expected_files.add(destination_relative.as_posix())
-        signature = source_signature(source)
+        signature = source_signature(source, old_png.get(key))
         new_png[key] = signature
         original_total += signature["size"]
 
-        if old_png.get(key) == signature and destination.is_file():
+        if matches(old_png.get(key), signature) and destination.is_file():
             reused_count += 1
         else:
             convert_png(source, destination, args.quality)
@@ -229,7 +237,7 @@ def main() -> None:
         destination = output_root / card_relative
         expected_files.add(card_relative)
         signature: dict[str, object] = {
-            **source_signature(source),
+            **source_signature(source, old_previews.get(card_relative)),
             "source": source.name,
             "dark": dark,
             "width": 720,
@@ -237,7 +245,7 @@ def main() -> None:
             "quality": 86,
         }
         new_previews[card_relative] = signature
-        if old_previews.get(card_relative) == signature and destination.is_file():
+        if matches(old_previews.get(card_relative), signature) and destination.is_file():
             preview_reused += 1
         else:
             create_card_preview(source, destination, dark)

@@ -59,7 +59,9 @@ $output = Join-Path $distRoot "portable-$Runtime"
 $staging = Join-Path $distRoot ".publish-$Runtime"
 $replacementBackup = Join-Path $distRoot ".previous-portable-$Runtime"
 $sourceThemes = Join-Path $root 'themes'
-$optimizedThemes = Join-Path $root 'optimized-themes'
+$optimizedThemes = Join-Path $root $(if ($KeepOriginalImages) { 'obj/original-themes' } else { 'optimized-themes' })
+$packs = Join-Path $distRoot 'theme-packs'
+$starterTheme = 'aemeath-star-voyage'
 $sourcePets = Join-Path $root 'pets'
 $builtInPetPackageNames = @('flying-snowfluff', 'phoebe-jiubi', 'qingxiao')
 $themeOptimizer = Join-Path $root 'tools\optimize-theme-assets.py'
@@ -778,6 +780,28 @@ else {
     Write-Host 'No local theme packages found; publishing without built-in themes.' -ForegroundColor DarkGray
 }
 
+Remove-GeneratedDirectory $packs
+[IO.Directory]::CreateDirectory($packs) | Out-Null
+if ($localThemeManifests.Count) {
+    & $python (Join-Path $root 'tools/package-themes.py') $optimizedThemes $packs $starterTheme
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+} else {
+    [IO.File]::WriteAllText((Join-Path $packs 'catalog.json'), '[]')
+}
+
+$themeProperties = @(
+    "-p:ThemeCatalogFile=$packs/catalog.json"
+    "-p:ThemeFolderPattern=$starterTheme"
+    "-p:ThemeFolderPrefix=$starterTheme/"
+    "-p:BuiltInThemesRoot=$optimizedThemes"
+)
+if ($FullValidation -and $localThemeManifests.Count) {
+    & $dotnet build $tests --configuration $Configuration --no-restore $windowsTargetProperties @themeProperties
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+    & $dotnet run --project $tests --configuration $Configuration --no-build -- --verify-downloads $distRoot
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+}
+
 Write-Host '4/5 Publishing a self-contained single-file EXE...' -ForegroundColor Cyan
 & $dotnet restore $project --runtime $Runtime --configfile $nugetConfig --ignore-failed-sources $windowsTargetProperties
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -791,11 +815,12 @@ if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
     -p:EnableCompressionInSingleFile=true `
     -p:IncludeNativeLibrariesForSelfExtract=true `
     -p:PublishTrimmed=false `
+    -p:PublishDocumentationFiles=false `
     -p:PublishReadyToRun=false `
     -p:DebugType=None `
     -p:DebugSymbols=false `
     $windowsTargetProperties `
-    "-p:BuiltInThemesRoot=$optimizedThemes" `
+    @themeProperties `
     "-p:BuiltInPetsRoot=$sourcePets" `
     -p:SatelliteResourceLanguages=zh-Hans
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -844,7 +869,7 @@ Get-Process -ErrorAction SilentlyContinue |
         }
     }
 
-# Themes and pets are embedded in the single-file executable. Pet packages are
+# The starter theme and pets are embedded in the single-file executable. Pet packages are
 # also staged in the portable output so their release hashes can be audited
 # without launching or writing to the user's real Codex pet directory.
 
@@ -887,7 +912,7 @@ $checksumLine = "$checksum *$executableName$([Environment]::NewLine)"
 [IO.File]::WriteAllText($checksumPath, $checksumLine, [Text.UTF8Encoding]::new($false))
 Write-Host "Build complete: $finalExe ($size MB)" -ForegroundColor Green
 Write-Host "Checksum: $checksumPath" -ForegroundColor Green
-Write-Host 'Built-in themes are embedded and will be extracted on first launch.' -ForegroundColor Green
+Write-Host 'Starter theme embedded. Optional downloads are in dist/theme-packs.' -ForegroundColor Green
 Write-Host 'Built-in pet packages are embedded and verified in the portable pets directory.' -ForegroundColor Green
 
 if (-not $NoLaunch) {

@@ -188,8 +188,8 @@ internal static partial class TestSuite
                     portableLayout,
                     petOptions);
                 InvokeMainWindowMethod(window, "EnsureMainUiInitialized");
-                Ensure(window.PetCenterPageHost.Child is null && window.CreatorCenterHost.Child is null,
-                    "Unused creator and pet views must stay unloaded on startup.");
+                Ensure(window.PetCenterPageHost.Child is null,
+                    "Unused pet views must stay unloaded on startup.");
                 InvokeMainWindowMethod(window, "NavigateTo", AppRoute.Pets);
                 CompleteInfoPageTransition(window);
                 view = window.PetCenterPage;

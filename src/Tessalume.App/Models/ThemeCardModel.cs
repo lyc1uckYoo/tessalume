@@ -23,7 +23,8 @@ internal sealed class ThemeCardModel : INotifyPropertyChanged
     public ThemeCardModel(
         ThemeCatalogItem item,
         bool isFavorite = false,
-        bool loadPreview = true)
+        bool loadPreview = true,
+        bool dark = false)
     {
         CatalogItem = item;
         Name = item.Package?.Manifest.Name ?? Path.GetFileName(item.Directory);
@@ -36,9 +37,9 @@ internal sealed class ThemeCardModel : INotifyPropertyChanged
         PreviewAlignmentX = ResolvePreviewAlignment(item.Package?.Manifest.Config);
         if (loadPreview)
         {
-            _lightPreview = CreatePreview(item.Package?.PreviewLightPath);
-            _darkPreview = CreatePreview(item.Package?.PreviewDarkPath);
-            _preview = _lightPreview ?? _darkPreview;
+            if (dark) _darkPreview = CreatePreview(item.Package?.PreviewDarkPath);
+            if (!dark || _darkPreview is null) _lightPreview = CreatePreview(item.Package?.PreviewLightPath);
+            _preview = _darkPreview ?? _lightPreview;
         }
         (FallbackBackground, FallbackAccent, FallbackPanel) = CreateFallbackPalette(
             item.Package?.Manifest.Id ?? Name);
@@ -85,19 +86,20 @@ internal sealed class ThemeCardModel : INotifyPropertyChanged
         _ => "未声明",
     };
 
-    public async Task LoadPreviewsAsync()
+    public async Task LoadPreviewAsync(bool dark)
     {
-        if (HasPreview) return;
+        if ((dark ? _darkPreview : _lightPreview) is not null) return;
         var package = CatalogItem.Package;
-        (_lightPreview, _darkPreview) = await Task.Run(() =>
-            (CreatePreview(package?.PreviewLightPath), CreatePreview(package?.PreviewDarkPath)));
-        OnPropertyChanged(nameof(LightPreview));
-        OnPropertyChanged(nameof(DarkPreview));
+        var image = await Task.Run(() => CreatePreview(dark ? package?.PreviewDarkPath : package?.PreviewLightPath));
+        if (dark) _darkPreview = image;
+        else _lightPreview = image;
+        OnPropertyChanged(dark ? nameof(DarkPreview) : nameof(LightPreview));
     }
 
-    public BitmapImage? LightPreview => _lightPreview;
+    // The detail panel alone needs both variants.
+    public BitmapImage? LightPreview => _lightPreview ??= CreatePreview(CatalogItem.Package?.PreviewLightPath);
 
-    public BitmapImage? DarkPreview => _darkPreview;
+    public BitmapImage? DarkPreview => _darkPreview ??= CreatePreview(CatalogItem.Package?.PreviewDarkPath);
 
     public string StorageSummary => _storageSummary ??= CreateStorageSummary(CatalogItem.Directory);
 

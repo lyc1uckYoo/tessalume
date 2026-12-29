@@ -20,6 +20,17 @@ namespace Tessalume.App;
 
 public partial class MainWindow
 {
+    private async Task RefreshPreviewModeAsync(bool dark)
+    {
+        foreach (var theme in _themes.ToArray())
+        {
+            if (dark != _darkMode || _disposeStarted != 0) return;
+            if (!theme.HasPreview) continue;
+            await theme.LoadPreviewAsync(dark);
+            theme.SetDarkMode(_darkMode);
+        }
+    }
+
     private void ApplyStudioTheme(bool dark)
     {
         SetGradientBrush(
@@ -155,10 +166,7 @@ public partial class MainWindow
             ShadowDepth = dark ? 7 : 5,
             Opacity = dark ? 0.34 : 0.13,
         };
-        foreach (var theme in _themes)
-        {
-            theme.SetDarkMode(dark);
-        }
+        _ = RefreshPreviewModeAsync(dark);
         _quickSwitchWindow?.SetShellTheme(dark);
         SetEngineState(_engineStateText);
         NativeTitleBar.Apply(this, dark);
@@ -215,7 +223,6 @@ public partial class MainWindow
         UpdateInfoNavigationButton(SettingsButton, _currentRoute == Features.Navigation.AppRoute.ArtworkStudio);
         UpdateInfoNavigationButton(DisplayPreferencesButton, _currentRoute == Features.Navigation.AppRoute.DisplayPreferences);
         UpdateInfoNavigationButton(ImportGuideButton, _currentRoute == Features.Navigation.AppRoute.ImportTheme);
-        UpdateInfoNavigationButton(CreatorCenterButton, _currentRoute == Features.Navigation.AppRoute.CreatorCenter);
         UpdateInfoNavigationButton(DataButton, _currentRoute == Features.Navigation.AppRoute.DataAndUpdates);
         UpdateInfoNavigationButton(AboutButton, _currentRoute == Features.Navigation.AppRoute.About);
     }

@@ -39,26 +39,6 @@ public partial class App : Application, IDisposable
             return;
         }
 
-        if (e.Args is ["--export-creator-workspace", var destination])
-        {
-            base.OnStartup(e);
-            try
-            {
-                BuiltInAssetInstaller.CreateCreatorWorkspace(destination);
-                Shutdown(0);
-            }
-            catch (Exception exception)
-            {
-                MessageBox.Show(
-                    exception.Message,
-                    $"{BrandInfo.ProductName} 创作者工作区导出失败",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Error);
-                Shutdown(1);
-            }
-            return;
-        }
-
 #if DEBUG
         if (e.Args is ["--preview"])
         {

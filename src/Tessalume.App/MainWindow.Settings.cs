@@ -81,8 +81,6 @@ public partial class MainWindow
         QuickSwitchVisible = _quickSwitchVisible,
         QuickSwitchPosition = _quickSwitchPosition,
         LastUpdateCheckAt = _lastUpdateCheckAt,
-        RecentCreatorWorkspaces = _creatorWorkspaces.Snapshot(),
-        CreatorPromptDrafts = _creatorPromptDrafts.Snapshot(),
         FavoriteThemeIds = _favoriteThemeIds.Order(StringComparer.OrdinalIgnoreCase).ToList(),
         ThemeLibrarySort = ThemeLibraryState.NormalizeSort(_themeLibrarySort),
         RecentThemeUsage = ThemeLibraryState.NormalizeUsage(_themeUsage.Values),

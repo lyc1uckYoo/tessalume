@@ -117,7 +117,27 @@
   // React rewrites the native composer's className while submitting. Match its
   // stable attribute as well, at the same specificity, so the editor and its
   // surrounding fade never fall back to native colors between repair passes.
-  const retargetComposerCss = (source) => source.replace(
+  // Map known legacy relationships before expanding composer aliases. A live
+  // :has() in a stylesheet makes Blink invalidate ancestors on menu mutations.
+  const retargetRelationships = (source) => source
+    .replaceAll(":has(.composer-surface-chrome)", ".tessalume-composer-host")
+    .replaceAll(":has(button.truncate)", ".tessalume-title-wrap")
+    .replaceAll("button:has([class*=\"_labelXs_\"])", "button.tessalume-label-button")
+    .replaceAll("button:has([class*=\"_ModelPickerTrigger\"])", "button.tessalume-model-button")
+    .replaceAll('[aria-label*="%"]):has(svg)', '[aria-label*="%"]).tessalume-context-icon')
+    .replaceAll('[data-testid*="context"]):has(svg)', '[data-testid*="context"]).tessalume-context-icon')
+    .replaceAll(":has([data-user-message-bubble=\"true\"])", ".tessalume-bubble-wrap")
+    .replaceAll(":has([data-content-search-unit-key])", "[data-tessalume-surface=\"chat-paper\"]")
+    .replaceAll(":has(> [class~=\"group/turn-diff-header\"])", ".tessalume-diff-parent")
+    .replaceAll(":has(>[class~=\"group/turn-diff-header\"])", ".tessalume-diff-parent")
+    .replaceAll(":has([class~=\"group/turn-diff-header\"])", ".tessalume-diff-wrap")
+    .replaceAll(":has(> .group\\/title)", ".tessalume-home-group")
+    .replaceAll(":has(> .group\\/home-suggestions)", ".tessalume-home-group")
+    .replaceAll(":not(:has(button,a,input,select,[role=\"button\"],[role=\"tab\"]))", ".tessalume-empty-toggle")
+    .replaceAll(":has(:is(table,[role=\"table\"],pre,.katex-display))", "[data-tessalume-wide-content=\"true\"]")
+    .replaceAll(":has(.composer-surface-chrome:focus-within)", ".tessalume-editor-focused")
+    .replace(/:has\(\s*\[data-thread-user-message-navigation-rail-list="true"\]:hover,[^{}]*?tooltip-preview="true"\]\s*\)/g, ".tessalume-rail-preview");
+  const retargetComposerCss = (source) => retargetRelationships(source).replace(
     /\.composer-surface-chrome(?![\w-])/g,
     ':is(.composer-surface-chrome,[data-composer-surface-variant])',
   );
@@ -128,7 +148,7 @@
   compatibilityStyle.textContent = retargetComposerCss(`
 /* Keep compatibility packs self-contained: older app builds do not have the
    Codex 26.1016 home toolbar rule in their embedded Template 1.0 stylesheet. */
-html.tessalume-theme-active.tessalume-is-home [data-tessalume-home-part="mode-toggle"]:not(:has(button,a,input,select,[role="button"],[role="tab"])) {
+html.tessalume-theme-active.tessalume-is-home [data-tessalume-home-part="mode-toggle"].tessalume-empty-toggle {
   display:none!important;
 }
 html.tessalume-theme-active.tessalume-is-home [data-tessalume-surface="home"] [data-tessalume-home-part="composer-carrier"] {
@@ -136,7 +156,7 @@ html.tessalume-theme-active.tessalume-is-home [data-tessalume-surface="home"] [d
   left:auto!important;
   right:auto!important;
 }
-html.tessalume-theme-active :is(main,[role="main"]):has(.composer-surface-chrome) .thread-scroll-container .sticky.bottom-0.tessalume-composer-fade-carrier {
+html.tessalume-theme-active :is(main,[role="main"]).tessalume-composer-host .thread-scroll-container .sticky.bottom-0.tessalume-composer-fade-carrier {
   pointer-events:none!important;
   z-index:0!important;
 }
@@ -151,8 +171,8 @@ html.tessalume-theme-active.tessalume-task-backdrop main[data-tessalume-surface=
   background-image:none!important;
 }
 /* Codex 26.1209 moved both backdrop layers onto the footer wrapper. */
-html.tessalume-theme-active .thread-scroll-container .pointer-events-none:has(> [data-thread-scroll-footer="true"])::before,
-html.tessalume-theme-active .thread-scroll-container .pointer-events-none:has(> [data-thread-scroll-footer="true"])::after {
+html.tessalume-theme-active .thread-scroll-container .pointer-events-none.tessalume-scroll-floor::before,
+html.tessalume-theme-active .thread-scroll-container .pointer-events-none.tessalume-scroll-floor::after {
   background:transparent!important;
 }
 /* The solid footer backdrop can be replaced independently of the composer.
@@ -179,7 +199,7 @@ html.tessalume-theme-active.tessalume-is-task body [data-tessalume-surface="task
 }
 /* Codex moved the fixed titlebar outside main. Keep its painted task header
    below the canonical stage (9), so it cannot cover the centered identity. */
-html.tessalume-theme-active.tessalume-is-task header[data-app-shell-titlebar="true"]:has([data-tessalume-surface="task-header"]) {
+html.tessalume-theme-active.tessalume-is-task header[data-app-shell-titlebar="true"].tessalume-titlebar {
   z-index:8!important;
 }
 html.tessalume-theme-active #tessalume-theme-root:is([data-tessalume-page-kind="other"],[data-tessalume-page-kind="settings"]) > *,
@@ -194,6 +214,13 @@ html.tessalume-theme-active #tessalume-theme-root[data-tessalume-native-tab-stri
   root.id = "tessalume-theme-root";
   root.dataset.themeId = themeId;
 
+  const menuSurface = '[data-radix-popper-content-wrapper],[role="menu"],[role="listbox"],[data-radix-menu-content]';
+  const isMenuMutation = (change) => {
+    if (change.target.closest?.(menuSurface)) return true;
+    if (change.type !== "childList") return false;
+    const nodes = [...change.addedNodes, ...change.removedNodes];
+    return nodes.length > 0 && nodes.every((node) => node.matches?.(menuSurface));
+  };
   const managedCleanups = [];
   const assetVariables = [];
   const assetAssignments = [];
@@ -223,24 +250,41 @@ html.tessalume-theme-active #tessalume-theme-root[data-tessalume-native-tab-stri
     return value;
   };
 
-  const createObjectUrl = (dataUrl) => {
+  const createObjectUrl = (dataUrl, themeAsset = false) => {
     const comma = dataUrl.indexOf(",");
     if (comma < 0 || !dataUrl.slice(0, comma).endsWith(";base64")) {
       throw new Error("Theme asset is not a base64 data URL");
     }
 
     const mimeType = dataUrl.slice(5, comma).split(";", 1)[0] || "application/octet-stream";
-    const binary = atob(dataUrl.slice(comma + 1));
-    const bytes = new Uint8Array(binary.length);
-    for (let index = 0; index < binary.length; index += 1) {
-      bytes[index] = binary.charCodeAt(index);
+    const encoded = dataUrl.slice(comma + 1);
+    let bytes;
+    if (Uint8Array.fromBase64) {
+      bytes = Uint8Array.fromBase64(encoded);
+    } else {
+      const binary = atob(encoded);
+      bytes = new Uint8Array(binary.length);
+      for (let index = 0; index < binary.length; index++) bytes[index] = binary.charCodeAt(index);
     }
-
-    return URL.createObjectURL(new Blob([bytes], { type: mimeType }));
+    const url = URL.createObjectURL(new Blob([bytes], { type: mimeType }));
+    // Read simple WebP dimensions without decoding off-screen artwork. Extended
+    // files with EXIF orientation and custom images still use browser validation.
+    if (themeAsset && mimeType === "image/webp" && bytes.length >= 30) {
+      const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+      const chunk = view.getUint32(12);
+      if (view.getUint32(0) === 0x52494646 && view.getUint32(8) === 0x57454250 &&
+          (chunk === 0x56503820 || (chunk === 0x56503858 && !(bytes[20] & 8)))) {
+        const extended = chunk === 0x56503858;
+        const width = extended ? (view.getUint32(24, true) & 0xffffff) + 1 : view.getUint16(26, true) & 0x3fff;
+        const height = extended ? (view.getUint32(26, true) >>> 8) + 1 : view.getUint16(28, true) & 0x3fff;
+        if (width && height) visualImageDimensions.set(url, Promise.resolve({ width, height }));
+      }
+    }
+    return url;
   };
 
   const createAssetObjectUrl = (dataUrl) => {
-    const objectUrl = createObjectUrl(dataUrl);
+    const objectUrl = createObjectUrl(dataUrl, true);
     assetObjectUrls.push(objectUrl);
     return objectUrl;
   };

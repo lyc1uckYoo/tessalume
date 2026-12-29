@@ -113,7 +113,7 @@ internal sealed class StubHttpHandler(Func<HttpRequestMessage, HttpResponseMessa
         Task.FromResult(respond(request));
 }
 
-internal sealed class CreatorThemeFixture : IDisposable
+internal sealed class ArchiveThemeFixture : IDisposable
 {
     private static readonly string[] AssetNames =
     [
@@ -121,13 +121,13 @@ internal sealed class CreatorThemeFixture : IDisposable
         "task-left", "task-right-secondary", "task-right-primary", "memory-light", "memory-dark",
     ];
 
-    private CreatorThemeFixture(string root) => Root = root;
+    private ArchiveThemeFixture(string root) => Root = root;
 
     public string Root { get; }
 
-    public static async Task<CreatorThemeFixture> CreateAsync(string? root = null)
+    public static async Task<ArchiveThemeFixture> CreateAsync(string? root = null)
     {
-        root ??= Path.Combine(Path.GetTempPath(), $"tessalume-creator-theme-{Guid.NewGuid():N}");
+        root ??= Path.Combine(Path.GetTempPath(), $"tessalume-archive-theme-{Guid.NewGuid():N}");
         Directory.CreateDirectory(root);
         var assetsDirectory = Path.Combine(root, "assets");
         Directory.CreateDirectory(assetsDirectory);
@@ -216,7 +216,7 @@ internal sealed class CreatorThemeFixture : IDisposable
         var artworkDefaults = new
         {
             schemaVersion = 1,
-            themeId = "fixture.creator-theme",
+            themeId = "fixture.archive-theme",
             defaultsVersion = "1.0.0",
             slots = new
             {
@@ -232,8 +232,8 @@ internal sealed class CreatorThemeFixture : IDisposable
         var manifest = new
         {
             schemaVersion = 2,
-            id = "fixture.creator-theme",
-            name = "Fixture Creator Theme",
+            id = "fixture.archive-theme",
+            name = "Fixture Archive Theme",
             version = "1.0",
             author = "Tests",
             engineVersion = 2,
@@ -253,7 +253,7 @@ internal sealed class CreatorThemeFixture : IDisposable
         await File.WriteAllTextAsync(
             Path.Combine(root, ThemePackageLoader.ManifestFileName),
             JsonSerializer.Serialize(manifest));
-        return new CreatorThemeFixture(root);
+        return new ArchiveThemeFixture(root);
     }
 
     public void Dispose()

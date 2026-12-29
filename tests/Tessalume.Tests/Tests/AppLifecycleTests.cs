@@ -25,11 +25,7 @@ internal static partial class TestSuite
                migratedPreferences.ThemeVisualSettings.Count == 0 &&
                migratedPreferences.ThemeVisualOverrides.Count == 0 &&
                migratedPreferences.ThemeLibrarySort == ThemeLibraryState.DefaultSort &&
-               migratedPreferences.RecentThemeUsage.Count == 0 &&
-               string.IsNullOrEmpty(migratedPreferences.CreatorPromptDraft.WorkName) &&
-               string.IsNullOrEmpty(migratedPreferences.CreatorPromptDraft.CharacterName) &&
-               migratedPreferences.CreatorPromptDrafts.Count == 0 &&
-               migratedPreferences.RecentCreatorWorkspaces.Count == 0,
+               migratedPreferences.RecentThemeUsage.Count == 0,
             "The UI preferences migration must normalize legacy null collections.");
 
         const string versionOneJson = """
@@ -64,8 +60,7 @@ internal static partial class TestSuite
                versionOnePreferences.LastUpdateCheckAt is not null &&
                versionOnePreferences.ThemeVisualOverrides["sample.theme"].Light?.Hero is
                { Brightness: 91, CompositionMode: null, LegacyZoom: null } &&
-               versionOnePreferences.ThemeVisualOverrides["sample.theme"].Dark?.Chat?.Opacity == 87 &&
-               versionOnePreferences.RecentCreatorWorkspaces.Count == 0,
+               versionOnePreferences.ThemeVisualOverrides["sample.theme"].Dark?.Chat?.Opacity == 87,
             "The schema-one migration must preserve favorites and convert only changed image fields into sparse overrides.");
 
         const string versionTwoJson = """
@@ -202,10 +197,7 @@ internal static partial class TestSuite
                versionFivePreferences.ThemeLibrarySort == ThemeLibraryState.RecentSort &&
                versionFivePreferences.RecentThemeUsage is
                [{ ThemeId: "kept.theme", UseCount: 9 }] &&
-               versionFivePreferences.CreatorPromptDrafts[CreatorPromptDraftStore.NewThemeKey] is
-               { WorkName: "鸣潮", CharacterName: "守岸人" } &&
-               versionFivePreferences.RecentCreatorWorkspaces is
-               [{ DisplayName: "保留的创作工作区" }] &&
+               !versionFiveSavedJson.Contains("Creator", StringComparison.Ordinal) &&
                !versionFiveSavedJson.Contains("\"ArtworkPresets\"", StringComparison.Ordinal) &&
                !versionFiveSavedJson.Contains("\"ExperiencePresets\"", StringComparison.Ordinal),
             "The 2.0.2 schema-five upgrade must preserve user-owned state while removing obsolete preset fields.");
@@ -269,16 +261,6 @@ internal static partial class TestSuite
                     UseCount = 7,
                 },
             ],
-            CreatorPromptDrafts = new Dictionary<string, CreatorPromptDraft>
-            {
-                [CreatorPromptDraftStore.NewThemeKey] = new CreatorPromptDraft
-                {
-                    WorkName = "原神",
-                    CharacterName = "芙宁娜",
-                    VisualDirection = "蓝白歌剧舞台",
-                    UsesReferenceImages = true,
-                },
-            },
         }, options);
         var currentPreferences = UiPreferencesMigration.Deserialize(currentJson, options, out var currentMigrated);
         var advancedAdjustment = currentPreferences.ThemeVisualOverrides["advanced.theme"].Dark?.Sidebar
@@ -292,42 +274,8 @@ internal static partial class TestSuite
                advancedAdjustment.HueRotation == -42 &&
                advancedAdjustment.Blur == 3.5 &&
                currentPreferences.ThemeLibrarySort == ThemeLibraryState.RecentSort &&
-               currentPreferences.RecentThemeUsage is [{ ThemeId: "advanced.theme", UseCount: 7 }] &&
-               currentPreferences.CreatorPromptDrafts[CreatorPromptDraftStore.NewThemeKey] is
-               { WorkName: "原神", CharacterName: "芙宁娜", UsesReferenceImages: true },
-            "Current preferences must round-trip sparse personalization, creator drafts, and theme library state without another migration.");
-
-        const string versionFourDemoJson = """
-            {
-              "SchemaVersion": 4,
-              "CreatorPromptDraft": { "WorkName": "鸣潮", "CharacterName": "椿" }
-            }
-            """;
-        var versionFourDemo = UiPreferencesMigration.Deserialize(
-            versionFourDemoJson,
-            options,
-            out var versionFourDemoMigrated);
-        Ensure(versionFourDemoMigrated && versionFourDemo.CreatorPromptDrafts.Count == 0,
-            "Schema-four untouched demo prompts must not leak into a real user's creator flow.");
-
-        const string versionFourUserJson = """
-            {
-              "SchemaVersion": 4,
-              "CreatorPromptDraft": {
-                "WorkName": "原神",
-                "CharacterName": "芙宁娜",
-                "VisualDirection": "蓝白歌剧舞台"
-              }
-            }
-            """;
-        var versionFourUser = UiPreferencesMigration.Deserialize(
-            versionFourUserJson,
-            options,
-            out var versionFourUserMigrated);
-        Ensure(versionFourUserMigrated &&
-               versionFourUser.CreatorPromptDrafts[CreatorPromptDraftStore.NewThemeKey] is
-               { WorkName: "原神", CharacterName: "芙宁娜" },
-            "Schema-four user-authored prompts must migrate into the unassigned new-theme draft.");
+               currentPreferences.RecentThemeUsage is [{ ThemeId: "advanced.theme", UseCount: 7 }],
+            "Current preferences must round-trip sparse personalization and theme library state without another migration.");
 
         var futureJson = currentJson.Replace(
             $"\"SchemaVersion\": {UiPreferences.CurrentSchemaVersion}",

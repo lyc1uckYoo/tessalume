@@ -106,7 +106,7 @@ internal static partial class TestSuite
                 "private async Task<int?> ResolveThemeRuntimePortAsync",
                 StringComparison.Ordinal);
             var resolverEnd = mainSource.IndexOf(
-                "private async Task<CreatorRuntimeActionResult>",
+                "private async void RestoreTheme_Click",
                 resolverStart,
                 StringComparison.Ordinal);
             var resolverSource = resolverStart >= 0 && resolverEnd > resolverStart
@@ -122,8 +122,7 @@ internal static partial class TestSuite
                 "Features",
                 "Diagnostics",
                 "DiagnosticsView.xaml"));
-            Ensure(mainSource.Contains("_runtime.PreflightAsync", StringComparison.Ordinal) &&
-                   mainSource.Contains("RecordCompatibilityFailureAsync", StringComparison.Ordinal) &&
+            Ensure(mainSource.Contains("RecordCompatibilityFailureAsync", StringComparison.Ordinal) &&
                    mainSource.Contains("state?.PreferredDebugPort", StringComparison.Ordinal) &&
                    mainSource.Contains("FindRunningDebugPortAsync", StringComparison.Ordinal) &&
                    diagnosticsSource.Contains("CodexVersionChanged", StringComparison.Ordinal),

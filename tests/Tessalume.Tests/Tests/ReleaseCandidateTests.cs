@@ -1,31 +1,29 @@
 internal static partial class TestSuite
 {
-    static async Task IsolatedCreatorToRecoveryFlowAsync()
+    static async Task IsolatedImportToRecoveryFlowAsync()
     {
         var root = Path.Combine(Path.GetTempPath(), $"tessalume-release-e2e-{Guid.NewGuid():N}");
         var workspace = Path.Combine(root, "workspace");
-        var project = Path.Combine(workspace, "themes", "fixture.creator-theme");
+        var project = Path.Combine(workspace, "themes", "fixture.archive-theme");
         var library = Path.Combine(root, "themes");
         var data = Path.Combine(root, "data");
-        var share = Path.Combine(root, "share", "fixture.creator-theme.zip");
+        var share = Path.Combine(root, "share", "fixture.archive-theme.zip");
         Directory.CreateDirectory(Path.Combine(workspace, "themes"));
         Directory.CreateDirectory(library);
         Directory.CreateDirectory(data);
-        await File.WriteAllTextAsync(
-            Path.Combine(workspace, "TESSALUME_CREATOR_WORKSPACE.md"),
-            "Tessalume creator workspace");
+        Directory.CreateDirectory(Path.GetDirectoryName(share)!);
         try
         {
-            using var fixture = await CreatorThemeFixture.CreateAsync(project);
+            using var fixture = await ArchiveThemeFixture.CreateAsync(project);
             const string legacyPreferences = """
                 {
                   "SchemaVersion": 1,
                   "DarkMode": true,
                   "OnboardingCompleted": true,
                   "AutomaticUpdateChecks": false,
-                  "FavoriteThemeIds": ["fixture.creator-theme"],
+                  "FavoriteThemeIds": ["fixture.archive-theme"],
                   "ThemeVisualSettings": {
-                    "fixture.creator-theme": {
+                    "fixture.archive-theme": {
                       "Dark": { "Chat": { "Brightness": 84, "Opacity": 92 } }
                     }
                   }
@@ -36,12 +34,7 @@ internal static partial class TestSuite
             using (var preferencesStore = new UiPreferencesStore(data))
             {
                 var migrated = preferencesStore.Load();
-                var workspaces = new CreatorWorkspaceStore();
-                workspaces.Touch(workspace, DateTimeOffset.UtcNow);
-                await preferencesStore.SaveAsync(migrated with
-                {
-                    RecentCreatorWorkspaces = workspaces.Snapshot(),
-                });
+                await preferencesStore.SaveAsync(migrated);
             }
 
             Ensure(File.Exists(Path.Combine(
@@ -51,26 +44,35 @@ internal static partial class TestSuite
                 "The isolated upgrade must preserve the original preferences before migration.");
 
             var loader = new ThemePackageLoader();
-            var workspaceHealth = await new ThemeProjectScanner(loader).ScanWorkspaceAsync(workspace);
-            Ensure(workspaceHealth.Exists &&
-                   workspaceHealth.Projects.Count == 1 &&
-                   workspaceHealth.Projects[0].Health.CanExport,
-                "A generated theme must be discovered and pass the structured creator report.");
+            System.IO.Compression.ZipFile.CreateFromDirectory(project, share);
 
-            var export = await new ThemeArchiveWriter(loader).ExportAsync(project, share);
-            Ensure(File.Exists(share) && export.FileCount >= 14 && export.Sha256.Length == 64,
-                "A healthy creator project must produce a verified share archive and SHA-256.");
-
-            using (var extraction = await ThemeArchiveExtractor.ExtractAsync(share))
+            var bytes = await File.ReadAllBytesAsync(share);
+            var download = new ThemeDownload("fixture.archive-theme", "Fixture", bytes.Length,
+                Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(bytes)));
+            async Task RejectAsync(ThemeDownload entry, byte[] content)
             {
-                var imported = await new ThemeImporter(loader).ImportAsync(
-                    extraction.ThemeDirectory,
-                    library,
-                    overwrite: false);
-                var importedRevision = await ThemeFingerprintCalculator.CalculateAsync(imported);
-                Ensure(importedRevision == export.RevisionHash,
-                    "The exported archive must re-import into a clean library without changing its revision.");
+                try
+                {
+                    await entry.InstallFromAsync(new MemoryStream(content), library, default);
+                    throw new InvalidOperationException("Invalid download accepted.");
+                }
+                catch (InvalidDataException) { }
             }
+            await RejectAsync(download, bytes[..^1]);
+            await RejectAsync(download with { Sha256 = "invalid" }, bytes);
+            await RejectAsync(download with { Id = "wrong.id" }, bytes);
+            Ensure(!Directory.EnumerateDirectories(library).Any(), "Failed downloads must leave the library untouched.");
+            await download.InstallFromAsync(new MemoryStream(bytes), library, default);
+            var imported = (await loader.LoadAsync(Path.Combine(library, download.Id))).Package!;
+            var importedRevision = await ThemeFingerprintCalculator.CalculateAsync(imported);
+            Ensure(importedRevision == await ThemeFingerprintCalculator.CalculateAsync((await loader.LoadAsync(project)).Package!),
+                "A verified download must preserve the theme revision.");
+            try
+            {
+                await download.InstallFromAsync(new MemoryStream(bytes), library, default);
+                throw new InvalidOperationException("Download overwrote an existing theme.");
+            }
+            catch (IOException) { }
 
             var backupPath = Path.Combine(root, "release-candidate-backup.zip");
             var backupService = new PortableBackupService(root, data, library);
@@ -78,12 +80,12 @@ internal static partial class TestSuite
                 backupPath,
                 new PortableBackupOptions { IncludeImportedThemes = true });
             Ensure(backup.Summary.ImportedThemes.Count == 1 &&
-                   backup.Summary.ImportedThemes[0].ThemeId == "fixture.creator-theme",
+                   backup.Summary.ImportedThemes[0].ThemeId == "fixture.archive-theme",
                 "The release-candidate backup must include the explicitly selected imported theme.");
 
             await File.WriteAllTextAsync(settingsPath, "mutated");
             await File.WriteAllTextAsync(
-                Path.Combine(library, "fixture.creator-theme", "skin.css"),
+                Path.Combine(library, "fixture.archive-theme", "skin.css"),
                 "mutated");
             var restore = await backupService.RestoreAsync(backupPath);
             Ensure(File.Exists(restore.AutomaticSnapshotPath),
@@ -95,13 +97,12 @@ internal static partial class TestSuite
                 restoredPreferences = preferencesStore.Load();
             }
             var restoredTheme = await loader.LoadAsync(
-                Path.Combine(library, "fixture.creator-theme"));
+                Path.Combine(library, "fixture.archive-theme"));
             Ensure(restoredPreferences.SchemaVersion == UiPreferences.CurrentSchemaVersion &&
                    restoredPreferences.DarkMode &&
                    !restoredPreferences.AutomaticUpdateChecks &&
-                   restoredPreferences.FavoriteThemeIds.Contains("fixture.creator-theme") &&
-                   restoredPreferences.ThemeVisualOverrides["fixture.creator-theme"].Dark?.Chat?.Brightness == 84 &&
-                   restoredPreferences.RecentCreatorWorkspaces.Count == 1 &&
+                   restoredPreferences.FavoriteThemeIds.Contains("fixture.archive-theme") &&
+                   restoredPreferences.ThemeVisualOverrides["fixture.archive-theme"].Dark?.Chat?.Brightness == 84 &&
                    restoredTheme.Validation.IsValid,
                 "Migration, export, import, backup, and restore must preserve every user setting and a valid theme.");
         }

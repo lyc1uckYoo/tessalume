@@ -31,7 +31,6 @@ public partial class MainWindow
             _ => 940,
         };
         SetArtworkConnectionMonitoring(route == AppRoute.ArtworkStudio);
-        if (route == AppRoute.CreatorCenter) EnsureCreatorCenter();
         if (route == AppRoute.Pets && PetCenterPageHost.Child is null)
         {
             PetCenterPageHost.Child = (Features.Pets.PetCenterView)PetCenterPageHost.Resources["Page"];
@@ -41,8 +40,8 @@ public partial class MainWindow
         var isPersonalization = route is AppRoute.ArtworkStudio or AppRoute.DisplayPreferences;
         ThemeLibraryPage.Visibility = Visibility.Collapsed;
         InfoPage.Visibility = Visibility.Visible;
+        if (route == AppRoute.ImportTheme) RefreshDownloads();
         ImportInfoPanel.Visibility = route == AppRoute.ImportTheme ? Visibility.Visible : Visibility.Collapsed;
-        CreatorCenterHost.Visibility = route == AppRoute.CreatorCenter ? Visibility.Visible : Visibility.Collapsed;
         PetCenterPageHost.Visibility = route == AppRoute.Pets ? Visibility.Visible : Visibility.Collapsed;
         if (PetCenterPageHost.Child is not null) PetCenterPage.SetPageActive(route == AppRoute.Pets);
         ArtworkLibraryHost.Visibility = route == AppRoute.ArtworkLibrary ? Visibility.Visible : Visibility.Collapsed;

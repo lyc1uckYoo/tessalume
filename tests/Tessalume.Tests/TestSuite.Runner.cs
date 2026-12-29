@@ -3,6 +3,9 @@ internal static partial class TestSuite
     public static async Task<int> RunAsync(string[] args)
     {
 
+        if (args is ["--verify-downloads", var downloadRoot])
+            return await VerifyDownloadsAsync(Path.GetFullPath(downloadRoot));
+
         if (args is ["--usage-probe"])
         {
             return await ProbeCodexUsageAsync();
@@ -132,74 +135,6 @@ internal static partial class TestSuite
                 displayPort,
                 displayPackagePath,
                 displayDataDirectory);
-        }
-
-        if (args is [
-                "--creator-snapshots",
-                var completeWorkspacePath,
-                var completeLightSnapshotPath,
-                var completePromptSnapshotPath,
-                var completeDetailSnapshotPath,
-                var completeDarkSnapshotPath,
-                var completeAcceptanceSnapshotPath,
-                var completeReleaseSnapshotPath])
-        {
-            return await RenderCreatorCenterSnapshotsAsync(
-                completeWorkspacePath,
-                completeLightSnapshotPath,
-                completeDetailSnapshotPath,
-                completeDarkSnapshotPath,
-                completePromptSnapshotPath,
-                completeReleaseSnapshotPath,
-                completeAcceptanceSnapshotPath);
-        }
-
-        if (args is [
-                "--creator-snapshots",
-                var routedWorkspacePath,
-                var routedLightSnapshotPath,
-                var routedPromptSnapshotPath,
-                var routedDetailSnapshotPath,
-                var routedDarkSnapshotPath,
-                var routedReleaseSnapshotPath])
-        {
-            return await RenderCreatorCenterSnapshotsAsync(
-                routedWorkspacePath,
-                routedLightSnapshotPath,
-                routedDetailSnapshotPath,
-                routedDarkSnapshotPath,
-                routedPromptSnapshotPath,
-                routedReleaseSnapshotPath);
-        }
-
-        if (args is [
-                "--creator-snapshots",
-                var expandedWorkspacePath,
-                var expandedLightSnapshotPath,
-                var promptSnapshotPath,
-                var expandedDetailSnapshotPath,
-                var expandedDarkSnapshotPath])
-        {
-            return await RenderCreatorCenterSnapshotsAsync(
-                expandedWorkspacePath,
-                expandedLightSnapshotPath,
-                expandedDetailSnapshotPath,
-                expandedDarkSnapshotPath,
-                promptSnapshotPath);
-        }
-
-        if (args is [
-                "--creator-snapshots",
-                var workspacePath,
-                var lightSnapshotPath,
-                var detailSnapshotPath,
-                var darkSnapshotPath])
-        {
-            return await RenderCreatorCenterSnapshotsAsync(
-                workspacePath,
-                lightSnapshotPath,
-                detailSnapshotPath,
-                darkSnapshotPath);
         }
 
         if (args is [
@@ -517,24 +452,11 @@ internal static partial class TestSuite
             ("pet realtime atlas matches current Codex behavior", PetPreviewClockMatchesCurrentCodexDesktopAsync),
             ("pet center view renders and adapts without external effects", PetCenterViewRendersAndAdaptsWithoutExternalEffectsAsync),
             ("long product dialogs keep a fixed header and scrollable body", LongProductDialogUsesScrollableBodyAsync),
-            ("portable Codex creator workspace is self-contained", PortableCreatorWorkspaceIsSelfContainedAsync),
-            ("creator prompt composer builds a durable contract prompt", CreatorPromptComposerBuildsDurableContractPromptAsync),
-            ("creator repair prompt is scoped to project health", CreatorRepairPromptUsesOnlyBoundedProjectHealthAsync),
-            ("creator workflow builds a six-stage artwork release gate", CreatorWorkflowEvaluatorBuildsSixStageReleaseGateAsync),
-            ("creator guidance provides one contextual next action", CreatorGuidanceProvidesOneContextualNextActionAsync),
-            ("creator workspace history is normalized and bounded", CreatorWorkspaceHistoryIsNormalizedAsync),
-            ("creator workspace contract upgrade preserves projects", CreatorWorkspaceContractUpgradePreservesProjectsAsync),
-            ("creator center orchestrates workspace projects", CreatorCenterOrchestratesWorkspaceProjectsAsync),
-            ("creator watcher debounces stable changes and releases", CreatorWatcherDebouncesStableChangesAndReleasesAsync),
-            ("creator center auto-applies only healthy stable projects", CreatorCenterAutoAppliesOnlyHealthyStableProjectsAsync),
-            ("creator runtime acceptance classifies issues and gates release", CreatorRuntimeAcceptanceClassifiesIssuesAndGatesReleaseAsync),
-            ("creator project scanner produces structured health", CreatorProjectScannerProducesStructuredHealthAsync),
-            ("theme archive export is deterministic and round-trips", ThemeArchiveExportIsDeterministicAndRoundTripsAsync),
             ("portable backup round-trips user data and imported themes", PortableBackupRoundTripsUserDataAndImportedThemesAsync),
             ("portable backup rejects corruption, cancellation, and rolls back", PortableBackupRejectsCorruptionCancellationAndRollsBackAsync),
             ("compatibility health state survives restart", CompatibilityHealthStateIsDurableAsync),
             ("compatibility packs validate, install, and roll back atomically", CompatibilityPacksInstallValidateAndRollBackAsync),
-            ("isolated creator-to-recovery flow completes", IsolatedCreatorToRecoveryFlowAsync),
+            ("isolated import-to-recovery flow completes", IsolatedImportToRecoveryFlowAsync),
             ("diagnostics port preference interaction", DiagnosticsRecoveryIsAvailableAsync),
             ("local importer copies a validated package", LocalImporterCopiesPackageAsync),
             ("ZIP theme import is bounded and rejects traversal", ZipThemeImportIsBoundedAsync),

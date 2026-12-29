@@ -280,10 +280,6 @@ internal static partial class TestSuite
             appRoot,
             "Styles",
             "MainWindowResources.xaml"));
-        var creatorViews = await Task.WhenAll(Directory
-            .EnumerateFiles(Path.Combine(appRoot, "Creator"), "*.xaml", SearchOption.AllDirectories)
-            .Order(StringComparer.OrdinalIgnoreCase)
-            .Select(path => File.ReadAllTextAsync(path)));
         var featureViews = Directory.Exists(Path.Combine(appRoot, "Features"))
             ? await Task.WhenAll(Directory
                 .EnumerateFiles(Path.Combine(appRoot, "Features"), "*.xaml", SearchOption.AllDirectories)
@@ -293,7 +289,6 @@ internal static partial class TestSuite
         return string.Join(
             "\n",
             new[] { mainWindow, resources }
-                .Concat(creatorViews)
                 .Concat(featureViews));
     }
 

@@ -4,7 +4,7 @@
 
 ## 内置主题
 
-测试与打包按 `themes/*/manifest.json` 发现主题，忽略以点开头的目录。增删主题无需改测试清单。校验覆盖主题 ID 唯一性、资源引用、构图解析、图库索引和创作导出。具体版本号、角色数量和美术参数由主题声明。
+测试与打包按 `themes/*/manifest.json` 发现主题，忽略以点开头的目录。增删主题无需改测试清单。校验覆盖主题 ID 唯一性、资源引用、构图解析、图库索引和下载包完整性。具体版本号、角色数量和美术参数由主题声明。
 
 ## 结构
 
@@ -19,12 +19,10 @@
 - `Tests/AppLifecycleTests.cs`：配置迁移、启动、恢复和自动更新接线。
 - `Tests/ProductSurfaceTests.cs`：主界面、设置、诊断、无障碍、个人图片与视觉调节边界。
 - `Tests/ThemeLibraryExperienceTests.cs`：主题最近使用排序、版本比较、拖放来源判断、详情交互和配置持久化。
-- `Tests/CreatorWorkflowTests.cs`：Codex 角色提示词、草稿持久化、创作者工作区版本契约、安全升级与主题创作交接。
-- `Tests/CreatorProjectTests.cs`：最近工作区、结构化创作体检、稳定文件监听、健康门控自动应用和确定性主题导出。
 - `Tests/ReleaseEngineeringTests.cs`：发布说明提取和兼容包可重复构建。
 - `Tests/UpdateTests.cs`：Release 检查、校验、替换、回滚和用户数据保留。
 - `RuntimeProbeCommands.cs`：面向实际 Codex 会话的命令行运行时探针。
-- `CreatorSnapshotCommands.cs`：创作项目中心亮色、提示词编辑器、滚动详情和暗色界面截图验收。
+- `DownloadVerification.cs` 用实际发布资源检查默认主题、下载、删除、重新安装、离线恢复和亮暗界面。
 - `StageDSnapshotCommands.cs`：关于与数据页、兼容性诊断页亮色/暗色截图及滚动验收。
 - `ArtworkSnapshotCommands.cs`：高级图像编辑器基础、构图、效果及亮暗模式截图验收。
 - `ThemeLibrarySnapshotCommands.cs`：主题画廊、亮色详情与暗色详情的大图预览截图验收。
@@ -73,3 +71,7 @@ dotnet run --project .\tests\Tessalume.Tests\Tessalume.Tests.csproj -c Release -
 旧命令 `--artwork-library-snapshots <light.png> <dark.png> <compact.png>` 继续输出首页亮色、聊天暗色和紧凑左栏三个图片详情截图，供已有脚本兼容。
 
 `python tools/test-runtime-surfaces.py --output artifacts/qa/split-view` 在独立的真实 Chromium 无头进程中验证 30 个页面／分屏场景，包括文件独占、聊天与文件分屏、原生标签栏和遗留输入框的隔离。它使用当前源码运行时、独立浏览器数据目录和调试端口，不连接或操作用户正在使用的页面；结果写入输出目录的 `runtime-surfaces.json`。需要本机 Chrome 或 Edge 及 Python `websocket-client`，可用 `--browser <exe>` 指定浏览器。
+
+## 模型菜单性能回归（#6）
+
+完成默认构建后，安装 Python Playwright 并在有 Edge 和 PowerShell 7 的 Windows 环境运行 `python tests/menu-performance.py`。脚本会使用临时浏览器页面逐个加载优化后的主题，构造长会话与候选菜单，检查输入框标记、样式和卸载清理。输出从 pointerdown 到第二帧的耗时，供同机对照，不使用跨设备的固定时间阈值。模拟页面不连接实际 Codex。

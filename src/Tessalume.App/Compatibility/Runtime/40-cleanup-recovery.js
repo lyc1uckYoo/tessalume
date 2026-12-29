@@ -6,6 +6,13 @@
     const cleanup = () => {
       if (themeDisposed) return true;
       themeDisposed = true;
+      if (mutationFrame) cancelAnimationFrame(mutationFrame);
+      pendingMutations = [];
+      for (const [node, classes] of related) node.classList.remove(...classes);
+      related.clear();
+      for (const node of composerAliases) node.classList.remove("composer-surface-chrome");
+      composerAliases.clear();
+      html.classList.remove("tessalume-rail-preview", "tessalume-editor-focused");
       if (ensureTimer) window.clearTimeout(ensureTimer);
       sidebarObserver?.disconnect();
       sidebarObserver = null;
@@ -330,7 +337,7 @@
       reviewFrame = window.requestAnimationFrame(syncCodeReview);
     };
     syncCodeReview();
-    context.observe(document.documentElement, { childList: true, subtree: true }, scheduleCodeReviewSync);
+    context.observe(document.documentElement, { childList: true, subtree: true }, (changes) => { if (!changes.every(isMenuMutation)) scheduleCodeReviewSync(); });
     context.on(window, "resize", scheduleCodeReviewSync, { passive: true });
     context.interval(syncCodeReview, 1000);
     context.addCleanup(() => {
@@ -353,7 +360,7 @@
       }
     };
     repairCodexHomeDom();
-    context.observe(document.documentElement, { childList: true, subtree: true }, repairCodexHomeDom);
+    context.observe(document.documentElement, { childList: true, subtree: true }, (changes) => { if (!changes.every(isMenuMutation)) repairCodexHomeDom(); });
 
     if (hasThemeScript) {
       const registerTheme = (candidate) => {

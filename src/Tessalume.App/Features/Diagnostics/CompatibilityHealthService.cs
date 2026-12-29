@@ -85,9 +85,9 @@ internal static class CompatibilityHealthService
         ThemeRuntimeFailureStage.CodexNotFound => "确认 Microsoft Store 版 Codex 已安装，再重新应用主题。",
         ThemeRuntimeFailureStage.PortUnavailable => "保存 Codex 中的工作后重新应用主题，Tessalume 会协助重启并重建本机连接。",
         ThemeRuntimeFailureStage.PageTargetsMissing => "等待 Codex 主页面加载完成后重试；若仍失败，请重启 Codex。",
-        ThemeRuntimeFailureStage.ResourcePreflightFailed => "重新导入该主题，或在创作中心修复缺失和损坏的本地素材。",
+        ThemeRuntimeFailureStage.ResourcePreflightFailed => "请重新下载或导入完整的主题包。",
         ThemeRuntimeFailureStage.RuntimeInjectionFailed => "先重启 Codex 再重试，并确认 Tessalume 与 Codex 都已更新。",
-        ThemeRuntimeFailureStage.ThemeScriptFailed => "在创作中心运行主题体检，修复 theme.js 后再应用。",
+        ThemeRuntimeFailureStage.ThemeScriptFailed => "请更新主题包后重试。",
         _ => "重新应用主题；若问题持续，请打开本地日志查看详细原因。",
     };
 }

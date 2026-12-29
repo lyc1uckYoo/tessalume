@@ -259,7 +259,7 @@
         ? [main, workspace, composer, summaryPanel, messageNavigation]
         : [main]);
       syncStageGeometry(main, stage);
-      if (decorate) decorateSharedSurfaces(main, aside, home);
+      if (decorate) decorateSharedSurfaces(main, aside, home, composer);
       else decorateTaskHeaders();
       syncTaskTitleWidth();
       spec.onEnsure?.({ ...api, main, aside, home, stage });

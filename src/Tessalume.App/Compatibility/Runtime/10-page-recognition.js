@@ -185,6 +185,7 @@
     ).find(isVisibleSurface) || null;
     const findTaskWorkspace = (main = findMain()) =>
       queryAll(main, "workspace", [".thread-scroll-container"]).find(isVisibleSurface) || null;
+    const composerAliases = new Set();
     const findComposerSurface = () => {
       const scope = findTaskWorkspace() || findHome();
       if (!scope) return null;
@@ -215,7 +216,10 @@
       // Codex renamed both the composer root and footer CSS-module classes in
       // mid-2026. Keep the stable Tessalume aliases at the compatibility layer
       // so every existing theme can continue styling the native composer.
-      mark(surface, "composer-surface-chrome");
+      if (!surface.classList.contains("composer-surface-chrome")) {
+        surface.classList.add("composer-surface-chrome");
+        composerAliases.add(surface);
+      }
       // Newer Codex footers split the backdrop into a short gradient and a
       // solid floor. Only clear the empty, noninteractive decoration beside
       // this composer; the editor and status/control surfaces keep their skin.
@@ -336,13 +340,12 @@
       const workspace = !isHome && !isSettings ? findTaskWorkspace() : null;
       const isTask = Boolean(workspace);
       const scope = workspace || home;
-      for (const [node, className] of marked) {
-        if (className === "composer-surface-chrome" &&
-            (!scope?.contains(node) || !isVisibleComposerSurface(node))) {
-          node.classList.remove(className);
-          if (node.getAttribute("data-tessalume-surface") === "composer")
-            node.removeAttribute("data-tessalume-surface");
-        }
+      for (const node of composerAliases) {
+        if (scope?.contains(node) && isVisibleComposerSurface(node)) continue;
+        node.classList.remove("composer-surface-chrome");
+        composerAliases.delete(node);
+        if (node.getAttribute("data-tessalume-surface") === "composer")
+          node.removeAttribute("data-tessalume-surface");
       }
       mark(settingsSurface, roleClass("settings-surface"));
       markSurface(settingsSurface, "settings");

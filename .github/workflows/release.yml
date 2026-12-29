@@ -32,6 +32,13 @@ jobs:
         with:
           python-version: '3.12'
 
+      - uses: actions/cache@v4
+        with:
+          path: optimized-themes
+          key: theme-images-${{ runner.os }}-${{ hashFiles('tools/optimize-theme-assets.py') }}-${{ hashFiles('themes/**') }}
+          restore-keys: |
+            theme-images-${{ runner.os }}-${{ hashFiles('tools/optimize-theme-assets.py') }}-
+
       - name: Install image build dependency
         shell: pwsh
         run: python -m pip install --disable-pip-version-check Pillow
@@ -166,6 +173,8 @@ jobs:
             'dist/portable-win-x64/SHA256SUMS.txt',
             'THIRD-PARTY-NOTICES.md'
           )
+          $assets += @(Get-ChildItem 'dist/theme-packs' -Filter 'theme-*.zip' -File |
+            Select-Object -ExpandProperty FullName)
           $manifest = 'dist/portable-win-x64/Tessalume.update.json'
           if (Test-Path -LiteralPath $manifest) {
             $assets += $manifest
@@ -187,6 +196,7 @@ jobs:
           path: |
             dist/portable-win-x64/Tessalume.exe
             dist/portable-win-x64/SHA256SUMS.txt
+            dist/theme-packs/theme-*.zip
             dist/portable-win-x64/Tessalume.update.json
             dist/portable-win-x64/*.delta
             THIRD-PARTY-NOTICES.md

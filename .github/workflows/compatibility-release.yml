@@ -44,7 +44,9 @@ jobs:
           if ($version -notmatch '^\d+\.\d+\.\d+(?:\.\d+)?$') {
             throw "Invalid compatibility release tag: ${{ github.ref_name }}"
           }
-          .\tools\New-CompatibilityPack.ps1 -Version $version
+          $options = @{}
+          if ($version -eq '3.0.17') { $options.MinimumAppVersion = '2.2.2' }
+          .\tools\New-CompatibilityPack.ps1 -Version $version @options
 
       - name: Publish non-latest compatibility Release
         shell: pwsh

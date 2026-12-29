@@ -62,7 +62,7 @@ public sealed partial class ThemeRuntime
                         stagedImages = true;
                         foreach (var (key, path) in missingImagePaths)
                         {
-                            var image = await _visualImageDataUrlCache.GetPayloadAsync(path, cancellationToken);
+                            var image = await _imageCache.GetPayloadAsync(path, cancellationToken);
                             if (!string.Equals(image.Key, key, StringComparison.Ordinal))
                             {
                                 throw new IOException("本地图像在实时应用期间发生变化，请重试。");

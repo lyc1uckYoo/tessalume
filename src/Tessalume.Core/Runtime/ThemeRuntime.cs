@@ -72,10 +72,8 @@ public sealed partial class ThemeRuntime : IAsyncDisposable
     private readonly SemaphoreSlim _watcherLifecycleLock = new(1, 1);
     private readonly LoopbackCdpDiscovery _discovery;
     private readonly ThemePayloadBuilder _payloadBuilder;
-    private readonly ImageDataUrlCache _themeAssetDataUrlCache;
-    private readonly ImageDataUrlCache _visualImageDataUrlCache;
+    private readonly ImageDataUrlCache _imageCache;
     private readonly Func<ThemeVisualSettings, ThemeVisualSettings>? _visualSettingsResolver;
-    private readonly ThemeRuntimeAcceptanceProbe _acceptanceProbe;
     private CancellationTokenSource? _watcherCancellation;
     private Task? _watcherTask;
     private sealed class WatcherSettings(int port, string themeId, VisualSettingsPayload current)
@@ -100,24 +98,25 @@ public sealed partial class ThemeRuntime : IAsyncDisposable
     {
         _discovery = discovery ?? throw new ArgumentNullException(nameof(discovery));
         _payloadBuilder = payloadBuilder ?? throw new ArgumentNullException(nameof(payloadBuilder));
-        _themeAssetDataUrlCache = new ImageDataUrlCache();
-        _visualImageDataUrlCache = new ImageDataUrlCache();
+        _imageCache = new ImageDataUrlCache();
         _visualSettingsResolver = visualSettingsResolver;
-        _acceptanceProbe = new ThemeRuntimeAcceptanceProbe(_discovery);
     }
 
     public event EventHandler<string>? StatusChanged;
     public async Task StartAsync(int port, ThemePackage package, CancellationToken cancellationToken = default)
-        => await StartAsync(port, package, new ThemeVisualSettings(), cancellationToken);
+        => await StartAsync(port, package, new ThemeVisualSettings(), cancellationToken: cancellationToken);
 
     public async Task StartAsync(
         int port,
         ThemePackage package,
         ThemeVisualSettings visualSettings,
+        bool preflight = false,
         CancellationToken cancellationToken = default)
     {
         ObjectDisposedException.ThrowIf(_disposed, this);
-        var payload = await BuildPayloadAsync(package, cancellationToken);
+        var payload = preflight
+            ? await PreflightAsync(port, package, cancellationToken)
+            : await BuildPayloadAsync(package, cancellationToken);
         var visualSettingsPayload = await BuildVisualSettingsPayloadAsync(visualSettings, cancellationToken);
 
         await _watcherLifecycleLock.WaitAsync(cancellationToken);
@@ -153,12 +152,12 @@ public sealed partial class ThemeRuntime : IAsyncDisposable
 
         StatusChanged?.Invoke(this, $"{package.Manifest.Name} 已应用");
     }
-    public async Task PreflightAsync(
+    internal async Task<string> PreflightAsync(
         int port,
         ThemePackage package,
         CancellationToken cancellationToken = default)
     {
-        _ = await BuildPayloadAsync(package, cancellationToken);
+        var payload = await BuildPayloadAsync(package, cancellationToken);
 
         await _applyLock.WaitAsync(cancellationToken);
         try
@@ -177,6 +176,7 @@ public sealed partial class ThemeRuntime : IAsyncDisposable
                 await session.ConnectAsync(target.WebSocketDebuggerUrl, cancellationToken);
                 _ = await session.EvaluateAsync("!!document.documentElement", cancellationToken);
             }
+            return payload;
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {
@@ -268,35 +268,6 @@ public sealed partial class ThemeRuntime : IAsyncDisposable
             }
 
             return result.GetBoolean();
-        }
-        finally
-        {
-            _applyLock.Release();
-        }
-    }
-    public async Task<ThemeRuntimeAcceptanceSnapshot> InspectAcceptanceAsync(
-        int port,
-        CancellationToken cancellationToken = default)
-    {
-        await _applyLock.WaitAsync(cancellationToken);
-        try
-        {
-            return await _acceptanceProbe.InspectAsync(port, cancellationToken);
-        }
-        finally
-        {
-            _applyLock.Release();
-        }
-    }
-    public async Task<IReadOnlyList<ThemeRuntimeAcceptanceSnapshot>> InspectResponsiveAcceptanceAsync(
-        int port,
-        IReadOnlyList<int> viewportWidths,
-        CancellationToken cancellationToken = default)
-    {
-        await _applyLock.WaitAsync(cancellationToken);
-        try
-        {
-            return await _acceptanceProbe.InspectResponsiveAsync(port, viewportWidths, cancellationToken);
         }
         finally
         {
@@ -497,8 +468,7 @@ public sealed partial class ThemeRuntime : IAsyncDisposable
             _watcherLifecycleLock.Release();
         }
 
-        _themeAssetDataUrlCache.Dispose();
-        _visualImageDataUrlCache.Dispose();
+        _imageCache.Dispose();
         _applyLock.Dispose();
         _discovery.Dispose();
         _watcherLifecycleLock.Dispose();
@@ -526,7 +496,7 @@ public sealed partial class ThemeRuntime : IAsyncDisposable
 
             var stagedAssetsExpression = BuildStagedAssetsExpressionAsync(
                 package.AssetPaths,
-                _themeAssetDataUrlCache,
+                _imageCache,
                 cancellationToken);
             await Task.WhenAll(targets.Select(target => ApplyTargetAsync(
                 target,

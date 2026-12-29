@@ -35,12 +35,13 @@ public partial class MainWindow
         // Package validation and especially BitmapImage decoding can take noticeable
         // time on a cold disk. Build only frozen, cross-thread-safe models here, then
         // publish the completed collection on the dispatcher below.
+        var dark = _darkMode;
         var loadedThemes = await Task.Run(async () =>
         {
             var catalog = await new ThemeCatalog(new ThemePackageLoader())
                 .ScanAsync(_layout.ThemesDirectory)
                 .ConfigureAwait(false);
-            return catalog.Select(item => new ThemeCardModel(item, false, shouldLoadPreviews)).ToArray();
+            return catalog.Select(item => new ThemeCardModel(item, false, shouldLoadPreviews, dark)).ToArray();
         });
 
         var defaults = await LoadArtworkDefaultsAsync(loadedThemes.Select(theme => theme.CatalogItem.Package));
@@ -55,7 +56,9 @@ public partial class MainWindow
                 string.Equals(theme.ThemeId, _activeThemeId, StringComparison.OrdinalIgnoreCase);
             _themes.Add(theme);
         }
+        if (dark != _darkMode && shouldLoadPreviews) _ = RefreshPreviewModeAsync(_darkMode);
         ApplyArtworkDefaults(defaults);
+        if (_uiInitialized && ImportInfoPanel.IsVisible) RefreshDownloads();
 
         if (!_uiInitialized)
         {
@@ -89,7 +92,7 @@ public partial class MainWindow
         ImportDeclarationTitleText.Text = "管理你的主题体验";
         ImportDeclarationBodyText.Text = "导入、收藏与实时切换都在本机完成，Codex 安装文件保持不变。";
         DeclarationIconText.Text = "✦";
-        ImportButton.Content = "导入主题";
+        ImportButton.Content = "获取主题";
         ImportButton.Visibility = Visibility.Visible;
         UpdateCategoryButtons();
         ApplyThemeLibraryFilter(preferredId);
@@ -241,8 +244,8 @@ public partial class MainWindow
         EmptyStateTitleText.Text = _showFavorites ? "还没有收藏的主题" : "这里还没有主题";
         EmptyStateBodyText.Text = _showFavorites
             ? "从主题画廊收藏常用主题，它们也会优先出现在主题浮窗中。"
-            : "导入一个完整主题包，即可开始预览和应用。";
-        EmptyStateActionButton.Content = _showFavorites ? "浏览主题画廊" : "导入主题";
+            : "下载官方主题或导入本地主题包，即可开始预览和应用。";
+        EmptyStateActionButton.Content = _showFavorites ? "浏览主题画廊" : "获取主题";
     }
 
     private void EmptyStateAction_Click(object sender, RoutedEventArgs e)
@@ -261,7 +264,7 @@ public partial class MainWindow
             return;
         }
 
-        ImportTheme_Click(sender, e);
+        ImportGuide_Click(sender, e);
     }
 
     private async Task TryResumeAsync(StudioState state)
@@ -539,4 +542,21 @@ public partial class MainWindow
         }
     }
 
+    private void EnsureDeletableThemePath(string themeDirectory)
+    {
+        var library = Path.GetFullPath(_layout.ThemesDirectory);
+        var target = Path.GetFullPath(themeDirectory);
+        var relative = Path.GetRelativePath(library, target);
+        if (relative is "." or ".." ||
+            relative.StartsWith($"..{Path.DirectorySeparatorChar}", StringComparison.Ordinal) ||
+            Path.IsPathRooted(relative))
+        {
+            throw new InvalidDataException("主题路径不在本地主题库内，已拒绝删除。");
+        }
+
+        if ((File.GetAttributes(target) & FileAttributes.ReparsePoint) != 0)
+        {
+            throw new InvalidDataException("符号链接或重解析目录不能通过 Studio 删除。");
+        }
+    }
 }

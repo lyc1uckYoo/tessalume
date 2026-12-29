@@ -34,7 +34,6 @@ public partial class MainWindow
             _petOptions ?? PetApplicationServiceOptions.ForCurrentUser(_layout.DataDirectory));
         _petGalleryService = new PetGalleryService(_layout, _petGalleryOptions);
         _petGalleryService.PackagesChanged += PetGalleryService_PackagesChanged;
-        _petGalleryService.SetWatching(true);
         PetCenterPage.PetRequested += PetCenterPage_PetRequested;
         PetCenterPage.GalleryRefreshRequested += PetCenterPage_GalleryRefreshRequested;
         PetCenterPage.BackToGalleryRequested += PetCenterPage_BackToGalleryRequested;
@@ -128,6 +127,13 @@ public partial class MainWindow
         try
         {
             var token = _petCancellation.Token;
+            if (_petGallerySnapshot is null)
+            {
+                if (_petGalleryOptions is null && _petOptions is null)
+                    await Task.Run(() => BuiltInAssetInstaller.EnsurePetsInstalled(_layout), token);
+                token.ThrowIfCancellationRequested();
+                PetGalleryService.SetWatching(true);
+            }
             var snapshot = await Task.Run(async () =>
             {
                 var scanned = await PetGalleryService.ScanAsync(token);
