@@ -33,13 +33,8 @@ public partial class AboutView : UserControl
     internal void ShowSection(AboutSection section)
     {
         var showProduct = section == AboutSection.Product;
-        PageTitleText.Text = showProduct ? "关于 Tessalume" : "更新与数据";
-        PageDescriptionText.Text = showProduct
-            ? "查看版本信息、产品定位与本次版本能力。"
-            : "管理更新、启动行为、便携数据与本机目录。";
+        SystemHeading.Visibility = showProduct ? Visibility.Collapsed : Visibility.Visible;
         IdentityCard.Visibility = showProduct ? Visibility.Visible : Visibility.Collapsed;
-        ReleaseHighlightsLabel.Visibility = showProduct ? Visibility.Visible : Visibility.Collapsed;
-        ReleaseHighlightsGrid.Visibility = showProduct ? Visibility.Visible : Visibility.Collapsed;
         DataManagementCard.Visibility = showProduct ? Visibility.Collapsed : Visibility.Visible;
         ApplicationBehaviorLabel.Visibility = showProduct ? Visibility.Collapsed : Visibility.Visible;
         ApplicationBehaviorCard.Visibility = showProduct ? Visibility.Collapsed : Visibility.Visible;

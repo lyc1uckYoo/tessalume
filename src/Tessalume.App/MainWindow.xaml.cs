@@ -28,13 +28,6 @@ namespace Tessalume.App;
 
 public partial class MainWindow : Window, IAsyncDisposable
 {
-    private enum ThemeLibraryFilter
-    {
-        All,
-        Light,
-        Dark,
-    }
-
     private readonly PortableLayout _layout;
     private readonly ObservableCollection<ThemeCardModel> _themes = [];
     private readonly ObservableCollection<ThemeCardModel> _visibleThemes = [];
@@ -68,6 +61,8 @@ public partial class MainWindow : Window, IAsyncDisposable
         new(StringComparer.OrdinalIgnoreCase);
     private ThemeCardModel? _selectedTheme;
     private ThemeQuickSwitchWindow? _quickSwitchWindow;
+    private string? _lastChosenThemeId;
+    private string PreferredHomeId => _lastChosenThemeId ?? "aemeath.star-voyage";
     private string? _activeThemeId;
     private string? _lastThemeId;
     private string _engineStateText = "主题引擎待启动";
@@ -90,8 +85,6 @@ public partial class MainWindow : Window, IAsyncDisposable
     private bool _uiInitialized;
     private bool _mainContentLoaded;
     private bool _editingVisualDarkMode;
-    private ThemeLibraryFilter _themeLibraryFilter;
-    private string _themeSearchQuery = string.Empty;
     private string _themeLibrarySort = ThemeLibraryState.DefaultSort;
     private string _updateStatusMessage = "尚未检查更新";
     private DateTimeOffset? _lastUpdateCheckAt;
@@ -144,6 +137,7 @@ public partial class MainWindow : Window, IAsyncDisposable
         _quickSwitchPosition = preferences.QuickSwitchPosition;
         _quickSwitchVisible = preferences.QuickSwitchVisible;
         _lastUpdateCheckAt = preferences.LastUpdateCheckAt;
+        _lastChosenThemeId = preferences.LastChosenThemeId;
         _themeLibrarySort = ThemeLibraryState.NormalizeSort(preferences.ThemeLibrarySort);
         _aboutDataService = new AboutDataService(
             _layout.RootDirectory,
@@ -210,8 +204,8 @@ public partial class MainWindow : Window, IAsyncDisposable
         // The quick-start scan already provides validated theme metadata. Select from
         // that lightweight catalog immediately so Settings never waits for preview
         // decoding before its artwork controls become usable.
-        ShowThemes(_activeThemeId);
-        UpdateStartupButton();
+        ShowThemes(PreferredHomeId);
+        SyncStartupSetting();
         UpdateUpdateControls();
         UpdateVisualAdjustmentControls();
     }
@@ -237,23 +231,18 @@ public partial class MainWindow : Window, IAsyncDisposable
         AdaptiveScale.ScaleX = 1;
         AdaptiveScale.ScaleY = 1;
         var compact = e.NewSize.Width < 900;
-        ShellSidebarColumn.Width = new GridLength(compact ? 184 : 226);
+        ShellSidebarColumn.Width = new GridLength(compact ? 80 : 86);
+        SelectedThemeText.FontSize = e.NewSize.Height < 520 ? 34 : compact ? 42 : 56;
         if (InfoPage is not null)
         {
             InfoPage.Margin = compact
-                ? new Thickness(16, 16, 16, 14)
-                : new Thickness(32, 25, 32, 22);
+                ? new Thickness(16, 40, 16, 14)
+                : new Thickness(32, 48, 32, 22);
         }
     }
 
     private void MainWindow_PreviewKeyDown(object sender, KeyEventArgs e)
     {
-        if (e.Key == Key.Escape && ThemeDetailPanel.Visibility == Visibility.Visible)
-        {
-            CloseThemeDetailPanel();
-            e.Handled = true;
-            return;
-        }
         if (_currentRoute == AppRoute.ArtworkStudio && Keyboard.FocusedElement is not TextBox)
         {
             if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.Z)
@@ -269,14 +258,6 @@ public partial class MainWindow : Window, IAsyncDisposable
                 e.Handled = true;
                 return;
             }
-        }
-        if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.F)
-        {
-            ShowThemes();
-            ThemeSearchBox.Focus();
-            ThemeSearchBox.SelectAll();
-            e.Handled = true;
-            return;
         }
         if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.I)
         {
@@ -298,17 +279,32 @@ public partial class MainWindow : Window, IAsyncDisposable
     }
 
 #if DEBUG
-    internal async Task ShowSourcePreviewAsync()
+    internal async Task ShowSourcePreviewAsync(Point? position)
     {
         _startupInitialized = true;
         _mainContentLoaded = true;
         EnsureMainUiInitialized();
         Title = "Tessalume · 源码预览";
+        if (position is { } target)
+        {
+            WindowStartupLocation = WindowStartupLocation.Manual;
+            Left = target.X;
+            Top = target.Y;
+            ShowActivated = false;
+            Opacity = 0;
+        }
         Show();
-        Activate();
+        if (position is { } expected)
+        {
+            if (Math.Abs(Left - expected.X) > 2 || Math.Abs(Top - expected.Y) > 2)
+            {
+                Close();
+                return;
+            }
+            Opacity = 1;
+        }
         SetEngineState("源码预览");
-        await ReloadThemesAsync(loadPreviews: true);
-        await ShowPetGalleryAsync();
+        await ReloadThemesAsync(PreferredHomeId, loadPreviews: true);
     }
 #endif
 

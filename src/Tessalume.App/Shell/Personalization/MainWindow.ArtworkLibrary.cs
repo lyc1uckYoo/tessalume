@@ -35,9 +35,6 @@ public partial class MainWindow
     private async void ArtworkLibrary_Click(object sender, RoutedEventArgs e) =>
         await OpenArtworkLibraryAsync();
 
-    private async void ThemeDetailPanel_ArtworkLibraryRequested(object? sender, EventArgs e) =>
-        await OpenArtworkLibraryAsync(ThemeDetailPanel.Theme?.ThemeId);
-
     private async void ArtworkWorkbench_ChooseLibraryImageRequested(object? sender, ArtworkChooseImageEventArgs e) =>
         await OpenArtworkLibraryAsync(e.ThemeId, e.Region, e.Mode, preserveEntryTarget: true);
 

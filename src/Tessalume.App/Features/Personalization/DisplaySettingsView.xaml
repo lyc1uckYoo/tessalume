@@ -32,12 +32,12 @@
                 </Border>
                 <StackPanel Grid.Column="1" VerticalAlignment="Center">
                     <TextBlock Text="本机保存，即时生效" Foreground="{DynamicResource PrimaryText}" FontWeight="SemiBold" FontSize="13.5" />
-                    <TextBlock Text="显示偏好会跟随当前主题保存在本机，不会改动主题包；图像构图仍在独立工作台中调整。"
+                    <TextBlock Text="仅对当前主题生效，原始主题包保持不变。"
                                TextWrapping="Wrap" Foreground="{DynamicResource MutedText}" FontSize="11.5" LineHeight="18" Margin="0,3,16,0" />
                 </StackPanel>
                 <Button Grid.Column="2" Style="{DynamicResource SecondaryActionButton}"
                         Height="40" Padding="16,0" FontSize="12"
-                        Content="调整主题图像  →" Click="ArtworkStudio_Click" />
+                        Content="调整主题图像" ContentTemplate="{DynamicResource CropLabel}" Click="ArtworkStudio_Click" />
             </Grid>
         </Border>
     </StackPanel>

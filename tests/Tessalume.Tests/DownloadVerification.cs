@@ -29,15 +29,41 @@ internal static partial class TestSuite
             }
             var themes = await new ThemeCatalog(loader).ScanAsync(layout.ThemesDirectory);
             Ensure(themes.Count == catalog.Length && themes.All(t => t.Validation.IsValid), "Incomplete theme installation.");
-            foreach (var theme in themes.Where(t => BuiltInAssetInstaller.IsBuiltInTheme(t.Package?.Manifest.Id)))
+            var starters = themes.Where(t => BuiltInAssetInstaller.IsBuiltInTheme(t.Package?.Manifest.Id)).ToList();
+            foreach (var theme in starters)
             {
-                var id = theme.Package!.Manifest.Id;
-                BuiltInAssetInstaller.MarkDeleted(layout, id);
+                BuiltInAssetInstaller.MarkDeleted(layout, theme.Package!.Manifest.Id);
                 Directory.Delete(theme.Directory, true);
+            }
+            BuiltInAssetInstaller.EnsureInstalled(layout);
+            Ensure(starters.All(t => !Directory.Exists(t.Directory)), "Deleted starter returned on launch.");
+            if (starters.Count > 0)
+            {
+                var blocked = starters[0];
+                await File.WriteAllTextAsync(blocked.Directory, "occupied");
+                try
+                {
+                    BuiltInAssetInstaller.RestoreTheme(layout, blocked.Package!.Manifest.Id);
+                    throw new InvalidOperationException("Restore must not replace a file.");
+                }
+                catch (IOException) { }
+                File.Delete(blocked.Directory);
                 BuiltInAssetInstaller.EnsureInstalled(layout);
-                Ensure(!Directory.Exists(theme.Directory), "Deleted starter returned on launch.");
+                Ensure(!Directory.Exists(blocked.Directory), "Failed restore lost the deletion preference.");
+            }
+            string? sentinel = null;
+            while (starters.Count > 0)
+            {
+                var theme = starters[^1];
+                starters.RemoveAt(starters.Count - 1);
+                var id = theme.Package!.Manifest.Id;
                 await catalog.Single(t => t.Id == id).InstallAsync(layout, default);
                 Ensure((await loader.LoadAsync(theme.Directory)).Validation.IsValid, "Offline restore failed.");
+                Ensure(starters.All(t => !Directory.Exists(t.Directory)), "Restoring one starter restored others.");
+                if (sentinel is not null)
+                    Ensure(await File.ReadAllTextAsync(sentinel) == "local edit", "Restore overwrote another theme.");
+                sentinel = Path.Combine(theme.Directory, "manifest.json");
+                await File.WriteAllTextAsync(sentinel, "local edit");
             }
             Console.WriteLine($"Verified {themes.Count} themes including removal and reinstallation.");
             return 0;
@@ -65,6 +91,8 @@ internal static partial class TestSuite
                     await (Task)typeof(MainWindow).GetMethod("ReloadThemesAsync",
                         System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!
                         .Invoke(window, [null, true])!;
+                    if (BuiltInAssetInstaller.IsBuiltInTheme("aemeath.star-voyage"))
+                        Ensure(window.HeroLabel.Text == "AEMEATH", "A fresh library must start on Aemeath.");
                     window.ImportGuideButton.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Button.ClickEvent));
                     CompletePageAnimation(window.InfoPage);
                     foreach (var dark in (bool[])[false, true])

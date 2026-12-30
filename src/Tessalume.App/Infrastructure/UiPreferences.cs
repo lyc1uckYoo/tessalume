@@ -42,6 +42,9 @@ internal sealed record UiPreferences
     public Dictionary<string, ThemeVisualSettingsOverride> ThemeVisualOverrides { get; init; } =
         new(StringComparer.OrdinalIgnoreCase);
 
+    public string? LastChosenThemeId { get; init; }
+
+
     public string ThemeLibrarySort { get; init; } = ThemeLibraryState.DefaultSort;
 
     public List<ThemeUsageRecord> RecentThemeUsage { get; init; } = [];

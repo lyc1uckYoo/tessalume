@@ -9,7 +9,7 @@
     <UserControl.Resources>
         <Style x:Key="InspectorLabel" TargetType="TextBlock">
             <Setter Property="Foreground" Value="{DynamicResource MutedText}" />
-            <Setter Property="FontSize" Value="10.5" />
+            <Setter Property="FontSize" Value="13" />
             <Setter Property="FontWeight" Value="SemiBold" />
             <Setter Property="VerticalAlignment" Value="Center" />
         </Style>
@@ -23,7 +23,7 @@
             <Setter Property="Background" Value="{DynamicResource SettingsControlSurface}" />
             <Setter Property="BorderBrush" Value="{DynamicResource SettingsControlBorder}" />
             <Setter Property="CaretBrush" Value="{DynamicResource Accent}" />
-            <Setter Property="FontSize" Value="10" />
+            <Setter Property="FontSize" Value="13" />
             <Setter Property="ToolTip" Value="输入精确值；Enter 提交，Esc 取消" />
             <EventSetter Event="GotKeyboardFocus" Handler="ValueEditor_GotKeyboardFocus" />
             <EventSetter Event="LostKeyboardFocus" Handler="ValueEditor_LostKeyboardFocus" />
@@ -94,7 +94,7 @@
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="BorderBrush" Value="Transparent" />
             <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="FontSize" Value="10.5" />
+            <Setter Property="FontSize" Value="13" />
             <Setter Property="FontWeight" Value="SemiBold" />
             <Setter Property="Cursor" Value="Hand" />
             <Setter Property="FocusVisualStyle" Value="{DynamicResource KeyboardFocusVisual}" />
@@ -105,7 +105,7 @@
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="10">
+                                CornerRadius="6">
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
                         </Border>
                         <ControlTemplate.Triggers>
@@ -130,7 +130,7 @@
             <Setter Property="Background" Value="{DynamicResource Surface}" />
             <Setter Property="BorderBrush" Value="{DynamicResource SettingsControlBorder}" />
             <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="FontSize" Value="10" />
+            <Setter Property="FontSize" Value="13" />
             <Setter Property="FontWeight" Value="SemiBold" />
             <Setter Property="Cursor" Value="Hand" />
             <Setter Property="FocusVisualStyle" Value="{DynamicResource KeyboardFocusVisual}" />
@@ -141,13 +141,13 @@
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="10"
+                                CornerRadius="6"
                                 Padding="10,0">
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="ActionSurface" Property="Background" Value="{DynamicResource AccentSoft}" />
+                                <Setter TargetName="ActionSurface" Property="Opacity" Value="0.84" />
                                 <Setter TargetName="ActionSurface" Property="BorderBrush" Value="{DynamicResource Accent}" />
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True"><Setter TargetName="ActionSurface" Property="Opacity" Value="0.72" /></Trigger>
@@ -167,18 +167,18 @@
     <Border Background="{DynamicResource SurfaceElevated}"
             BorderBrush="{DynamicResource SettingsControlBorder}"
             BorderThickness="1"
-            CornerRadius="16"
+            CornerRadius="12"
             Padding="14">
         <StackPanel>
             <Grid>
                 <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
                 <StackPanel>
-                    <TextBlock Text="参数调整" Foreground="{DynamicResource PrimaryText}" FontSize="14" FontWeight="SemiBold" />
-                    <TextBlock x:Name="SelectedParameterText" Text="当前参数：图片大小" Foreground="{DynamicResource MutedText}" FontSize="9.8" Margin="0,3,0,0" />
-                    <TextBlock x:Name="ParameterOriginText" Text="当前值跟随主题推荐" Foreground="{DynamicResource SubtleText}" FontSize="9.2" Margin="0,2,0,0" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Text="画面调整" Foreground="{DynamicResource PrimaryText}" FontSize="14" FontWeight="SemiBold" />
+                    <TextBlock x:Name="SelectedParameterText" Text="当前参数：图片大小" Foreground="{DynamicResource MutedText}" FontSize="11" Margin="0,3,0,0" />
+                    <TextBlock x:Name="ParameterOriginText" Text="当前值跟随主题推荐" Foreground="{DynamicResource SubtleText}" FontSize="11" Margin="0,2,0,0" TextTrimming="CharacterEllipsis" />
                 </StackPanel>
                 <Border Grid.Column="1" Background="{DynamicResource AccentSoft}" BorderBrush="{DynamicResource InfoBorder}" BorderThickness="1" CornerRadius="8" Padding="8,4" VerticalAlignment="Center">
-                    <TextBlock x:Name="SourceBadgeText" Text="主题原图" Foreground="{DynamicResource Accent}" FontSize="9" FontWeight="SemiBold" MaxWidth="86" TextTrimming="CharacterEllipsis" />
+                    <TextBlock x:Name="SourceBadgeText" Text="主题原图" Foreground="{DynamicResource Accent}" FontSize="11" FontWeight="SemiBold" MaxWidth="86" TextTrimming="CharacterEllipsis" />
                 </Border>
             </Grid>
 
@@ -186,10 +186,10 @@
 
             <Border Background="{DynamicResource SettingsControlSurface}" BorderBrush="{DynamicResource SettingsControlBorder}" BorderThickness="1" CornerRadius="12" Padding="4" Margin="0,0,0,12">
                 <UniformGrid x:Name="ParameterTabs" Columns="3">
-                    <Button x:Name="CompositionGroupButton" Style="{StaticResource InspectorTabButton}" Height="36" Tag="active" CommandParameter="composition" Content="构图" Click="Group_Click" AutomationProperties.Name="显示构图参数" />
-                    <Button x:Name="BasicGroupButton" Style="{StaticResource InspectorTabButton}" Height="36" Tag="inactive" CommandParameter="basic" Content="明暗" Click="Group_Click" Margin="4,0" AutomationProperties.Name="显示明暗参数" />
-                    <Button x:Name="EffectsGroupButton" Style="{StaticResource InspectorTabButton}" Height="36" Tag="inactive" CommandParameter="effects" Content="效果" Click="Group_Click" AutomationProperties.Name="显示效果参数" />
-                    <Button x:Name="MaskGroupButton" Visibility="Collapsed" Style="{StaticResource InspectorTabButton}" Height="36" Tag="inactive" CommandParameter="mask" Content="遮罩" Click="Group_Click" Margin="4,0,0,0" AutomationProperties.Name="显示聊天文字遮罩参数" />
+                    <Button x:Name="CompositionGroupButton" ContentTemplate="{DynamicResource CropLabel}" Style="{StaticResource InspectorTabButton}" Height="36" Tag="active" CommandParameter="composition" Content="构图" Click="Group_Click" AutomationProperties.Name="显示构图参数" />
+                    <Button x:Name="BasicGroupButton" ContentTemplate="{DynamicResource LightLabel}" Style="{StaticResource InspectorTabButton}" Height="36" Tag="inactive" CommandParameter="basic" Content="明暗" Click="Group_Click" Margin="4,0" AutomationProperties.Name="显示明暗参数" />
+                    <Button x:Name="EffectsGroupButton" ContentTemplate="{DynamicResource SparkLabel}" Style="{StaticResource InspectorTabButton}" Height="36" Tag="inactive" CommandParameter="effects" Content="效果" Click="Group_Click" AutomationProperties.Name="显示效果参数" />
+                    <Button x:Name="MaskGroupButton" ContentTemplate="{DynamicResource ShieldLabel}" Visibility="Collapsed" Style="{StaticResource InspectorTabButton}" Height="36" Tag="inactive" CommandParameter="mask" Content="遮罩" Click="Group_Click" Margin="4,0,0,0" AutomationProperties.Name="显示聊天文字遮罩参数" />
                 </UniformGrid>
             </Border>
 
@@ -227,9 +227,9 @@
             <StackPanel x:Name="CompositionPanel">
                 <Grid Margin="1,0,1,10">
                     <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-                    <TextBlock Text="拖动画布调整，或直接选择精确值" Foreground="{DynamicResource MutedText}" FontSize="9.5" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Text="拖动画布调整，或直接选择精确值" Foreground="{DynamicResource MutedText}" FontSize="11" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
                     <Border Grid.Column="1" Background="{DynamicResource TealSoft}" CornerRadius="7" Padding="7,3" Margin="7,0,0,0">
-                        <TextBlock x:Name="PlacementKindText" Text="主题推荐" Foreground="{DynamicResource Teal}" FontSize="8.7" FontWeight="SemiBold" />
+                        <TextBlock x:Name="PlacementKindText" Text="主题推荐" Foreground="{DynamicResource Teal}" FontSize="11" FontWeight="SemiBold" />
                     </Border>
                 </Grid>
 
@@ -237,8 +237,8 @@
                     <Grid>
                         <Grid.ColumnDefinitions><ColumnDefinition Width="42" /><ColumnDefinition Width="*" /><ColumnDefinition Width="8" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
                         <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="4" /><RowDefinition Height="Auto" /><RowDefinition Height="9" /><RowDefinition Height="Auto" /><RowDefinition Height="4" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
-                        <TextBlock x:Name="SizeWidthLabel" Grid.Column="1" Text="宽度 / 模式" Foreground="{DynamicResource SubtleText}" FontSize="8.8" Margin="2,0,0,0" />
-                        <TextBlock x:Name="SizeHeightLabel" Grid.Column="3" Text="高度" Foreground="{DynamicResource SubtleText}" FontSize="8.8" Margin="2,0,0,0" />
+                        <TextBlock x:Name="SizeWidthLabel" Grid.Column="1" Text="宽度 / 模式" Foreground="{DynamicResource SubtleText}" FontSize="11" Margin="2,0,0,0" />
+                        <TextBlock x:Name="SizeHeightLabel" Grid.Column="3" Text="高度" Foreground="{DynamicResource SubtleText}" FontSize="11" Margin="2,0,0,0" />
                         <TextBlock x:Name="SizeRowLabel" Grid.Row="2" Text="尺寸" Style="{StaticResource InspectorLabel}" />
                         <ComboBox x:Name="SizeWidthValue" Grid.Row="2" Grid.Column="1" Height="36" Style="{DynamicResource SettingsComboBox}" IsEditable="True" StaysOpenOnEdit="True" Tag="sizeWidth" Text="cover" GotKeyboardFocus="PlacementValue_GotKeyboardFocus" LostKeyboardFocus="PlacementValue_LostKeyboardFocus" PreviewKeyDown="PlacementValue_PreviewKeyDown" DropDownClosed="PlacementComboBox_DropDownClosed" SelectionChanged="PlacementComboBox_SelectionChanged" AutomationProperties.Name="背景宽度">
                             <ComboBoxItem Content="填满区域" Tag="cover" />
@@ -250,8 +250,8 @@
                             <ComboBoxItem Content="自动" Tag="auto" />
                             <ComboBoxItem Content="100%" Tag="100%" />
                         </ComboBox>
-                        <TextBlock Grid.Row="4" Grid.Column="1" Text="水平位置" Foreground="{DynamicResource SubtleText}" FontSize="8.8" Margin="2,0,0,0" />
-                        <TextBlock Grid.Row="4" Grid.Column="3" Text="垂直位置" Foreground="{DynamicResource SubtleText}" FontSize="8.8" Margin="2,0,0,0" />
+                        <TextBlock Grid.Row="4" Grid.Column="1" Text="水平位置" Foreground="{DynamicResource SubtleText}" FontSize="11" Margin="2,0,0,0" />
+                        <TextBlock Grid.Row="4" Grid.Column="3" Text="垂直位置" Foreground="{DynamicResource SubtleText}" FontSize="11" Margin="2,0,0,0" />
                         <TextBlock Grid.Row="6" Text="位置" Style="{StaticResource InspectorLabel}" />
                         <ComboBox x:Name="PositionXValue" Grid.Row="6" Grid.Column="1" Height="36" Style="{DynamicResource SettingsComboBox}" IsEditable="True" StaysOpenOnEdit="True" Tag="positionX" Text="center" GotKeyboardFocus="PlacementValue_GotKeyboardFocus" LostKeyboardFocus="PlacementValue_LostKeyboardFocus" PreviewKeyDown="PlacementValue_PreviewKeyDown" DropDownClosed="PlacementComboBox_DropDownClosed" SelectionChanged="PlacementComboBox_SelectionChanged" AutomationProperties.Name="背景水平位置">
                             <ComboBoxItem Content="左侧" Tag="left" />
@@ -267,15 +267,15 @@
                             <ComboBoxItem Content="25%" Tag="25%" />
                             <ComboBoxItem Content="75%" Tag="75%" />
                         </ComboBox>
-                        <TextBlock x:Name="PlacementSummaryText" Grid.Row="7" Grid.Column="1" Grid.ColumnSpan="3" Text="当前：size cover auto · position center center" Foreground="{DynamicResource Accent}" FontFamily="Cascadia Mono" FontSize="8.8" Margin="1,9,0,0" TextTrimming="CharacterEllipsis" />
+                        <TextBlock x:Name="PlacementSummaryText" Grid.Row="7" Grid.Column="1" Grid.ColumnSpan="3" Text="当前：size cover auto · position center center" Foreground="{DynamicResource Accent}" FontFamily="Cascadia Mono" FontSize="11" Margin="1,9,0,0" TextTrimming="CharacterEllipsis" />
                     </Grid>
                 </Border>
-                <TextBlock x:Name="PlacementErrorText" Visibility="Collapsed" Foreground="{DynamicResource Danger}" FontSize="8.7" TextWrapping="Wrap" Margin="43,4,0,0" AutomationProperties.LiveSetting="Assertive" />
+                <TextBlock x:Name="PlacementErrorText" Visibility="Collapsed" Foreground="{DynamicResource Danger}" FontSize="11" TextWrapping="Wrap" Margin="43,4,0,0" AutomationProperties.LiveSetting="Assertive" />
 
                 <Border x:Name="LegacyCompositionPanel" Visibility="Collapsed" Background="{DynamicResource AmberSoft}" BorderBrush="{DynamicResource Amber}" BorderThickness="1" CornerRadius="9" Padding="8" Margin="0,6,0,0">
                     <StackPanel>
-                        <TextBlock Text="旧版兼容构图" Foreground="{DynamicResource Amber}" FontSize="9" FontWeight="SemiBold" />
-                        <TextBlock x:Name="LegacyCompositionText" Text="首次调整时自动转换为新构图。" Foreground="{DynamicResource MutedText}" FontSize="8.7" TextWrapping="Wrap" Margin="0,2,0,0" />
+                        <TextBlock Text="旧版兼容构图" Foreground="{DynamicResource Amber}" FontSize="11" FontWeight="SemiBold" />
+                        <TextBlock x:Name="LegacyCompositionText" Text="首次调整时自动转换为新构图。" Foreground="{DynamicResource MutedText}" FontSize="11" TextWrapping="Wrap" Margin="0,2,0,0" />
                     </StackPanel>
                 </Border>
 
@@ -327,12 +327,12 @@
                     <StackPanel>
                         <DockPanel LastChildFill="True">
                             <Border DockPanel.Dock="Right" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource SettingsControlBorder}" BorderThickness="1" CornerRadius="7" Padding="7,3">
-                                <TextBlock Text="聊天专属" Foreground="{DynamicResource Accent}" FontSize="8.8" FontWeight="SemiBold" />
+                                <TextBlock Text="聊天专属" Foreground="{DynamicResource Accent}" FontSize="11" FontWeight="SemiBold" />
                             </Border>
-                            <TextBlock Text="文字阅读遮罩" Foreground="{DynamicResource PrimaryText}" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" />
+                            <TextBlock Text="文字阅读遮罩" Foreground="{DynamicResource PrimaryText}" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" />
                         </DockPanel>
                         <TextBlock Text="只覆盖聊天背景；亮色与暗色分别保存，每个主题都能独立调整。"
-                                   Foreground="{DynamicResource MutedText}" FontSize="9.5" TextWrapping="Wrap" LineHeight="15" Margin="0,5,0,9" />
+                                   Foreground="{DynamicResource MutedText}" FontSize="11" TextWrapping="Wrap" LineHeight="15" Margin="0,5,0,9" />
                         <Grid>
                             <Grid.ColumnDefinitions><ColumnDefinition Width="58" /><ColumnDefinition Width="*" /><ColumnDefinition Width="58" /></Grid.ColumnDefinitions>
                             <TextBlock Text="遮罩强度" Style="{StaticResource InspectorLabel}" />
@@ -345,22 +345,22 @@
 
             <Border Height="1" Background="{DynamicResource SettingsControlBorder}" Margin="0,12,0,10" />
 
-            <TextBlock Text="图片来源" Foreground="{DynamicResource PrimaryText}" FontSize="10.5" FontWeight="SemiBold" Margin="1,0,0,7" />
-            <Button x:Name="ChooseLibraryImageButton" Style="{StaticResource InspectorAccentActionButton}" Content="从角色图库选择" Click="ChooseLibraryImage_Click" Margin="0,0,0,8" AutomationProperties.Name="从角色图库预览并选择图片" />
+            <TextBlock Text="选择图片" Foreground="{DynamicResource PrimaryText}" FontSize="12" FontWeight="SemiBold" Margin="1,0,0,7" />
+            <Button x:Name="ChooseLibraryImageButton" ContentTemplate="{DynamicResource GalleryLabel}" Style="{StaticResource InspectorAccentActionButton}" Background="{DynamicResource WorkspaceAction}" Foreground="{DynamicResource WorkspaceActionText}" BorderBrush="Transparent" Content="从图库选择图片" Click="ChooseLibraryImage_Click" Margin="0,0,0,8" AutomationProperties.Name="从角色图库预览并选择图片" />
             <Grid>
                 <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="8" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
-                <Button x:Name="ChooseImageButton" Style="{StaticResource InspectorAccentActionButton}" Content="更换本地图片" Click="ChooseImage_Click" ToolTip="也可把图片拖到画布。保留原文件和调色，自动居中铺满当前区域" AutomationProperties.Name="选择本地替换图片" />
-                <Button x:Name="ClearImageButton" Grid.Column="2" Style="{StaticResource InspectorActionButton}" Content="切回主题原图" Click="ClearImage_Click" ToolTip="恢复主题原图和默认构图，保留调色" AutomationProperties.Name="使用主题原图" />
+                <Button x:Name="ChooseImageButton" ContentTemplate="{DynamicResource FolderLabel}" Style="{StaticResource InspectorAccentActionButton}" Content="从本机选择" Click="ChooseImage_Click" ToolTip="也可把图片拖到画布。保留原文件和调色，自动居中铺满当前区域" AutomationProperties.Name="选择本地替换图片" />
+                <Button x:Name="ClearImageButton" ContentTemplate="{DynamicResource OriginalLabel}" Grid.Column="2" Style="{StaticResource InspectorActionButton}" Content="使用原图" Click="ClearImage_Click" ToolTip="恢复主题原图和默认构图，保留调色" AutomationProperties.Name="使用主题原图" />
             </Grid>
 
-            <TextBlock Text="恢复" Foreground="{DynamicResource PrimaryText}" FontSize="10.5" FontWeight="SemiBold" Margin="1,12,0,7" />
+            <TextBlock Text="恢复设置" Foreground="{DynamicResource PrimaryText}" FontSize="12" FontWeight="SemiBold" Margin="1,12,0,7" />
             <Grid>
                 <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="8" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
-                <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="8" /><RowDefinition Height="Auto" /><RowDefinition Height="8" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
-                <Button x:Name="ResetParameterButton" Style="{StaticResource InspectorActionButton}" Content="恢复当前参数" Click="ResetParameter_Click" ToolTip="恢复当前参数到主题推荐；可撤销" AutomationProperties.Name="恢复此参数到主题推荐" />
-                <Button x:Name="ResetGroupButton" Grid.Column="2" Style="{StaticResource InspectorActionButton}" Content="恢复当前参数组" Click="ResetGroup_Click" ToolTip="恢复当前组到主题推荐；可撤销" AutomationProperties.Name="恢复此参数组到主题推荐" />
-                <Button x:Name="ResetRegionButton" Grid.Row="2" Grid.ColumnSpan="3" Style="{StaticResource InspectorAccentActionButton}" Content="恢复当前槽位到主题推荐值" Click="ResetRegion_Click" ToolTip="恢复当前区域与亮暗模式并保留图片来源；可撤销" AutomationProperties.Name="恢复当前槽位到主题推荐值" />
-                <Button x:Name="RestoreOriginalBaselineButton" Grid.Row="4" Grid.ColumnSpan="3" Style="{StaticResource InspectorActionButton}" Content="恢复当前槽位到原图基线" Click="RestoreOriginalBaseline_Click" ToolTip="切回主题原始资产与中性效果；可撤销" AutomationProperties.Name="恢复当前槽位到原图基线" />
+                <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="8" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                <Button x:Name="ResetParameterButton" ContentTemplate="{DynamicResource ParameterLabel}" Style="{StaticResource InspectorActionButton}" Content="恢复当前参数" Click="ResetParameter_Click" ToolTip="恢复当前参数到主题推荐；可撤销" AutomationProperties.Name="恢复此参数到主题推荐" />
+                <Button x:Name="ResetGroupButton" ContentTemplate="{DynamicResource StackLabel}" Grid.Column="2" Style="{StaticResource InspectorActionButton}" Content="恢复当前参数组" Click="ResetGroup_Click" ToolTip="恢复当前组到主题推荐；可撤销" AutomationProperties.Name="恢复此参数组到主题推荐" />
+                <Button x:Name="ResetRegionButton" ContentTemplate="{DynamicResource ResetLabel}" Grid.Row="2" Style="{StaticResource InspectorActionButton}" Content="恢复推荐参数" Click="ResetRegion_Click" ToolTip="恢复当前区域与亮暗模式并保留图片来源；可撤销" AutomationProperties.Name="恢复当前槽位到主题推荐值" />
+                <Button x:Name="RestoreOriginalBaselineButton" ContentTemplate="{DynamicResource BaselineLabel}" Grid.Row="2" Grid.Column="2" Style="{StaticResource InspectorActionButton}" Content="还原图片与效果" Click="RestoreOriginalBaseline_Click" ToolTip="切回主题原始资产与中性效果；可撤销" AutomationProperties.Name="恢复当前槽位到原图基线" />
             </Grid>
         </StackPanel>
     </Border>

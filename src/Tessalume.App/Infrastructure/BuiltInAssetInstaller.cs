@@ -92,6 +92,33 @@ internal static class BuiltInAssetInstaller
         File.WriteAllLines(path, deletedThemeIds.Order(StringComparer.OrdinalIgnoreCase));
     }
 
+    public static void RestoreTheme(PortableLayout layout, string themeId)
+    {
+        var folder = ResourceFolderThemeIds.Single(pair =>
+            string.Equals(pair.Value, themeId, StringComparison.OrdinalIgnoreCase)).Key;
+        var assembly = typeof(BuiltInAssetInstaller).Assembly;
+        var prefix = ThemePrefix + folder + "/";
+        var staging = Path.Combine(layout.ThemesDirectory, $".restore-{Guid.NewGuid():N}");
+        Directory.CreateDirectory(staging);
+        try
+        {
+            foreach (var name in assembly.GetManifestResourceNames())
+            {
+                if (name.StartsWith(prefix, StringComparison.Ordinal))
+                    ExtractResource(assembly, name, prefix, staging);
+            }
+            Directory.Move(staging, Path.Combine(layout.ThemesDirectory, folder));
+        }
+        finally
+        {
+            if (Directory.Exists(staging)) Directory.Delete(staging, true);
+        }
+
+        var deleted = LoadDeletedThemeIds(layout);
+        if (deleted.Remove(themeId))
+            File.WriteAllLines(Path.Combine(layout.DataDirectory, DeletedThemesFileName), deleted);
+    }
+
     public static int RestoreDeletedThemes(PortableLayout layout)
     {
         var deletedThemeIds = LoadDeletedThemeIds(layout);

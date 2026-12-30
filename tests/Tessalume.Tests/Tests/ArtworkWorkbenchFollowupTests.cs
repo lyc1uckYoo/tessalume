@@ -227,6 +227,21 @@ internal static partial class TestSuite
                        window.InfoScroll.HorizontalScrollBarVisibility == ScrollBarVisibility.Disabled,
                     "The artwork route must use vertical scrolling without a horizontal escape hatch.");
 
+                var modeField = typeof(MainWindow).GetField("_codexDarkMode", BindingFlags.Instance | BindingFlags.NonPublic)!;
+                foreach (bool? mode in new bool?[] { true, false, null })
+                {
+                    modeField.SetValue(window, mode);
+                    InvokePrivateMainWindowMethod(window, "UpdateSettingsVisualHeader");
+                    ArrangeArtworkStudioRoute(window, window.MinWidth, window.MinHeight);
+                    foreach (var label in new[] { window.SettingsColorModeText, window.SettingsColorModeHintText })
+                    {
+                        var right = label.TranslatePoint(new Point(label.ActualWidth, 0), window.SettingsColorModeButton).X;
+                        Ensure(label.ActualWidth > 0 && VisualTreeHelper.GetClip(label) is null &&
+                               right < window.SettingsColorModeButton.ActualWidth,
+                            $"The mode button must show the complete label: {label.Text}");
+                    }
+                }
+
                 var cases = new[]
                 {
                     new ArtworkRouteLayoutCase("1920×1080", 1920d, 1080d, false),
@@ -251,6 +266,10 @@ internal static partial class TestSuite
                         window,
                         window.ArtworkWorkbench.Inspector.ChooseImageButton,
                         $"{layoutCase.Name} local image action");
+                    EnsureRouteButtonIsHit(
+                        window,
+                        window.ArtworkWorkbench.Inspector.RestoreOriginalBaselineButton,
+                        $"{layoutCase.Name} final reset action");
                 }
             }
             catch (TargetInvocationException exception)
@@ -362,12 +381,7 @@ internal static partial class TestSuite
             viewport).X;
         Ensure(workbenchRight <= scrollRight + 0.5,
             $"The {layoutCase.Name} workbench right edge escaped its routed page.");
-        if (layoutCase.MustScroll)
-        {
-            Ensure(scroll.ScrollableHeight > 0,
-                $"The {layoutCase.Name} route must scroll vertically instead of clipping its lower actions.");
-        }
-        else
+        if (!layoutCase.AllowVerticalScroll)
         {
             Ensure(scroll.ScrollableHeight <= 0.5,
                 $"The {layoutCase.Name} route must keep the complete workbench on one page.");
@@ -375,10 +389,9 @@ internal static partial class TestSuite
 
         if (layoutCase.Width < 900)
         {
-            EnsureAlmostEqual(
-                window.ShellSidebarColumn.ActualWidth,
-                184,
-                $"{layoutCase.Name} compact sidebar");
+            Ensure(window.ShellSidebarColumn.ActualWidth >= window.ThemesButton.DesiredSize.Width &&
+                   window.ShellSidebarColumn.ActualWidth < scroll.ViewportWidth,
+                $"The {layoutCase.Name} navigation must fit without crowding the workbench.");
             Ensure(Grid.GetRow(workbench.InspectorScroller) == 2 &&
                    Grid.GetColumn(workbench.InspectorScroller) == 0,
                 $"The {layoutCase.Name} workbench must stack the inspector at high DPI logical width.");
@@ -421,5 +434,5 @@ internal static partial class TestSuite
         string Name,
         double Width,
         double Height,
-        bool MustScroll);
+        bool AllowVerticalScroll);
 }

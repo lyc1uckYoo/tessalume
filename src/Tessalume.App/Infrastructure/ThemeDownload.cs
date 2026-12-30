@@ -43,11 +43,14 @@ internal sealed record ThemeDownload(string Id, string Name, long Size, string S
         if (Size == 0)
         {
             token.ThrowIfCancellationRequested();
-            await Task.Run(() => BuiltInAssetInstaller.RestoreDeletedThemes(layout), token);
+            await Task.Run(() => BuiltInAssetInstaller.RestoreTheme(layout, Id), token);
             return;
         }
 
         var local = Path.GetFullPath(Path.Combine(layout.RootDirectory, "..", "theme-packs", FileName));
+#if DEBUG
+        if (!File.Exists(local)) local = Path.Combine(layout.RootDirectory, "theme-packs", FileName);
+#endif
         if (File.Exists(local))
         {
             await using var file = File.OpenRead(local);
@@ -79,7 +82,7 @@ internal sealed record ThemeDownload(string Id, string Name, long Size, string S
                     await output.WriteAsync(buffer.AsMemory(0, count), token);
                 }
                 if (output.Position != Size || !Sha256.Equals(Convert.ToHexString(hash.GetHashAndReset()), StringComparison.OrdinalIgnoreCase))
-                    throw new InvalidDataException("主题包校验失败，请重新下载。");
+                    throw new InvalidDataException("主题包与当前版本的校验信息不符，请使用同一版本的程序和主题包。");
             }
             using var extraction = await ThemeArchiveExtractor.ExtractAsync(path, token);
             var loader = new ThemePackageLoader();

@@ -13,8 +13,7 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <Description>Open-source visual theme studio for Codex desktop</Description>
     <Authors>$(AssemblyName) Contributors</Authors>
-    <Version>2.4.0</Version>
-    <ThemeFolderPattern Condition="'$(ThemeFolderPattern)' == ''">*</ThemeFolderPattern>
+    <Version>2.5.0</Version>
     <BuiltInThemesRoot Condition="'$(BuiltInThemesRoot)' == ''">..\..\themes</BuiltInThemesRoot>
     <BuiltInPetsRoot Condition="'$(BuiltInPetsRoot)' == ''">..\..\pets</BuiltInPetsRoot>
   </PropertyGroup>
@@ -48,12 +47,14 @@
     <EmbeddedResource Include="Compatibility\Runtime\*.json">
       <LogicalName>Tessalume.Compatibility/Runtime/%(Filename)%(Extension)</LogicalName>
     </EmbeddedResource>
+    <None Include="$([System.IO.Path]::GetDirectoryName('$(ThemeCatalogFile)'))/theme-*.zip" Condition="'$(Configuration)' == 'Debug' and '$(ThemeCatalogFile)' != ''"
+          Link="theme-packs/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <EmbeddedResource Include="$(ThemeCatalogFile)" Condition="'$(ThemeCatalogFile)' != ''">
       <LogicalName>Tessalume.ThemeCatalog.json</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="$(BuiltInThemesRoot)\$(ThemeFolderPattern)\**\*"
+    <EmbeddedResource Include="$(BuiltInThemesRoot)\*\**\*"
                       Exclude="$(BuiltInThemesRoot)\**\.legacy\**;$(BuiltInThemesRoot)\**\.references\**;$(BuiltInThemesRoot)\**\.sources\**;$(BuiltInThemesRoot)\.optimizer-cache.json">
-      <LogicalName>Tessalume.BuiltInThemes/$(ThemeFolderPrefix)%(RecursiveDir)%(Filename)%(Extension)</LogicalName>
+      <LogicalName>Tessalume.BuiltInThemes/$([System.String]::Copy('%(RecursiveDir)').Replace('\', '/'))%(Filename)%(Extension)</LogicalName>
     </EmbeddedResource>
     <EmbeddedResource Include="$(BuiltInPetsRoot)\*\**\*">
       <LogicalName>Tessalume.BuiltInPets/%(RecursiveDir)%(Filename)%(Extension)</LogicalName>

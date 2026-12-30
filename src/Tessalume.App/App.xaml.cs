@@ -40,7 +40,7 @@ public partial class App : Application, IDisposable
         }
 
 #if DEBUG
-        if (e.Args is ["--preview"])
+        if (e.Args is ["--preview"] or ["--preview", _, _])
         {
             base.OnStartup(e);
             var previewLayout = PortableLayout.Create();
@@ -48,7 +48,10 @@ public partial class App : Application, IDisposable
             await Task.Run(() => BuiltInAssetInstaller.EnsureInstalled(previewLayout));
             var preview = new MainWindow(previewLayout, assetsInstalled: true);
             MainWindow = preview;
-            await preview.ShowSourcePreviewAsync();
+            Point? position = e.Args.Length == 3 && int.TryParse(e.Args[1], out var left) && int.TryParse(e.Args[2], out var top)
+                ? new Point(left, top)
+                : null;
+            await preview.ShowSourcePreviewAsync(position);
             return;
         }
 #endif

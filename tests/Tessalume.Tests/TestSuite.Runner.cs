@@ -227,30 +227,9 @@ internal static partial class TestSuite
                 effectsArtworkSnapshotPath);
         }
 
-        if (args is [
-                "--theme-library-snapshots",
-                var libraryLightSnapshotPath,
-                var libraryDarkSnapshotPath,
-                var detailLightSnapshotPath,
-                var detailDarkSnapshotPath])
+        if (args is ["--theme-library-snapshots", var libraryLightSnapshotPath, var libraryDarkSnapshotPath])
         {
-            return await RenderThemeLibrarySnapshotsAsync(
-                libraryLightSnapshotPath,
-                detailLightSnapshotPath,
-                detailDarkSnapshotPath,
-                libraryDarkSnapshotPath);
-        }
-
-        if (args is [
-                "--theme-library-snapshots",
-                var librarySnapshotPath,
-                var themeDetailSnapshotPath,
-                var themeDetailDarkSnapshotPath])
-        {
-            return await RenderThemeLibrarySnapshotsAsync(
-                librarySnapshotPath,
-                themeDetailSnapshotPath,
-                themeDetailDarkSnapshotPath);
+            return await RenderThemeLibrarySnapshotsAsync(libraryLightSnapshotPath, libraryDarkSnapshotPath);
         }
 
         if (args is [
@@ -445,7 +424,7 @@ internal static partial class TestSuite
             ("artwork library deleted imports survive backup round trip", ArtworkLibraryDeletedImportsSurviveBackupRoundTripAsync),
             ("artwork library deletion confirmation preserves applied state", ArtworkLibraryDeletionConfirmationAndNavigationPreserveAppliedStateAsync),
             ("theme library state is normalized and version aware", ThemeLibraryStateIsNormalizedAndVersionAwareAsync),
-            ("theme library details and recent sorting work", ThemeLibraryDetailsAndRecentSortingWorkAsync),
+            ("theme library selection and recent sorting work", ThemeLibrarySelectionAndRecentSortingWorkAsync),
             ("cold-start settings are immediately interactive", ColdStartSettingsAreImmediatelyInteractiveAsync),
             ("navigation routes keep dense workflows separated", NavigationRoutesKeepDenseWorkflowsSeparatedAsync),
             ("WPF shell loads split resources", WpfShellLoadsSplitResourcesAsync),

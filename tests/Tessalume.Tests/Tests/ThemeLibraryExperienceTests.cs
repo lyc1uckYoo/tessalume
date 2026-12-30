@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using System.Reflection;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Threading;
 using Tessalume.App.Models;
 using Tessalume.Core.Themes;
@@ -52,7 +53,7 @@ internal static partial class TestSuite
         return Task.CompletedTask;
     }
 
-    static Task ThemeLibraryDetailsAndRecentSortingWorkAsync()
+    static Task ThemeLibrarySelectionAndRecentSortingWorkAsync()
     {
         var root = Path.Combine(Path.GetTempPath(), $"tessalume-library-experience-{Guid.NewGuid():N}");
         var themesDirectory = Path.Combine(root, "themes");
@@ -101,22 +102,44 @@ internal static partial class TestSuite
                         "Recently used sorting must place the latest used theme first.");
 
                     InvokeMainWindowMethod(window, "SelectTheme", recent);
-                    window.ThemeDetailsButton.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Button.ClickEvent));
-                    Ensure(window.ThemeDetailPanel.Visibility == Visibility.Visible &&
-                           window.ThemeDetailPanel.ThemeNameText.Text == "近期主题" &&
-                           window.ThemeDetailPanel.LightFallback.Visibility == Visibility.Visible &&
-                           window.ThemeDetailPanel.DarkFallback.Visibility == Visibility.Visible,
-                        "Theme details must open from the selection dock and explain missing light/dark previews.");
-                    InvokeMainWindowMethod(window, "CloseThemeDetailPanel");
-                    Ensure(window.ThemeDetailPanel.Visibility == Visibility.Collapsed,
-                        "Theme details must close without changing the selected theme.");
-
                     window.ThemeSortComboBox.SelectedValue = ThemeLibraryState.NameSort;
                     await Task.Delay(180);
                     using var store = new UiPreferencesStore(dataDirectory);
                     var saved = store.Load();
                     Ensure(saved.ThemeLibrarySort == ThemeLibraryState.NameSort,
                         "The selected theme library sort must persist in portable preferences.");
+
+                    using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(5));
+                    void ClickCard(ThemeCardModel theme)
+                    {
+                        ArrangeMainSurface(window);
+                        var presenter = (ContentPresenter)window.ThemeItems.ItemContainerGenerator.ContainerFromItem(theme);
+                        var card = (Button)window.ThemeItems.ItemTemplate.FindName("ThemeCardButton", presenter);
+                        card.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                        Ensure(theme.IsSelected, "Clicking the rendered card must select its theme.");
+                    }
+
+                    ClickCard(recent);
+                    while (store.Load().LastChosenThemeId != recent.ThemeId) await Task.Delay(10, timeout.Token);
+                    InvokeMainWindowMethod(window, "SelectTheme", older);
+                    window.ThemesButton.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Button.ClickEvent));
+                    Ensure(recent.IsSelected && !recent.IsApplied, "Returning home must preview without applying.");
+                    var active = typeof(MainWindow).GetField("_activeThemeId", flags)!;
+                    active.SetValue(window, older.ThemeId);
+                    var restored = window.CreateDefaultState(null, 9229);
+                    Ensure(!restored.Enabled && restored.ThemeId == older.ThemeId,
+                        "Restoring default must remember the applied theme, not the selected preview.");
+                    active.SetValue(window, null);
+                    Ensure(window.CreateDefaultState(restored, 9229).ThemeId == older.ThemeId,
+                        "Restoring again must retain the previously applied theme.");
+                    ClickCard(older);
+                    ClickCard(recent);
+                    ClickCard(older);
+                    while (store.Load().LastChosenThemeId != older.ThemeId) await Task.Delay(10, timeout.Token);
+                    window.FavoritesButton.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Button.ClickEvent));
+                    window.ThemesButton.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Button.ClickEvent));
+                    Ensure(older.IsSelected && !older.IsApplied,
+                        "Returning from favorites must preserve the last deliberate selection.");
                 }
                 catch (Exception exception)
                 {

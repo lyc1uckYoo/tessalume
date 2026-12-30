@@ -11,9 +11,7 @@
             <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
             <StackPanel><TextBlock Text="运行与诊断" Style="{DynamicResource PageTitleText}" /><TextBlock Text="检查 Codex、主题运行时与本地资源状态，不会访问互联网。" Style="{DynamicResource PageDescriptionText}" /></StackPanel>
             <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                <Button x:Name="DiagnosticsRefreshButton" Style="{DynamicResource SecondaryActionButton}" Click="Refresh_Click">
-                    <StackPanel Orientation="Horizontal"><Path Width="13" Height="13" Data="M 19,7 L 19,3 L 15,3 M 19,3 C 16.5,1.2 12.8,1.5 10.5,3.2 C 8.7,4.5 7.7,6.4 7.5,8.4 M 5,17 L 5,21 L 9,21 M 5,21 C 7.5,22.8 11.2,22.5 13.5,20.8 C 15.3,19.5 16.3,17.6 16.5,15.6" Stroke="{DynamicResource Accent}" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Fill="Transparent" Stretch="Uniform" Margin="0,0,7,0" /><TextBlock Text="重新检查" /></StackPanel>
-                </Button>
+                <Button x:Name="DiagnosticsRefreshButton" ContentTemplate="{DynamicResource UpdateLabel}" Style="{DynamicResource SecondaryActionButton}" Click="Refresh_Click" Content="重新检查"></Button>
             </StackPanel>
         </Grid>
 
@@ -24,8 +22,8 @@
                     <Path Width="14" Height="14" Data="M 19,7 L 19,3 L 15,3 M 19,3 C 16.5,1.2 12.8,1.5 10.5,3.2 C 8.7,4.5 7.7,6.4 7.5,8.4 M 5,17 L 5,21 L 9,21 M 5,21 C 7.5,22.8 11.2,22.5 13.5,20.8 C 15.3,19.5 16.3,17.6 16.5,15.6" Stroke="{DynamicResource Accent}" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Fill="Transparent" Stretch="Uniform" />
                 </Border>
                 <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="8,0,18,0">
-                    <TextBlock Text="正在读取本机运行状态" Foreground="{DynamicResource PrimaryText}" FontSize="11" FontWeight="SemiBold" />
-                    <TextBlock Text="检查 Codex 进程、回环端口与主题兼容性，请稍候。" Foreground="{DynamicResource MutedText}" FontSize="10" Margin="0,3,0,0" />
+                    <TextBlock Text="正在读取本机运行状态" Foreground="{DynamicResource PrimaryText}" FontSize="12" FontWeight="SemiBold" />
+                    <TextBlock Text="检查 Codex 进程、回环端口与主题兼容性，请稍候。" Foreground="{DynamicResource MutedText}" FontSize="12" Margin="0,3,0,0" />
                 </StackPanel>
                 <ProgressBar Grid.Column="2" Height="5" IsIndeterminate="True" BorderThickness="0" Background="{DynamicResource SurfaceAlt}" Foreground="{DynamicResource Accent}" VerticalAlignment="Center" />
             </Grid>
@@ -40,11 +38,11 @@
                 </Grid>
                 <StackPanel Grid.Column="1" VerticalAlignment="Center">
                     <TextBlock x:Name="DiagnosticHealthTitleText" Text="正在检查运行状态" Foreground="{DynamicResource PrimaryText}" FontSize="15" FontWeight="SemiBold" />
-                    <TextBlock x:Name="DiagnosticHealthBodyText" Text="正在读取本机进程、回环端口和主题包。" Foreground="{DynamicResource MutedText}" FontSize="10" Margin="0,4,0,0" />
+                    <TextBlock x:Name="DiagnosticHealthBodyText" Text="正在读取本机进程、回环端口和主题包。" Foreground="{DynamicResource MutedText}" FontSize="12" Margin="0,4,0,0" />
                 </StackPanel>
                 <StackPanel Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right">
-                    <Border Background="{DynamicResource TealSoft}" BorderBrush="{DynamicResource Teal}" BorderThickness="1" CornerRadius="9" Padding="9,5"><TextBlock Text="本地诊断" Foreground="{DynamicResource Teal}" FontSize="10" FontWeight="SemiBold" /></Border>
-                    <TextBlock x:Name="DiagnosticUpdatedText" Text="尚未刷新" Foreground="{DynamicResource SubtleText}" FontSize="10" HorizontalAlignment="Right" Margin="0,5,0,0" />
+                    <Border Background="{DynamicResource TealSoft}" BorderBrush="{DynamicResource Teal}" BorderThickness="1" CornerRadius="9" Padding="9,5"><TextBlock Text="本地诊断" Foreground="{DynamicResource Teal}" FontSize="12" FontWeight="SemiBold" /></Border>
+                    <TextBlock x:Name="DiagnosticUpdatedText" Text="尚未刷新" Foreground="{DynamicResource SubtleText}" FontSize="12" HorizontalAlignment="Right" Margin="0,5,0,0" />
                 </StackPanel>
             </Grid>
         </Border>
@@ -68,14 +66,14 @@
                 </Border>
                 <StackPanel Grid.Column="1" Margin="8,0,22,0" VerticalAlignment="Center">
                     <TextBlock Text="Codex 连接偏好" Foreground="{DynamicResource PrimaryText}" FontSize="12.5" FontWeight="SemiBold" />
-                    <TextBlock Text="默认会自动识别 Codex++ 的 9229 与 Tessalume 原生端口；使用其他宿主时可填写优先端口。" Foreground="{DynamicResource MutedText}" FontSize="10" TextWrapping="Wrap" Margin="0,4,0,0" />
-                    <TextBlock x:Name="DiagnosticPortPreferenceText" Text="留空即自动发现" Foreground="{DynamicResource SubtleText}" FontSize="10" TextWrapping="Wrap" Margin="0,5,0,0" />
+                    <TextBlock Text="默认会自动识别 Codex++ 的 9229 与 Tessalume 原生端口；使用其他宿主时可填写优先端口。" Foreground="{DynamicResource MutedText}" FontSize="12" TextWrapping="Wrap" Margin="0,4,0,0" />
+                    <TextBlock x:Name="DiagnosticPortPreferenceText" Text="留空即自动发现" Foreground="{DynamicResource SubtleText}" FontSize="12" TextWrapping="Wrap" Margin="0,5,0,0" />
                 </StackPanel>
                 <StackPanel Grid.Column="2" VerticalAlignment="Center">
                     <TextBlock Text="优先端口（可选）" Foreground="{DynamicResource MutedText}" FontSize="9.5" FontWeight="SemiBold" />
                     <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
                         <TextBox x:Name="PreferredDebugPortTextBox" Width="96" Height="36" MaxLength="5" Padding="10,0" VerticalContentAlignment="Center" TextAlignment="Center" FontFamily="Consolas" FontSize="11.5" Foreground="{DynamicResource PrimaryText}" Background="{DynamicResource SettingsControlSurface}" BorderBrush="{DynamicResource SettingsControlBorder}" CaretBrush="{DynamicResource Accent}" ToolTip="留空使用自动发现；可填写 1024–65535" AutomationProperties.Name="Codex 优先调试端口" />
-                        <Button x:Name="SaveDebugPortPreferenceButton" Style="{DynamicResource SecondaryActionButton}" Height="36" Content="保存并检查" Margin="8,0,0,0" Click="SaveDebugPortPreference_Click" AutomationProperties.Name="保存 Codex 连接偏好并重新检查" />
+                        <Button x:Name="SaveDebugPortPreferenceButton" ContentTemplate="{DynamicResource SaveLabel}" Style="{DynamicResource SecondaryActionButton}" Height="36" Content="保存并检查" Margin="8,0,0,0" Click="SaveDebugPortPreference_Click" AutomationProperties.Name="保存 Codex 连接偏好并重新检查" />
                     </StackPanel>
                 </StackPanel>
             </Grid>
@@ -84,23 +82,23 @@
         <Border Style="{DynamicResource ProductCard}" Margin="0,14,0,0" Padding="18">
             <StackPanel>
                 <Grid>
-                    <TextBlock Text="兼容性健康" Foreground="{DynamicResource PrimaryText}" FontSize="13" FontWeight="SemiBold" />
+                    <TextBlock Text="兼容性健康" Foreground="{DynamicResource PrimaryText}" FontSize="15" FontWeight="SemiBold" />
                     <Border HorizontalAlignment="Right" Background="{DynamicResource AccentSoft}" BorderBrush="{DynamicResource InfoBorder}" BorderThickness="1" CornerRadius="8" Padding="8,4">
-                        <TextBlock Text="自动预检" Foreground="{DynamicResource Accent}" FontSize="10" FontWeight="SemiBold" />
+                        <TextBlock Text="自动预检" Foreground="{DynamicResource Accent}" FontSize="12" FontWeight="SemiBold" />
                     </Border>
                 </Grid>
                 <Grid Margin="0,13,0,0">
                     <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="10" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
                     <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="10" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
-                    <Border Style="{DynamicResource InsetCard}" Padding="13"><StackPanel><TextBlock Text="已安装 CODEX" Style="{DynamicResource MetricLabelText}" /><TextBlock x:Name="DiagnosticCodexVersionText" Text="正在读取…" Foreground="{DynamicResource PrimaryText}" FontSize="10.5" FontWeight="SemiBold" Margin="0,5,0,0" /></StackPanel></Border>
-                    <Border Grid.Column="2" Style="{DynamicResource InsetCard}" Padding="13"><StackPanel><TextBlock Text="主题运行时契约" Style="{DynamicResource MetricLabelText}" /><TextBlock x:Name="DiagnosticRuntimeContractText" Text="正在读取…" Foreground="{DynamicResource PrimaryText}" FontSize="10.5" FontWeight="SemiBold" Margin="0,5,0,0" /></StackPanel></Border>
-                    <Border Grid.Row="2" Style="{DynamicResource InsetCard}" Padding="13"><StackPanel><TextBlock Text="最近成功应用" Style="{DynamicResource MetricLabelText}" /><TextBlock x:Name="DiagnosticLastSuccessText" Text="暂无记录" Foreground="{DynamicResource PrimaryText}" FontSize="10.5" FontWeight="SemiBold" Margin="0,5,0,0" /></StackPanel></Border>
-                    <Border Grid.Row="2" Grid.Column="2" Style="{DynamicResource InsetCard}" Padding="13"><StackPanel><TextBlock Text="最近失败阶段" Style="{DynamicResource MetricLabelText}" /><TextBlock x:Name="DiagnosticLastFailureText" Text="无失败记录" Foreground="{DynamicResource PrimaryText}" FontSize="10.5" FontWeight="SemiBold" Margin="0,5,0,0" /></StackPanel></Border>
+                    <Border Style="{DynamicResource InsetCard}" Padding="13"><StackPanel><TextBlock Text="已安装 CODEX" Style="{DynamicResource MetricLabelText}" /><TextBlock x:Name="DiagnosticCodexVersionText" Text="正在读取…" Foreground="{DynamicResource PrimaryText}" FontSize="12" FontWeight="SemiBold" Margin="0,5,0,0" /></StackPanel></Border>
+                    <Border Grid.Column="2" Style="{DynamicResource InsetCard}" Padding="13"><StackPanel><TextBlock Text="主题运行时契约" Style="{DynamicResource MetricLabelText}" /><TextBlock x:Name="DiagnosticRuntimeContractText" Text="正在读取…" Foreground="{DynamicResource PrimaryText}" FontSize="12" FontWeight="SemiBold" Margin="0,5,0,0" /></StackPanel></Border>
+                    <Border Grid.Row="2" Style="{DynamicResource InsetCard}" Padding="13"><StackPanel><TextBlock Text="最近成功应用" Style="{DynamicResource MetricLabelText}" /><TextBlock x:Name="DiagnosticLastSuccessText" Text="暂无记录" Foreground="{DynamicResource PrimaryText}" FontSize="12" FontWeight="SemiBold" Margin="0,5,0,0" /></StackPanel></Border>
+                    <Border Grid.Row="2" Grid.Column="2" Style="{DynamicResource InsetCard}" Padding="13"><StackPanel><TextBlock Text="最近失败阶段" Style="{DynamicResource MetricLabelText}" /><TextBlock x:Name="DiagnosticLastFailureText" Text="无失败记录" Foreground="{DynamicResource PrimaryText}" FontSize="12" FontWeight="SemiBold" Margin="0,5,0,0" /></StackPanel></Border>
                 </Grid>
                 <Border Background="{DynamicResource InfoSurface}" BorderBrush="{DynamicResource InfoBorder}" BorderThickness="1" CornerRadius="11" Padding="13,10" Margin="0,10,0,0">
                     <StackPanel>
-                        <TextBlock x:Name="DiagnosticCompatibilityHintText" Text="Codex 更新后，下一次应用会自动重新预检。" Foreground="{DynamicResource PrimaryText}" FontSize="10" FontWeight="SemiBold" TextWrapping="Wrap" />
-                        <TextBlock x:Name="DiagnosticCompatibilityDetailText" Text="不会修改 Codex 安装文件。" Foreground="{DynamicResource MutedText}" FontSize="10" TextWrapping="Wrap" Margin="0,4,0,0" />
+                        <TextBlock x:Name="DiagnosticCompatibilityHintText" Text="Codex 更新后，下一次应用会自动重新预检。" Foreground="{DynamicResource PrimaryText}" FontSize="12" FontWeight="SemiBold" TextWrapping="Wrap" />
+                        <TextBlock x:Name="DiagnosticCompatibilityDetailText" Text="不会修改 Codex 安装文件。" Foreground="{DynamicResource MutedText}" FontSize="12" TextWrapping="Wrap" Margin="0,4,0,0" />
                     </StackPanel>
                 </Border>
             </StackPanel>
@@ -108,16 +106,16 @@
 
         <Border Style="{DynamicResource ProductCard}" Margin="0,14,0,0" Padding="18">
             <StackPanel>
-                <Grid><TextBlock Text="诊断详情" Foreground="{DynamicResource PrimaryText}" FontSize="13" FontWeight="SemiBold" /><TextBlock Text="设备与主题运行时" HorizontalAlignment="Right" Foreground="{DynamicResource SubtleText}" FontSize="10" /></Grid>
+                <Grid><TextBlock Text="诊断详情" Foreground="{DynamicResource PrimaryText}" FontSize="15" FontWeight="SemiBold" /><TextBlock Text="设备与主题运行时" HorizontalAlignment="Right" Foreground="{DynamicResource SubtleText}" FontSize="12" /></Grid>
                 <Grid Margin="0,13,0,0">
                     <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="12" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
                     <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="10" /><RowDefinition Height="Auto" /><RowDefinition Height="10" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
-                    <Border Style="{DynamicResource InsetCard}" Padding="13"><StackPanel><TextBlock Text="应用目录" Style="{DynamicResource MetricLabelText}" /><TextBlock x:Name="DiagnosticRootText" Text="—" Foreground="{DynamicResource PrimaryText}" FontFamily="Consolas" FontSize="10" TextTrimming="CharacterEllipsis" Margin="0,5,0,0" /></StackPanel></Border>
-                    <Border Grid.Column="2" Style="{DynamicResource InsetCard}" Padding="13"><StackPanel><TextBlock Text="本地主题库" Style="{DynamicResource MetricLabelText}" /><TextBlock x:Name="DiagnosticLibraryText" Text="—" Foreground="{DynamicResource PrimaryText}" FontFamily="Consolas" FontSize="10" TextTrimming="CharacterEllipsis" Margin="0,5,0,0" /></StackPanel></Border>
-                    <Border Grid.Row="2" Style="{DynamicResource InsetCard}" Padding="13"><StackPanel><TextBlock Text="Codex 进程" Style="{DynamicResource MetricLabelText}" /><TextBlock x:Name="DiagnosticProcessText" Text="—" Foreground="{DynamicResource PrimaryText}" FontSize="10.5" FontWeight="SemiBold" Margin="0,5,0,0" /></StackPanel></Border>
-                    <Border Grid.Row="2" Grid.Column="2" Style="{DynamicResource InsetCard}" Padding="13"><StackPanel><TextBlock Text="本机回环连接" Style="{DynamicResource MetricLabelText}" /><TextBlock x:Name="DiagnosticLoopbackText" Text="—" Foreground="{DynamicResource PrimaryText}" FontSize="10.5" FontWeight="SemiBold" Margin="0,5,0,0" /></StackPanel></Border>
-                    <Border Grid.Row="4" Background="{DynamicResource InfoSurface}" BorderBrush="{DynamicResource InfoBorder}" BorderThickness="1" CornerRadius="12" Padding="13"><StackPanel><TextBlock Text="主题状态" Foreground="{DynamicResource Accent}" FontSize="10" FontWeight="SemiBold" /><TextBlock x:Name="DiagnosticThemeStateText" Text="—" Foreground="{DynamicResource PrimaryText}" FontSize="10.5" FontWeight="SemiBold" Margin="0,5,0,0" /><TextBlock x:Name="DiagnosticCurrentThemeText" Text="当前主题：—" Foreground="{DynamicResource MutedText}" FontSize="10" Margin="0,3,0,0" /></StackPanel></Border>
-                    <Border Grid.Row="4" Grid.Column="2" Background="{DynamicResource InfoSurface}" BorderBrush="{DynamicResource InfoBorder}" BorderThickness="1" CornerRadius="12" Padding="13"><StackPanel><TextBlock Text="主题包校验" Foreground="{DynamicResource Accent}" FontSize="10" FontWeight="SemiBold" /><TextBlock x:Name="DiagnosticValidationText" Text="—" Foreground="{DynamicResource PrimaryText}" FontSize="10.5" FontWeight="SemiBold" Margin="0,5,0,0" /><TextBlock Text="仅本机注入 · 无公网请求" Foreground="{DynamicResource MutedText}" FontSize="10" Margin="0,3,0,0" /></StackPanel></Border>
+                    <Border Style="{DynamicResource InsetCard}" Padding="13"><StackPanel><TextBlock Text="应用目录" Style="{DynamicResource MetricLabelText}" /><TextBlock x:Name="DiagnosticRootText" Text="—" Foreground="{DynamicResource PrimaryText}" FontFamily="Consolas" FontSize="12" TextTrimming="CharacterEllipsis" Margin="0,5,0,0" /></StackPanel></Border>
+                    <Border Grid.Column="2" Style="{DynamicResource InsetCard}" Padding="13"><StackPanel><TextBlock Text="本地主题库" Style="{DynamicResource MetricLabelText}" /><TextBlock x:Name="DiagnosticLibraryText" Text="—" Foreground="{DynamicResource PrimaryText}" FontFamily="Consolas" FontSize="12" TextTrimming="CharacterEllipsis" Margin="0,5,0,0" /></StackPanel></Border>
+                    <Border Grid.Row="2" Style="{DynamicResource InsetCard}" Padding="13"><StackPanel><TextBlock Text="Codex 进程" Style="{DynamicResource MetricLabelText}" /><TextBlock x:Name="DiagnosticProcessText" Text="—" Foreground="{DynamicResource PrimaryText}" FontSize="12" FontWeight="SemiBold" Margin="0,5,0,0" /></StackPanel></Border>
+                    <Border Grid.Row="2" Grid.Column="2" Style="{DynamicResource InsetCard}" Padding="13"><StackPanel><TextBlock Text="本机回环连接" Style="{DynamicResource MetricLabelText}" /><TextBlock x:Name="DiagnosticLoopbackText" Text="—" Foreground="{DynamicResource PrimaryText}" FontSize="12" FontWeight="SemiBold" Margin="0,5,0,0" /></StackPanel></Border>
+                    <Border Grid.Row="4" Background="{DynamicResource InfoSurface}" BorderBrush="{DynamicResource InfoBorder}" BorderThickness="1" CornerRadius="12" Padding="13"><StackPanel><TextBlock Text="主题状态" Foreground="{DynamicResource Accent}" FontSize="12" FontWeight="SemiBold" /><TextBlock x:Name="DiagnosticThemeStateText" Text="—" Foreground="{DynamicResource PrimaryText}" FontSize="12" FontWeight="SemiBold" Margin="0,5,0,0" /><TextBlock x:Name="DiagnosticCurrentThemeText" Text="当前主题：—" Foreground="{DynamicResource MutedText}" FontSize="12" Margin="0,3,0,0" /></StackPanel></Border>
+                    <Border Grid.Row="4" Grid.Column="2" Background="{DynamicResource InfoSurface}" BorderBrush="{DynamicResource InfoBorder}" BorderThickness="1" CornerRadius="12" Padding="13"><StackPanel><TextBlock Text="主题包校验" Foreground="{DynamicResource Accent}" FontSize="12" FontWeight="SemiBold" /><TextBlock x:Name="DiagnosticValidationText" Text="—" Foreground="{DynamicResource PrimaryText}" FontSize="12" FontWeight="SemiBold" Margin="0,5,0,0" /><TextBlock Text="仅本机注入 · 无公网请求" Foreground="{DynamicResource MutedText}" FontSize="12" Margin="0,3,0,0" /></StackPanel></Border>
                 </Grid>
             </StackPanel>
         </Border>
@@ -127,11 +125,11 @@
                 <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
                 <StackPanel VerticalAlignment="Center">
                     <TextBlock Text="自助恢复" Foreground="{DynamicResource PrimaryText}" FontSize="11.5" FontWeight="SemiBold" />
-                    <TextBlock Text="找回被删除的内置主题，或打开本地日志查看最近运行记录。" Foreground="{DynamicResource MutedText}" FontSize="10" Margin="0,4,0,0" />
+                    <TextBlock TextWrapping="Wrap" Text="找回被删除的内置主题，或打开本地日志查看最近运行记录。" Foreground="{DynamicResource MutedText}" FontSize="12" Margin="0,4,0,0" />
                 </StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                    <Button Style="{DynamicResource QuietActionButton}" Content="打开日志目录" Click="OpenLogDirectory_Click" />
-                    <Button Style="{DynamicResource SecondaryActionButton}" Content="恢复内置主题" Margin="8,0,0,0" Click="RestoreBuiltInThemes_Click" />
+                    <Button Style="{DynamicResource QuietActionButton}" Content="打开日志目录" ContentTemplate="{DynamicResource FolderLabel}" Click="OpenLogDirectory_Click" />
+                    <Button Style="{DynamicResource SecondaryActionButton}" Content="恢复内置主题" ContentTemplate="{DynamicResource ResetLabel}" Margin="8,0,0,0" Click="RestoreBuiltInThemes_Click" />
                 </StackPanel>
             </Grid>
         </Border>

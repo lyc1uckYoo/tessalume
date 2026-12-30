@@ -10,7 +10,7 @@ from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 
-def build(root: Path, output: Path, starter: str):
+def build(root: Path, output: Path, starters: set[str]):
     output.mkdir(parents=True, exist_ok=True)
     entries = []
     ids = set()
@@ -20,7 +20,7 @@ def build(root: Path, output: Path, starter: str):
         if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", key) or key.lower() in ids:
             raise ValueError(f"Invalid or duplicate theme id: {key}")
         ids.add(key.lower())
-        if manifest.parent.name == starter:
+        if manifest.parent.name in starters:
             entries.append(dict(Id=key, Name=doc["name"], Size=0, Sha256=""))
             continue
         path = output / f"theme-{key}.zip"
@@ -32,9 +32,11 @@ def build(root: Path, output: Path, starter: str):
                 source = (manifest.parent / relative).resolve()
                 name = source.relative_to(manifest.parent.resolve()).as_posix()
                 info = ZipInfo(name)
+                data = source.read_bytes()
                 if source.suffix in {".css", ".js", ".json"}:
+                    data = data.replace(b"\r\n", b"\n")
                     info.compress_type = ZIP_DEFLATED
-                archive.writestr(info, source.read_bytes())
+                archive.writestr(info, data)
         thumbnail = ""
         preview = doc.get("previews", {}).get("light")
         if preview:
@@ -50,4 +52,4 @@ def build(root: Path, output: Path, starter: str):
 
 
 if __name__ == "__main__":
-    build(Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3])
+    build(Path(sys.argv[1]), Path(sys.argv[2]), set(sys.argv[3:]))

@@ -85,21 +85,6 @@ public partial class MainWindow
         await RefreshPetCenterAsync();
     }
 
-    private async Task OpenRecommendedCompanionPetAsync()
-    {
-        await ShowPetGalleryAsync();
-        if (_currentRoute != Features.Navigation.AppRoute.Pets) return;
-        var officialEntry = _petGallerySnapshot?.Entries.FirstOrDefault(entry =>
-            string.Equals(
-                entry.PetId,
-                PetApplicationService.BuiltInPetId,
-                StringComparison.OrdinalIgnoreCase));
-        if (officialEntry is not null)
-        {
-            await OpenPetGalleryEntryAsync(officialEntry);
-        }
-    }
-
     private async void PetCenterPage_GalleryRefreshRequested(object? sender, EventArgs e) =>
         await RefreshPetGalleryAsync(showGallery: true);
 
@@ -582,11 +567,6 @@ public partial class MainWindow
                 ProductDialogKind.Information);
             return;
         }
-        _themeLibraryFilter = ThemeLibraryFilter.All;
-        if (!string.IsNullOrEmpty(ThemeSearchBox.Text))
-        {
-            ThemeSearchBox.Clear();
-        }
         ShowThemeLibraryPage();
         ShowThemes(recommendedThemeId);
         if (_selectedTheme is null ||
@@ -602,8 +582,6 @@ public partial class MainWindow
             return;
         }
 
-        ThemeDetailPanel.Present(_selectedTheme);
-        ThemeDetailPanel.Visibility = Visibility.Visible;
     }
 
     private async void PetCenterPage_ApplyRecommendedThemeRequested(object? sender, EventArgs e)

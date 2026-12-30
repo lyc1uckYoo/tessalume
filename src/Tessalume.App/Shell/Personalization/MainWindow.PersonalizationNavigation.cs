@@ -24,7 +24,7 @@ public partial class MainWindow
 
     private void OpenPersonalizationPage(Features.Navigation.AppRoute route)
     {
-        UpdateStartupButton();
+        SyncStartupSetting();
         UpdateUpdateControls();
         if (_codexDarkMode is { } dark)
         {
@@ -161,24 +161,18 @@ public partial class MainWindow
         {
             SettingsColorModeText.Text = "Codex 当前暗色";
             SettingsColorModeHintText.Text = "点击切换到亮色";
-            SettingsColorModeButton.Background = (Brush)Resources["SettingsColorSurface"];
-            SettingsColorModeButton.BorderBrush = (Brush)Resources["SettingsColorBorder"];
             SettingsColorModeButton.ToolTip = "Codex 当前为暗色，点击切换到亮色";
         }
         else if (_codexDarkMode is false)
         {
             SettingsColorModeText.Text = "Codex 当前亮色";
             SettingsColorModeHintText.Text = "点击切换到暗色";
-            SettingsColorModeButton.Background = (Brush)Resources["SettingsColorSurface"];
-            SettingsColorModeButton.BorderBrush = (Brush)Resources["SettingsColorBorder"];
             SettingsColorModeButton.ToolTip = "Codex 当前为亮色，点击切换到暗色";
         }
         else
         {
             SettingsColorModeText.Text = "检测显示模式";
             SettingsColorModeHintText.Text = "点击连接并切换";
-            SettingsColorModeButton.Background = (Brush)Resources["SettingsColorSurface"];
-            SettingsColorModeButton.BorderBrush = (Brush)Resources["SettingsColorBorder"];
             SettingsColorModeButton.ToolTip = "连接 Codex 后读取并切换亮暗模式";
         }
 

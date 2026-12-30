@@ -76,24 +76,16 @@ public partial class MainWindow
         }
         var validCount = _themes.Count(theme => theme.IsValid);
         StatusText.Text = validCount > 0
-            ? $"本地库共 {_themes.Count} 个主题，{validCount} 个可用"
+            ? string.Empty
             : _themes.Count == 0
                 ? "本地主题库为空"
                 : "主题包格式不完整，请打开诊断查看";
-        UpdateLibraryMetrics();
         RefreshQuickSwitchWindow();
     }
 
     private void ShowThemes(string? preferredId = null)
     {
         _showFavorites = false;
-        CategoryTitleText.Text = "主题画廊";
-        CategoryDescriptionText.Text = "浏览本地主题，并在应用前确认完整的视觉体验。";
-        ImportDeclarationTitleText.Text = "管理你的主题体验";
-        ImportDeclarationBodyText.Text = "导入、收藏与实时切换都在本机完成，Codex 安装文件保持不变。";
-        DeclarationIconText.Text = "✦";
-        ImportButton.Content = "获取主题";
-        ImportButton.Visibility = Visibility.Visible;
         UpdateCategoryButtons();
         ApplyThemeLibraryFilter(preferredId);
     }
@@ -101,12 +93,6 @@ public partial class MainWindow
     private void ShowFavorites(string? preferredId = null)
     {
         _showFavorites = true;
-        CategoryTitleText.Text = "我的收藏";
-        CategoryDescriptionText.Text = "收藏会优先进入主题浮窗，方便快速切换。";
-        ImportDeclarationTitleText.Text = "把常用主题留在手边";
-        ImportDeclarationBodyText.Text = "收藏仅保存在本机，可从卡片右上角随时加入或移除。";
-        DeclarationIconText.Text = "♥";
-        ImportButton.Visibility = Visibility.Collapsed;
         UpdateCategoryButtons();
         ApplyThemeLibraryFilter(preferredId);
     }
@@ -116,24 +102,6 @@ public partial class MainWindow
         var source = _showFavorites
             ? _themes.Where(theme => theme.IsFavorite)
             : _themes.AsEnumerable();
-        var sourceCount = source.Count();
-        var query = _themeSearchQuery.Trim();
-
-        if (!string.IsNullOrWhiteSpace(query))
-        {
-            source = source.Where(theme =>
-                theme.Name.Contains(query, StringComparison.OrdinalIgnoreCase) ||
-                theme.Description.Contains(query, StringComparison.OrdinalIgnoreCase) ||
-                theme.Author.Contains(query, StringComparison.OrdinalIgnoreCase) ||
-                (theme.ThemeId?.Contains(query, StringComparison.OrdinalIgnoreCase) ?? false));
-        }
-
-        source = _themeLibraryFilter switch
-        {
-            ThemeLibraryFilter.Light => source.Where(theme => theme.SupportsLight),
-            ThemeLibraryFilter.Dark => source.Where(theme => theme.SupportsDark),
-            _ => source,
-        };
         source = OrderThemeSource(source);
 
         _visibleThemes.Clear();
@@ -142,10 +110,9 @@ public partial class MainWindow
             _visibleThemes.Add(theme);
         }
 
-        UpdateThemeFilterUi(sourceCount);
         UpdateEmptyState();
 
-        var selectedId = preferredId ?? _selectedTheme?.ThemeId ?? _activeThemeId;
+        var selectedId = preferredId ?? _selectedTheme?.ThemeId ?? PreferredHomeId;
         var preferred = _visibleThemes.FirstOrDefault(theme =>
             string.Equals(theme.ThemeId, selectedId, StringComparison.OrdinalIgnoreCase) && theme.IsValid);
         var next = preferred ?? _visibleThemes.FirstOrDefault(theme => theme.IsValid);
@@ -157,75 +124,12 @@ public partial class MainWindow
 
         foreach (var theme in _themes) theme.IsSelected = false;
         _selectedTheme = null;
+        RefreshHero();
+        HeroLabel.Text = "";
+        HeroSubtitle.Text = "";
         SelectedThemeText.Text = _showFavorites ? "还没有可用的收藏主题" : "这里还没有可用主题";
         ActivateButton.IsEnabled = false;
         DeleteButton.IsEnabled = false;
-        ThemeDetailsButton.IsEnabled = false;
-    }
-
-    private void UpdateThemeFilterUi(int sourceCount)
-    {
-        if (!_uiInitialized || AllThemesFilterButton is null) return;
-
-        ThemeSearchPlaceholder.Visibility = string.IsNullOrEmpty(ThemeSearchBox.Text) &&
-            !ThemeSearchBox.IsKeyboardFocused
-            ? Visibility.Visible
-            : Visibility.Collapsed;
-        ClearThemeSearchButton.Visibility = string.IsNullOrEmpty(ThemeSearchBox.Text)
-            ? Visibility.Collapsed
-            : Visibility.Visible;
-
-        UpdateThemeFilterButton(AllThemesFilterButton, _themeLibraryFilter == ThemeLibraryFilter.All);
-        UpdateThemeFilterButton(LightThemesFilterButton, _themeLibraryFilter == ThemeLibraryFilter.Light);
-        UpdateThemeFilterButton(DarkThemesFilterButton, _themeLibraryFilter == ThemeLibraryFilter.Dark);
-
-        var filtered = HasActiveThemeFilter;
-        ThemeResultText.Text = filtered
-            ? $"找到 {_visibleThemes.Count} / {sourceCount} 个主题"
-            : $"共 {sourceCount} 个主题";
-    }
-
-    private void UpdateThemeFilterButton(Button button, bool active)
-    {
-        button.Background = active ? (Brush)Resources["ActiveNav"] : (Brush)Resources["Surface"];
-        button.BorderBrush = active ? (Brush)Resources["Accent"] : (Brush)Resources["Border"];
-        button.Foreground = active ? (Brush)Resources["Accent"] : (Brush)Resources["MutedText"];
-    }
-
-    private bool HasActiveThemeFilter =>
-        !string.IsNullOrWhiteSpace(_themeSearchQuery) || _themeLibraryFilter != ThemeLibraryFilter.All;
-
-    private void ThemeSearchBox_TextChanged(object sender, TextChangedEventArgs e)
-    {
-        if (!_uiInitialized) return;
-        _themeSearchQuery = ThemeSearchBox.Text;
-        ApplyThemeLibraryFilter();
-    }
-
-    private void ThemeSearchBox_FocusChanged(object sender, RoutedEventArgs e)
-    {
-        ThemeSearchPlaceholder.Visibility = string.IsNullOrEmpty(ThemeSearchBox.Text) &&
-            !ThemeSearchBox.IsKeyboardFocused
-            ? Visibility.Visible
-            : Visibility.Collapsed;
-    }
-
-    private void ClearThemeSearch_Click(object sender, RoutedEventArgs e)
-    {
-        ThemeSearchBox.Clear();
-        ThemeSearchBox.Focus();
-    }
-
-    private void ThemeFilter_Click(object sender, RoutedEventArgs e)
-    {
-        if (sender is not Button { Tag: string filter }) return;
-        _themeLibraryFilter = filter switch
-        {
-            "light" => ThemeLibraryFilter.Light,
-            "dark" => ThemeLibraryFilter.Dark,
-            _ => ThemeLibraryFilter.All,
-        };
-        ApplyThemeLibraryFilter();
     }
 
     private void UpdateEmptyState()
@@ -233,14 +137,6 @@ public partial class MainWindow
         var isEmpty = _visibleThemes.Count == 0;
         EmptyState.Visibility = isEmpty ? Visibility.Visible : Visibility.Collapsed;
         SelectionDock.Visibility = isEmpty ? Visibility.Collapsed : Visibility.Visible;
-        if (HasActiveThemeFilter)
-        {
-            EmptyStateTitleText.Text = "没有匹配的主题";
-            EmptyStateBodyText.Text = "可以更换搜索词，或清除亮暗模式筛选后再试。";
-            EmptyStateActionButton.Content = "清除筛选";
-            return;
-        }
-
         EmptyStateTitleText.Text = _showFavorites ? "还没有收藏的主题" : "这里还没有主题";
         EmptyStateBodyText.Text = _showFavorites
             ? "从主题画廊收藏常用主题，它们也会优先出现在主题浮窗中。"
@@ -250,14 +146,6 @@ public partial class MainWindow
 
     private void EmptyStateAction_Click(object sender, RoutedEventArgs e)
     {
-        if (HasActiveThemeFilter)
-        {
-            _themeLibraryFilter = ThemeLibraryFilter.All;
-            ThemeSearchBox.Clear();
-            ApplyThemeLibraryFilter();
-            return;
-        }
-
         if (_showFavorites)
         {
             ShowThemes_Click(sender, e);
@@ -304,7 +192,7 @@ public partial class MainWindow
     private void ShowThemes_Click(object sender, RoutedEventArgs e)
     {
         ShowThemeLibraryPage();
-        ShowThemes();
+        ShowThemes(PreferredHomeId);
     }
 
     private void ShowFavorites_Click(object sender, RoutedEventArgs e)
@@ -313,15 +201,27 @@ public partial class MainWindow
         ShowFavorites();
     }
 
-    private void ThemeCard_Click(object sender, RoutedEventArgs e)
+    private async void ThemeCard_Click(object sender, RoutedEventArgs e)
     {
-        if (sender is not Button { Tag: ThemeCardModel theme } button)
+        if (sender is not Button { Tag: ThemeCardModel theme })
         {
             return;
         }
 
-        AnimateCardPress(button);
         SelectTheme(theme);
+        if (!theme.IsValid || theme.ThemeId is not { } id || id == _lastChosenThemeId) return;
+        var previous = _lastChosenThemeId;
+        _lastChosenThemeId = id;
+        try
+        {
+            await SavePreferencesAsync();
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException)
+        {
+            if (_lastChosenThemeId == id) _lastChosenThemeId = previous;
+            ShowToast("未能保存上次选择", warning: true);
+            LocalLog.Write("Home theme preference failed.", ex);
+        }
     }
 
     private async void FavoriteTheme_Click(object sender, RoutedEventArgs e)
@@ -362,11 +262,10 @@ public partial class MainWindow
             UpdateCategoryButtons();
         }
 
-        UpdateLibraryMetrics();
         StatusText.Text = theme.IsFavorite
             ? $"{theme.Name} 已加入我的收藏"
             : $"{theme.Name} 已移出我的收藏";
-        ShowToast(theme.IsFavorite ? $"已收藏 {theme.Name}" : $"已取消收藏 {theme.Name}");
+        ShowToast(theme.IsFavorite ? $"已收藏「{theme.Name}」" : $"已取消收藏「{theme.Name}」");
         RefreshQuickSwitchWindow();
     }
 
@@ -376,12 +275,18 @@ public partial class MainWindow
         _selectedTheme = theme;
         if (!_uiInitialized) return;
 
-        SelectedThemeText.Text = theme.Name;
+        var title = theme.Name.Split('·', 2, StringSplitOptions.TrimEntries);
+        SelectedThemeText.Text = title[0];
+        HeroSubtitle.Text = title.Length > 1 ? title[1] : "";
+        HeroSubtitle.Visibility = title.Length > 1 ? Visibility.Visible : Visibility.Collapsed;
+        HeroLabel.Text = theme.ThemeId?.Split('.')[0].ToUpperInvariant() ?? "TESSALUME";
+        RefreshHero();
+        if (ThemeItems.ItemContainerGenerator.ContainerFromItem(theme) is FrameworkElement card)
+            card.BringIntoView();
         ActivateButton.IsEnabled = theme.IsValid;
         DeleteButton.IsEnabled = theme.CanDelete;
-        ThemeDetailsButton.IsEnabled = true;
         StatusText.Text = theme.IsValid
-            ? $"v{theme.Version} · 沉浸式主题 · 启用时检查本地源码"
+            ? string.Empty
             : string.Join("；", theme.CatalogItem.Validation.Issues.Select(issue => issue.Message));
         AnimateSelectionDock();
         UpdateVisualAdjustmentControls();
@@ -518,8 +423,10 @@ public partial class MainWindow
             {
                 BuiltInAssetInstaller.MarkDeleted(_layout, themeId);
             }
+            var wasChosen = themeId is not null && string.Equals(themeId, _lastChosenThemeId, StringComparison.OrdinalIgnoreCase);
+            if (wasChosen) _lastChosenThemeId = null;
             if (themeId is not null &&
-                (_favoriteThemeIds.Remove(themeId) | _themeUsage.Remove(themeId)))
+                (_favoriteThemeIds.Remove(themeId) | _themeUsage.Remove(themeId) | wasChosen))
             {
                 await SavePreferencesAsync();
             }

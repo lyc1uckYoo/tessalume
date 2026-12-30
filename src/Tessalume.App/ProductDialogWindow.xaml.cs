@@ -37,20 +37,20 @@ public partial class ProductDialogWindow : Window
         CancelButton.Content = cancelText ?? "取消";
         CancelButton.Visibility = cancelText is null ? Visibility.Collapsed : Visibility.Visible;
 
-        var (icon, accent, accentSoft) = kind switch
+        var (symbol, color) = (dangerous ? ProductDialogKind.Warning : kind) switch
         {
-            ProductDialogKind.Error => ("!", darkMode ? "#FF829E" : "#D94C70", darkMode ? "#38232B" : "#FFF0F4"),
-            ProductDialogKind.Warning => ("!", darkMode ? "#F1B85B" : "#D88A24", darkMode ? "#3A3020" : "#FFF5E7"),
-            ProductDialogKind.Information => ("i", darkMode ? "#55D4D1" : "#159A9C", darkMode ? "#203B3D" : "#EAF9F7"),
-            _ => ("?", darkMode ? "#978BFF" : "#675CF0", darkMode ? "#332F58" : "#EFEDFF"),
+            ProductDialogKind.Error => ("M13,13 L21,21 M21,13 L13,21", darkMode ? "#FF96A5" : "#B32A48"),
+            ProductDialogKind.Warning => ("M17,10 V18 M17,22 V23", darkMode ? "#FFD28D" : "#995000"),
+            ProductDialogKind.Information => ("M17,11 V12 M15,16 H17 V23 M15,23 H19", darkMode ? "#94D6FF" : "#185F91"),
+            _ => ("M11,17 L15,21 23,13", darkMode ? "#89F5DF" : "#006B65"),
         };
-        DialogIconText.Text = icon;
-        DialogIconText.Foreground = Brush(accent);
-        DialogIconSurface.Background = Brush(accentSoft);
+        DialogIcon.Data = Geometry.Parse(symbol);
+        Resources["DialogSymbolBrush"] = Brush(color);
 
         if (dangerous)
         {
-            ConfirmButton.Background = Brush(darkMode ? "#D95775" : "#C83E61");
+            ConfirmButton.Background = Brush("#B52B48");
+            ConfirmButton.Foreground = Brushes.White;
             ConfirmButton.IsDefault = false;
             CancelButton.IsDefault = true;
             Loaded += (_, _) => CancelButton.Focus();
@@ -107,13 +107,14 @@ public partial class ProductDialogWindow : Window
 
     private void ApplyTheme(bool darkMode)
     {
-        Resources["DialogSurfaceBrush"] = Brush(darkMode ? "#202732" : "#FBFCFF");
-        Resources["DialogSurfaceAltBrush"] = Brush(darkMode ? "#2A323E" : "#F1F3FA");
-        Resources["DialogBorderBrush"] = Brush(darkMode ? "#3A4557" : "#D7DDEA");
-        Resources["DialogTextBrush"] = Brush(darkMode ? "#EFF2F8" : "#171B2E");
-        Resources["DialogMutedBrush"] = Brush(darkMode ? "#ADB6C6" : "#5D667C");
-        Resources["DialogAccentBrush"] = Brush(darkMode ? "#978BFF" : "#6558E8");
-        Resources["DialogAccentSoftBrush"] = Brush(darkMode ? "#332F58" : "#EEEBFF");
+        Resources["DialogSurfaceBrush"] = Brush(darkMode ? "#152332" : "#F9FBFD");
+        Resources["DialogSurfaceAltBrush"] = Brush(darkMode ? "#203244" : "#EDF2F6");
+        Resources["DialogBorderBrush"] = Brush(darkMode ? "#42586A" : "#CFDBE3");
+        Resources["DialogActionTextBrush"] = darkMode ? Brush("#092536") : Brushes.White;
+        Resources["DialogTextBrush"] = Brush(darkMode ? "#EFF8F8" : "#17262E");
+        Resources["DialogMutedBrush"] = Brush(darkMode ? "#C4D4E2" : "#405567");
+        Resources["DialogAccentBrush"] = Brush(darkMode ? "#89F5DF" : "#096C68");
+        Resources["DialogAccentSoftBrush"] = Brush(darkMode ? "#23394A" : "#E6F1F4");
     }
 
     private static SolidColorBrush Brush(string color) =>

@@ -296,7 +296,7 @@ public partial class MainWindow
             }
             var confirmed = ShowProductConfirmation(
                 "需要重新启动 Codex",
-                "Codex 当前没有可用的主题连接。为了应用所选主题，需要关闭并重新启动 Codex。\n\n请先保存正在编辑的内容并确认当前任务可以中断。",
+                "当前无法连接 Codex，应用主题需要重启 Codex。\n请先保存更改，并确认正在运行的任务可以中断。",
                 "已保存，重新启动");
             if (!confirmed) return null;
 
@@ -352,6 +352,15 @@ public partial class MainWindow
         }
     }
 
+    internal StudioState CreateDefaultState(StudioState? state, int port) =>
+        (state ?? new StudioState()) with
+        {
+            Port = port,
+            ThemeId = _activeThemeId ?? _lastThemeId ?? state?.ThemeId ?? string.Empty,
+            UpdatedAt = DateTimeOffset.Now,
+            Enabled = false,
+        };
+
     private async Task<bool> RestoreDefaultCoreAsync()
     {
         var state = await _stateStore.LoadAsync();
@@ -367,18 +376,10 @@ public partial class MainWindow
         {
             await LegacyInjectorMigrator.TryStopAsync();
             await _runtime.RemoveAsync(port.Value);
-            var saved = await SaveAppliedStateAsync((state ?? new StudioState()) with
-            {
-                Port = port.Value,
-                ThemeId = _selectedTheme?.CatalogItem.Package?.Manifest.Id ?? state?.ThemeId ?? string.Empty,
-                UpdatedAt = DateTimeOffset.Now,
-                Enabled = false,
-            });
+            var restored = CreateDefaultState(state, port.Value);
+            var saved = await SaveAppliedStateAsync(restored);
             SetEngineState("Codex 默认外观");
-            if (!string.IsNullOrWhiteSpace(_activeThemeId))
-            {
-                _lastThemeId = _activeThemeId;
-            }
+            _lastThemeId = restored.ThemeId;
             _activeThemeId = null;
             UpdateAppliedThemeState();
             SetStatus(saved ? "本地主题已移除，Codex 安装文件未被修改" : "已恢复默认外观，但未能保存启动状态");

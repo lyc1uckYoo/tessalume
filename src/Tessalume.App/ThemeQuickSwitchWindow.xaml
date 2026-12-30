@@ -8,31 +8,31 @@
         UseLayoutRounding="True" TextOptions.TextFormattingMode="Display" TextOptions.TextRenderingMode="Grayscale" TextOptions.TextHintingMode="Fixed">
     <Window.Resources>
         <LinearGradientBrush x:Key="BarGradient" StartPoint="0,0" EndPoint="1,1">
-            <GradientStop Color="#211827" Offset="0" />
-            <GradientStop Color="#35243E" Offset="0.52" />
-            <GradientStop Color="#241B32" Offset="1" />
+            <GradientStop Color="#182227" Offset="0" />
+            <GradientStop Color="#24353E" Offset="0.52" />
+            <GradientStop Color="#1B2A32" Offset="1" />
         </LinearGradientBrush>
         <LinearGradientBrush x:Key="CurrentGradient" StartPoint="0,0" EndPoint="1,1">
             <GradientStop Color="#E05DA4" Offset="0" />
-            <GradientStop Color="#826AD8" Offset="1" />
+            <GradientStop Color="#217D78" Offset="1" />
         </LinearGradientBrush>
-        <DropShadowEffect x:Key="BarShadow" Color="#120B18" BlurRadius="28" ShadowDepth="8" Opacity="0.44" />
+        <DropShadowEffect x:Key="BarShadow" Color="#0B1418" BlurRadius="28" ShadowDepth="8" Opacity="0.44" />
         <SolidColorBrush x:Key="QuickPrimaryText" Color="#FFF7FA" />
-        <SolidColorBrush x:Key="QuickSecondaryText" Color="#B8DFD4E5" />
+        <SolidColorBrush x:Key="QuickSecondaryText" Color="#B8D4E5E4" />
         <SolidColorBrush x:Key="QuickIconBrush" Color="#FFF7FA" />
         <SolidColorBrush x:Key="QuickButtonSurface" Color="#0DFFFFFF" />
         <SolidColorBrush x:Key="QuickButtonBorder" Color="#18FFFFFF" />
         <SolidColorBrush x:Key="QuickButtonHover" Color="#29FFFFFF" />
         <SolidColorBrush x:Key="QuickButtonHoverBorder" Color="#46FFFFFF" />
-        <SolidColorBrush x:Key="QuickButtonPressed" Color="#477E67D0" />
+        <SolidColorBrush x:Key="QuickButtonPressed" Color="#4767D0CA" />
         <SolidColorBrush x:Key="QuickPlayerSurface" Color="#18FFFFFF" />
         <SolidColorBrush x:Key="QuickPlayerBorder" Color="#2AFFFFFF" />
-        <SolidColorBrush x:Key="QuickAccentSurface" Color="#287D66CF" />
-        <SolidColorBrush x:Key="QuickAccentBorder" Color="#397F70D6" />
-        <SolidColorBrush x:Key="QuickColorSurface" Color="#2A9B6AD1" />
-        <SolidColorBrush x:Key="QuickColorBorder" Color="#4AAF86E4" />
-        <SolidColorBrush x:Key="QuickHomeSurface" Color="#245E6FCA" />
-        <SolidColorBrush x:Key="QuickHomeBorder" Color="#3E8192E5" />
+        <SolidColorBrush x:Key="QuickAccentSurface" Color="#2866CFC9" />
+        <SolidColorBrush x:Key="QuickAccentBorder" Color="#3970D6D0" />
+        <SolidColorBrush x:Key="QuickColorSurface" Color="#2A6AD1CB" />
+        <SolidColorBrush x:Key="QuickColorBorder" Color="#4A1D817C" />
+        <SolidColorBrush x:Key="QuickHomeSurface" Color="#245ECAC4" />
+        <SolidColorBrush x:Key="QuickHomeBorder" Color="#3E1B837D" />
         <SolidColorBrush x:Key="QuickCloseSurface" Color="#176E6880" />
         <SolidColorBrush x:Key="QuickCloseBorder" Color="#357F7992" />
         <SolidColorBrush x:Key="QuickCloseIcon" Color="#FFD9E4" />
@@ -43,11 +43,11 @@
         <SolidColorBrush x:Key="QuickPanelBorder" Color="#3AFFFFFF" />
         <SolidColorBrush x:Key="QuickBadgeSurface" Color="#18FFFFFF" />
         <SolidColorBrush x:Key="QuickBadgeBorder" Color="#2FFFFFFF" />
-        <SolidColorBrush x:Key="QuickTooltipSurface" Color="#F4291F33" />
-        <SolidColorBrush x:Key="QuickTooltipBorder" Color="#685273" />
+        <SolidColorBrush x:Key="QuickTooltipSurface" Color="#F41F2C33" />
+        <SolidColorBrush x:Key="QuickTooltipBorder" Color="#526873" />
         <Color x:Key="QuickPanelStop0">#24FFFFFF</Color>
         <Color x:Key="QuickPanelStop1">#32E05DA4</Color>
-        <Color x:Key="QuickPanelStop2">#28826AD8</Color>
+        <Color x:Key="QuickPanelStop2">#28217D78</Color>
         <Color x:Key="QuickPanelStop3">#14FFFFFF</Color>
         <Style x:Key="IconButton" TargetType="Button">
             <Setter Property="Width" Value="36" /><Setter Property="Height" Value="36" />
@@ -59,7 +59,7 @@
             <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
                 <Grid x:Name="MotionRoot" Width="{TemplateBinding Width}" Height="{TemplateBinding Height}">
                     <Border x:Name="Chrome" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
-                            BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="12">
+                            BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="7">
                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Border>
                 </Grid>
@@ -96,8 +96,8 @@
         </Style>
     </Window.Resources>
 
-    <Border x:Name="QuickBarRoot" MouseLeftButtonDown="WindowDrag_MouseLeftButtonDown" Margin="5" Background="{StaticResource BarGradient}" BorderBrush="#61815B8C" BorderThickness="1"
-            CornerRadius="20" Effect="{StaticResource BarShadow}" SnapsToDevicePixels="True">
+    <Border x:Name="QuickBarRoot" MouseLeftButtonDown="WindowDrag_MouseLeftButtonDown" Margin="5" Background="{StaticResource BarGradient}" BorderBrush="#615B7C8C" BorderThickness="1"
+            CornerRadius="13" Effect="{StaticResource BarShadow}" SnapsToDevicePixels="True">
         <Border.RenderTransform><TranslateTransform Y="0" /></Border.RenderTransform>
         <Grid Background="Transparent">
             <Border x:Name="QuickBarTopSheen" Height="1" Margin="20,0" VerticalAlignment="Top" Background="#38FFFFFF" CornerRadius="1" />
@@ -160,7 +160,7 @@
 
                 <Border x:Name="CurrentThemePanel" Cursor="SizeAll" ToolTip="按住并拖动浮窗" Grid.Column="8" Height="44" MinWidth="172" MaxWidth="290"
                         BorderBrush="{DynamicResource QuickPanelBorder}" BorderThickness="1"
-                        CornerRadius="14" Padding="12,0" VerticalAlignment="Center">
+                        CornerRadius="8" Padding="12,0" VerticalAlignment="Center">
                     <Border.Background>
                         <LinearGradientBrush x:Name="CurrentPanelGradient" StartPoint="-0.35,0" EndPoint="1.15,1">
                             <GradientStop Color="{DynamicResource QuickPanelStop0}" Offset="0" />
@@ -209,7 +209,7 @@
                             </Border>
                         </Grid>
                         <StackPanel Grid.Column="1" Margin="7,0,0,0" VerticalAlignment="Center">
-                            <TextBlock Text="当前主题" Foreground="{DynamicResource QuickSecondaryText}" FontWeight="SemiBold" FontSize="10" />
+                            <TextBlock Text="当前主题" Foreground="{DynamicResource QuickSecondaryText}" FontWeight="SemiBold" FontSize="11" />
                             <TextBlock x:Name="CurrentThemeText" Text="Codex 默认外观" Foreground="{DynamicResource QuickPrimaryText}" FontWeight="SemiBold"
                                        FontSize="12" TextTrimming="CharacterEllipsis" MaxWidth="188">
                                 <TextBlock.RenderTransform><TranslateTransform X="0" /></TextBlock.RenderTransform>
@@ -244,7 +244,7 @@
                                 <Path Data="M 12,1 L 12,4 M 12,20 L 12,23 M 1,12 L 4,12 M 20,12 L 23,12 M 4.2,4.2 L 6.2,6.2 M 17.8,17.8 L 19.8,19.8 M 19.8,4.2 L 17.8,6.2 M 6.2,17.8 L 4.2,19.8"
                                       Stroke="{DynamicResource QuickIconBrush}" StrokeThickness="1.8" StrokeStartLineCap="Round" />
                             </Grid>
-                            <TextBlock x:Name="QuickColorUnknownText" Text="?" Foreground="{DynamicResource QuickIconBrush}" FontWeight="Bold" FontSize="13" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            <Path x:Name="QuickColorUnknownText" Data="M1 1 H17 V12 H1 Z M9 12 V16 M5 16 H13" Stroke="{DynamicResource QuickIconBrush}" StrokeThickness="1.6" StrokeLineJoin="Round" HorizontalAlignment="Center" VerticalAlignment="Center" />
                         </Grid>
                     </Viewbox>
                 </Button>

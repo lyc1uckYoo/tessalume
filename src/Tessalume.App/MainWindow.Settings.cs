@@ -17,31 +17,9 @@ public partial class MainWindow
         OpenQuickSwitchWindow(rememberVisibility: true);
     }
 
-    private void StartupButton_Click(object sender, RoutedEventArgs e)
+    private void SyncStartupSetting()
     {
-        try
-        {
-            var enabled = !StartupRegistration.IsEnabled();
-            StartupRegistration.SetEnabled(enabled);
-            UpdateStartupButton();
-            StatusText.Text = enabled ? "已启用开机自动启动" : "已关闭开机自动启动";
-            ShowToast(enabled ? "已启用开机自动启动" : "已关闭开机自动启动");
-        }
-        catch (Exception exception)
-        {
-            UpdateStartupButton();
-            ShowProductMessage("无法更新开机启动设置", exception.Message, ProductDialogKind.Error);
-        }
-    }
-
-    private void UpdateStartupButton()
-    {
-        if (!_uiInitialized || StartupButton is null) return;
-        var enabled = StartupRegistration.IsEnabled();
-        StartupButton.Tag = enabled ? "active" : "inactive";
-        StartupButton.Content = enabled ? "开机启动已开启" : "开启开机启动";
-        StartupButton.ToolTip = enabled ? "点击关闭登录 Windows 后自动启动" : "点击开启登录 Windows 后自动启动";
-        AboutPage.SetStartupEnabled(enabled);
+        if (_uiInitialized) AboutPage.SetStartupEnabled(StartupRegistration.IsEnabled());
     }
 
     private void UpdateQuickSwitchButton()
@@ -50,7 +28,6 @@ public partial class MainWindow
 
         var enabled = _quickSwitchWindow is { IsVisible: true };
         QuickSwitchButton.Tag = enabled ? "active" : "inactive";
-        QuickSwitchButton.Content = enabled ? "浮窗已开启" : "打开主题浮窗";
         QuickSwitchButton.ToolTip = enabled ? "点击关闭主题浮窗" : "点击打开主题浮窗";
     }
 
@@ -62,13 +39,13 @@ public partial class MainWindow
         {
             var enabled = e.Enabled;
             StartupRegistration.SetEnabled(enabled);
-            UpdateStartupButton();
+            SyncStartupSetting();
             StatusText.Text = enabled ? "已启用开机自动启动" : "已关闭开机自动启动";
         }
         catch (Exception exception)
         {
             AboutPage.SetStartupEnabled(StartupRegistration.IsEnabled());
-            UpdateStartupButton();
+            SyncStartupSetting();
             ShowProductMessage("无法更新开机启动设置", exception.Message, ProductDialogKind.Error);
         }
     }
@@ -82,6 +59,7 @@ public partial class MainWindow
         QuickSwitchPosition = _quickSwitchPosition,
         LastUpdateCheckAt = _lastUpdateCheckAt,
         FavoriteThemeIds = _favoriteThemeIds.Order(StringComparer.OrdinalIgnoreCase).ToList(),
+        LastChosenThemeId = _lastChosenThemeId,
         ThemeLibrarySort = ThemeLibraryState.NormalizeSort(_themeLibrarySort),
         RecentThemeUsage = ThemeLibraryState.NormalizeUsage(_themeUsage.Values),
         ThemeVisualOverrides = new(_themeVisualOverrides, StringComparer.OrdinalIgnoreCase),

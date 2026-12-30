@@ -20,11 +20,7 @@ public partial class MainWindow
                     : DateTimeOffset.MinValue)
                 .ThenBy(theme => theme.Name, StringComparer.CurrentCultureIgnoreCase),
             ThemeLibraryState.NameSort => source
-                .OrderBy(theme => theme.Name, StringComparer.CurrentCultureIgnoreCase)
-                .ThenBy(theme => theme.Author, StringComparer.CurrentCultureIgnoreCase),
-            ThemeLibraryState.AuthorSort => source
-                .OrderBy(theme => theme.Author, StringComparer.CurrentCultureIgnoreCase)
-                .ThenBy(theme => theme.Name, StringComparer.CurrentCultureIgnoreCase),
+                .OrderBy(theme => theme.Name, StringComparer.CurrentCultureIgnoreCase),
             _ => source,
         };
 
@@ -81,58 +77,6 @@ public partial class MainWindow
         {
             ApplyThemeLibraryFilter(themeId);
         }
-    }
-
-    private void ThemeDetailsButton_Click(object sender, RoutedEventArgs e)
-    {
-        if (_selectedTheme is null) return;
-        ThemeDetailPanel.Present(_selectedTheme);
-        ThemeDetailPanel.Visibility = Visibility.Visible;
-    }
-
-    private void ThemeDetailPanel_CloseRequested(object? sender, EventArgs e) => CloseThemeDetailPanel();
-
-    private async void ThemeDetailPanel_ApplyRequested(object? sender, EventArgs e)
-    {
-        if (ThemeDetailPanel.Theme is not { } theme) return;
-        if (await ApplyThemeAsync(theme))
-        {
-            ThemeDetailPanel.Present(theme);
-        }
-    }
-
-    private void ThemeDetailPanel_OpenFolderRequested(object? sender, EventArgs e)
-    {
-        var directory = ThemeDetailPanel.Theme?.DirectoryPath;
-        if (string.IsNullOrWhiteSpace(directory) || !Directory.Exists(directory))
-        {
-            ShowProductMessage("无法打开主题目录", "这个主题的本地目录已经不存在，请刷新主题库后重试。", ProductDialogKind.Warning);
-            return;
-        }
-
-        try
-        {
-            var startInfo = new ProcessStartInfo("explorer.exe") { UseShellExecute = true };
-            startInfo.ArgumentList.Add(directory);
-            Process.Start(startInfo);
-        }
-        catch (Exception exception) when (exception is InvalidOperationException or System.ComponentModel.Win32Exception)
-        {
-            ShowProductMessage("无法打开主题目录", exception.Message, ProductDialogKind.Error);
-        }
-    }
-
-    private async void ThemeDetailPanel_CompanionPetRequested(object? sender, EventArgs e)
-    {
-        CloseThemeDetailPanel();
-        await OpenRecommendedCompanionPetAsync();
-    }
-
-    private void CloseThemeDetailPanel()
-    {
-        if (!_uiInitialized || ThemeDetailPanel.Visibility != Visibility.Visible) return;
-        ThemeDetailPanel.Visibility = Visibility.Collapsed;
-        ThemeDetailsButton.Focus();
     }
 
     private void ThemeLibraryPage_DragOver(object sender, DragEventArgs e)

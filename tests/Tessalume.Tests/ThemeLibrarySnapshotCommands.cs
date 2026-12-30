@@ -5,8 +5,6 @@ internal static partial class TestSuite
 {
     static Task<int> RenderThemeLibrarySnapshotsAsync(
         string librarySnapshotPath,
-        string detailSnapshotPath,
-        string detailDarkSnapshotPath,
         string? libraryDarkSnapshotPath = null)
     {
         var repositoryRoot = FindRepositoryRoot();
@@ -50,32 +48,26 @@ internal static partial class TestSuite
                         ?? throw new InvalidOperationException("Theme library reload did not return a task."));
 
                     ArrangeMainSurface(window);
-                    Ensure(window.ThemeItems.ActualHeight > 0 && window.ThemeSortComboBox.ActualWidth > 0,
-                        "The theme library cards and sort control must be visible in the product layout.");
+                    await window.HeroReady;
+                    ArrangeMainSurface(window);
+                    Ensure(window.ThemeItems.ActualHeight > 0 && window.HeroImage.Source is not null,
+                        "The theme library cards and artwork must be visible in the product layout.");
                     SaveWindowContent(window, librarySnapshotPath);
+                    ArrangeMainSurface(window, new Size(window.MinWidth, window.MinHeight));
+                    Ensure(window.Filmstrip.ViewportWidth > 0 && window.ActivateButton.ActualWidth > 0,
+                        "The compact launcher must keep browsing and activation available.");
+                    ArrangeMainSurface(window);
 
                     if (!string.IsNullOrWhiteSpace(libraryDarkSnapshotPath))
                     {
                         SetStudioThemeForSnapshot(window, true);
+                        await window.HeroReady;
                         ArrangeMainSurface(window);
                         SaveWindowContent(window, libraryDarkSnapshotPath);
                         SetStudioThemeForSnapshot(window, false);
                         ArrangeMainSurface(window);
                     }
 
-                    window.ThemeDetailsButton.RaiseEvent(
-                        new RoutedEventArgs(System.Windows.Controls.Button.ClickEvent));
-                    ArrangeMainSurface(window);
-                    Ensure(window.ThemeDetailPanel.Visibility == Visibility.Visible &&
-                           window.ThemeDetailPanel.ActualWidth > 0 &&
-                           window.ThemeDetailPanel.LightPreviewImage.ActualWidth > 0 &&
-                           window.ThemeDetailPanel.DarkPreviewImage.ActualWidth > 0,
-                        "The large light/dark theme detail preview must occupy a visible surface.");
-                    SaveWindowContent(window, detailSnapshotPath);
-
-                    SetStudioThemeForSnapshot(window, true);
-                    ArrangeMainSurface(window);
-                    SaveWindowContent(window, detailDarkSnapshotPath);
                 }
                 catch (Exception exception)
                 {
@@ -108,8 +100,6 @@ internal static partial class TestSuite
             {
                 Console.WriteLine($"Theme library dark snapshot: {Path.GetFullPath(libraryDarkSnapshotPath)}");
             }
-            Console.WriteLine($"Theme detail snapshot: {Path.GetFullPath(detailSnapshotPath)}");
-            Console.WriteLine($"Theme detail dark snapshot: {Path.GetFullPath(detailDarkSnapshotPath)}");
             return Task.FromResult(0);
         }
         finally

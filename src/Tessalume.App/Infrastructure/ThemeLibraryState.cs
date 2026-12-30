@@ -32,14 +32,12 @@ internal static class ThemeLibraryState
     public const string DefaultSort = "default";
     public const string RecentSort = "recent";
     public const string NameSort = "name";
-    public const string AuthorSort = "author";
 
     private static readonly HashSet<string> SupportedSorts = new(StringComparer.OrdinalIgnoreCase)
     {
         DefaultSort,
         RecentSort,
         NameSort,
-        AuthorSort,
     };
 
     public static string NormalizeSort(string? value) =>

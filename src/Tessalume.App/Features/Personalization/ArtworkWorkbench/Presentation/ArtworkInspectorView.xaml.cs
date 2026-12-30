@@ -162,7 +162,6 @@ public partial class ArtworkInspectorView : UserControl
 
     internal void SetTargetSummary(string regionName, string modeName)
     {
-        ResetRegionButton.Content = $"恢复{regionName} · {modeName}到主题推荐值";
         AutomationProperties.SetName(
             ResetRegionButton,
             $"恢复{regionName}{modeName}到主题推荐值并保留图片来源");
@@ -213,7 +212,7 @@ public partial class ArtworkInspectorView : UserControl
     {
         SourceBadgeText.Text = summary;
         ClearImageButton.IsEnabled = true;
-        ClearImageButton.Content = hasLocalImage ? "切回主题原图" : "正在使用主题原图";
+        ClearImageButton.Content = hasLocalImage ? "切回主题原图" : "已使用原图";
     }
 
     private void Group_Click(object sender, RoutedEventArgs e)

@@ -35,152 +35,137 @@ public partial class MainWindow
     {
         SetGradientBrush(
             "WindowBackground",
-            dark ? "#0D1017" : "#F6F8FC",
-            dark ? "#111620" : "#F0F3F8");
+            dark ? "#0D1417" : "#F6FCFC",
+            dark ? "#111B20" : "#F0F8F8");
         SetGradientBrush(
             "SidebarBackground",
-            dark ? "#111621" : "#FAFBFE",
-            dark ? "#171D2A" : "#F1F4FA");
+            dark ? "#101C2C" : "#FAFEFE",
+            dark ? "#142739" : "#F1FAFA");
         SetGradientBrush(
             "PrimaryGradient",
-            dark ? "#7480F4" : "#5968EA",
-            dark ? "#A16BE7" : "#8A5FDF");
+            dark ? "#06756F" : "#128C86",
+            dark ? "#168882" : "#1A847E");
         SetGradientBrush(
             "PrimaryActionGradient",
-            dark ? "#736BFA" : "#615FE8",
-            dark ? "#A45AD9" : "#8C58D5");
+            dark ? "#006D68" : "#006E69",
+            dark ? "#006761" : "#006965");
         SetGradientBrush(
             "AdvancedPreview",
             dark ? "#17212C" : "#E8EDF3",
             dark ? "#33475C" : "#BECBD8");
         SetGradientBrush(
             "SettingsControlBar",
-            dark ? "#211827" : "#F0F2F8",
-            dark ? "#35243E" : "#E7EAF4");
+            dark ? "#152436" : "#FFFFFF",
+            dark ? "#1D3144" : "#EFF5FA");
         SetGradientBrush(
             "SettingsCurrentThemeGradient",
-            dark ? "#49324F" : "#FFFFFF",
-            dark ? "#302842" : "#DDDDF8");
+            dark ? "#32454F" : "#FFFFFF",
+            dark ? "#233449" : "#E6F2F6");
         SetGradientBrush(
             "PersonalizationCanvasGradient",
-            dark ? "#202838" : "#FCFDFF",
-            dark ? "#25213A" : "#F3F1FF");
+            dark ? "#203038" : "#FCFFFF",
+            dark ? "#21323A" : "#F1FFFE");
         SetGradientBrush(
             "PersonalizationMotionGradient",
-            dark ? "#243249" : "#F4F8FF",
-            dark ? "#202B43" : "#EDF2FF");
+            dark ? "#243D49" : "#F4FFFE",
+            dark ? "#203743" : "#EDFFFE");
         SetGradientBrush(
             "PersonalizationTextGradient",
-            dark ? "#302A47" : "#F8F4FF",
-            dark ? "#28243F" : "#F1EDFF");
+            dark ? "#2A3D47" : "#F4FFFE",
+            dark ? "#24363F" : "#EDFFFE");
         SetGradientBrush(
             "PersonalizationDensityGradient",
             dark ? "#20383A" : "#F1FBF9",
             dark ? "#1E3034" : "#EAF7F5");
         SetGradientBrush(
             "PersonalizationNoticeGradient",
-            dark ? "#202C42" : "#F1F5FF",
+            dark ? "#203742" : "#F1FFFE",
             dark ? "#203536" : "#F4FAF9");
-        SetGradientBrush(
-            "HomeHeroGradient",
-            dark ? "#1A2135" : "#E9EEFF",
-            dark ? "#30213B" : "#F5EDFF");
-        SetGradientBrush(
-            "HomeSelectionGradient",
-            dark ? "#20283A" : "#F2F4FF",
-            dark ? "#2A2238" : "#F9F5FF");
-        SetBrush("Surface", dark ? "#1C222C" : "#FFFFFF");
-        SetBrush("SidebarBrandSurface", dark ? "#20263E" : "#F1F2FF");
-        SetBrush("SidebarBrandBorder", dark ? "#394363" : "#D8DCF7");
-        SetBrush("SidebarSectionText", dark ? "#929BC6" : "#686DA0");
-        SetBrush("SidebarStatusSurface", dark ? "#1A2A2B" : "#EFF9F6");
-        SetBrush("SidebarStatusBorder", dark ? "#31504F" : "#CDE8DF");
-        SetBrush("SidebarGlowOne", dark ? "#857BFF" : "#7A70F3");
-        SetBrush("SidebarGlowTwo", dark ? "#4AC6BC" : "#37B7AF");
-        SetBrush("SurfaceAlt", dark ? "#252C37" : "#F2F4F8");
+        SetBrush("Surface", dark ? "#1C272C" : "#FFFFFF");
+        SetBrush("SidebarBrandBorder", dark ? "#7699AE" : "#7396AB");
+        SetBrush("RailJade", dark ? "#62EAD5" : "#007C76");
+        SetBrush("RailRose", dark ? "#FF99B4" : "#CC3E69");
+        SetBrush("RailBlue", dark ? "#86BFFF" : "#2469C1");
+        SetBrush("RailGold", dark ? "#FFCC7B" : "#AF6209");
+        SetBrush("SurfaceAlt", dark ? "#252C37" : "#F2F8F8");
         SetBrush("SurfaceElevated", dark ? "#202732" : "#FFFFFF");
-        SetBrush("HoverSurface", dark ? "#2C3441" : "#E9ECF3");
-        SetBrush("InfoSurface", dark ? "#292D46" : "#F0EFFF");
-        SetBrush("InfoBorder", dark ? "#464C71" : "#DAD8F7");
-        SetBrush("PrimaryText", dark ? "#EFF2F8" : "#171927");
-        SetBrush("MutedText", dark ? "#ADB6C6" : "#62697A");
-        SetBrush("SubtleText", dark ? "#858FA1" : "#9299AA");
-        SetBrush("Border", dark ? "#353E4E" : "#DDE2EC");
-        SetBrush("Accent", dark ? "#978BFF" : "#675CF0");
-        SetBrush("AccentSoft", dark ? "#332F58" : "#EFEDFF");
-        SetBrush("ActiveNav", dark ? "#302D50" : "#EFEEFF");
-        SetBrush("Positive", dark ? "#55D6A6" : "#24B987");
-        SetBrush("Danger", dark ? "#FF829E" : "#D94C70");
+        SetBrush("HoverSurface", dark ? "#2C3A41" : "#E9F3F2");
+        SetBrush("InfoSurface", dark ? "#293C46" : "#EFFFFE");
+        SetBrush("InfoBorder", dark ? "#466371" : "#D8F7F5");
+        SetBrush("PrimaryText", dark ? "#EFF8F8" : "#172227");
+        SetBrush("MutedText", dark ? "#ADC6C5" : "#445865");
+        SetBrush("SubtleText", dark ? "#85A19F" : "#556873");
+        SetBrush("Border", dark ? "#35464E" : "#DDECEB");
+        SetBrush("Accent", dark ? "#5CFFF6" : "#006C69");
+        SetBrush("AccentSoft", dark ? "#2F4A58" : "#EDFFFE");
+        SetBrush("ActiveNav", dark ? "#2D4450" : "#C9F1EE");
+        SetBrush("Positive", dark ? "#55D6A6" : "#087552");
+        SetBrush("Danger", dark ? "#FF829E" : "#B92D55");
         SetBrush("DangerSoft", dark ? "#38232B" : "#FFF0F4");
-        SetBrush("Sky", dark ? "#8EAAFF" : "#4D7FE8");
-        SetBrush("SkySoft", dark ? "#293752" : "#EEF4FF");
-        SetBrush("Amber", dark ? "#F1B85B" : "#D88A24");
+        SetBrush("Sky", dark ? "#5CFFF6" : "#006763");
+        SetBrush("SkySoft", dark ? "#294452" : "#C9F1EE");
+        SetBrush("Amber", dark ? "#F1B85B" : "#91520C");
         SetBrush("AmberSoft", dark ? "#3A3020" : "#FFF5E7");
         SetBrush("Rose", dark ? "#F58CB6" : "#D9598C");
         SetBrush("RoseSoft", dark ? "#412737" : "#FFF0F7");
-        SetBrush("Teal", dark ? "#55D4D1" : "#159A9C");
+        SetBrush("Teal", dark ? "#55D4D1" : "#006E70");
         SetBrush("TealSoft", dark ? "#203B3D" : "#EAF9F7");
-        SetBrush("SettingsBarBorder", dark ? "#61815B8C" : "#BAC4D8");
-        SetBrush("SettingsBarPrimaryText", dark ? "#FFF7FA" : "#25293B");
-        SetBrush("SettingsBarMutedText", dark ? "#B8DFD4E5" : "#697087");
+        SetBrush("SettingsBarBorder", dark ? "#615B7C8C" : "#BAD8D6");
+        SetBrush("WorkspaceDetail", dark ? "#DE9B47" : "#33B3AE");
+        SetBrush("WorkspaceAction", dark ? "#89F5DF" : "#096C68");
+        SetBrush("WorkspaceActionText", dark ? "#092536" : "#FFFFFF");
+        SetBrush("SettingsBarPrimaryText", dark ? "#FFF7FA" : "#25343B");
+        SetBrush("SettingsBarMutedText", dark ? "#B8D4E5E4" : "#475863");
         SetBrush("SettingsControlSurface", dark ? "#18FFFFFF" : "#F9FBFE");
-        SetBrush("SettingsControlBorder", dark ? "#32FFFFFF" : "#C7CDDE");
+        SetBrush("SettingsControlBorder", dark ? "#32FFFFFF" : "#C7DEDD");
         SetBrush("SettingsControlHover", dark ? "#29FFFFFF" : "#FFFFFF");
-        SetBrush("SettingsTrack", dark ? "#46505D" : "#D9DDE8");
+        SetBrush("SettingsTrack", dark ? "#46505D" : "#D9E8E7");
         SetBrush("SettingsBarSheen", dark ? "#38FFFFFF" : "#B8FFFFFF");
-        SetBrush("SettingsPlayerSurface", dark ? "#18FFFFFF" : "#F7F8FC");
-        SetBrush("SettingsPlayerBorder", dark ? "#2AFFFFFF" : "#C2C9DD");
-        SetBrush("SettingsAccentSurface", dark ? "#287D66CF" : "#EEEAFB");
-        SetBrush("SettingsAccentBorder", dark ? "#397F70D6" : "#C8C0ED");
-        SetBrush("SettingsColorSurface", dark ? "#2A9B6AD1" : "#E8EAFB");
-        SetBrush("SettingsColorBorder", dark ? "#4AAF86E4" : "#BFC5EE");
-        SetBrush("SettingsSeparator", dark ? "#30FFFFFF" : "#9DA5B8");
-        SetBrush("SettingsPanelBorder", dark ? "#3AFFFFFF" : "#B5BDD5");
+        SetBrush("SettingsPlayerSurface", dark ? "#18FFFFFF" : "#F7FCFC");
+        SetBrush("SettingsPlayerBorder", dark ? "#2AFFFFFF" : "#C2DDDC");
+        SetBrush("SettingsAccentSurface", dark ? "#2866CFC9" : "#EAFBFA");
+        SetBrush("SettingsAccentBorder", dark ? "#3970D6D0" : "#C0EDEB");
+        SetBrush("SettingsColorSurface", dark ? "#2A6AD1CB" : "#E8FBFA");
+        SetBrush("SettingsColorBorder", dark ? "#4A1D817C" : "#BFEEEB");
+        SetBrush("SettingsSeparator", dark ? "#30FFFFFF" : "#9DB8B7");
+        SetBrush("SettingsPanelBorder", dark ? "#3AFFFFFF" : "#B5D5D3");
         SetBrush("SettingsBadgeSurface", dark ? "#18FFFFFF" : "#F8FAFD");
-        SetBrush("SettingsBadgeBorder", dark ? "#2FFFFFFF" : "#C3CADB");
-        SetBrush("PersonalizationCanvasBorder", dark ? "#414A63" : "#CFD6EA");
-        SetBrush("PersonalizationMotionBorder", dark ? "#3B4D6E" : "#C8D7F3");
-        SetBrush("PersonalizationTextBorder", dark ? "#53476E" : "#D8CCF0");
+        SetBrush("SettingsBadgeBorder", dark ? "#2FFFFFFF" : "#C3DBDA");
+        SetBrush("PersonalizationCanvasBorder", dark ? "#415863" : "#CFEAE9");
+        SetBrush("PersonalizationMotionBorder", dark ? "#3B5D6E" : "#C8F3F1");
+        SetBrush("PersonalizationTextBorder", dark ? "#47616E" : "#CCF0EE");
         SetBrush("PersonalizationDensityBorder", dark ? "#365759" : "#C3E1DC");
         SetBrush("PersonalizationNoticeBorder", dark ? "#3D5364" : "#CAD7E8");
-        SetBrush("DropOverlayBackground", dark ? "#F51A202B" : "#F5F7FFF5");
-        SetBrush("HomeHeroBorder", dark ? "#3B4668" : "#D4DCF8");
-        SetBrush("HomeHeroPanel", dark ? "#24FFFFFF" : "#CCFFFFFF");
-        SetBrush("HomeHeroMuted", dark ? "#BEC6D8" : "#59627B");
-        SetBrush("HomeHeroGlowOne", dark ? "#7885FF" : "#6777F0");
-        SetBrush("HomeHeroGlowTwo", dark ? "#C277DC" : "#B064D0");
-        SetBrush("HomeToolbarSurface", dark ? "#171D28" : "#F8FAFD");
-        SetBrush("HomeToolbarBorder", dark ? "#303A4B" : "#D9DFEA");
-        SetBrush("HomeDockBorder", dark ? "#3D4967" : "#D0D8F2");
+        SetBrush("DropOverlayBackground", dark ? "#F51A252B" : "#F5F7FFF5");
+        SetBrush("HomeToolbarSurface", dark ? "#172228" : "#F8FAFD");
+        SetBrush("HomeToolbarBorder", dark ? "#30424B" : "#D9EAE9");
         Resources["SettingsBarShadow"] = new System.Windows.Media.Effects.DropShadowEffect
         {
-            Color = (Color)ColorConverter.ConvertFromString(dark ? "#120B18" : "#59637A"),
+            Color = (Color)ColorConverter.ConvertFromString(dark ? "#0B1418" : "#596F7A"),
             BlurRadius = dark ? 28 : 24,
             ShadowDepth = dark ? 8 : 7,
             Opacity = dark ? 0.4 : 0.18,
         };
         Resources["PersonalizationCardShadow"] = new System.Windows.Media.Effects.DropShadowEffect
         {
-            Color = (Color)ColorConverter.ConvertFromString(dark ? "#080A11" : "#5960A0"),
+            Color = (Color)ColorConverter.ConvertFromString(dark ? "#080E11" : "#5988A0"),
             BlurRadius = dark ? 26 : 22,
             ShadowDepth = dark ? 7 : 5,
             Opacity = dark ? 0.34 : 0.13,
         };
+        SetGradientBrush("WorkspaceVeil",
+            dark ? "#F4091628" : "#F9F5FBFF",
+            dark ? "#C4112238" : "#D9E7F1FA");
         _ = RefreshPreviewModeAsync(dark);
+        RefreshHero();
         _quickSwitchWindow?.SetShellTheme(dark);
         SetEngineState(_engineStateText);
         NativeTitleBar.Apply(this, dark);
         UpdateCategoryButtons();
         UpdateModeButtons();
-        UpdateStartupButton();
+        SyncStartupSetting();
         UpdateQuickSwitchButton();
         UpdateCodexModeButton();
-        if (_uiInitialized && AllThemesFilterButton is not null)
-        {
-            UpdateThemeFilterUi(_showFavorites
-                ? _themes.Count(theme => theme.IsFavorite)
-                : _themes.Count);
-        }
     }
 
     private void SetBrush(string key, string color) =>
@@ -206,17 +191,9 @@ public partial class MainWindow
     {
         if (ThemesButton is null || FavoritesButton is null) return;
         var themesActive = _currentRoute == Features.Navigation.AppRoute.ThemeLibrary && !_showFavorites;
-        ThemesButton.Background = themesActive ? (Brush)Resources["ActiveNav"] : Brushes.Transparent;
-        FavoritesButton.Background = _currentRoute == Features.Navigation.AppRoute.ThemeLibrary && _showFavorites ? (Brush)Resources["ActiveNav"] : Brushes.Transparent;
-        ThemesButton.Foreground = (Brush)Resources[themesActive ? "Accent" : "MutedText"];
-        FavoritesButton.Foreground = (Brush)Resources[_currentRoute == Features.Navigation.AppRoute.ThemeLibrary && _showFavorites ? "Accent" : "MutedText"];
-        ThemesButton.Tag = themesActive ? "active" : "inactive";
-        FavoritesButton.Tag = _currentRoute == Features.Navigation.AppRoute.ThemeLibrary && _showFavorites ? "active" : "inactive";
-        ThemesButton.FontWeight = themesActive ? FontWeights.SemiBold : FontWeights.Normal;
-        FavoritesButton.FontWeight = _currentRoute == Features.Navigation.AppRoute.ThemeLibrary && _showFavorites ? FontWeights.SemiBold : FontWeights.Normal;
-        FavoritesLabelText.Text = _favoriteThemeIds.Count == 0
-            ? "我的收藏"
-            : $"我的收藏  {_favoriteThemeIds.Count}";
+        UpdateInfoNavigationButton(ThemesButton, themesActive);
+        UpdateInfoNavigationButton(FavoritesButton, _currentRoute == Features.Navigation.AppRoute.ThemeLibrary && _showFavorites);
+        FavoritesButton.ToolTip = $"收藏 · {_favoriteThemeIds.Count}";
         UpdateInfoNavigationButton(DiagnosticsButton, _currentRoute == Features.Navigation.AppRoute.Diagnostics);
         UpdateInfoNavigationButton(PetsButton, _currentRoute == Features.Navigation.AppRoute.Pets);
         UpdateInfoNavigationButton(ArtworkLibraryButton, _currentRoute == Features.Navigation.AppRoute.ArtworkLibrary);
@@ -225,33 +202,6 @@ public partial class MainWindow
         UpdateInfoNavigationButton(ImportGuideButton, _currentRoute == Features.Navigation.AppRoute.ImportTheme);
         UpdateInfoNavigationButton(DataButton, _currentRoute == Features.Navigation.AppRoute.DataAndUpdates);
         UpdateInfoNavigationButton(AboutButton, _currentRoute == Features.Navigation.AppRoute.About);
-    }
-
-    private void UpdateLibraryMetrics()
-    {
-        if (!_uiInitialized || ThemeCountText is null || FavoriteCountText is null)
-        {
-            return;
-        }
-
-        ThemeCountText.Text = _themes.Count.ToString(CultureInfo.InvariantCulture);
-        FavoriteCountText.Text = _themes.Count(theme => theme.IsFavorite).ToString(CultureInfo.InvariantCulture);
-    }
-
-    private static void AnimateCardPress(Button button)
-    {
-        if (button.RenderTransform is not ScaleTransform scale)
-        {
-            return;
-        }
-
-        var easing = new BackEase { Amplitude = 0.25, EasingMode = EasingMode.EaseOut };
-        scale.BeginAnimation(
-            ScaleTransform.ScaleXProperty,
-            new DoubleAnimation(0.965, 1, TimeSpan.FromMilliseconds(230)) { EasingFunction = easing });
-        scale.BeginAnimation(
-            ScaleTransform.ScaleYProperty,
-            new DoubleAnimation(0.965, 1, TimeSpan.FromMilliseconds(230)) { EasingFunction = easing });
     }
 
     private void RoundedCard_SizeChanged(object sender, SizeChangedEventArgs e)
@@ -301,12 +251,20 @@ public partial class MainWindow
             new DoubleAnimation(10, 0, TimeSpan.FromMilliseconds(240)) { EasingFunction = easing });
     }
 
+    private Button? _activeNavigation;
+
+    private void RailScroll_SizeChanged(object sender, SizeChangedEventArgs e) =>
+        _activeNavigation?.BringIntoView();
+
     private void UpdateInfoNavigationButton(Button button, bool active)
     {
-        button.Background = active ? (Brush)Resources["ActiveNav"] : Brushes.Transparent;
-        button.Foreground = (Brush)Resources[active ? "Accent" : "MutedText"];
         button.FontWeight = active ? FontWeights.SemiBold : FontWeights.Normal;
         button.Tag = active ? "active" : "inactive";
+        if (active && _activeNavigation != button)
+        {
+            _activeNavigation = button;
+            button.BringIntoView();
+        }
     }
 
     private void UpdateModeButtons()
@@ -339,9 +297,6 @@ public partial class MainWindow
         {
             CodexModeText.Text = "Codex 当前暗色";
             CodexModeIconPath.Data = Geometry.Parse("M 15,3 C 9,4 7,9 8.5,13.5 C 10,18 14.5,19.5 19,17 C 17,20.5 12.5,22 8.5,20 C 4,17.8 2,12.5 4,8 C 6,3.8 11,1.7 15,3 Z");
-            CodexModeButton.Background = (Brush)Resources["AccentSoft"];
-            CodexModeButton.Foreground = (Brush)Resources["Accent"];
-            CodexModeButton.BorderBrush = (Brush)Resources["Accent"];
             CodexModeButton.ToolTip = "Codex 当前为暗色，点击切换到亮色";
             return;
         }
@@ -350,17 +305,12 @@ public partial class MainWindow
         {
             CodexModeText.Text = "Codex 当前亮色";
             CodexModeIconPath.Data = Geometry.Parse("M 12,7 A 5,5 0 1 1 11.9,7 M 12,1 L 12,3 M 12,21 L 12,23 M 1,12 L 3,12 M 21,12 L 23,12");
-            CodexModeButton.Background = (Brush)Resources["SkySoft"];
-            CodexModeButton.Foreground = (Brush)Resources["Sky"];
-            CodexModeButton.BorderBrush = (Brush)Resources["Sky"];
             CodexModeButton.ToolTip = "Codex 当前为亮色，点击切换到暗色";
             return;
         }
 
-        CodexModeText.Text = "检测 Codex 明暗";
-        CodexModeButton.Background = (Brush)Resources["SkySoft"];
-        CodexModeButton.Foreground = (Brush)Resources["Sky"];
-        CodexModeButton.BorderBrush = (Brush)Resources["Sky"];
+        CodexModeText.Text = "切换 Codex 明暗";
+        CodexModeIconPath.Data = Geometry.Parse("M 2,3 H22 V17 H2 Z M12,17 V21 M7,21 H17");
         CodexModeButton.ToolTip = "点击切换 Codex 明暗色；首次切换后显示当前状态";
     }
 
@@ -371,10 +321,8 @@ public partial class MainWindow
         ActivateButton.IsEnabled = !busy && _selectedTheme?.IsValid == true;
         RestoreButton.IsEnabled = !busy;
         CodexModeButton.IsEnabled = !busy;
-        StartupButton.IsEnabled = !busy;
         QuickSwitchButton.IsEnabled = !busy;
         DeleteButton.IsEnabled = !busy && _selectedTheme?.CanDelete == true;
-        ThemeDetailsButton.IsEnabled = !busy && _selectedTheme is not null;
         SettingsThemeSwitchPanel.IsEnabled = !busy;
         if (status is not null) StatusText.Text = status;
     }
@@ -419,9 +367,8 @@ public partial class MainWindow
         _toastTimer.Stop();
         ToastPanel.BeginAnimation(OpacityProperty, null);
         ToastText.Text = message;
-        ToastIconText.Text = warning ? "!" : "✓";
-        ToastIconText.Foreground = (Brush)Resources[warning ? "Amber" : "Accent"];
-        ToastPanel.BorderBrush = (Brush)Resources[warning ? "Amber" : "Border"];
+        ToastIcon.Data = Geometry.Parse(warning ? "M12,7 V13 M12,16 V17" : "M7.5,12 L11,15.5 17,9");
+        ToastIcon.Stroke = (Brush)Resources[warning ? "Amber" : "Accent"];
         ToastPanel.Visibility = Visibility.Visible;
         ToastPanel.BeginAnimation(
             OpacityProperty,

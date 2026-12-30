@@ -53,9 +53,10 @@ internal static partial class TestSuite
                     await InvokeMainWindowTaskAsync(window, "ShowPetGalleryAsync");
                     Ensure(loaded is not null && ReferenceEquals(loaded, snapshot.GetValue(window)),
                         "Reopening an unchanged gallery must reuse its decoded covers.");
-                    var opening = InvokeMainWindowTaskAsync(window, "OpenRecommendedCompanionPetAsync");
+                    var gallery = (Tessalume.App.Features.Pets.PetGallerySnapshot)loaded!;
+                    var opening = InvokeMainWindowTaskAsync(window, "OpenPetGalleryEntryAsync", gallery.Entries[0]);
                     Ensure(!window.PetCenterPage.IsShowingGallery,
-                        "The companion action should open the built-in pet detail.");
+                        "Selecting a gallery entry should open pet details.");
                     await InvokeMainWindowTaskAsync(window, "ShowPetGalleryAsync");
                     await opening;
                     Ensure(window.PetCenterPage.IsShowingGallery,
@@ -67,6 +68,8 @@ internal static partial class TestSuite
                         () => { }, () => { }, () => Task.FromResult<CodexUsageSnapshot?>(null))
                     {
                         ShowActivated = false,
+                        Opacity = 0,
+                        ShowInTaskbar = false,
                         Topmost = false,
                         SavedPosition = new QuickBarPosition(40, 60),
                     };

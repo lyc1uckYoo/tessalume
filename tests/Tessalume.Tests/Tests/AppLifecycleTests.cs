@@ -428,9 +428,10 @@ internal static partial class TestSuite
             "Application startup may clean the predecessor value but must never opt users into startup.");
         Ensure(appSource.Contains("StartupRegistration.TryCleanLegacyRegistration()", StringComparison.Ordinal),
             "Application startup must clean only the predecessor registration.");
-        Ensure(mainWindowSource.Contains("AboutPage.SetStartupEnabled(enabled);", StringComparison.Ordinal) &&
+        Ensure(mainWindowSource.Contains("AboutPage.SetStartupEnabled(", StringComparison.Ordinal) &&
+               mainWindowSource.Contains("StartupRegistration.IsEnabled()", StringComparison.Ordinal) &&
                aboutViewSource.Contains("StartupCheckBox.IsChecked = enabled;", StringComparison.Ordinal),
-            "The settings checkbox and toolbar startup button must share one current registry state.");
+            "The startup preference must reflect the current registry state.");
     }
 
 

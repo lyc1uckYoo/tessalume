@@ -48,7 +48,7 @@
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="BorderBrush" Value="Transparent" />
             <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="FontSize" Value="10.5" />
+            <Setter Property="FontSize" Value="12" />
             <Setter Property="FontWeight" Value="SemiBold" />
             <Setter Property="Tag" Value="inactive" />
             <Setter Property="Cursor" Value="Hand" />
@@ -61,7 +61,7 @@
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
                                 CornerRadius="8">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="10,0" />
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="4,0" />
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="Tag" Value="active">
@@ -102,7 +102,7 @@
                     Background="{DynamicResource SurfaceElevated}"
                     BorderBrush="{DynamicResource SettingsControlBorder}"
                     BorderThickness="1"
-                    CornerRadius="16"
+                    CornerRadius="12"
                     Padding="10">
                 <Grid>
                     <Grid.RowDefinitions>
@@ -122,22 +122,25 @@
                             Padding="4">
                         <Grid x:Name="WorkbenchContextPanel" Height="34">
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="1.8*" />
+                                <ColumnDefinition Width="1.8*" MinWidth="264" />
                                 <ColumnDefinition Width="7" />
-                                <ColumnDefinition Width="0.72*" />
+                                <ColumnDefinition Width="0.72*" MinWidth="76" />
                                 <ColumnDefinition Width="7" />
-                                <ColumnDefinition Width="1.15*" />
+                                <ColumnDefinition Width="1.15*" MinWidth="78" />
                             </Grid.ColumnDefinitions>
-                            <UniformGrid Columns="4">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
                                 <Button x:Name="HeroRegionButton" Style="{StaticResource WorkbenchSegmentButton}" Tag="active" CommandParameter="hero" Content="首页横幅" Click="Region_Click" Margin="0,0,3,0" AutomationProperties.Name="编辑首页横幅" />
-                                <Button x:Name="SidebarRegionButton" Style="{StaticResource WorkbenchSegmentButton}" Tag="inactive" CommandParameter="sidebar" Content="左栏图片" Click="Region_Click" Margin="0,0,3,0" AutomationProperties.Name="编辑左栏图片" />
-                                <Button x:Name="ChatRegionButton" Style="{StaticResource WorkbenchSegmentButton}" Tag="inactive" CommandParameter="chat" Content="聊天背景" Click="Region_Click" AutomationProperties.Name="编辑聊天背景" />
-                                <ComboBox x:Name="CardRegionSelector" Style="{DynamicResource SettingsComboBox}" FontSize="10.5" Margin="3,0,0,0" SelectedIndex="0"
+                                <Button x:Name="SidebarRegionButton" Grid.Column="1" Style="{StaticResource WorkbenchSegmentButton}" Tag="inactive" CommandParameter="sidebar" Content="左栏图片" Click="Region_Click" Margin="0,0,3,0" AutomationProperties.Name="编辑左栏图片" />
+                                <Button x:Name="ChatRegionButton" Grid.Column="2" Style="{StaticResource WorkbenchSegmentButton}" Tag="inactive" CommandParameter="chat" Content="聊天背景" Click="Region_Click" AutomationProperties.Name="编辑聊天背景" />
+                                <ComboBox x:Name="CardRegionSelector" Grid.Column="3" MinWidth="78" Style="{DynamicResource SettingsComboBox}" FontSize="12" Margin="3,0,0,0" SelectedIndex="0"
                                           SelectionChanged="CardRegion_Changed" ToolTip="选择角色卡片位置" AutomationProperties.Name="编辑角色卡片位置">
                                     <ComboBoxItem Content="卡片" /><ComboBoxItem Content="左卡" /><ComboBoxItem Content="记忆卡" />
                                     <ComboBoxItem Content="右副卡" /><ComboBoxItem Content="右主卡" />
                                 </ComboBox>
-                            </UniformGrid>
+                            </Grid>
                             <UniformGrid Grid.Column="2" Columns="2">
                                 <Button x:Name="LightModeButton" Style="{StaticResource WorkbenchSegmentButton}" Content="亮色" Click="EditingMode_Click" Tag="active" CommandParameter="light" ToolTip="编辑亮色参数" AutomationProperties.Name="编辑亮色参数" />
                                 <Button x:Name="DarkModeButton" Style="{StaticResource WorkbenchSegmentButton}" Content="暗色" Click="EditingMode_Click" Tag="inactive" CommandParameter="dark" ToolTip="编辑暗色参数" AutomationProperties.Name="编辑暗色参数" />
@@ -154,8 +157,8 @@
                                 <Grid VerticalAlignment="Center">
                                     <Grid.ColumnDefinitions><ColumnDefinition Width="13" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
                                     <Ellipse x:Name="SyncStatusDot" Width="6" Height="6" Fill="{DynamicResource SubtleText}" VerticalAlignment="Center" />
-                                    <TextBlock x:Name="SyncStatusText" Grid.Column="1" Text="未连接" Foreground="{DynamicResource PrimaryText}" FontSize="9.5" FontWeight="SemiBold" VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite" />
-                                    <TextBlock x:Name="SyncStatusDetailText" Grid.Column="2" Text="仍可编辑与预览" Foreground="{DynamicResource MutedText}" FontSize="8.5" Margin="6,0,0,0" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite" />
+                                    <TextBlock x:Name="SyncStatusText" Grid.Column="1" Text="未连接" Foreground="{DynamicResource PrimaryText}" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite" />
+                                    <TextBlock x:Name="SyncStatusDetailText" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" Grid.Column="2" Text="仍可编辑与预览" Foreground="{DynamicResource MutedText}" FontSize="11" Margin="6,0,0,0" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite" />
                                 </Grid>
                             </Border>
                         </Grid>
@@ -168,12 +171,12 @@
                         </Grid.ColumnDefinitions>
                         <StackPanel>
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock x:Name="CanvasTitleText" Text="首页横幅 · 亮色" Foreground="{DynamicResource PrimaryText}" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                <TextBlock x:Name="CanvasTitleText" Text="首页横幅 · 亮色" Foreground="{DynamicResource PrimaryText}" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" />
                                 <Border Margin="8,0,0,0" Background="{DynamicResource SkySoft}" CornerRadius="7" Padding="7,3" VerticalAlignment="Center">
-                                    <TextBlock x:Name="CanvasSourceText" Text="主题原图" Foreground="{DynamicResource Sky}" FontSize="9" FontWeight="SemiBold" />
+                                    <TextBlock x:Name="CanvasSourceText" Text="主题原图" Foreground="{DynamicResource Sky}" FontSize="11" FontWeight="SemiBold" />
                                 </Border>
                                 <Border x:Name="CompositionSourceBadge" Visibility="Collapsed" Margin="6,0,0,0" Background="{DynamicResource AccentSoft}" CornerRadius="7" Padding="7,3" VerticalAlignment="Center">
-                                    <TextBlock x:Name="CompositionSourceText" Text="主题推荐构图" Foreground="{DynamicResource Accent}" FontSize="9" FontWeight="SemiBold" />
+                                    <TextBlock x:Name="CompositionSourceText" Text="主题推荐构图" Foreground="{DynamicResource Accent}" FontSize="11" FontWeight="SemiBold" />
                                 </Border>
                                 <Border x:Name="PreviewFailureBadge"
                                         Visibility="Collapsed"
@@ -185,15 +188,21 @@
                                         Padding="7,3"
                                         VerticalAlignment="Center"
                                         AutomationProperties.LiveSetting="Assertive">
-                                    <TextBlock x:Name="PreviewFailureText" Text="预览失败" Foreground="{DynamicResource Danger}" FontSize="9" FontWeight="SemiBold" />
+                                    <TextBlock x:Name="PreviewFailureText" Text="预览失败" Foreground="{DynamicResource Danger}" FontSize="11" FontWeight="SemiBold" />
                                 </Border>
                             </StackPanel>
-                            <TextBlock x:Name="CanvasHintText" Text="拖动取景框调整最终构图" Foreground="{DynamicResource MutedText}" FontSize="9" Margin="0,3,0,0" TextTrimming="CharacterEllipsis" />
+                            <TextBlock x:Name="CanvasHintText" Text="拖动取景框调整最终构图" Foreground="{DynamicResource MutedText}" FontSize="11" Margin="0,3,0,0" TextTrimming="CharacterEllipsis" />
                         </StackPanel>
                         <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                            <Button x:Name="UndoButton" Style="{DynamicResource SettingsMiniButton}" Width="32" Height="30" Content="↶" Click="Undo_Click" ToolTip="撤销（Ctrl+Z）" AutomationProperties.Name="撤销图像修改" />
-                            <Button x:Name="RedoButton" Style="{DynamicResource SettingsMiniButton}" Width="32" Height="30" Content="↷" Click="Redo_Click" Margin="5,0,0,0" ToolTip="重做（Ctrl+Y）" AutomationProperties.Name="重做图像修改" />
-                            <ToggleButton x:Name="GuideToggleButton" Style="{StaticResource WorkbenchToggleButton}" Width="32" Height="30" IsChecked="True" Checked="GuideToggle_Changed" Unchecked="GuideToggle_Changed" Margin="5,0,0,0" Content="⌗" ToolTip="显示或隐藏辅助线" AutomationProperties.Name="显示辅助线" />
+                            <Button x:Name="UndoButton" Style="{DynamicResource SettingsMiniButton}" Width="32" Height="30" Click="Undo_Click" ToolTip="撤销（Ctrl+Z）" AutomationProperties.Name="撤销图像修改" >
+                                <Path Data="M7 2 L2 7 7 12 M2 7 H12 Q18 7 18 13 V17" Stroke="{DynamicResource PrimaryText}" StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeLineJoin="Round" Width="16" Height="16" Stretch="Uniform"/>
+                            </Button>
+                            <Button x:Name="RedoButton" Style="{DynamicResource SettingsMiniButton}" Width="32" Height="30" Click="Redo_Click" Margin="5,0,0,0" ToolTip="重做（Ctrl+Y）" AutomationProperties.Name="重做图像修改" >
+                                <Path Data="M13 2 L18 7 13 12 M18 7 H8 Q2 7 2 13 V17" Stroke="{DynamicResource PrimaryText}" StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeLineJoin="Round" Width="16" Height="16" Stretch="Uniform"/>
+                            </Button>
+                            <ToggleButton x:Name="GuideToggleButton" Style="{StaticResource WorkbenchToggleButton}" Width="32" Height="30" IsChecked="True" Checked="GuideToggle_Changed" Unchecked="GuideToggle_Changed" Margin="5,0,0,0" ToolTip="显示或隐藏辅助线" AutomationProperties.Name="显示辅助线" >
+                                <Path Data="M6 1 V19 M14 1 V19 M1 6 H19 M1 14 H19" Stroke="{DynamicResource PrimaryText}" StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeLineJoin="Round" Width="16" Height="16" Stretch="Uniform"/>
+                            </ToggleButton>
                             <Button x:Name="CompareButton" Style="{DynamicResource HomeCrispButton}" MinWidth="92" Height="30" Padding="8,0" Content="查看原图" Margin="5,0,0,0" PreviewMouseLeftButtonDown="Compare_PreviewMouseLeftButtonDown" PreviewMouseLeftButtonUp="Compare_PreviewMouseLeftButtonUp" LostMouseCapture="Compare_LostMouseCapture" PreviewKeyDown="Compare_PreviewKeyDown" PreviewKeyUp="Compare_PreviewKeyUp" LostKeyboardFocus="Compare_LostKeyboardFocus" ToolTip="按住临时查看主题原始资产；不会保存变化" AutomationProperties.Name="按住查看主题原图" AutomationProperties.HelpText="按住 Space、Enter 或鼠标左键查看主题原始资产，松开恢复当前调整" />
                         </StackPanel>
                     </Grid>
@@ -214,7 +223,7 @@
                             <Button x:Name="CoverButton" Style="{DynamicResource HomeCrispButton}" Height="30" Padding="9,0" Content="填满区域" Click="Fill_Click" Margin="5,0,0,0" ToolTip="使用 cover 填满目标区域" AutomationProperties.Name="填满目标区域" />
                             <Button x:Name="CenterImageButton" Style="{DynamicResource HomeCrispButton}" Height="30" Padding="9,0" Content="居中" Click="Center_Click" Margin="5,0,0,0" ToolTip="将图片主体居中" AutomationProperties.Name="居中图片" />
                         </StackPanel>
-                        <TextBlock Grid.Column="1" x:Name="MappingHintText" Text="最终构图与运行时同步" Foreground="{DynamicResource SubtleText}" FontSize="8.8" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="9,0" />
+                        <TextBlock Grid.Column="1" x:Name="MappingHintText" Text="最终构图与运行时同步" Foreground="{DynamicResource SubtleText}" FontSize="11" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="9,0" />
                         <Border x:Name="SurfaceMetricsBadge"
                                 Grid.Column="2"
                                 Background="{DynamicResource AmberSoft}"
@@ -229,7 +238,7 @@
                                        Text="标准预览"
                                        Foreground="{DynamicResource Amber}"
                                        FontFamily="Cascadia Mono"
-                                       FontSize="8.5"
+                                       FontSize="11"
                                        TextTrimming="CharacterEllipsis" />
                         </Border>
                         <StackPanel Grid.Column="3" Orientation="Horizontal">

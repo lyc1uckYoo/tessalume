@@ -142,11 +142,10 @@ public partial class MainWindow
         {
             if (_themes.Count == 0)
             {
-                await ReloadThemesAsync(_activeThemeId, loadPreviews: true);
+                await ReloadThemesAsync(PreferredHomeId, loadPreviews: true);
             }
             else
             {
-                UpdateLibraryMetrics();
                 foreach (var theme in _themes.ToArray())
                 {
                     await theme.LoadPreviewAsync(_darkMode);

@@ -61,7 +61,8 @@ $replacementBackup = Join-Path $distRoot ".previous-portable-$Runtime"
 $sourceThemes = Join-Path $root 'themes'
 $optimizedThemes = Join-Path $root $(if ($KeepOriginalImages) { 'obj/original-themes' } else { 'optimized-themes' })
 $packs = Join-Path $distRoot 'theme-packs'
-$starterTheme = 'aemeath-star-voyage'
+$starterThemes = @('aemeath-star-voyage', 'anna.scarlet-eden', 'xin.moonfox-sovereign', 'suisui.inkscape-dawn')
+$embeddedThemes = Join-Path $root 'obj/embedded-themes'
 $sourcePets = Join-Path $root 'pets'
 $builtInPetPackageNames = @('flying-snowfluff', 'phoebe-jiubi', 'qingxiao')
 $themeOptimizer = Join-Path $root 'tools\optimize-theme-assets.py'
@@ -780,20 +781,26 @@ else {
     Write-Host 'No local theme packages found; publishing without built-in themes.' -ForegroundColor DarkGray
 }
 
+Remove-GeneratedDirectory $embeddedThemes
+[IO.Directory]::CreateDirectory($embeddedThemes) | Out-Null
 Remove-GeneratedDirectory $packs
 [IO.Directory]::CreateDirectory($packs) | Out-Null
 if ($localThemeManifests.Count) {
-    & $python (Join-Path $root 'tools/package-themes.py') $optimizedThemes $packs $starterTheme
+    & $python (Join-Path $root 'tools/package-themes.py') $optimizedThemes $packs @starterThemes
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 } else {
     [IO.File]::WriteAllText((Join-Path $packs 'catalog.json'), '[]')
 }
 
+foreach ($folder in $starterThemes) {
+    $source = Join-Path $optimizedThemes $folder
+    if (Test-Path -LiteralPath (Join-Path $source 'manifest.json')) {
+        Copy-Item -LiteralPath $source -Destination $embeddedThemes -Recurse
+    }
+}
 $themeProperties = @(
     "-p:ThemeCatalogFile=$packs/catalog.json"
-    "-p:ThemeFolderPattern=$starterTheme"
-    "-p:ThemeFolderPrefix=$starterTheme/"
-    "-p:BuiltInThemesRoot=$optimizedThemes"
+    "-p:BuiltInThemesRoot=$embeddedThemes"
 )
 if ($FullValidation -and $localThemeManifests.Count) {
     & $dotnet build $tests --configuration $Configuration --no-restore $windowsTargetProperties @themeProperties
@@ -912,7 +919,7 @@ $checksumLine = "$checksum *$executableName$([Environment]::NewLine)"
 [IO.File]::WriteAllText($checksumPath, $checksumLine, [Text.UTF8Encoding]::new($false))
 Write-Host "Build complete: $finalExe ($size MB)" -ForegroundColor Green
 Write-Host "Checksum: $checksumPath" -ForegroundColor Green
-Write-Host 'Starter theme embedded. Optional downloads are in dist/theme-packs.' -ForegroundColor Green
+Write-Host 'Starter themes embedded. Optional downloads are in dist/theme-packs.' -ForegroundColor Green
 Write-Host 'Built-in pet packages are embedded and verified in the portable pets directory.' -ForegroundColor Green
 
 if (-not $NoLaunch) {
