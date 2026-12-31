@@ -1,73 +1,114 @@
 <div align="center">
-  <img src="src/Tessalume.App/Assets/Tessalume.png" width="80" alt="">
   <h1>Tessalume · 万棱流光</h1>
-  <p>为 Windows 版 Codex Desktop 换上角色主题，单独调整每一处画面。</p>
-  <p><strong><a href="https://github.com/lyc1uckYoo/tessalume/releases/latest/download/Tessalume.exe">下载 Windows x64 便携版</a></strong> · <a href="https://github.com/lyc1uckYoo/tessalume/releases/latest">发布文件与校验值</a> · <a href="CHANGELOG.md">更新记录</a> · <a href="https://github.com/lyc1uckYoo/tessalume/issues/new?template=bug-report.yml">反馈问题</a></p>
+  <p>给 Windows 版 Codex Desktop 换一套角色主题。白天看晨光下的星炬学院，晚上把聊天窗口切到星海。</p>
+  <p><strong><a href="https://github.com/lyc1uckYoo/tessalume/releases/latest/download/Tessalume.exe">下载 Windows x64 便携版</a></strong>　·　<a href="https://github.com/lyc1uckYoo/tessalume/releases/latest">主题包与校验值</a>　·　<a href="CHANGELOG.md">更新记录</a>　·　<a href="https://github.com/lyc1uckYoo/tessalume/issues/new?template=bug-report.yml">反馈问题</a></p>
 </div>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/screenshots/tessalume-dark.png">
-  <img src=".github/assets/screenshots/tessalume-light.png" alt="Tessalume 首页，当前选中爱弥斯 · 星海远航。底部可切换主题、恢复默认或应用到 Codex。">
-</picture>
+| 爱弥斯 · 星海远航　亮色 | 爱弥斯 · 星海远航　暗色 |
+| :---: | :---: |
+| ![亮色首页，爱弥斯站在学院花树下](.github/assets/screenshots/home-260-light.png) | ![暗色首页，爱弥斯与星海](.github/assets/screenshots/home-260-dark.png) |
 
-首页会记住你上次点选的角色。想看另一款主题，直接点底部缩略图即可。**只有点击「应用主题」才会把首页选择应用到 Codex**，所以你可以让首页停在爱弥斯，继续在 Codex 里使用安娜。
+Tessalume 可以一起更换 Codex 的首页横幅、会话侧栏、聊天背景和消息边框。不同角色还有各自的卡片、记忆组件和输入框动效。想保留主题配色，也可以只换一张自己的图片，单独调整亮色或暗色的构图。
+
+**[第一次使用](#第一次使用) · [主题一览](#主题一览) · [自定义图片](#自定义图片) · [日常操作](#日常操作) · [更新与迁移](#更新与迁移)**
 
 ## 第一次使用
 
-1. 准备好 Windows x64 和 Codex Desktop。把 [Tessalume.exe](https://github.com/lyc1uckYoo/tessalume/releases/latest/download/Tessalume.exe) 放进一个可写的独立文件夹，双击运行。无需安装 .NET 或下载源码。
-2. 首次打开默认展示**爱弥斯 · 星海远航**。安娜、心、穗穗也已内置，四款主题都可以离线使用。上图展示的是已补充下载主题的图库。
-3. 选择主题，点击右下角的「应用主题」。如果提示需要重启 Codex，请先保存更改，确认没有不能中断的任务，再继续。
-
-想回到原来的界面，点「恢复默认」即可。主题包、收藏和个人图片会保留。
-
-## 找到喜欢的主题
-
-| 想做的事 | 在哪里操作 |
+| 项目 | 支持情况 |
 | --- | --- |
-| 下载其他角色 | 点左栏「下载」或首页的「＋」，查看预览和文件大小，单独下载或选「全部下载」。取消后已装好的主题会保留。 |
-| 腾出磁盘空间 | 在首页选择主题，点「删除主题」。以后可从「下载」重新获取。内置主题还可以在「诊断」中离线恢复。 |
-| 在另一台电脑离线安装 | 从[发布页](https://github.com/lyc1uckYoo/tessalume/releases/latest)取同版本的 <code>theme-*.zip</code>，复制到目标电脑，在「下载」页点「导入 ZIP」。 |
-| 快速切换 | 点卡片上的爱心收藏主题。打开左栏「浮窗」，按住主题名称即可拖动，位置会自动保存。 |
-| 恢复上一次使用的主题 | 恢复默认后，可从浮窗切回上次实际应用的主题。浏览其他卡片不会覆盖这条记录。 |
+| 使用环境 | Windows 10 / 11 x64，已安装 Codex Desktop。适用于桌面客户端，不适用于网页、CLI 或编辑器插件。 |
+| 安装方式 | 单文件便携版，无需另装 .NET。把 EXE 放进可写的独立文件夹，首次运行会在旁边生成主题和数据目录。 |
+| 联网需求 | 内置主题和已下载主题可在本机加载。下载新主题、检查更新和获取兼容规则需要访问 GitHub。 |
+| 个人图片 | PNG、JPEG、WebP、GIF、BMP。可直接选择原文件，无需预先转换格式。 |
 
-## 把画面调到合适的位置
+1. 下载并运行 **[Tessalume.exe](https://github.com/lyc1uckYoo/tessalume/releases/latest/download/Tessalume.exe)**。只想用内置主题，下载这一个文件就够了。
+2. 在「主题」页点选底部卡片，或用「上一个」「下一个」浏览。首次打开默认展示爱弥斯，以后会记住上次主动点选的主题。
+3. 选好后点击右下角的 **「应用主题」**。如果提示需要重启 Codex，请先保存工作，等正在运行的任务结束再确认。
 
-比如你喜欢当前主题的侧栏，只想换一张暗色聊天背景。
+**预览和应用是分开的。** 在首页浏览长离时，Codex 可以继续使用安娜。想恢复原来的 Codex 外观，点「恢复默认」即可，已下载的主题、收藏和个人图片都会保留。
 
-1. 在「工作台」选择「聊天背景」和「暗色」，确认顶部显示要编辑的主题。
-2. 点「从图库选择图片」或「从本机选择」。也可以把图片拖到画布上。个人图片保留原始文件内容，不需要手动转成 WebP。
-3. 拖动取景、滚轮缩放，按住「查看原图」对照。背景干扰阅读时，调整明暗或文字阅读遮罩。
-4. 想保留图片重新取景，选「恢复推荐参数」。想连图片一起换回去，选「还原图片与效果」。其他位置和亮色设置不受影响。
+## 主题一览
 
-首页横幅、左栏、聊天背景和角色卡片可以分别调整，可用位置取决于主题。常换图片可以先在「图库」批量导入、搜索和收藏。想改变聊天正文、侧栏字号、消息间距或动画强度，打开「偏好」。
+### 随软件内置
 
-## 启动设置
-
-- **开机启动**　在「设置 → 应用行为」中开启「登录 Windows 后自动启动」。开机启动和自动检查更新可以分别设置。
-
-## 更新、备份和迁移
-
-应用内可在「设置」检查更新。可用时优先下载增量包，页面兼容规则也能单独更新。手动升级前退出 Tessalume，在原文件夹替换 EXE，保留旁边的目录。
-
-| 位置 | 内容 |
+| 主题 | 画面特色 |
 | --- | --- |
-| <code>themes/</code> | 本机已安装的主题 |
-| <code>data/</code> | 收藏、偏好、图片与调整记录等个人数据 |
-| <code>data/logs/</code> | 用于排查问题的本机日志 |
+| 爱弥斯 · 星海远航 | 星炬学院的晨光与深空星海，电子幽灵和隧者兵装 |
+| 安娜 · 猩红旧伊甸 | 玫瑰花窗、旧伊甸的夜色和指尖筹码 |
+| 心 · 朝月孤城 | 应世相的长街烟火与照世相的玄方机巧 |
+| 穗穗 · 朝晖山水卷 | 朝晖山河长卷、栖霞饮露扇和青玉流金消息框 |
 
-换电脑前，打开「设置 → 备份用户数据」。需要连同导入的主题一起搬走时，勾选「包含用户主题」。将备份复制到新电脑，再点「恢复备份」。备份可能包含个人图片、本机路径和脚本，请妥善保管。
+### 在「下载」页获取
+
+点击左栏「下载」或首页缩略条末尾的「＋」查看预览和文件大小。可以按角色下载，也可以点「全部下载」。中途取消会保留已经安装完成的主题。
+
+| 主题 | 画面特色 |
+| --- | --- |
+| 长离 · 烬羽弈天 | 今州高阁对弈、月桂泉畔与四重离火 |
+| 千咲 · 赤线未断 | 学院天台、倒悬的城市和赤线相连的海滨夏夜 |
+| 卡提希娅 · 风潮双冕 | 卡提希娅与芙露德莉斯双形态，横幅、侧栏与聊天页交替呈现 |
+| 夏空 · 风吟诗篇 | 晴昼海风与夜色水城，羽笔和号角记录旅途 |
+| 达妮娅 · 泡影虚阈 | 粉色泡泡剧场与银蓝色的寂静虚阈 |
+| 绯雪 · 常世预见 | 晨雪中的居合与冰蓝镜面时停 |
+| 尤诺 · 月弦逆命 | 月环、月弓与逆写命运的弦光 |
+| 莫宁 · 初星穹镜 | 银白淡紫的观测站、改良星栈与星枢演算 |
+| 清宵 · 云门剑境 | 白昼行剑云关，夜间抚弦布阵，消息框带有云门剑痕 |
+| 守岸人 · 泰缇斯回响 | 镜海晨曦、概率之海与潮汐演算 |
+| 西格莉卡 · 语义昭日 | 星炬学院、罗伊符文与日灵 |
+| 秧秧 · 苍翎远音 | 玄方机关山水、苍翎六音与羽剑双式 |
+
+**离线导入**　从[发布页](https://github.com/lyc1uckYoo/tessalume/releases/latest)下载对应版本的 `theme-*.zip`，复制到目标电脑，在「下载」页点「导入 ZIP」。无需手动解压。
+
+**删除与重装**　在首页选中不常用的主题，点「删除主题」。日后可以重新下载。误删内置主题时，在「诊断」中即可离线恢复。
+
+## 自定义图片
+
+| 工作台 · 亮色首页横幅 | 工作台 · 暗色聊天背景 |
+| :---: | :---: |
+| ![工作台中预览首页横幅并调整明暗](.github/assets/screenshots/studio-260-light.png) | ![工作台中预览聊天背景并调整效果](.github/assets/screenshots/studio-260-dark.png) |
+
+例如，只换掉安娜的暗色聊天背景，保留原来的侧栏和亮色画面。
+
+1. 在「工作台」顶部确认选中安娜，选择「聊天背景」和「暗色」。
+2. 点「从本机选择」或「从图库选择图片」，也可以把图片直接拖到画布上。
+3. 在「构图」里拖动图片、滚轮缩放，把人物移到文字区域旁边。按住「查看原图」可以对照原始画面。
+4. 在「明暗」里调节亮度、透明度、对比度和饱和度。文字仍然看不清时，到「效果」里调整遮罩或虚化。
+
+想保留新图片重新取景，选 **「恢复推荐参数」**。想换回主题原图，选 **「还原图片与效果」**。可调整的位置随主题而异，亮暗两套参数可以分别保存。
+
+## 日常操作
+
+| 想做什么 | 从哪里开始 |
+| --- | --- |
+| 只看常用角色 | 点主题卡片上的爱心，再打开「收藏」。 |
+| 整理自己的壁纸 | 在「图库」批量导入、搜索、收藏图片，再从工作台选用。 |
+| 减少动效、放大正文或调整间距 | 打开「偏好」，分别调整动效强度、正文字号和界面密度。 |
+| 不打开主窗口就切换主题 | 打开「浮窗」，按住主题名称可以拖动，位置自动保存。恢复默认后还能切回上次实际应用的主题。 |
+| 切换 Codex 的亮暗外观 | 使用首页「切换 Codex 明暗」。右上角的太阳和月亮用于切换 Tessalume 自身的外观。 |
+| 登录 Windows 后自动运行 | 在「设置 → 应用行为」打开自动启动。自动检查更新有单独的开关。 |
+
+<details>
+<summary>查看显示偏好页面（亮色 / 暗色）</summary>
+
+![亮色显示偏好](.github/assets/screenshots/preferences-260-light.png)
+![暗色显示偏好](.github/assets/screenshots/preferences-260-dark.png)
+
+</details>
+
+## 更新与迁移
+
+- **应用更新**　在「设置」检查更新。有适用的增量包时会优先下载。手动更新时先退出 Tessalume，在原目录替换 EXE，保留 `data/` 和 `themes/`。
+- **页面兼容规则**　Codex 更新后，页面结构可能变化。兼容规则可独立更新，无需重新下载所有角色。应用新规则后重新应用当前主题，让已打开的 Codex 页面加载新样式。
+- **换电脑**　在「设置」选择「备份用户数据」。需要带走自行导入的主题时，勾选「包含用户主题」。将备份复制到新电脑，再选择「恢复备份」。
 
 ## 安全与隐私
 
-Tessalume 通过本机回环连接应用主题，不改写 Codex 安装文件。下载官方主题、检查更新和获取兼容包需要访问 GitHub。诊断日志保存在本机，不会自动上传。
+Tessalume 通过本机回环连接向 Codex 页面应用样式和脚本，不改写 Codex 安装文件。诊断日志保存在本机的 `data/logs/`。备份可能包含个人图片、本机路径和脚本，请妥善保管。
 
-高级主题可以包含在 Codex 页面运行的 JavaScript，只导入可信来源的主题。程序目前没有商业代码签名，建议从本仓库发布页下载，并用 PowerShell 核对同一版本的 <code>SHA256SUMS.txt</code>。
+高级主题可以在 Codex 页面运行 JavaScript，请只导入可信来源的主题包。程序目前没有商业代码签名，建议从本仓库的[正式发布页](https://github.com/lyc1uckYoo/tessalume/releases/latest)下载。可在 PowerShell 中执行 `Get-FileHash .\Tessalume.exe -Algorithm SHA256`，与同一版本的 `SHA256SUMS.txt` 核对。
 
-~~~powershell
-Get-FileHash .\Tessalume.exe -Algorithm SHA256
-~~~
-
-## 从源码构建
+<details>
+<summary>开发者 · 从源码构建</summary>
 
 在 Windows x64 上准备 Git、PowerShell 7、[.NET 8 SDK](global.json)、Node.js 和 Python 3，在仓库根目录运行以下命令。
 
@@ -76,10 +117,12 @@ python -m pip install Pillow
 .\一键构建EXE.ps1 -FullValidation -NoLaunch
 ~~~
 
-本地开发版自动内置全部源码主题，默认关闭自动更新检查。再次构建前，脚本会把开发版工作台已保存的主题构图、效果和显示调整写回对应主题的 <code>artwork-defaults.json</code>。仅预览的修改不会保存，个人图片和路径不会随包分发。
+本地开发版内置全部源码主题，默认关闭自动更新检查。再次构建前，脚本会将开发版工作台已保存的主题视觉调整写回各主题的 `artwork-defaults.json`，不导入个人图片路径。构建会覆盖 `dist/portable-win-x64/`，请勿把日常数据放在这里。
 
-构建会完整覆盖 <code>dist/portable-win-x64/</code>，请勿将日常数据放在该目录。对外发布请加 <code>-Distribution</code>，只内置首装主题，其他主题包生成在 <code>dist/theme-packs/</code>。构建会复用未变化的图片缓存，需要保留主题原始图片格式时可加 <code>-KeepOriginalImages</code>。
+对外分发请加 `-Distribution`，其他主题包输出到 `dist/theme-packs/`。构建会复用未变化的图片缓存。需要保留主题原图格式时可加 `-KeepOriginalImages`。
 
-[主题开发](examples/README.md) · [安全说明](.github/SECURITY.md) · [第三方组件](THIRD-PARTY-NOTICES.md) · [MIT 许可证](LICENSE)
+[主题开发示例](examples/README.md) · [安全说明](.github/SECURITY.md) · [第三方组件](THIRD-PARTY-NOTICES.md)
 
-程序源码采用 MIT 许可证。涉及第三方作品的名称、角色形象及美术素材归原权利人所有，源码许可证不授予这些素材的再使用权。
+</details>
+
+程序源码采用 [MIT 许可证](LICENSE)。第三方作品的名称、角色形象和美术素材归原权利人所有，源码许可证不授予这些素材的再使用权。
