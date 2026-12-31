@@ -1,10 +1,8 @@
 {
-  "$schema": "../../../schemas/theme-manifest-v2.schema.json",
+  "$schema": "../../schemas/theme-manifest-v2.schema.json",
   "schemaVersion": 2,
   "id": "qingxiao.cloudsword-gate",
   "name": "清宵 · 云门剑境",
-  "version": "1.0",
-  "author": "lyc1uckYoo",
   "description": "基于 Tessalume 旗舰主题模板 1.0 的清宵主题。亮色行剑云关，暗色抚弦布阵；完整保留天地弦心剑、万剑归弦、云门剑痕消息框与玉案记忆组件。",
   "engineVersion": 2,
   "type": "advanced",
@@ -43,7 +41,7 @@
     "title": "清宵 · 云门剑境",
     "subtitle": "剑鸣云关，霜落无声。守一线清宵，也守万里长风。",
     "status": "CLOUDSWORD GATE · GUARDIAN ONLINE",
-    "memory": "剑意不在锋芒，而在出鞘之前，云海最安静的那一息。"
+    "memoryLabel": "JADE SWORD / 02"
   },
   "compatibility": {
     "petOverlay": false

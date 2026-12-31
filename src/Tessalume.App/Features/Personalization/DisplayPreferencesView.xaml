@@ -10,103 +10,92 @@
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="CornerRadius" Value="10" />
             <Setter Property="Padding" Value="16" />
-            <Setter Property="MinHeight" Value="182" />
+            <Setter Property="MinHeight" Value="166" />
         </Style>
     </UserControl.Resources>
 
-    <Border Background="{DynamicResource PersonalizationCanvasGradient}"
-            BorderBrush="{DynamicResource PersonalizationCanvasBorder}"
-            BorderThickness="1"
-            CornerRadius="22"
-            Effect="{DynamicResource PersonalizationCardShadow}"
-            SnapsToDevicePixels="True">
-        <Grid ClipToBounds="True">
-            <StackPanel Margin="16">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="14" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="14" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <Border Style="{StaticResource PreferenceTile}"
+                Background="{DynamicResource SurfaceElevated}"
+                BorderBrush="{DynamicResource PersonalizationMotionBorder}">
+            <StackPanel>
                 <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="14" />
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="14" />
-                        <ColumnDefinition Width="*" />
-                    </Grid.ColumnDefinitions>
-
-                    <Border Style="{StaticResource PreferenceTile}"
-                            Background="{DynamicResource SurfaceElevated}"
-                            BorderBrush="{DynamicResource PersonalizationMotionBorder}">
-                        <StackPanel>
-                            <Grid>
-                                <Grid.ColumnDefinitions><ColumnDefinition Width="38" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
-                                <Border Width="32" Height="32" CornerRadius="6" Background="{DynamicResource SkySoft}">
-                                    <Path Data="M2 6 H7 M1 10 H5 M2 14 H6 M9 2 L18 10 9 18 12 10 Z" Stroke="{DynamicResource Sky}" StrokeThickness="1.7" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="20" Height="20" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                </Border>
-                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                    <TextBlock Text="动效强度" Foreground="{DynamicResource PrimaryText}" FontSize="16" VerticalAlignment="Center" FontWeight="SemiBold" />
-
-                                </StackPanel>
-                            </Grid>
-                            <TextBlock Text="调整动画幅度，减少视觉干扰。"
-                                       TextWrapping="Wrap" Foreground="{DynamicResource MutedText}" FontSize="13" LineHeight="18" MinHeight="36" Margin="0,10,0,0" />
-                            <ComboBox x:Name="MotionComboBox" Style="{DynamicResource SettingsComboBox}" Height="40" FontSize="14" FontWeight="SemiBold" Padding="11,0,30,0" Margin="0,14,0,0"
-                                      SelectedValuePath="Tag" SelectionChanged="Selection_Changed" AutomationProperties.Name="主题动效强度">
-                                <ComboBoxItem Content="完整动效" Tag="full" />
-                                <ComboBoxItem Content="轻量动效" Tag="reduced" />
-                                <ComboBoxItem Content="关闭动效" Tag="off" />
-                            </ComboBox>
-                        </StackPanel>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="46" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                    <Border Width="36" Height="36" HorizontalAlignment="Left" CornerRadius="9" Background="{DynamicResource SkySoft}">
+                        <Path Data="M2 6 H7 M1 10 H5 M2 14 H6 M9 2 L18 10 9 18 12 10 Z" Stroke="{DynamicResource Sky}" StrokeThickness="1.7" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="20" Height="20" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Text="动效强度" Foreground="{DynamicResource PrimaryText}" FontSize="16" VerticalAlignment="Center" FontWeight="SemiBold" />
 
-                    <Border Grid.Column="2" Style="{StaticResource PreferenceTile}"
-                            Background="{DynamicResource SurfaceElevated}"
-                            BorderBrush="{DynamicResource PersonalizationTextBorder}">
-                        <StackPanel>
-                            <Grid>
-                                <Grid.ColumnDefinitions><ColumnDefinition Width="38" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
-                                <Border Width="32" Height="32" CornerRadius="6" Background="{DynamicResource AccentSoft}">
-                                    <Path Data="M2 17 L8 3 14 17 M4 12 H12 M14 7 H19 M16.5 7 V17" Stroke="{DynamicResource Accent}" StrokeThickness="1.7" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="20" Height="20" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                </Border>
-                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                    <TextBlock Text="正文字号" Foreground="{DynamicResource PrimaryText}" FontSize="16" VerticalAlignment="Center" FontWeight="SemiBold" />
-
-                                </StackPanel>
-                            </Grid>
-                            <TextBlock Text="同步调整聊天正文和左栏字号。"
-                                       TextWrapping="Wrap" Foreground="{DynamicResource MutedText}" FontSize="13" LineHeight="18" MinHeight="36" Margin="0,10,0,0" />
-                            <ComboBox x:Name="TextScaleComboBox" Style="{DynamicResource SettingsComboBox}" Height="40" FontSize="14" FontWeight="SemiBold" Padding="11,0,30,0" Margin="0,14,0,0"
-                                      SelectedValuePath="Tag" SelectionChanged="Selection_Changed" AutomationProperties.Name="Codex 正文字号">
-                                <ComboBoxItem Content="较小" Tag="small" />
-                                <ComboBoxItem Content="标准" Tag="standard" />
-                                <ComboBoxItem Content="较大" Tag="large" />
-                            </ComboBox>
-                        </StackPanel>
-                    </Border>
-
-                    <Border Grid.Column="4" Style="{StaticResource PreferenceTile}"
-                            Background="{DynamicResource SurfaceElevated}"
-                            BorderBrush="{DynamicResource PersonalizationDensityBorder}">
-                        <StackPanel>
-                            <Grid>
-                                <Grid.ColumnDefinitions><ColumnDefinition Width="38" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
-                                <Border Width="32" Height="32" CornerRadius="6" Background="{DynamicResource TealSoft}">
-                                    <Path Data="M2 3 H18 M2 17 H18 M2 10 H18 M10 5 L8 7 M10 5 L12 7 M10 15 L8 13 M10 15 L12 13" Stroke="{DynamicResource Teal}" StrokeThickness="1.7" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="20" Height="20" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                </Border>
-                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                    <TextBlock Text="界面密度" Foreground="{DynamicResource PrimaryText}" FontSize="16" VerticalAlignment="Center" FontWeight="SemiBold" />
-
-                                </StackPanel>
-                            </Grid>
-                            <TextBlock Text="调整消息间距和页面留白。"
-                                       TextWrapping="Wrap" Foreground="{DynamicResource MutedText}" FontSize="13" LineHeight="18" MinHeight="36" Margin="0,10,0,0" />
-                            <ComboBox x:Name="DensityComboBox" Style="{DynamicResource SettingsComboBox}" Height="40" FontSize="14" FontWeight="SemiBold" Padding="11,0,30,0" Margin="0,14,0,0"
-                                      SelectedValuePath="Tag" SelectionChanged="Selection_Changed" AutomationProperties.Name="Codex 界面密度">
-                                <ComboBoxItem Content="紧凑" Tag="compact" />
-                                <ComboBoxItem Content="舒适" Tag="comfortable" />
-                                <ComboBoxItem Content="宽松" Tag="spacious" />
-                            </ComboBox>
-                        </StackPanel>
-                    </Border>
+                    </StackPanel>
                 </Grid>
+                <TextBlock Text="调整动画幅度，减少视觉干扰。"
+                           TextWrapping="Wrap" Foreground="{DynamicResource MutedText}" FontSize="13" LineHeight="18" MinHeight="38" Margin="0,12,0,0" />
+                <ComboBox x:Name="MotionComboBox" Style="{DynamicResource SettingsComboBox}" Height="40" FontSize="14" FontWeight="SemiBold" Padding="11,0,30,0" Margin="0,8,0,0"
+                          SelectedValuePath="Tag" SelectionChanged="Selection_Changed" AutomationProperties.Name="主题动效强度">
+                    <ComboBoxItem Content="完整动效" Tag="full" />
+                    <ComboBoxItem Content="轻量动效" Tag="reduced" />
+                    <ComboBoxItem Content="关闭动效" Tag="off" />
+                </ComboBox>
             </StackPanel>
-        </Grid>
-    </Border>
+        </Border>
+
+        <Border Grid.Column="2" Style="{StaticResource PreferenceTile}"
+                Background="{DynamicResource SurfaceElevated}"
+                BorderBrush="{DynamicResource PersonalizationTextBorder}">
+            <StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="46" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                    <Border Width="36" Height="36" HorizontalAlignment="Left" CornerRadius="9" Background="{DynamicResource AccentSoft}">
+                        <Path Data="M2 17 L8 3 14 17 M4 12 H12 M14 7 H19 M16.5 7 V17" Stroke="{DynamicResource Accent}" StrokeThickness="1.7" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="20" Height="20" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Text="正文字号" Foreground="{DynamicResource PrimaryText}" FontSize="16" VerticalAlignment="Center" FontWeight="SemiBold" />
+
+                    </StackPanel>
+                </Grid>
+                <TextBlock Text="同步调整聊天正文和左栏字号。"
+                           TextWrapping="Wrap" Foreground="{DynamicResource MutedText}" FontSize="13" LineHeight="18" MinHeight="38" Margin="0,12,0,0" />
+                <ComboBox x:Name="TextScaleComboBox" Style="{DynamicResource SettingsComboBox}" Height="40" FontSize="14" FontWeight="SemiBold" Padding="11,0,30,0" Margin="0,8,0,0"
+                          SelectedValuePath="Tag" SelectionChanged="Selection_Changed" AutomationProperties.Name="Codex 正文字号">
+                    <ComboBoxItem Content="较小" Tag="small" />
+                    <ComboBoxItem Content="标准" Tag="standard" />
+                    <ComboBoxItem Content="较大" Tag="large" />
+                </ComboBox>
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Column="4" Style="{StaticResource PreferenceTile}"
+                Background="{DynamicResource SurfaceElevated}"
+                BorderBrush="{DynamicResource PersonalizationDensityBorder}">
+            <StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="46" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                    <Border Width="36" Height="36" HorizontalAlignment="Left" CornerRadius="9" Background="{DynamicResource TealSoft}">
+                        <Path Data="M2 3 H18 M2 17 H18 M2 10 H18 M10 5 L8 7 M10 5 L12 7 M10 15 L8 13 M10 15 L12 13" Stroke="{DynamicResource Teal}" StrokeThickness="1.7" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="20" Height="20" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Text="界面密度" Foreground="{DynamicResource PrimaryText}" FontSize="16" VerticalAlignment="Center" FontWeight="SemiBold" />
+
+                    </StackPanel>
+                </Grid>
+                <TextBlock Text="调整消息间距和页面留白。"
+                           TextWrapping="Wrap" Foreground="{DynamicResource MutedText}" FontSize="13" LineHeight="18" MinHeight="38" Margin="0,12,0,0" />
+                <ComboBox x:Name="DensityComboBox" Style="{DynamicResource SettingsComboBox}" Height="40" FontSize="14" FontWeight="SemiBold" Padding="11,0,30,0" Margin="0,8,0,0"
+                          SelectedValuePath="Tag" SelectionChanged="Selection_Changed" AutomationProperties.Name="Codex 界面密度">
+                    <ComboBoxItem Content="紧凑" Tag="compact" />
+                    <ComboBoxItem Content="舒适" Tag="comfortable" />
+                    <ComboBoxItem Content="宽松" Tag="spacious" />
+                </ComboBox>
+            </StackPanel>
+        </Border>
+    </Grid>
 </UserControl>

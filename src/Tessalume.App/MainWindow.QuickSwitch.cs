@@ -20,7 +20,7 @@ namespace Tessalume.App;
 
 public partial class MainWindow
 {
-    private void OpenQuickSwitchWindow(bool rememberVisibility = false)
+    internal void OpenQuickSwitchWindow(bool rememberVisibility = false, QuickBarPosition? initialPosition = null)
     {
         if (_quickSwitchWindow is { IsVisible: true }) return;
 
@@ -34,7 +34,8 @@ public partial class MainWindow
                 ShowMainInterface,
                 CloseQuickSwitchAndShowMainInterface,
                 () => _usageReader.ReadAsync());
-            _quickSwitchWindow.SavedPosition = _quickSwitchPosition;
+            _quickSwitchWindow.ShowActivated = rememberVisibility;
+            _quickSwitchWindow.SavedPosition = initialPosition ?? _quickSwitchPosition;
             _quickSwitchWindow.DragCompleted += position =>
             {
                 _quickSwitchPosition = position;

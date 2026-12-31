@@ -2,7 +2,6 @@
   "$schema": "../../schemas/theme-artwork-defaults-v1.schema.json",
   "schemaVersion": 1,
   "themeId": "hiyuki.crimson-snow",
-  "defaultsVersion": "1.1.3",
   "slots": {
     "hero": {
       "light": {
@@ -199,12 +198,12 @@
         "asset": "sidebar-dark",
         "placement": {
           "size": {
-            "width": "215.5953257269047%",
+            "width": "251.47038792786162%",
             "height": "auto"
           },
           "position": {
-            "x": "47.64249746709867%",
-            "y": "0px"
+            "x": "49.86565382305502%",
+            "y": "-17.932621809744997px"
           },
           "scale": 1,
           "origin": {

@@ -416,7 +416,8 @@ html.sui-theme.electron-dark .sui-river-form-dark {
   right:0;
   top:38px;
   height:13px;
-  background:radial-gradient(ellipse at 50% -35%,transparent 0 57%,color-mix(in srgb,var(--sui-jade) 76%,transparent) 59% 61%,transparent 63%) 0 0/46px 13px repeat-x;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 92 13'%3E%3Cpath fill='none' stroke='%23247e78' stroke-width='1.1' stroke-linecap='round' d='M0 6C22 6 28 0 52 4S72 8 92 6M12 10Q28 7 44 10M56 11Q61 12 73 10M63 3L78 2'/%3E%3C/svg%3E") 0 0/92px 13px repeat-x;
+  mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
   opacity:.76;
   animation:sui-dawn-water 8.4s linear infinite;
 }
@@ -494,8 +495,8 @@ html.sui-theme.electron-dark .sui-river-form-dark {
   left:31px;
   right:0;
   top:43px;
-  height:8px;
-  background:repeating-linear-gradient(90deg,transparent 0 7px,color-mix(in srgb,#70ddd7 65%,transparent) 8px 20px,transparent 21px 31px);
+  height:13px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 124 13'%3E%3Cpath fill='none' stroke='%2380eee6' stroke-width='1.1' stroke-linecap='round' d='M0 5Q12 2 26 4T62 5Q77 2 94 4T124 5M12 8L33 7M42 10Q57 7 68 9M80 7L96 8M99 2H113'/%3E%3C/svg%3E") 0 0/124px 13px repeat-x;
   mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
   opacity:.7;
   animation:sui-moon-water 7.2s linear infinite;
@@ -800,136 +801,70 @@ html.sui-theme.electron-dark .sui-window-bar {
 }
 
 /* 07 Memory skin */
-/* 07 记忆组件皮肤：记忆卡、心印 SVG 与相关动效样式。 */
 .sui-memory {
+  --sui-bank:#edf7f3;
+  --sui-trail:#3d9bb4;
+  --sui-flight:#067584;
+  --sui-crest:#115476;
+  --sui-halo:#88ebff;
   border:1px solid var(--sui-line);
   border-radius:3px 18px 3px 18px;
-  background:var(--sui-memory-art) center top/100% auto no-repeat,color-mix(in srgb,var(--sui-solid) 94%,transparent);
+  background:var(--sui-memory-art) center top/auto 92% no-repeat,var(--sui-bank);
   box-shadow:var(--sui-shadow);
-  backdrop-filter:blur(14px);
   overflow:hidden;
 }
-
+.electron-dark .sui-memory {
+  --sui-bank:#071822;
+  --sui-trail:#378ffb;
+  --sui-flight:#74eaff;
+  --sui-crest:#edffff;
+  --sui-halo:#248aff;
+}
 .sui-memory::after {
   content:"";
   position:absolute;
-  z-index:0;
-  inset:52px 0 0;
-  background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--sui-solid) 97%,transparent) 34%);
+  inset:0;
+  background:linear-gradient(transparent calc(92% - 37px),var(--sui-bank) 92%);
+  pointer-events:none;
 }
-
-.electron-dark .sui-memory::after {
-  background:linear-gradient(180deg,transparent,rgba(9,22,28,.98) 36%);
-}
-
-.sui-memory>* {
-  position:relative;
-  z-index:1;
-}
-
-.sui-memory small {
-  display:block;
-  padding-bottom:6px;
-  border-bottom:1px solid var(--sui-line-gold);
-  color:var(--sui-jade);
+.sui-memory > small:first-child {
+  position:absolute;
+  z-index:2;
+  left:10px;
+  bottom:-1px;
+  color:var(--sui-text);
   font:700 6px/1 var(--sui-mono);
-  letter-spacing:.1em;
+  letter-spacing:.06em;
+  text-shadow:0 0 2px var(--sui-bank),0 1px 2px var(--sui-bank);
+  white-space:nowrap;
 }
-
-.sui-memory p {
-  margin:9px 0;
-  color:var(--sui-text-2);
-  font-size:8px;
-  line-height:1.55;
-}
-
-.sui-memory span {
-  display:flex;
-  align-items:flex-end;
-  gap:3px;
-  height:17px;
-}
-
-.sui-memory span i {
-  width:5px;
-  height:calc(5px + var(--n)*1.4px);
-  border-radius:4px 4px 0 0;
-  background:linear-gradient(var(--sui-jade-bright),var(--sui-gold));
-  animation:sui-meter calc(1s + var(--n)*.11s) ease-in-out infinite alternate;
-}
-
+.electron-dark .sui-memory > small:first-child {color:#bce0d9}
 .sui-memory-realm {
-  position:relative!important;
-  display:block!important;
-  width:100%!important;
-  height:32px!important;
-  margin-top:2px;
-  overflow:visible;
-}
-
-.sui-memory-realm svg {
   display:block;
-  width:100%;
-  height:32px;
-  overflow:visible;
+  position:absolute;
+  z-index:1;
+  inset:auto 0 7px;
+  height:48px;
+  pointer-events:none;
 }
-
-.sui-memory-mountains path {
-  stroke:color-mix(in srgb,var(--sui-jade) 80%,var(--sui-gold));
-  stroke-width:1.05;
-  stroke-dasharray:6 7;
-  animation:sui-memory-mountain 8.8s linear infinite;
+.sui-memory-realm svg {display:block;width:100%;height:100%;overflow:visible}
+.sui-flight-body {
+  filter:drop-shadow(0 0 2px var(--sui-flight)) drop-shadow(0 0 5px var(--sui-halo));
+  animation:sui-flight-glide 6s ease-in-out infinite;
 }
-
-.sui-memory-mountains path:nth-child(2) {
-  stroke:var(--sui-gold);
-  stroke-width:.8;
-  stroke-dasharray:24 9;
-  animation:sui-memory-water 6.8s linear infinite;
+html.sui-theme:not(.electron-dark) .sui-flight-body {filter:drop-shadow(0 0 2px white) drop-shadow(0 0 4px var(--sui-halo))}
+.sui-flight-wing {transform-origin:100px 19px;animation:sui-flight-beat 4s ease-in-out infinite}
+.sui-flight-tail {transform-origin:99px 18px;animation:sui-flight-stream 4s ease-in-out -.5s infinite}
+.sui-flight-dust circle {animation:sui-flight-sparks 4.8s ease-out var(--phase) infinite;opacity:.65}
+@keyframes sui-flight-glide {50% {transform:translate(2px,-2px)}}
+@keyframes sui-flight-beat {0%,54%,100% {transform:scaleY(1)} 22% {transform:scaleY(.36)}}
+@keyframes sui-flight-stream {50% {transform:skewY(3deg)}}
+@keyframes sui-flight-sparks {
+  0% {transform:translate(6px,-2px);opacity:0}
+  32% {opacity:1}
+  100% {transform:translate(-7px,3px);opacity:0}
 }
-
-.sui-memory-fan path:first-child {
-  fill:color-mix(in srgb,var(--sui-jade) 14%,transparent);
-  stroke:var(--sui-jade);
-  stroke-width:.8;
-}
-
-.sui-memory-fan path:last-child {
-  stroke:var(--sui-gold);
-  stroke-width:.8;
-  stroke-linecap:round;
-  transform-box:fill-box;
-  transform-origin:50% 100%;
-  animation:sui-memory-fan 5.4s ease-in-out infinite;
-}
-
-.sui-memory-dew {
-  fill:var(--sui-jade-bright);
-  stroke:var(--sui-gold);
-  stroke-width:.7;
-  animation:sui-memory-dew 6.8s ease-in-out infinite;
-}
-
-.sui-theme.electron-dark .sui-memory-mountains path {
-  stroke:#69d9d2;
-}
-
-.sui-theme.electron-dark .sui-memory-mountains path:nth-child(2) {
-  stroke:#d5ac60;
-}
-
-.sui-theme.electron-dark .sui-memory-fan path:first-child {
-  fill:rgba(63,190,184,.12);
-  stroke:#69d9d2;
-}
-
-.sui-theme.electron-dark .sui-memory-fan path:last-child {
-  stroke:#d5ac60;
-}
-
-.sui-theme.electron-dark .sui-memory-dew {
-  fill:#dffff9;
-}
+html.sui-theme[data-tessalume-motion="reduced"] .sui-memory-realm * {animation:none!important}
 
 /* 08 Sync-panel skin */
 /* 08 同步面板皮肤：同步率、核心环、频谱与状态读数。 */
@@ -1078,7 +1013,8 @@ html.sui-theme.electron-dark .sui-sync-core {
   flex:1;
   align-items:flex-end;
   justify-content:center;
-  gap:2px;
+  gap:0;
+  overflow:hidden;
   min-width:54px;
   height:30px;
 }
@@ -1096,14 +1032,15 @@ html.sui-theme.electron-dark .sui-sync-core {
 
 .sui-shanhe-sync .sui-mist i {
   display:block;
-  width:4px;
+  width:13%;
+  flex:none;
   height:var(--h);
-  clip-path:polygon(50% 0,100% 26%,78% 100%,22% 100%,0 26%);
+  clip-path:polygon(0 100%,36% 33%,50% 0,72% 52%,80% 48%,100% 100%);
   background:linear-gradient(var(--sui-jade-bright),var(--sui-jade) 58%,var(--sui-gold));
   box-shadow:0 0 6px color-mix(in srgb,var(--sui-jade) 34%,transparent);
   transform-origin:bottom;
-  animation:sui-sync-ink-rise 1.45s ease-in-out infinite alternate;
-  animation-delay:calc(var(--i) * -.10s);
+  animation:sui-sync-ink-rise 7.6s ease-in-out infinite alternate;
+  animation-delay:calc(var(--i) * -.52s);
 }
 
 .sui-sync-state {
@@ -1231,6 +1168,8 @@ html.sui-theme .sui-task-title::after {
   letter-spacing:.12em;
   white-space:nowrap;
   pointer-events:none;
+  border-inline-start:1px solid var(--sui-gold);
+  padding-inline-start:9px;
 }
 
 html.sui-theme.electron-dark .sui-task-header {
@@ -1249,7 +1188,7 @@ html.sui-theme.electron-dark .sui-task-title svg {
 }
 
 html.sui-theme.electron-dark .sui-task-title::after {
-  content:"SHANHE NIGHT / SUISUI";
+  content:"SHANHE NIGHT / 02";
   color:color-mix(in srgb,var(--sui-gold) 88%,var(--sui-text-3));
 }
 
@@ -1688,18 +1627,7 @@ html.sui-theme.electron-dark .composer-surface-chrome {
   box-shadow:0 0 0 1px rgba(217,174,94,.12),inset 0 1px rgba(255,255,255,.08)!important;
 }
 
-.sui-theme .composer-surface-chrome::after {
-  content:"";
-  position:absolute;
-  pointer-events:none;
-  left:18px;
-  right:18px;
-  top:8px;
-  height:1px;
-  background:linear-gradient(90deg,transparent,var(--sui-jade),var(--sui-gold),transparent);
-  opacity:.48;
-  animation:sui-inkline 5s ease-in-out infinite;
-}
+
 
 .sui-theme .composer-surface-chrome :is(textarea,input,[contenteditable="true"],[class*="placeholder"]) {
   color:inherit!important;
@@ -1780,14 +1708,14 @@ html.sui-theme.electron-dark .composer-surface-chrome {
   box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sui-jade-bright) 13%,transparent),0 4px 13px color-mix(in srgb,var(--sui-jade-bright) 18%,transparent)!important;
 }
 
-.sui-theme .composer-surface-chrome :is(button[aria-label="停止"],button[aria-label*="发送"],button[aria-label="听写"]+button,button[class~="bg-token-foreground"]) {
+.sui-theme .composer-surface-chrome :is(button[aria-label*="停止"],button[aria-label*="stop" i],button[aria-label*="发送"],button[aria-label*="send" i],button[aria-label="听写"]+button,button[class~="bg-token-foreground"]) {
   color:#f4fffc!important;
   background:radial-gradient(circle at 34% 27%,#c8fff1 0 7%,transparent 9%),linear-gradient(145deg,var(--sui-jade-bright),var(--sui-jade) 58%,var(--sui-blue))!important;
   border:1px solid color-mix(in srgb,var(--sui-gold) 76%,#fff)!important;
   box-shadow:0 0 0 2px color-mix(in srgb,var(--sui-jade-bright) 13%,transparent),0 6px 18px color-mix(in srgb,var(--sui-jade) 42%,transparent),inset 0 1px rgba(255,255,255,.38)!important;
 }
 
-.sui-theme .composer-surface-chrome :is(button[aria-label="停止"],button[aria-label*="发送"],button[aria-label="听写"]+button,button[class~="bg-token-foreground"]) svg {
+.sui-theme .composer-surface-chrome :is(button[aria-label*="停止"],button[aria-label*="stop" i],button[aria-label*="发送"],button[aria-label*="send" i],button[aria-label="听写"]+button,button[class~="bg-token-foreground"]) svg {
   color:#f4fffc!important;
 }
 
@@ -1820,21 +1748,21 @@ html.sui-theme.electron-dark .composer-surface-chrome {
 }
 
 .sui-fan-leaves,.sui-fan-ribs {
-  transform-box:fill-box;
-  transform-origin:50% 92%;
-  animation:sui-fan-open 5.4s cubic-bezier(.4,0,.2,1) infinite;
+  transform-origin:49px 72px;
+  transform-box:view-box;
+  animation:sui-fan-open 8s cubic-bezier(.4,0,.2,1) infinite;
 }
 
 .sui-fan-leaf {
   transform-box:fill-box;
   transform-origin:50% 100%;
-  animation:sui-fan-leaf 5.4s ease-in-out infinite;
-  animation-delay:calc(var(--i)*.09s);
 }
 
 .sui-fan-paint {
+  transform-box:view-box;
+  transform-origin:49px 72px;
   stroke-dasharray:88;
-  animation:sui-fan-paint 5.4s ease-in-out infinite;
+  animation:sui-fan-paint 8s ease-in-out infinite;
 }
 
 .sui-fan-water path {
@@ -1887,6 +1815,161 @@ html.sui-theme.electron-dark .composer-surface-chrome {
   overflow:hidden;
 }
 
+html.sui-theme [data-theme-part="identity-copy"] b {font-size:13px;line-height:1.16}
+html.sui-theme [data-theme-part="identity-copy"] small {font-size:11px;line-height:1.2;letter-spacing:.025em}
+html.sui-theme [data-theme-part="hero-kicker"],
+html.sui-theme [data-theme-part="hero-note"] small {font-size:clamp(13px,.8vw,15px)}
+html.sui-theme [data-theme-part="hero-note"] strong {font-size:clamp(15px,1vw,17px)}
+html.sui-theme .sui-hero-copy > p {font-size:clamp(16px,1vw,18px)}
+
+
+
+html.sui-theme .composer-surface-chrome:focus-within::before {opacity:1;background-position:100% center}
+@media (prefers-reduced-motion:no-preference) {
+  html.sui-theme:not([data-tessalume-motion="off"]):not([data-tessalume-motion="reduced"]) .composer-surface-chrome:focus-within::before {
+    animation:sui-water-fan 3.4s ease-in-out infinite alternate;
+  }
+}
+@keyframes sui-water-fan {from {background-position:0% center} to {background-position:100% center}}
+
+
+/* 朝渡与夜航 */
+.sui-crossing,.sui-night-flight {
+  position:absolute;
+  z-index:4;
+  pointer-events:none;
+}
+.sui-crossing {width:38px;bottom:2px;left:34%;animation:sui-ferry 15s linear infinite}
+.sui-night-flight {color:var(--sui-gold);width:44px;top:3px;left:28%;animation:sui-glide 12s ease-in-out infinite}
+.sui-pinions {transform-origin:30px 20px;animation:sui-beat 2.8s ease-in-out infinite}
+@keyframes sui-ferry {
+  0%,100% {left:30%;opacity:0}
+  10% {opacity:1}
+  48% {translate:0 -2px;rotate:2deg}
+  88% {opacity:1}
+  98%,100% {left:77%;opacity:0}
+}
+@keyframes sui-glide {
+  0% {left:10%;translate:0 10px;opacity:0}
+  14%,78% {opacity:1}
+  55% {translate:0 -2px}
+  100% {left:80%;translate:0 6px;opacity:0}
+}
+@keyframes sui-beat {0%,32%,100% {scale:1 1} 15% {scale:1 -.45}}
+.sui-shanhe-sync .sui-mist i:nth-child(odd) {
+  clip-path:polygon(0 100%,14% 82%,27% 45%,42% 38%,61% 0,67% 28%,79% 52%,100% 100%);
+  background:linear-gradient(var(--sui-gold),var(--sui-jade) 45%,transparent);
+}
+.sui-ridge {position:absolute;inset:0;width:100%;height:100%}
+.sui-ridge-brush {stroke-dasharray:100;animation:sui-ridgeline 9s ease-in-out infinite}
+.sui-ridge-sun {animation:sui-sunrise 9s ease-in-out infinite}
+@keyframes sui-ridgeline {0% {stroke-dashoffset:100} 54%,90% {stroke-dashoffset:0;opacity:1} 100% {opacity:0}}
+@keyframes sui-sunrise {0%,17%,100% {translate:0 12px;opacity:0} 50%,85% {translate:0 0;opacity:1}}
+.sui-fan-ribs path:nth-child(1) {--fold:path("M49 72L37.26 34.81")}
+.sui-fan-leaf:nth-child(1) {--fold:path("M49 72L37.26 34.81Q40.21 26.84 44.22 21.90Z")}
+.sui-fan-ribs path:nth-child(2) {--fold:path("M49 72L44.22 21.90")}
+.sui-fan-leaf:nth-child(2) {--fold:path("M49 72L44.22 21.90Q46.39 16.16 49.00 15.00Z")}
+.sui-fan-ribs path:nth-child(3) {--fold:path("M49 72L49.00 15.00")}
+.sui-fan-leaf:nth-child(3) {--fold:path("M49 72L49.00 15.00Q51.88 15.00 54.04 18.75Z")}
+.sui-fan-ribs path:nth-child(4) {--fold:path("M49 72L54.04 18.75")}
+.sui-fan-leaf:nth-child(4) {--fold:path("M49 72L54.04 18.75Q56.97 20.75 58.87 27.06Z")}
+.sui-fan-ribs path:nth-child(5) {--fold:path("M49 72L58.87 27.06")}
+.sui-fan-leaf:nth-child(5) {--fold:path("M49 72L58.87 27.06Q61.15 28.90 61.74 33.91Z")}
+.sui-fan-ribs path:nth-child(6) {--fold:path("M49 72L61.74 33.91")}
+.sui-fan-ribs path:last-child {--fold:path("M37.26 34.81Q40.21 26.84 44.22 21.90Q46.39 16.16 49.00 15.00Q51.88 15.00 54.04 18.75Q56.97 20.75 58.87 27.06Q61.15 28.90 61.74 33.91")}
+
+.sui-fan-ribs path,.sui-fan-leaf {animation:sui-fan-leaf 8s cubic-bezier(.45,0,.2,1) infinite}
+html.sui-theme:has(.composer-surface-chrome:focus-within) .sui-fan-ribs path,
+html.sui-theme:has(.composer-surface-chrome:focus-within) .sui-fan-leaf,
+html.sui-theme:has(.composer-surface-chrome:focus-within) .sui-fan-paint {animation:none;stroke-dashoffset:0}
+
+html.sui-theme[data-tessalume-motion="reduced"] :is(.sui-crossing,.sui-night-flight,.sui-pinions,.sui-ridge-brush,.sui-ridge-sun,.sui-fan-ribs path,.sui-fan-leaf,.sui-fan-paint,.sui-fan-leaves,.sui-fan-ribs) {
+  animation:none!important;
+}
+@media(max-width:920px) {html.sui-theme .sui-task-title::after {display:none!important}}
+html.sui-theme .sui-task-title span.truncate {border:0!important;box-shadow:none!important;background:transparent!important}
+html.sui-theme:is([data-tessalume-motion="off"],[data-tessalume-motion="reduced"]) #tessalume-theme-root * {animation:none!important}
+/* The chrome supplies the editor focus ring. Keep button focus independent. */
+html.sui-theme .composer-surface-chrome :is(textarea,[contenteditable="true"]):focus-visible {
+  outline:none!important;
+}
+/* Replace the draft crest and rail with separate character-specific layers. */
+/* One outer contour per control. Never frame the text inside it. */
+html.sui-theme .composer-surface-chrome {
+  --edge-a:#24665f;
+  --edge-b:#b17b31;
+  isolation:isolate;
+  position:relative;
+}
+html.sui-theme.electron-dark .composer-surface-chrome {
+  --edge-a:#7bd8c6;
+  --edge-b:#f0bf72;
+}
+html.sui-theme .composer-surface-chrome::before,
+html.sui-theme .composer-surface-chrome::after {
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  z-index:2;
+}
+html.sui-theme .composer-surface-chrome::before {
+  top:1px;
+  left:50%;
+  translate:-50% 0;
+  width:min(44%,198px);
+  height:12px;
+  mask:url("data:image/svg+xml,%3Csvg xmlns%3D%22http%3A//www.w3.org/2000/svg%22 viewBox%3D%220 0 200 14%22%3E%3Cpath d%3D%22M0 9Q28 3 64 9L78 4L91 10M109 10L122 4L136 9Q172 3 200 9M98 11L91 3M102 11L109 3%22 stroke%3D%22white%22 fill%3D%22none%22/%3E%3Cpath fill%3D%22white%22 d%3D%22M85 5Q100 -4 115 5L101 13L99 13ZM58 1L63 6L58 11L53 6ZM142 1L147 6L142 11L137 6Z%22/%3E%3C/svg%3E") center/contain no-repeat;
+  background:linear-gradient(90deg,transparent,var(--edge-a) 28%,var(--edge-b) 50%,var(--edge-a) 72%,transparent);
+  clip-path:none;
+  transform:none;
+  opacity:1;
+}
+html.sui-theme .composer-surface-chrome::after {
+  inset:0 16px auto;
+  border:0;
+  clip-path:none;
+  width:auto;
+  height:2px;
+  background:linear-gradient(90deg,transparent,var(--edge-b) 18%,var(--edge-a) 42%,#fff 50%,var(--edge-a) 58%,var(--edge-b) 82%,transparent);
+  background-size:175% 100%;
+  box-shadow:0 1px 8px color-mix(in srgb,var(--edge-a) 30%,transparent);
+  opacity:.68;
+  animation:sui-edge-trace 6s ease-in-out infinite alternate;
+}
+
+html.sui-theme .composer-surface-chrome:focus-within::after {opacity:1;animation-duration:2.7s}
+html.sui-theme .composer-surface-chrome:focus-within::before {filter:drop-shadow(0 0 3px var(--edge-b))}
+html.sui-theme .composer-surface-chrome [class*="_footer_"] button {
+  border-radius:999px!important;
+}
+html.sui-theme .composer-surface-chrome [class*="_footer_"] button:not([class~="bg-token-foreground"],[aria-label*="发送"],[aria-label*="send" i],[aria-label*="停止"],[aria-label*="stop" i]) {
+  border:1px solid color-mix(in srgb,var(--edge-a) 48%,transparent)!important;
+  color:var(--sui-text)!important;
+  background:color-mix(in srgb,var(--edge-a) 7%,transparent)!important;
+  box-shadow:none!important;
+}
+html.sui-theme .composer-surface-chrome [class*="_footer_"] button:not(:disabled,[aria-disabled="true"]):is(:hover,:focus-visible,[aria-expanded="true"],[data-state="open"]) {
+  border-color:var(--edge-b)!important;
+  background-color:color-mix(in srgb,var(--edge-a) 18%,transparent)!important;
+}
+html.sui-theme .composer-surface-chrome [class*="_footer_"] button:focus-visible {
+  outline:2px solid var(--edge-a)!important;
+  outline-offset:1px;
+}
+html.sui-theme .composer-surface-chrome [class*="_footer_"] button:is(:disabled,[aria-disabled="true"]) {opacity:.55;box-shadow:none!important}
+html.sui-theme .composer-surface-chrome :is([data-composer-navigation-target="permissions"],[data-composer-navigation-target="reasoning"],button:has([class*="_ModelPickerTrigger"])) span {
+  border:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+
+
+@keyframes sui-edge-trace {to {background-position:100% center}}
+html.sui-theme .composer-surface-chrome:focus-within {
+  transform:none;
+  border-color:var(--edge-a)!important;
+  box-shadow:inset 3px 0 var(--edge-b),0 0 16px color-mix(in srgb,var(--edge-a) 30%,transparent)!important;
+}
 /* 12 Theme-only media behavior */
 /* 12 主题专属响应式与动效降级：尺寸适配与减少动效。 */
 @media(max-width:1320px) {
@@ -1912,7 +1995,6 @@ html.sui-theme.electron-dark .composer-surface-chrome {
   .sui-identity>span,
   .sui-river *,
   .sui-task-card,
-  .sui-memory span i,
   .sui-seal,
   .sui-seal::before,
   .sui-seal::after,
@@ -1943,6 +2025,19 @@ html.sui-theme.electron-dark .composer-surface-chrome {
   .sui-shanhe-sync *,.sui-shanhe-sync::before {
     animation:none!important;
   }
+}
+
+/* The native composer lives outside the theme root. */
+html.sui-theme:is([data-tessalume-motion="off"],[data-tessalume-motion="reduced"]) .composer-surface-chrome::before,
+html.sui-theme:is([data-tessalume-motion="off"],[data-tessalume-motion="reduced"]) .composer-surface-chrome::after {
+  animation:none!important;
+}
+@media (prefers-reduced-motion:reduce) {
+  html.sui-theme .composer-surface-chrome::before,
+  html.sui-theme .composer-surface-chrome::after,
+  html.sui-theme #tessalume-theme-root *,
+  html.sui-theme #tessalume-theme-root *::before,
+  html.sui-theme #tessalume-theme-root *::after {animation:none!important}
 }
 
 /* 13 Character keyframes */
@@ -2041,7 +2136,7 @@ html.sui-theme.electron-dark .composer-surface-chrome {
 
 @keyframes sui-moon-water {
   to {
-    background-position:62px 0;
+    background-position:-124px 0;
   }
 }
 
@@ -2236,42 +2331,17 @@ html.sui-theme.electron-dark .composer-surface-chrome {
 }
 
 @keyframes sui-fan-open {
-  0%,15%,100% {
-    transform:scaleX(.82) rotate(-3deg);
-  }
-
-  38%,76% {
-    transform:scaleX(1) rotate(0);
-  }
+  0%,100% {transform:rotate(-6deg)}
+  38%,76% {transform:rotate(1deg)}
 }
 
 @keyframes sui-fan-leaf {
-  0%,15%,100% {
-    opacity:.34;
-    transform:scaleX(.72);
-  }
-
-  38%,76% {
-    opacity:.94;
-    transform:scaleX(1);
-  }
+  42%,54% {d:var(--fold)}
 }
 
 @keyframes sui-fan-paint {
-  0%,18% {
-    stroke-dashoffset:88;
-    opacity:.15;
-  }
-
-  43%,78% {
-    stroke-dashoffset:0;
-    opacity:.78;
-  }
-
-  96%,100% {
-    stroke-dashoffset:-88;
-    opacity:.12;
-  }
+  0%,100% {stroke-dashoffset:0;opacity:.82;scale:1 1}
+  25%,72% {stroke-dashoffset:88;opacity:0;scale:.35 1}
 }
 
 @keyframes sui-fan-water {
@@ -2302,46 +2372,13 @@ html.sui-theme.electron-dark .composer-surface-chrome {
   }
 }
 
-@keyframes sui-memory-mountain {
-  to {
-    stroke-dashoffset:-52;
-  }
-}
 
-@keyframes sui-memory-water {
-  to {
-    stroke-dashoffset:-66;
-  }
-}
 
-@keyframes sui-memory-fan {
-  0%,100% {
-    transform:scaleX(.78) rotate(-3deg);
-    opacity:.45;
-  }
 
-  42%,72% {
-    transform:scaleX(1) rotate(0);
-    opacity:1;
-  }
-}
 
-@keyframes sui-memory-dew {
-  0% {
-    transform:translateX(0) scale(.72);
-    opacity:.22;
-  }
 
-  48% {
-    transform:translateX(52px) translateY(-6px) scale(1.08);
-    opacity:1;
-  }
 
-  100% {
-    transform:translateX(108px) scale(.72);
-    opacity:.18;
-  }
-}
+
 
 @keyframes sui-sync-brush-sweep {
   0%,14% {
@@ -2390,13 +2427,6 @@ html.sui-theme.electron-dark .composer-surface-chrome {
 }
 
 @keyframes sui-sync-ink-rise {
-  from {
-    transform:scaleY(.38);
-    opacity:.34;
-  }
-
-  to {
-    transform:scaleY(1.06);
-    opacity:1;
-  }
+  0%,100% {opacity:.38;translate:0 0}
+  48% {opacity:.78;translate:0 -2px}
 }

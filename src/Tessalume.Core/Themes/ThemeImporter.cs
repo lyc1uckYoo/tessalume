@@ -71,6 +71,8 @@ public sealed class ThemeImporter(ThemePackageLoader loader)
                 throw new InvalidDataException("复制后的主题包未通过二次校验。");
             }
 
+            // Once the directory swap starts, finish the install even if the queue is canceled.
+            cancellationToken.ThrowIfCancellationRequested();
             if (Directory.Exists(destination))
             {
                 Directory.Move(destination, backup);
@@ -95,7 +97,7 @@ public sealed class ThemeImporter(ThemePackageLoader loader)
                 Directory.Delete(backup, recursive: true);
             }
 
-            return (await loader.LoadAsync(destination, cancellationToken)).Package
+            return (await loader.LoadAsync(destination, CancellationToken.None)).Package
                 ?? throw new InvalidDataException("导入后的主题包无法读取。");
         }
         finally

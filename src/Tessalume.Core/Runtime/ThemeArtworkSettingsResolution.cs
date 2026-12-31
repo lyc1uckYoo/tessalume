@@ -15,7 +15,10 @@ public sealed record ThemeArtworkDefaultsDocument
     public string ThemeId { get; init; } = string.Empty;
 
     [JsonPropertyName("defaultsVersion")]
-    public string DefaultsVersion { get; init; } = "1.0.0";
+    [JsonIgnore]
+    public string? LegacyDefaultsVersion { get; init; }
+
+    public ThemeDisplayPreferences Display { get; init; } = new();
 
     [JsonPropertyName("slots")]
     public ThemeArtworkDefaultSlots Slots { get; init; } = new();
@@ -23,7 +26,7 @@ public sealed record ThemeArtworkDefaultsDocument
     public ThemeArtworkDefaultsDocument Normalize() => this with
     {
         ThemeId = NormalizeText(ThemeId, 256),
-        DefaultsVersion = NormalizeText(DefaultsVersion, 64),
+        Display = (Display ?? new ThemeDisplayPreferences()).Normalize(),
         Slots = (Slots ?? new ThemeArtworkDefaultSlots()).Normalize(),
     };
 
@@ -96,6 +99,9 @@ public sealed record ThemeArtworkDefaultSlot
     [JsonPropertyName("asset")]
     public string Asset { get; init; } = string.Empty;
 
+    public bool CustomPlacement { get; init; }
+    public bool MotionEnabled { get; init; } = true;
+
     [JsonPropertyName("placement")]
     public ThemeArtworkCssPlacement Placement { get; init; } = new();
 
@@ -125,6 +131,9 @@ public sealed record ThemeArtworkDefaultSlot
 
 public sealed record ThemeArtworkDefaultEffects
 {
+    public double GradientStrength { get; init; }
+    public bool ReadabilityProtection { get; init; }
+
     [JsonPropertyName("brightness")]
     public double Brightness { get; init; } = 100d;
 
@@ -478,7 +487,6 @@ public sealed record ThemeVisualModeResolution(
 
 public sealed record ThemeVisualSettingsResolution(
     string ThemeId,
-    string DefaultsVersion,
     ThemeVisualSettings Settings,
     ThemeVisualSettingsOverride UserOverrides,
     ThemeVisualModeResolution Light,
@@ -496,10 +504,9 @@ public static class ThemeArtworkSettingsResolver
         var overrides = (userOverrides ?? new ThemeVisualSettingsOverride()).Normalize();
         var light = ResolveMode(normalizedDefaults.Slots, overrides.Light, dark: false);
         var dark = ResolveMode(normalizedDefaults.Slots, overrides.Dark, dark: true);
-        var display = ResolveDisplay(overrides.Display);
+        var display = ResolveDisplay(normalizedDefaults.Display, overrides.Display);
         return new ThemeVisualSettingsResolution(
             normalizedDefaults.ThemeId,
-            normalizedDefaults.DefaultsVersion,
             new ThemeVisualSettings
             {
                 Light = new ThemeVisualModeSettings
@@ -615,7 +622,7 @@ public static class ThemeArtworkSettingsResolver
             return CreateResolution(normalizedDefaults.Asset, baseline, baseline, null);
         }
 
-        var mode = delta.CompositionMode ?? ThemeArtworkCompositionMode.Theme;
+        var mode = delta.CompositionMode ?? baseline.CompositionMode;
         var placement = mode == ThemeArtworkCompositionMode.Custom
             ? delta.Placement ?? baseline.Placement
             : baseline.Placement;
@@ -677,8 +684,10 @@ public static class ThemeArtworkSettingsResolver
         return new ThemeArtworkAdjustment
         {
             ThemeAssetKey = slot.Asset,
-            CompositionMode = ThemeArtworkCompositionMode.Theme,
+            CompositionMode = slot.CustomPlacement ? ThemeArtworkCompositionMode.Custom : ThemeArtworkCompositionMode.Theme,
             Placement = placement,
+            GradientStrength = effects.GradientStrength,
+            ReadabilityProtection = effects.ReadabilityProtection,
             Brightness = effects.Brightness,
             Contrast = effects.Contrast,
             Saturation = effects.Saturation,
@@ -693,7 +702,7 @@ public static class ThemeArtworkSettingsResolver
             Vignette = effects.Vignette,
             ReadabilityVeil = effects.ReadabilityVeil,
             ResponsiveVariants = slot.ResponsiveVariants,
-            Motion = slot.Motion,
+            Motion = slot.MotionEnabled ? slot.Motion : null,
         }.Normalize();
     }
 
@@ -767,12 +776,12 @@ public static class ThemeArtworkSettingsResolver
             : ThemeArtworkValueSource.UserOverride;
     }
 
-    private static ThemeDisplayPreferences ResolveDisplay(ThemeDisplayPreferencesOverride? delta) =>
+    private static ThemeDisplayPreferences ResolveDisplay(ThemeDisplayPreferences defaults, ThemeDisplayPreferencesOverride? delta) =>
         new ThemeDisplayPreferences
         {
-            MotionIntensity = delta?.MotionIntensity ?? "full",
-            TextScale = delta?.TextScale ?? "standard",
-            Density = delta?.Density ?? "comfortable",
+            MotionIntensity = delta?.MotionIntensity ?? defaults.MotionIntensity,
+            TextScale = delta?.TextScale ?? defaults.TextScale,
+            Density = delta?.Density ?? defaults.Density,
         }.Normalize();
 
     private static ThemeVisualModeSettingsOverride MigrateMode(ThemeVisualModeSettings? mode)
@@ -851,18 +860,17 @@ public static class ThemeArtworkSettingsResolver
     {
         var value = resolved.Normalize();
         var defaults = baseline.Normalize();
+        var hasCrop = value.CompositionMode == ThemeArtworkCompositionMode.Custom &&
+                      (defaults.CompositionMode != value.CompositionMode || defaults.Placement != value.Placement);
         return new ThemeArtworkOverride
         {
             ImageSourceMode = value.CustomImagePath is null
                 ? null
                 : ThemeArtworkImageSourceMode.Custom,
             CustomImagePath = value.CustomImagePath,
-            CompositionMode = value.CompositionMode == ThemeArtworkCompositionMode.Theme
-                ? null
-                : value.CompositionMode,
-            Placement = value.CompositionMode == ThemeArtworkCompositionMode.Custom
-                ? value.Placement
-                : null,
+            CompositionMode = hasCrop || value.CompositionMode == ThemeArtworkCompositionMode.Legacy
+                ? value.CompositionMode : null,
+            Placement = hasCrop ? value.Placement : null,
             LegacyZoom = value.CompositionMode == ThemeArtworkCompositionMode.Legacy
                 ? value.Zoom
                 : null,

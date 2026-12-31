@@ -5,7 +5,7 @@ registerTheme({
 
     const semanticTabs = Array.from({ length: 6 }, (_, index) => `
       <i class="sgk-semantic-tab" style="--tab:${index}">
-        <span></span><b>${String(index + 1).padStart(2, "0")}</b>
+        <span><svg viewBox="0 0 12 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="${["M2 7L6 3L10 7L6 11Z","M3 4H9L6 8V12","M2 9L6 4L10 9M6 5V13","M3 4L9 10M9 4L3 10","M2 5L6 9L10 5M6 9V12","M6 2L7 6L11 7L7 8L6 12L5 8L1 7L5 6Z"][index]}"/></svg></span><b>${String(index + 1).padStart(2, "0")}</b>
       </i>`).join("");
 
     context.renderTemplateV1({
@@ -81,13 +81,39 @@ registerTheme({
       memory: {
         tag: "aside",
         className: "sgk-memory",
-        html: `<small>星炬语义档案 · SGK-06</small><p>${config.memory}</p>
+        html: `<small>${config.memoryLabel}</small>
           <span class="sgk-memory-instrument" data-theme-part="memory-meter" aria-label="罗伊译注进度">
-            <svg viewBox="0 0 116 32" aria-hidden="true">
-              <path class="sgk-memory-page" d="M6 6Q30 1 54 10V28Q30 19 6 24ZM110 6Q86 1 62 10V28Q86 19 110 24Z"/>
-              <path class="sgk-memory-spine" d="M58 8V29"/>
-              <path class="sgk-memory-phrase" d="M15 11L30 8L43 12M15 17L27 15L46 19M101 11L86 8L73 12M101 17L89 15L70 19"/>
-              <path class="sgk-memory-period" d="M58 0L63 6L58 12L53 6Z"/>
+            <svg viewBox="0 0 144 44" data-sgk-signal="solar-lexicon" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="sgk-gilt" x2=".35" y2="1">
+                  <stop stop-color="#ffefaf"/><stop offset=".32" stop-color="#a55214"/>
+                  <stop offset=".6" stop-color="#ffde80"/><stop offset="1" stop-color="#b35b26"/>
+                </linearGradient>
+                <linearGradient id="sgk-leaf" x2=".8" y2="1">
+                  <stop stop-color="#fffdf0"/><stop offset=".6" stop-color="#ffe8ae"/><stop offset="1" stop-color="#f1ad5f"/>
+                </linearGradient>
+              </defs>
+              <g class="sgk-day">
+                <g class="sgk-sun">
+                  ${Array.from({length:11},(_,i)=>`<path transform="rotate(${18*i-90} 72 21)" d="M70 9L72 1L74 9Z" fill="url(#sgk-gilt)"/>`).join("")}
+                  <circle cx="72" cy="21" r="10" fill="#ff9932" stroke="#ad5219" stroke-width="1.4"/>
+                </g>
+              </g>
+              <g class="sgk-night">
+                <path d="M5 23L27 8L42 17L72 3L102 17L117 8L139 23" stroke="#a889fb"/>
+                <path class="sgk-starlight" pathLength="100" d="M5 23L27 8L42 17L72 3M139 23L117 8L102 17L72 3" stroke="#9ffff4" stroke-width="1.8"/>
+                <path d="M72 0L76 11L86 15L76 19L72 30L68 19L58 15L68 11Z" fill="#62ede0" stroke="#fff9ce"/>
+              </g>
+              ${[0,1].map(side=>`<g transform="translate(${144*side} 0) scale(${1-2*side} 1)">
+                <path d="M2 26Q14 13 30 26L23 19Q41 24 49 34Q30 35 23 31Q12 22 2 26" fill="var(--sgk-aqua)" stroke="url(#sgk-gilt)"/>
+                <path d="M19 3L21 10L28 12L21 14L19 20L17 14L11 12L17 10Z" fill="url(#sgk-gilt)"/>
+                <path d="M30 18Q52 16 72 26V41Q52 33 30 36Z" fill="#633452" stroke="url(#sgk-gilt)" stroke-width="1.4"/>
+                <path class="sgk-memory-page" d="M35 12Q56 12 72 25V38Q53 29 35 32Z"/>
+                <path class="sgk-memory-phrase" d="M41 18Q54 17 66 25M41 23Q54 21 64 28M41 27Q50 25 57 29"/>
+                <path class="sgk-turn" d="M72 36Q62 21 44 10Q62 12 72 25Z" fill="url(#sgk-gilt)"/>
+              </g>`).join("")}
+              <path class="sgk-memory-spine" d="M72 20V41" stroke="url(#sgk-gilt)" stroke-width="3"/>
+              <path class="sgk-memory-period" d="M72 8L74 14L80 16L74 18L72 24L70 18L64 16L70 14Z" stroke="#ffecae"/>
             </svg>
             <i style="--note:0"></i><i style="--note:1"></i><i style="--note:2"></i><i style="--note:3"></i><i style="--note:4"></i><i style="--note:5"></i>
           </span>`

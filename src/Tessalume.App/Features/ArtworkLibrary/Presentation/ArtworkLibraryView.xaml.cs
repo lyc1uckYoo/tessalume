@@ -108,6 +108,7 @@ public partial class ArtworkLibraryView : UserControl, IDisposable
         GalleryPage.Visibility = Visibility.Visible;
         DetailPage.Visibility = Visibility.Collapsed;
         _updating = true;
+        PaginationPanel.Visibility = Visibility.Collapsed;
         ArtworkItems.ItemsSource = null;
         CharacterItems.ItemsSource = null;
         SearchBox.Text = string.Empty;

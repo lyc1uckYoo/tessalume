@@ -8,7 +8,7 @@ using Tessalume.Core.Themes;
 
 internal static partial class TestSuite
 {
-    static Task ThemeLibraryStateIsNormalizedAndVersionAwareAsync()
+    static Task ThemeLibraryStateIsNormalizedAsync()
     {
         var now = DateTimeOffset.Now;
         var normalized = ThemeLibraryState.NormalizeUsage(
@@ -26,11 +26,6 @@ internal static partial class TestSuite
         Ensure(ThemeLibraryState.NormalizeSort("RECENT") == ThemeLibraryState.RecentSort &&
                ThemeLibraryState.NormalizeSort("unsupported") == ThemeLibraryState.DefaultSort,
             "Theme sort preferences must accept known values and recover from unknown values.");
-        Ensure(ThemeLibraryState.CompareVersions("1.3.9", "1.4.0") == ThemeVersionRelation.Newer &&
-               ThemeLibraryState.CompareVersions("v1.4", "1.4.0") == ThemeVersionRelation.Same &&
-               ThemeLibraryState.CompareVersions("1.4.0", "1.4.0-beta.2") == ThemeVersionRelation.Older &&
-               ThemeLibraryState.CompareVersions("custom-a", "custom-b") == ThemeVersionRelation.Unknown,
-            "Theme replacement must distinguish upgrades, equal versions, downgrades, and unknown formats.");
 
         var root = Path.Combine(Path.GetTempPath(), $"tessalume-import-policy-{Guid.NewGuid():N}");
         Directory.CreateDirectory(root);
@@ -84,8 +79,10 @@ internal static partial class TestSuite
                         typeof(MainWindow).GetField("_visibleThemes", flags)?.GetValue(window)
                         ?? throw new MissingFieldException(nameof(MainWindow), "_visibleThemes"));
 
-                    var older = CreateThemeCard(root, "older.theme", "旧主题", "1.0.0", "作者乙");
-                    var recent = CreateThemeCard(root, "recent.theme", "近期主题", "1.1.0", "作者甲");
+                    var older = CreateThemeCard(root, "older.theme", "旧主题");
+                    var recent = CreateThemeCard(root, "recent.theme", "近期主题");
+                    Ensure(older.PreviewAlignmentX == System.Windows.Media.AlignmentX.Right,
+                        "Shared banners should keep the character side visible in narrow cards.");
                     themes.Add(older);
                     themes.Add(recent);
                     usage[recent.ThemeId!] = new ThemeUsageRecord
@@ -126,6 +123,12 @@ internal static partial class TestSuite
                     Ensure(recent.IsSelected && !recent.IsApplied, "Returning home must preview without applying.");
                     var active = typeof(MainWindow).GetField("_activeThemeId", flags)!;
                     active.SetValue(window, older.ThemeId);
+                    window.NextThemeButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    Ensure(older.IsSelected && !older.IsApplied, "Next must only change the preview.");
+                    window.PreviousThemeButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    Ensure(recent.IsSelected && !recent.IsApplied && Equals(active.GetValue(window), older.ThemeId),
+                        "Previous must wrap without changing the applied theme.");
+                    while (store.Load().LastChosenThemeId != recent.ThemeId) await Task.Delay(10, timeout.Token);
                     var restored = window.CreateDefaultState(null, 9229);
                     Ensure(!restored.Enabled && restored.ThemeId == older.ThemeId,
                         "Restoring default must remember the applied theme, not the selected preview.");
@@ -137,6 +140,9 @@ internal static partial class TestSuite
                     ClickCard(older);
                     while (store.Load().LastChosenThemeId != older.ThemeId) await Task.Delay(10, timeout.Token);
                     window.FavoritesButton.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Button.ClickEvent));
+                    InvokeMainWindowMethod(window, "UpdateSettingsVisualHeader");
+                    Ensure(visible.Count == 0 && window.SettingsCurrentThemeNameText.Text == older.Name,
+                        "An empty favorites view must not leave the workbench without an installed theme.");
                     window.ThemesButton.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Button.ClickEvent));
                     Ensure(older.IsSelected && !older.IsApplied,
                         "Returning from favorites must preserve the last deliberate selection.");
@@ -258,9 +264,7 @@ internal static partial class TestSuite
     private static ThemeCardModel CreateThemeCard(
         string root,
         string id,
-        string name,
-        string version,
-        string author)
+        string name)
     {
         var directory = Path.Combine(root, id);
         Directory.CreateDirectory(directory);
@@ -272,8 +276,6 @@ internal static partial class TestSuite
                 Id = id,
                 Name = name,
                 Description = $"{name}的完整主题说明。",
-                Version = version,
-                Author = author,
                 Capabilities = new ThemeCapabilities { Light = true, Dark = true },
                 Template = new ThemeTemplate { Id = "flagship", Version = "1.0", Style = "shared" },
             },

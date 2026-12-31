@@ -19,6 +19,9 @@ html.__NS__-theme {
   --__NS__-display:"Microsoft YaHei UI","Segoe UI",sans-serif;
   --__NS__-serif:"STKaiti","KaiTi",serif;
   --__NS__-mono:"Cascadia Code",Consolas,monospace;
+  --__NS__-task-left-art:var(--tessalume-asset-task-left);
+  --__NS__-task-right-secondary-art:var(--tessalume-asset-task-right-secondary);
+  --__NS__-task-right-primary-art:var(--tessalume-asset-task-right-primary);
   color-scheme:light;
 }
 
@@ -38,6 +41,7 @@ html.__NS__-theme.electron-dark {
   --__NS__-line-strong:rgba(132,145,255,.54);
   --__NS__-shadow:0 20px 58px rgba(0,0,0,.58);
   --__NS__-memory-art:var(--tessalume-asset-memory-dark);
+  /* optional dark portraits */
   color-scheme:dark;
 }
 
@@ -315,17 +319,17 @@ html.__NS__-theme .__NS__-window-bar {
 }
 
 .__NS__-task-card-left [data-theme-part="task-card-art"] {
-  background-image:var(--tessalume-asset-task-left);
+  background-image:var(--__NS__-task-left-art);
   background-position:50% 18%;
 }
 
 .__NS__-task-card-secondary [data-theme-part="task-card-art"] {
-  background-image:var(--tessalume-asset-task-right-secondary);
+  background-image:var(--__NS__-task-right-secondary-art);
   background-position:50% 18%;
 }
 
 .__NS__-task-card-primary [data-theme-part="task-card-art"] {
-  background-image:var(--tessalume-asset-task-right-primary);
+  background-image:var(--__NS__-task-right-primary-art);
   background-position:50% 18%;
 }
 
@@ -380,11 +384,11 @@ html.__NS__-theme .__NS__-window-bar {
 }
 
 /* 07 Memory skin */
-/* 07 记忆组件皮肤：记忆卡、心印 SVG 与相关动效样式。 */
+/* 07 记忆组件皮肤：记忆卡、角色动景 SVG 与相关动效样式。 */
 .__NS__-memory {
   border:1px solid var(--__NS__-line);
   border-radius:18px 3px 18px 3px;
-  background:var(--__NS__-memory-art) center top/100% auto no-repeat,
+  background:var(--__NS__-memory-art) center top/auto 92% no-repeat,
     color-mix(in srgb,var(--__NS__-solid) 95%,transparent);
   box-shadow:var(--__NS__-shadow);
   backdrop-filter:blur(14px);
@@ -394,8 +398,9 @@ html.__NS__-theme .__NS__-window-bar {
   content:"";
   position:absolute;
   z-index:0;
-  inset:56px 0 0;
-  background:linear-gradient(180deg,transparent,var(--__NS__-solid) 30px);
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(transparent 59%,var(--__NS__-solid) 92%);
 }
 
 .__NS__-memory>* {
@@ -403,32 +408,30 @@ html.__NS__-theme .__NS__-window-bar {
   z-index:1;
 }
 
-.__NS__-memory>small {
-  color:var(--__NS__-accent);
-  font:700 8px/1.2 var(--__NS__-mono);
+.__NS__-memory > small:first-child {
+  position:absolute;
+  left:10px;
+  bottom:2px;
+  z-index:2;
+  color:var(--__NS__-text);
+  font:700 6px/1 var(--__NS__-mono);
   letter-spacing:.09em;
+  white-space:nowrap;
 }
-
-.__NS__-memory>p {
-  color:var(--__NS__-text-2);
-  font-size:9px;
-  line-height:1.55;
-}
-
 .__NS__-memory [data-theme-part="memory-meter"] {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
+  position:absolute;
+  inset:auto 0 10px;
+  height:44px;
+  display:block;
+  z-index:1;
+  overflow:visible;
+  pointer-events:none;
 }
-
-.__NS__-memory [data-theme-part="memory-meter"] i {
-  width:13px;
-  height:13px;
-  border:1px solid var(--__NS__-gold);
-  border-radius:50%;
-  background:linear-gradient(135deg,var(--__NS__-accent),var(--__NS__-gold));
-  box-shadow:0 0 8px color-mix(in srgb,var(--__NS__-accent) 38%,transparent);
-  animation:__NS__-pulse calc(1.3s + var(--i)*.1s) ease-in-out infinite;
+.__NS__-memory [data-theme-part="memory-meter"] svg {
+  display:block;
+  width:100%;
+  height:100%;
+  overflow:visible;
 }
 
 /* 08 Sync-panel skin */
@@ -542,12 +545,54 @@ html.__NS__-theme .__NS__-window-bar {
   background:color-mix(in srgb,var(--__NS__-solid) 90%,transparent)!important;
 }
 
+/* 任务标题可直接是按钮，也可包裹按钮。亮暗标识按角色替换。 */
 html.__NS__-theme .__NS__-task-title {
+  --__NS__-title-mark:"DAYLIGHT / 01";
+  display:inline-flex!important;
+  align-items:center;
+  min-width:0;
   color:var(--__NS__-text)!important;
-  border:1px solid var(--__NS__-line-strong)!important;
-  border-radius:16px 3px 16px 3px!important;
-  background:linear-gradient(100deg,color-mix(in srgb,var(--__NS__-accent) 10%,var(--__NS__-solid)),color-mix(in srgb,var(--__NS__-gold) 8%,transparent))!important;
-  box-shadow:inset 3px 0 var(--__NS__-accent),0 6px 20px color-mix(in srgb,var(--__NS__-accent) 16%,transparent)!important;
+  border:1px solid color-mix(in srgb,var(--__NS__-accent) 60%,var(--__NS__-gold))!important;
+  border-radius:4px 14px 4px 14px!important;
+  background:linear-gradient(105deg,color-mix(in srgb,var(--__NS__-accent) 10%,var(--__NS__-solid)),color-mix(in srgb,var(--__NS__-solid) 90%,transparent))!important;
+  box-shadow:inset 3px 0 var(--__NS__-accent),0 4px 14px color-mix(in srgb,var(--__NS__-accent) 14%,transparent)!important;
+  padding-block:5px!important;
+  padding-inline-start:10px!important;
+  box-sizing:border-box;
+}
+html.__NS__-theme.electron-dark .__NS__-task-title {--__NS__-title-mark:"NOCTURNE / 02"}
+html.__NS__-theme .__NS__-task-title svg,
+html.__NS__-theme .__NS__-task-title > span:not(.truncate):has(> svg:only-child) {
+  flex:0 0 auto!important;
+}
+html.__NS__-theme .__NS__-task-title::before {
+  content:"";
+  flex:0 0 14px;
+  height:16px;
+  margin-inline-end:7px;
+  pointer-events:none;
+  background:linear-gradient(var(--__NS__-gold),var(--__NS__-accent));
+  clip-path:var(--__NS__-draft-title-emblem);
+  --__NS__-draft-title-emblem:polygon(50% 0,100% 50%,50% 100%,0 50%);
+}
+html.__NS__-theme .__NS__-task-title::after {
+  content:var(--__NS__-title-mark);
+  display:inline-flex;
+  align-items:center;
+  flex:none;
+  margin-inline-start:12px;
+  padding-inline-start:9px;
+  border-inline-start:1px solid var(--__NS__-line-strong);
+  color:var(--__NS__-gold);
+  font:700 7px/1.4 var(--__NS__-mono);
+  letter-spacing:.12em;
+  white-space:nowrap;
+  pointer-events:none;
+}
+html.__NS__-theme .__NS__-task-title:is(:hover,:focus-within) {border-color:var(--__NS__-gold)!important}
+html.__NS__-theme .__NS__-task-title:focus-visible {outline:2px solid var(--__NS__-accent);outline-offset:2px}
+@media (max-width:920px) {
+  html.__NS__-theme .__NS__-task-title::after {display:none}
 }
 
 html.__NS__-theme .__NS__-task-title :is(button,svg) {
@@ -714,18 +759,6 @@ html.__NS__-theme .composer-surface-chrome:focus-within {
   box-shadow:inset 3px 0 var(--rim),0 0 0 2px var(--__NS__-line),0 0 22px var(--__NS__-line-strong),var(--__NS__-shadow)!important;
 }
 
-/* Replace this starter edge with the character's own motif and focus state. */
-html.__NS__-theme .composer-surface-chrome::after {
-  content:"";
-  position:absolute;
-  z-index:2;
-  pointer-events:none;
-  inset:5px 6% auto;
-  height:2px;
-  background:linear-gradient(90deg,transparent,var(--rim),var(--metal),var(--rim),transparent);
-  animation:__NS__-draft-composer-edge 5s ease-in-out infinite alternate;
-}
-
 html.__NS__-theme .composer-surface-chrome :is(textarea,input,[contenteditable="true"],[class*="placeholder"]) {
   color:var(--__NS__-text)!important;
   caret-color:var(--__NS__-accent-2)!important;
@@ -737,63 +770,17 @@ html.__NS__-theme .composer-surface-chrome [contenteditable="true"]:empty::befor
   opacity:1!important;
 }
 
-html.__NS__-theme .composer-surface-chrome [class*="_footer_"] button {
-  color:var(--__NS__-text-2)!important;
-  border-color:var(--__NS__-line)!important;
-}
-
-html.__NS__-theme .composer-surface-chrome [class*="_footer_"] button:hover {
-  color:var(--__NS__-accent)!important;
-  border-color:var(--__NS__-line-strong)!important;
-}
-
-html.__NS__-theme .composer-surface-chrome button:has([class*="_ModelPickerTrigger"]),
-html.__NS__-theme .composer-surface-chrome button:has([class*="_labelXs_"]) {
-  color:var(--__NS__-text)!important;
-  background:color-mix(in srgb,var(--__NS__-solid) 88%,var(--__NS__-accent) 12%)!important;
-}
-
-html.__NS__-theme .composer-surface-chrome button:is([aria-label*="添加"],[aria-label*="Add" i]) {
-  color:var(--__NS__-accent)!important;
-}
-
 html.__NS__-theme .composer-surface-chrome :is([role="img"][aria-label*="上下文"],[role="img"][aria-label*="context" i],[role="img"][aria-label*="%"]):has(svg) {
+  border-radius:50%;
+  box-shadow:0 0 0 1px var(--__NS__-line-strong);
   color:var(--__NS__-gold)!important;
-}
-
-html.__NS__-theme .composer-surface-chrome button:is([aria-label*="听写"],[aria-label*="dictation" i]) {
-  color:var(--__NS__-accent-2)!important;
-}
-
-html.__NS__-theme .composer-surface-chrome :is(button[aria-label*="发送"],button[aria-label*="send" i],button[class~="bg-token-foreground"]) {
-  color:#fff!important;
-  border-color:var(--__NS__-gold)!important;
-  background:linear-gradient(145deg,var(--__NS__-accent-2),var(--__NS__-accent))!important;
 }
 
 html.__NS__-theme .composer-surface-chrome [class*="_footer_"] {
   border-top:1px solid var(--__NS__-line);
   background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--__NS__-gold) 6%,transparent),transparent);
 }
-html.__NS__-theme .composer-surface-chrome [class*="_footer_"] button:is(:hover,:focus-visible) {
-  box-shadow:inset 0 -2px var(--__NS__-gold);
-  color:var(--__NS__-accent)!important;
-}
-html.__NS__-theme .composer-surface-chrome button:is([aria-label*="停止"],[aria-label*="Stop" i],[aria-label*="发送"],[aria-label*="send" i]) {
-  background:linear-gradient(145deg,color-mix(in srgb,var(--__NS__-accent) 70%,black),color-mix(in srgb,var(--__NS__-accent-2) 55%,black))!important;
-  color:white!important;
-  box-shadow:inset 0 0 0 1px var(--__NS__-gold),0 2px 9px var(--__NS__-line-strong);
-}
-
-html.__NS__-theme .composer-surface-chrome :is([class*="_footer_"] button,button:has([class*="_ModelPickerTrigger"]),button[aria-label*="添加"],button[aria-label*="听写"]) {
-  border-color:var(--__NS__-line-strong)!important;
-  transition:box-shadow .18s,border-color .18s,filter .18s;
-}
-html.__NS__-theme .composer-surface-chrome :is(button,[role="button"]):not(:disabled,[aria-disabled="true"]):is(:hover,:focus-visible) {
-  border-color:var(--metal)!important;
-  box-shadow:0 0 9px var(--__NS__-line-strong),inset 0 0 0 1px var(--__NS__-line);
-}
-html.__NS__-theme .composer-surface-chrome button:enabled:active {filter:brightness(.86)}
+html.__NS__-theme .composer-surface-chrome button:enabled:not([aria-disabled="true"]):active {filter:brightness(.86)}
 html.__NS__-theme .composer-surface-chrome button:is(:disabled,[aria-disabled="true"]) {filter:saturate(.45);box-shadow:none!important}
 html.__NS__-theme .composer-surface-chrome [role="img"][aria-label*="%"] svg {filter:drop-shadow(0 0 3px var(--rim))}
 html.__NS__-theme .composer-surface-chrome :is(textarea,input)::placeholder {color:var(--__NS__-text-2)!important}
@@ -801,17 +788,93 @@ html.__NS__-theme .composer-surface-chrome :is(textarea,input)::placeholder {col
 /* 11 Character components */
 /* 11 角色专属组件：角色专属装饰与组件。 */
 
+/* The chrome supplies the editor focus ring. Keep button focus independent. */
+html.__NS__-theme .composer-surface-chrome :is(textarea,[contenteditable="true"]):focus-visible {
+  outline:none!important;
+}
+/* Replace the draft crest and rail with separate character-specific layers. */
+/* One outer contour per control. Never frame the text inside it. */
+html.__NS__-theme .composer-surface-chrome {
+  --edge-a:var(--rim);
+  --edge-b:var(--metal);
+  isolation:isolate;
+  position:relative;
+}
+html.__NS__-theme.electron-dark .composer-surface-chrome {
+  --edge-a:var(--rim);
+  --edge-b:var(--metal);
+}
+html.__NS__-theme .composer-surface-chrome::before,
+html.__NS__-theme .composer-surface-chrome::after {
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  z-index:2;
+}
+html.__NS__-theme .composer-surface-chrome::before {
+  top:1px;
+  left:50%;
+  translate:-50% 0;
+  width:min(44%,198px);
+  height:12px;
+  background:linear-gradient(90deg,transparent,var(--edge-a),var(--edge-b),var(--edge-a),transparent);clip-path:polygon(0 45%,43% 45%,50% 0,57% 45%,100% 45%,100% 55%,57% 55%,50% 100%,43% 55%,0 55%);
+}
+html.__NS__-theme .composer-surface-chrome::after {
+  inset:0 16px auto;
+  height:2px;
+  background:linear-gradient(90deg,transparent,var(--edge-b) 18%,var(--edge-a) 42%,#fff 50%,var(--edge-a) 58%,var(--edge-b) 82%,transparent);
+  background-size:175% 100%;
+  box-shadow:0 1px 8px color-mix(in srgb,var(--edge-a) 30%,transparent);
+  opacity:.68;
+  animation:__NS__-draft-composer-edge 6s ease-in-out infinite alternate;
+}
+
+html.__NS__-theme .composer-surface-chrome:focus-within::after {opacity:1;animation-duration:2.7s}
+html.__NS__-theme .composer-surface-chrome:focus-within::before {filter:drop-shadow(0 0 3px var(--edge-b))}
+html.__NS__-theme .composer-surface-chrome [class*="_footer_"] button {
+  border-radius:999px!important;
+  border:1px solid var(--__NS__-action-rim,color-mix(in srgb,var(--edge-a) 56%,transparent))!important;
+  color:var(--__NS__-action-text,var(--__NS__-text))!important;
+  background:var(--__NS__-action-fill,color-mix(in srgb,var(--edge-a) 7%,transparent))!important;
+  box-shadow:none!important;
+  transition:border-color .18s,filter .18s,box-shadow .18s;
+}
+html.__NS__-theme .composer-surface-chrome [class*="_footer_"] button:is([class~="bg-token-foreground"],[aria-label*="发送"],[aria-label*="send" i],[aria-label*="停止"],[aria-label*="stop" i]) {
+  --__NS__-action-rim:var(--edge-b);
+  --__NS__-action-text:white;
+  --__NS__-action-fill:linear-gradient(145deg,color-mix(in srgb,var(--edge-a) 70%,black),color-mix(in srgb,var(--__NS__-accent-2) 55%,black));
+}
+html.__NS__-theme .composer-surface-chrome [class*="_footer_"] button:not(:disabled,[aria-disabled="true"]):is(:hover,:focus-visible,[aria-expanded="true"],[data-state="open"]) {
+  border-color:var(--edge-b)!important;
+  box-shadow:0 0 9px var(--__NS__-line-strong)!important;
+}
+html.__NS__-theme .composer-surface-chrome [class*="_footer_"] button:focus-visible {
+  outline:2px solid var(--edge-a)!important;
+  outline-offset:1px;
+}
+html.__NS__-theme .composer-surface-chrome [class*="_footer_"] button:is(:disabled,[aria-disabled="true"]) {opacity:.55;box-shadow:none!important}
+html.__NS__-theme .composer-surface-chrome :is([data-composer-navigation-target="permissions"],[data-composer-navigation-target="reasoning"],button:has([class*="_ModelPickerTrigger"])) span {
+  border:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+
 /* 12 Theme-only media behavior */
 /* 12 主题专属响应式与动效降级：尺寸适配与减少动效。 */
 html[data-tessalume-motion="off"].__NS__-theme .composer-surface-chrome::before,
 html[data-tessalume-motion="off"].__NS__-theme .composer-surface-chrome::after,
 html[data-tessalume-motion="reduced"].__NS__-theme .composer-surface-chrome::before,
-html[data-tessalume-motion="reduced"].__NS__-theme .composer-surface-chrome::after {animation:none}
+html[data-tessalume-motion="reduced"].__NS__-theme .composer-surface-chrome::after {animation:none!important}
 
+html.__NS__-theme:is([data-tessalume-motion="reduced"],[data-tessalume-motion="off"]) #tessalume-theme-root *,
+html.__NS__-theme:is([data-tessalume-motion="reduced"],[data-tessalume-motion="off"]) #tessalume-theme-root *::before,
+html.__NS__-theme:is([data-tessalume-motion="reduced"],[data-tessalume-motion="off"]) #tessalume-theme-root *::after {animation:none!important}
 @media (prefers-reduced-motion:reduce) {
   html.__NS__-theme .composer-surface-chrome::before,
-  html.__NS__-theme .composer-surface-chrome::after {animation:none}
-  #tessalume-theme-root[data-tessalume-template-version="1.0"] * {
+  html.__NS__-theme .composer-surface-chrome::after {animation:none!important}
+  html.__NS__-theme #tessalume-theme-root *,
+  html.__NS__-theme #tessalume-theme-root *::before,
+  html.__NS__-theme #tessalume-theme-root *::after {
     animation:none!important;
   }
 }
@@ -819,8 +882,7 @@ html[data-tessalume-motion="reduced"].__NS__-theme .composer-surface-chrome::aft
 /* 13 Character keyframes */
 /* 13 角色专属关键帧：主题动画时间轴。 */
 @keyframes __NS__-draft-composer-edge {
-  from {opacity:.65;transform:scaleX(.88)}
-  to {opacity:1;transform:scaleX(1)}
+  to {background-position:100% center}
 }
 
 @keyframes __NS__-pulse {

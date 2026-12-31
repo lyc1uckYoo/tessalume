@@ -41,9 +41,8 @@
 
 首页横幅、左栏、聊天背景和角色卡片可以分别调整，可用位置取决于主题。常换图片可以先在「图库」批量导入、搜索和收藏。想改变聊天正文、侧栏字号、消息间距或动画强度，打开「偏好」。
 
-## 宠物与启动
+## 启动设置
 
-- **宠物**　进入「宠物」预览动作并安装，再到 Codex 的 **Settings → Pets** 选择。宠物由 Codex 显示。修复和卸载在 Tessalume 中完成。
 - **开机启动**　在「设置 → 应用行为」中开启「登录 Windows 后自动启动」。开机启动和自动检查更新可以分别设置。
 
 ## 更新、备份和迁移
@@ -77,8 +76,10 @@ python -m pip install Pillow
 .\一键构建EXE.ps1 -FullValidation -NoLaunch
 ~~~
 
-构建会完整覆盖 <code>dist/portable-win-x64/</code>，请勿将日常数据放在该目录。可选主题包生成在 <code>dist/theme-packs/</code>。构建会复用未变化的图片缓存，需要保留主题原始图片格式时可加 <code>-KeepOriginalImages</code>。
+本地开发版自动内置全部源码主题，默认关闭自动更新检查。再次构建前，脚本会把开发版工作台已保存的主题构图、效果和显示调整写回对应主题的 <code>artwork-defaults.json</code>。仅预览的修改不会保存，个人图片和路径不会随包分发。
 
-[主题开发](THEMING.md) · [安全说明](SECURITY.md) · [第三方组件](THIRD-PARTY-NOTICES.md) · [MIT 许可证](LICENSE)
+构建会完整覆盖 <code>dist/portable-win-x64/</code>，请勿将日常数据放在该目录。对外发布请加 <code>-Distribution</code>，只内置首装主题，其他主题包生成在 <code>dist/theme-packs/</code>。构建会复用未变化的图片缓存，需要保留主题原始图片格式时可加 <code>-KeepOriginalImages</code>。
+
+[主题开发](examples/README.md) · [安全说明](.github/SECURITY.md) · [第三方组件](THIRD-PARTY-NOTICES.md) · [MIT 许可证](LICENSE)
 
 程序源码采用 MIT 许可证。涉及第三方作品的名称、角色形象及美术素材归原权利人所有，源码许可证不授予这些素材的再使用权。

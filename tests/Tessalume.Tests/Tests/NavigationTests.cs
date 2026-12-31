@@ -1,12 +1,10 @@
 using System.Reflection;
 using System.Windows.Threading;
-using Tessalume.App.Features.Pets;
 
 internal static partial class TestSuite
 {
     static async Task NavigationRoutesKeepDenseWorkflowsSeparatedAsync()
     {
-        var repositoryRoot = FindRepositoryRoot();
         var portableRoot = Path.Combine(
             Path.GetTempPath(),
             $"tessalume-navigation-test-{Guid.NewGuid():N}");
@@ -32,11 +30,7 @@ internal static partial class TestSuite
                 try
                 {
                     var layout = new PortableLayout(portableRoot, themes, data);
-                    PetCopyDirectory(Path.Combine(repositoryRoot, "pets", "flying-snowfluff"),
-                        Path.Combine(layout.PetsDirectory, "flying-snowfluff"));
-                    window = new MainWindow(layout, new PetApplicationServiceOptions(
-                        Path.Combine(portableRoot, "codex-pets"), Path.Combine(portableRoot, "pet-backups"),
-                        Path.Combine(data, "pet-center-state.v1.json")));
+                    window = new MainWindow(layout);
                     InvokeMainWindowMethod(window, "SetEngineState", "test-state");
                     typeof(MainWindow).GetMethod(
                         "EnsureMainUiInitialized",
@@ -44,23 +38,8 @@ internal static partial class TestSuite
 
                     Ensure(window.EngineStateText.Text == "test-state",
                         "Opening the main window must replay the engine state received during quick startup.");
-                    Ensure(window.PetCenterPageHost.Child is null && window.ArtworkLibraryHost.Child is null,
-                        "Opening the shell should not construct pet and image library views.");
-                    await InvokeMainWindowTaskAsync(window, "ShowPetGalleryAsync");
-                    var snapshot = typeof(MainWindow).GetField("_petGallerySnapshot",
-                        BindingFlags.Instance | BindingFlags.NonPublic)!;
-                    var loaded = snapshot.GetValue(window);
-                    await InvokeMainWindowTaskAsync(window, "ShowPetGalleryAsync");
-                    Ensure(loaded is not null && ReferenceEquals(loaded, snapshot.GetValue(window)),
-                        "Reopening an unchanged gallery must reuse its decoded covers.");
-                    var gallery = (Tessalume.App.Features.Pets.PetGallerySnapshot)loaded!;
-                    var opening = InvokeMainWindowTaskAsync(window, "OpenPetGalleryEntryAsync", gallery.Entries[0]);
-                    Ensure(!window.PetCenterPage.IsShowingGallery,
-                        "Selecting a gallery entry should open pet details.");
-                    await InvokeMainWindowTaskAsync(window, "ShowPetGalleryAsync");
-                    await opening;
-                    Ensure(window.PetCenterPage.IsShowingGallery,
-                        "A late pet detail result must not take over the gallery after returning.");
+                    Ensure(window.ArtworkLibraryHost.Child is null,
+                        "Opening the shell should not construct the image library view.");
 
                     var quick = new ThemeQuickSwitchWindow(
                         _ => Task.FromResult(true), () => Task.FromResult(true),

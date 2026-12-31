@@ -718,90 +718,63 @@ html.sgk-theme .sgk-window-bar {
   color:var(--sgk-text);
   border:1px solid color-mix(in srgb,var(--sgk-aqua) 34%,var(--sgk-line-gold));
   border-radius:18px 4px 18px 4px;
-  background:linear-gradient(180deg,transparent 0 46px,color-mix(in srgb,var(--sgk-solid) 70%,transparent) 75px,color-mix(in srgb,var(--sgk-solid) 97%,transparent) 116px),var(--sgk-memory-art) var(--sgk-memory-position)/var(--sgk-memory-size) no-repeat,var(--sgk-panel);
+  background:linear-gradient(transparent 59%,var(--sgk-solid) 92%),var(--sgk-memory-art) var(--sgk-memory-position)/var(--sgk-memory-size) no-repeat,var(--sgk-solid);
+  overflow:hidden;
   box-shadow:var(--sgk-shadow);
   backdrop-filter:blur(11px);
 }
 
-.sgk-memory::before {
-  content:"";
-  position:absolute;
-  z-index:1;
-  left:8px;
-  right:8px;
-  top:8px;
-  height:45px;
-  pointer-events:none;
-  border-top:1px solid color-mix(in srgb,var(--sgk-gold) 48%,transparent);
-  border-right:1px solid color-mix(in srgb,var(--sgk-aqua) 38%,transparent);
-  clip-path:polygon(0 0,100% 0,100% 100%,98% 100%,98% 20%,0 20%);
-}
-
-.sgk-memory>* {
-  position:relative;
-  z-index:2;
-}
-
-.sgk-memory>small {
-  color:var(--sgk-teal);
-  font:700 6px/1 var(--sgk-mono);
-  letter-spacing:.08em;
-}
-
-.sgk-memory>p {
-  color:var(--sgk-text-2);
-  font-size:8px;
-  line-height:1.55;
-}
-
 .sgk-memory-instrument {
-  position:relative;
-  display:block;
-  min-height:36px;
-  border-top:1px solid color-mix(in srgb,var(--sgk-gold) 36%,transparent);
+  position:absolute;
+  inset:auto 0 10px;
+  height:44px;
+  z-index:1;
+  pointer-events:none;
 }
-
 .sgk-memory-instrument svg {
-  width:100%;
-  height:32px;
-  overflow:visible;
-  filter:drop-shadow(0 0 6px color-mix(in srgb,var(--sgk-aqua) 28%,transparent));
+  width:100%;height:100%;overflow:visible;
+  filter:drop-shadow(0 1px 1px var(--sgk-solid));
   animation:sgk-memory-page 5.6s ease-in-out infinite;
 }
-
-.sgk-memory-page {
-  fill:color-mix(in srgb,var(--sgk-violet) 11%,var(--sgk-solid));
-  stroke:color-mix(in srgb,var(--sgk-aqua) 64%,var(--sgk-gold));
-  stroke-width:1;
-}
-
-.sgk-memory-spine,
-.sgk-memory-phrase {
-  fill:none;
-  stroke:var(--sgk-gold);
-  stroke-width:.8;
-  stroke-linecap:round;
-  opacity:.72;
-}
-
-.sgk-memory-period {
-  fill:var(--sgk-orange);
-  transform-box:fill-box;
-  transform-origin:center;
-  animation:sgk-memory-period 3s ease-in-out infinite;
-}
+.sgk-memory-page {fill:url(#sgk-leaf);stroke:#bf7b39}
+.sgk-memory-phrase {stroke:#98522d;stroke-width:1.1}
+.sgk-memory-period {fill:#b94e27;transform-box:fill-box;transform-origin:center;animation:sgk-memory-period 4s ease-in-out infinite}
+.sgk-night,.electron-dark .sgk-day {display:none}
+.electron-dark .sgk-night {display:inline}
+.electron-dark .sgk-memory-page {fill:#433677;stroke:#f8c67b}
+.electron-dark .sgk-memory-phrase {stroke:#8cfff4}
+.electron-dark .sgk-memory-period {fill:#6c49bc}
+.sgk-sun {filter:drop-shadow(0 1px 1px #9f5115);animation:sgk-sunrise 6s ease-in-out infinite}
+.sgk-turn {transform-origin:72px 29px;animation:sgk-leaf 5.6s ease-in-out infinite}
+.sgk-starlight {stroke-dasharray:10 40;animation:sgk-converge 3.5s linear infinite}
+@keyframes sgk-converge {to {stroke-dashoffset:-50}}
+@keyframes sgk-sunrise {0%,100% {transform:translateY(2px)}45%,70% {transform:translateY(-3px)}}
+@keyframes sgk-leaf {0%,100% {transform:scaleX(.2);opacity:.2}55% {transform:scaleX(.88);opacity:.85}}
+html.sgk-theme:is([data-tessalume-motion="off"],[data-tessalume-motion="reduced"]) #tessalume-theme-root * {animation:none!important}
 
 .sgk-memory-instrument>i {
   position:absolute;
-  left:calc(8px + var(--note) * 18px);
-  bottom:-1px;
-  width:8px;
+  left:calc(7px + var(--note) * 24px);
+  bottom:8px;
+  width:6px;
   height:5px;
   clip-path:polygon(0 50%,45% 0,100% 30%,72% 100%,20% 86%);
   background:linear-gradient(135deg,var(--sgk-orange),var(--sgk-aqua));
   box-shadow:0 0 6px color-mix(in srgb,var(--sgk-aqua) 42%,transparent);
   animation:sgk-memory-note 2.4s ease-in-out calc(var(--note)*-.27s) infinite;
 }
+
+.sgk-memory > small:first-child {
+  position:absolute;
+  left:10px;
+  bottom:-1px;
+  z-index:2;
+  color:var(--sgk-text);
+  font:700 6px/1 var(--sgk-mono);
+  letter-spacing:.09em;
+  white-space:nowrap;
+}
+
 
 /* 08 Sync-panel skin */
 /* 08 同步面板皮肤：六片罗伊语义签、日灵核心与显化状态。 */
@@ -844,8 +817,8 @@ html.sgk-theme .sgk-window-bar {
 .sgk-sync-copy small,
 .sgk-sync-state small {
   color:var(--sgk-text-3);
-  font:700 5.5px/1 var(--sgk-mono);
-  letter-spacing:.04em;
+  font:700 7px/1 var(--sgk-mono);
+  letter-spacing:.02em;
 }
 
 .sgk-sync-copy b {
@@ -909,7 +882,7 @@ html.sgk-theme .sgk-window-bar {
   right:0;
   bottom:-4px;
   color:var(--sgk-gold);
-  font:700 4px/1 var(--sgk-serif);
+  font:700 6px/1 var(--sgk-serif);
   text-align:center;
 }
 
@@ -927,7 +900,7 @@ html.sgk-theme .sgk-window-bar {
   width:12px;
   height:25px;
   color:var(--sgk-text-3);
-  transform:translateY(calc((var(--tab) % 2) * 3px));
+  transform-origin:top center;
   animation:sgk-tab-translate 2.7s ease-in-out calc(var(--tab)*-.24s) infinite;
 }
 
@@ -935,19 +908,21 @@ html.sgk-theme .sgk-window-bar {
   position:absolute;
   left:1px;
   top:1px;
-  width:10px;
+  width:12px;
   height:17px;
   clip-path:polygon(50% 0,100% 24%,82% 100%,14% 82%,0 22%);
-  background:linear-gradient(160deg,var(--sgk-orange),var(--sgk-aqua) 52%,var(--sgk-violet));
+  background:linear-gradient(160deg,#a34a1c,#743970);color:#ffefad;
   box-shadow:0 0 7px color-mix(in srgb,var(--sgk-aqua) 36%,transparent);
 }
 
+.sgk-semantic-tab:nth-child(even) span {background:linear-gradient(160deg,#087971,#294773);color:#aaffed}
+.sgk-semantic-tab svg {display:block;width:100%;height:100%}
 .sgk-semantic-tab b {
   position:absolute;
   left:0;
   right:0;
   bottom:0;
-  font:700 4px/1 var(--sgk-mono);
+  font:700 6px/1 var(--sgk-mono);
   text-align:center;
 }
 
@@ -958,8 +933,8 @@ html.sgk-theme .sgk-window-bar {
 
 .sgk-sync-state b {
   margin-top:4px;
-  color:var(--sgk-gold);
-  font:800 8px/1 var(--sgk-serif);
+  color:color-mix(in srgb,var(--sgk-gold) 55%,var(--sgk-text));
+  font:800 9px/1 var(--sgk-serif);
   white-space:nowrap;
 }
 
@@ -1123,7 +1098,9 @@ html.sgk-theme.electron-dark .sgk-task-title :is(svg,[class*="icon"]) {
 }
 
 html.sgk-theme .sgk-task-title::after {
-  content:"ROYA ENTRY · SGK-06";
+  content:"ROYA / 06";
+  border-left:1px solid var(--sgk-gold);
+  padding-left:9px;
   display:inline-flex!important;
   position:static!important;
   inset:auto!important;
@@ -1138,24 +1115,27 @@ html.sgk-theme .sgk-task-title::after {
 }
 
 html.sgk-theme.electron-dark .sgk-task-title::after {
-  content:"ANSWER CHANNEL · SGK-06";
+  content:"SOLISKIN / 06";
   color:color-mix(in srgb,var(--sgk-aqua) 74%,var(--sgk-gold));
 }
 
+@media(max-width:920px) {
+  html.sgk-theme .sgk-task-title::after {display:none!important}
+}
 html.sgk-theme .sgk-task-title :is(h1,h2,[class*="title"],[data-testid*="title"]) {
   color:var(--sgk-text)!important;
   font-family:var(--sgk-serif)!important;
   letter-spacing:.04em;
 }
 
-html.sgk-theme .sgk-task-title :is([class*="badge"],[class*="status"],[class*="mode"],[data-testid*="status"],[data-testid*="mode"],[data-state]) {
+html.sgk-theme .sgk-task-title :is([class*="badge"],[class*="status"],[class*="mode"],[data-testid*="status"],[data-testid*="mode"]) {
   color:var(--sgk-teal)!important;
   border:1px solid color-mix(in srgb,var(--sgk-aqua) 42%,var(--sgk-line))!important;
   background:color-mix(in srgb,var(--sgk-solid) 78%,var(--sgk-aqua) 22%)!important;
   font-family:var(--sgk-mono)!important;
 }
 
-html.sgk-theme.electron-dark .sgk-task-title :is([class*="badge"],[class*="status"],[class*="mode"],[data-testid*="status"],[data-testid*="mode"],[data-state]) {
+html.sgk-theme.electron-dark .sgk-task-title :is([class*="badge"],[class*="status"],[class*="mode"],[data-testid*="status"],[data-testid*="mode"]) {
   color:var(--sgk-amber)!important;
   background:rgba(27,25,49,.84)!important;
 }
@@ -1459,21 +1439,6 @@ html.sgk-theme.electron-dark .composer-surface-chrome {
   box-shadow:0 0 0 1px rgba(219,183,109,.13),0 23px 62px rgba(0,0,0,.68),inset 0 1px rgba(255,255,255,.07)!important;
 }
 
-.sgk-theme .composer-surface-chrome::after {
-  content:"";
-  position:absolute;
-  left:20px;
-  right:20px;
-  top:8px;
-  height:7px;
-  pointer-events:none;
-  clip-path:polygon(0 48%,14% 0,31% 66%,49% 12%,68% 74%,84% 5%,100% 45%,100% 62%,84% 22%,68% 92%,49% 29%,31% 84%,14% 18%,0 66%);
-  background:linear-gradient(90deg,var(--sgk-orange),var(--sgk-aqua),var(--sgk-violet),var(--sgk-amber));
-  background-size:180% 100%;
-  box-shadow:0 0 11px color-mix(in srgb,var(--sgk-aqua) 34%,transparent);
-  animation:sgk-composer-script 6.8s linear infinite;
-}
-
 .sgk-theme .composer-surface-chrome:focus-within {
   transform:translateY(-2px);
   border-color:var(--sgk-aqua)!important;
@@ -1634,6 +1599,89 @@ html.sgk-theme .sgk-settings-surface :is(button,[role="button"]):hover {
   border-color:color-mix(in srgb,var(--sgk-orange) 38%,var(--sgk-line))!important;
 }
 
+html.sgk-theme [data-theme-part="identity-copy"] b {font-size:13px;line-height:1.16}
+html.sgk-theme [data-theme-part="identity-copy"] small {font-size:11px;line-height:1.2;letter-spacing:.025em}
+html.sgk-theme [data-theme-part="hero-kicker"],
+html.sgk-theme [data-theme-part="hero-note"] small {font-size:clamp(13px,.8vw,15px)}
+html.sgk-theme [data-theme-part="hero-note"] strong {font-size:clamp(15px,1vw,17px)}
+html.sgk-theme .sgk-hero-copy > p {font-size:clamp(16px,1vw,18px)}
+
+
+/* The chrome supplies the editor focus ring. Keep button focus independent. */
+html.sgk-theme .composer-surface-chrome :is(textarea,[contenteditable="true"]):focus-visible {
+  outline:none!important;
+}
+/* Replace the draft crest and rail with separate character-specific layers. */
+/* One outer contour per control. Never frame the text inside it. */
+html.sgk-theme .composer-surface-chrome {
+  --edge-a:#a94f20;
+  --edge-b:#18796e;
+  isolation:isolate;
+  position:relative;
+}
+html.sgk-theme.electron-dark .composer-surface-chrome {
+  --edge-a:#ffc37b;
+  --edge-b:#78e6d2;
+}
+html.sgk-theme .composer-surface-chrome::before,
+html.sgk-theme .composer-surface-chrome::after {
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  z-index:2;
+}
+html.sgk-theme .composer-surface-chrome::before {
+  top:1px;
+  left:50%;
+  translate:-50% 0;
+  width:min(44%,198px);
+  height:12px;
+  mask:url("data:image/svg+xml,%3Csvg xmlns%3D%22http%3A//www.w3.org/2000/svg%22 viewBox%3D%220 0 200 14%22%3E%3Cpath d%3D%22M0 7H57L62 4L67 7H79Q91 6 100 13Q109 6 121 7H133L138 4L143 7H200%22 stroke%3D%22white%22 fill%3D%22none%22/%3E%3Cpath fill%3D%22white%22 d%3D%22M100 0L102 4L107 6L102 7L100 12L98 7L93 6L98 4ZM74 2Q87 1 97 10L80 5ZM126 2Q113 1 103 10L120 5ZM62 5L66 8L62 11L58 8ZM138 5L142 8L138 11L134 8Z%22/%3E%3C/svg%3E") center/contain no-repeat;
+  background:linear-gradient(90deg,transparent,var(--edge-b) 28%,var(--edge-a) 50%,var(--edge-b) 72%,transparent);
+}
+html.sgk-theme .composer-surface-chrome::after {
+  inset:0 16px auto;
+  height:2px;
+  background:linear-gradient(90deg,transparent,var(--edge-b) 18%,var(--edge-a) 42%,#fff 50%,var(--edge-a) 58%,var(--edge-b) 82%,transparent);
+  background-size:175% 100%;
+  box-shadow:0 1px 8px color-mix(in srgb,var(--edge-a) 30%,transparent);
+  opacity:.68;
+  animation:sgk-sunbeam 6s ease-in-out infinite alternate;
+}
+
+html.sgk-theme .composer-surface-chrome:focus-within::after {opacity:1;animation-duration:2.7s}
+html.sgk-theme .composer-surface-chrome:focus-within::before {filter:drop-shadow(0 0 3px var(--edge-b))}
+html.sgk-theme .composer-surface-chrome [class*="_footer_"] button {
+  border-radius:999px!important;
+}
+html.sgk-theme .composer-surface-chrome [class*="_footer_"] button:not([class~="bg-token-foreground"],[aria-label*="发送"],[aria-label*="send" i],[aria-label*="停止"],[aria-label*="stop" i]) {
+  border:1px solid color-mix(in srgb,var(--edge-a) 48%,transparent)!important;
+  color:var(--sgk-text)!important;
+  background:color-mix(in srgb,var(--edge-a) 7%,transparent)!important;
+  box-shadow:none!important;
+}
+html.sgk-theme .composer-surface-chrome [class*="_footer_"] button:not(:disabled,[aria-disabled="true"]):is(:hover,:focus-visible,[aria-expanded="true"],[data-state="open"]) {
+  border-color:var(--edge-b)!important;
+  background-color:color-mix(in srgb,var(--edge-a) 18%,transparent)!important;
+}
+html.sgk-theme .composer-surface-chrome [class*="_footer_"] button:focus-visible {
+  outline:2px solid var(--edge-a)!important;
+  outline-offset:1px;
+}
+html.sgk-theme .composer-surface-chrome [class*="_footer_"] button:is(:disabled,[aria-disabled="true"]) {opacity:.55;box-shadow:none!important}
+html.sgk-theme .composer-surface-chrome :is([data-composer-navigation-target="permissions"],[data-composer-navigation-target="reasoning"],button:has([class*="_ModelPickerTrigger"])) span {
+  border:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+
+
+@keyframes sgk-sunbeam {to {background-position:100% center}}
+html.sgk-theme .composer-surface-chrome:focus-within {
+  transform:none;
+  border-color:var(--edge-a)!important;
+  box-shadow:inset 3px 0 var(--edge-b),0 0 16px color-mix(in srgb,var(--edge-a) 30%,transparent)!important;
+}
 /* 12 Theme-only media behavior */
 /* 12 主题专属动效降级：仅暂停角色皮肤节奏，不改变模板自适应几何。 */
 @media (prefers-reduced-motion:reduce) {
@@ -1665,6 +1713,19 @@ html.sgk-theme .sgk-settings-surface :is(button,[role="button"]):hover {
   .sgk-home .group\/home-suggestions button:hover {
     transform:none!important;
   }
+}
+
+/* The native composer lives outside the theme root. */
+html.sgk-theme:is([data-tessalume-motion="off"],[data-tessalume-motion="reduced"]) .composer-surface-chrome::before,
+html.sgk-theme:is([data-tessalume-motion="off"],[data-tessalume-motion="reduced"]) .composer-surface-chrome::after {
+  animation:none!important;
+}
+@media (prefers-reduced-motion:reduce) {
+  html.sgk-theme .composer-surface-chrome::before,
+  html.sgk-theme .composer-surface-chrome::after,
+  html.sgk-theme #tessalume-theme-root *,
+  html.sgk-theme #tessalume-theme-root *::before,
+  html.sgk-theme #tessalume-theme-root *::after {animation:none!important}
 }
 
 /* 13 Character keyframes */
@@ -1748,7 +1809,7 @@ html.sgk-theme .sgk-settings-surface :is(button,[role="button"]):hover {
 }
 
 @keyframes sgk-tab-translate {
-  0%,100% { opacity:.48; filter:saturate(.72); }
+  0%,100% { opacity:.86; filter:saturate(.93); }
   50% { opacity:1; filter:saturate(1.25) drop-shadow(0 0 4px var(--sgk-aqua)); }
 }
 

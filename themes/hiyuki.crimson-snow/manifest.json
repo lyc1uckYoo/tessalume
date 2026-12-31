@@ -1,10 +1,8 @@
 {
-  "$schema": "../../../schemas/theme-manifest-v2.schema.json",
+  "$schema": "../../schemas/theme-manifest-v2.schema.json",
   "schemaVersion": 2,
   "id": "hiyuki.crimson-snow",
   "name": "绯雪 · 常世预见",
-  "version": "1.0",
-  "author": "lyc1uckYoo",
   "description": "基于 Tessalume 旗舰主题模板 1.0 的绯雪双形态主题。亮色以常世身、晨雪与守愿居合构成，暗色以冰蓝预求身、镜面时停与归刃展开；任务页保留愿望档案、常世/预求双卡，并加入专属预求铃阵与迅刀「灼霜」动效。",
   "engineVersion": 2,
   "type": "advanced",
@@ -43,7 +41,7 @@
     "title": "绯雪 · 常世预见",
     "subtitle": "在常世守住所珍视之人，于预见之境斩开所有未至的冬日。",
     "status": "PRESENT SELF · FORECLAIMED",
-    "memory": "愿望不是需要遗忘的负担。把它系在刀鞘上，直到未来真正抵达。"
+    "memoryLabel": "SNOW VOW / 02"
   },
   "compatibility": {
     "petOverlay": false

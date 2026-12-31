@@ -27,9 +27,8 @@ internal sealed class ThemeCardModel : INotifyPropertyChanged
     {
         CatalogItem = item;
         Name = item.Package?.Manifest.Name ?? Path.GetFileName(item.Directory);
-        Description = item.Package?.Manifest.Description ?? "主题包存在错误，请打开诊断查看。";
         IsValid = item.Validation.IsValid;
-        PreviewAlignmentX = ResolvePreviewAlignment(item.Package?.Manifest.Config);
+        PreviewAlignmentX = ResolvePreviewAlignment(item.Package?.Manifest);
         if (loadPreview)
         {
             if (dark) _darkPreview = CreatePreview(item.Package?.PreviewDarkPath);
@@ -47,13 +46,7 @@ internal sealed class ThemeCardModel : INotifyPropertyChanged
 
     public string Name { get; }
 
-    public string Description { get; }
-
-
-
     public bool IsValid { get; }
-
-
 
     public bool IsAdvanced => CatalogItem.Package?.IsAdvanced == true;
 
@@ -180,20 +173,23 @@ internal sealed class ThemeCardModel : INotifyPropertyChanged
     }
 
     private static AlignmentX ResolvePreviewAlignment(
-        Dictionary<string, JsonElement>? config)
+        ThemeManifest? manifest)
     {
-        if (config is null ||
+        // Shared banners reserve the left side for text and the right for artwork.
+        var fallback = manifest?.UsesSharedTemplateV1 == true ? AlignmentX.Right : AlignmentX.Center;
+        if (manifest?.Config is not { } config ||
             !config.TryGetValue("previewFocusX", out var value) ||
             value.ValueKind != JsonValueKind.String)
         {
-            return AlignmentX.Center;
+            return fallback;
         }
 
         return value.GetString()?.Trim().ToLowerInvariant() switch
         {
             "left" => AlignmentX.Left,
             "right" => AlignmentX.Right,
-            _ => AlignmentX.Center,
+            "center" => AlignmentX.Center,
+            _ => fallback,
         };
     }
 

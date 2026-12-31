@@ -158,27 +158,9 @@ public partial class MainWindow
     {
         var currentResult = await loader.LoadAsync(destination);
         var current = currentResult.Package?.Manifest;
-        var relation = ThemeLibraryState.CompareVersions(current?.Version, incoming.Manifest.Version);
-        var (title, action, conclusion, dangerous) = relation switch
-        {
-            ThemeVersionRelation.Newer => ("更新本地主题", "更新主题", "导入包版本更高，将更新现有主题。", false),
-            ThemeVersionRelation.Same => ("覆盖同版本主题", "覆盖主题", "两个主题版本相同，适合替换修改后的同版本内容。", false),
-            ThemeVersionRelation.Older => ("确认降级主题", "仍要降级", "导入包版本更低，覆盖后将回到旧版本。", true),
-            _ => ("替换本地主题", "替换主题", "版本格式无法自动比较，请确认来源后再覆盖。", false),
-        };
         var currentName = current?.Name ?? Path.GetFileName(destination);
-        var currentVersion = string.IsNullOrWhiteSpace(current?.Version) ? "未知" : current.Version;
-        var currentAuthor = string.IsNullOrWhiteSpace(current?.Author) ? "未知作者" : current.Author;
-        var incomingAuthor = string.IsNullOrWhiteSpace(incoming.Manifest.Author)
-            ? "未知作者"
-            : incoming.Manifest.Author;
-        var message =
-            $"{conclusion}\n\n" +
-            $"本地现有：{currentName}  v{currentVersion}\n" +
-            $"作者：{currentAuthor}\n\n" +
-            $"准备导入：{incoming.Manifest.Name}  v{incoming.Manifest.Version}\n" +
-            $"作者：{incomingAuthor}\n\n" +
-            "覆盖只替换这个主题的文件；收藏、图像调节和其他本地配置会继续保留。";
-        return ShowProductConfirmation(title, message, action, dangerous);
+        var message = $"要用「{incoming.Manifest.Name}」替换本地的「{currentName}」吗？\n\n" +
+                      "将覆盖该主题的文件，保留收藏和本地图像设置。";
+        return ShowProductConfirmation("替换本地主题", message, "替换主题", true);
     }
 }

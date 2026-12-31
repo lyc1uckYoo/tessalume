@@ -2,7 +2,6 @@
   "$schema": "../../schemas/theme-artwork-defaults-v1.schema.json",
   "schemaVersion": 1,
   "themeId": "mornye.first-star-observatory",
-  "defaultsVersion": "1.1.1",
   "slots": {
     "hero": {
       "light": {
@@ -151,11 +150,11 @@
         "asset": "sidebar-light",
         "placement": {
           "size": {
-            "width": "191.53846153846152%",
+            "width": "191.53846153846155%",
             "height": "auto"
           },
           "position": {
-            "x": "56.5657098932951%",
+            "x": "56.63861192698146%",
             "y": "0px"
           },
           "scale": 1,
@@ -199,12 +198,12 @@
         "asset": "sidebar-dark",
         "placement": {
           "size": {
-            "width": "232.0444698765634%",
+            "width": "232.04446987656343%",
             "height": "auto"
           },
           "position": {
-            "x": "68.87018443458189%",
-            "y": "-0.000000000000055289106626332796px"
+            "x": "64.77655945319611%",
+            "y": "-0.00000000000022115642650533123px"
           },
           "scale": 1,
           "origin": {

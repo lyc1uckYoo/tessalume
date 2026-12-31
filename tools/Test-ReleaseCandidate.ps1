@@ -34,7 +34,7 @@ try {
         if ($LASTEXITCODE -ne 0) { throw 'Regression suite failed.' }
     }
     else {
-        & $buildScript -Configuration Release -Runtime win-x64 -NoLaunch -FullValidation
+        & $buildScript -Configuration Release -Runtime win-x64 -NoLaunch -FullValidation -Distribution
         if ($LASTEXITCODE -ne 0) { throw 'Complete release build failed.' }
     }
 

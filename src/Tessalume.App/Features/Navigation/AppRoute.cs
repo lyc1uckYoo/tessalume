@@ -11,7 +11,6 @@ internal enum AppRoute
     ArtworkLibrary,
     ArtworkStudio,
     DisplayPreferences,
-    Pets,
     Diagnostics,
     DataAndUpdates,
     About,

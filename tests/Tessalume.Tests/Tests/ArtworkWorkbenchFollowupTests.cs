@@ -7,7 +7,6 @@ using Tessalume.App.Features.Personalization.ArtworkWorkbench.Application;
 using Tessalume.App.Features.Personalization.ArtworkWorkbench.Domain;
 using Tessalume.App.Features.Personalization.ArtworkWorkbench.Infrastructure;
 using Tessalume.App.Features.Personalization.ArtworkWorkbench.Presentation;
-using Tessalume.Core.Pets;
 using Tessalume.Core.Runtime;
 
 internal static partial class TestSuite
@@ -316,8 +315,6 @@ internal static partial class TestSuite
         {
             Id = themeId,
             Name = "Artwork Workbench Probe",
-            Version = "1.0.0",
-            Author = "Tessalume Tests",
             Capabilities = new ThemeCapabilities { Light = true, Dark = true },
         },
         null,

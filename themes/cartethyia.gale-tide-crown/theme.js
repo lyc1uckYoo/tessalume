@@ -68,9 +68,29 @@ registerTheme({
       memory: {
         tag: "aside",
         className: "cthy-memory",
-        html: `<small>${config.memoryLabel}</small><p>${config.memory}</p>
-        <span class="cthy-memory-crown" data-theme-part="memory-meter" aria-hidden="true">
-          <svg viewBox="0 0 124 32"><path class="cthy-memory-tide" d="M3 23c14-8 24-8 36 0 12 8 24 8 37 0 13-8 27-8 45 0"/><path class="cthy-memory-thorn" d="M19 19c9-13 18-12 25-2 6 8 12 8 18-1 7 10 14 10 20 1 7-10 16-11 24 2"/><path class="cthy-memory-blade" d="m62 3 3 12-3 8-3-8Z"/>${Array.from({ length: 7 }, (_, i) => `<circle cx="${20 + i * 14}" cy="25" r="1.8" style="--i:${i}"/>`).join("")}</svg>
+        html: `<small>${config.memoryLabel}</small>
+          <span class="cthy-memory-crown" data-theme-part="memory-meter" aria-hidden="true">
+          <svg viewBox="0 0 144 46" data-cthy-signal="iris-coronation">
+            <defs>
+              <linearGradient id="cthy-enamel" x2="0" y2="1">
+                <stop stop-color="#ffffff"/><stop offset=".4" stop-color="var(--cthy-glass)"/><stop offset="1" stop-color="var(--cthy-depth)"/>
+              </linearGradient>
+            </defs>
+            <path class="cthy-memory-tide" d="M1 31Q22 22 45 31T94 31T143 31"/>
+            <path class="cthy-memory-thorn" d="M5 25Q24 11 45 25T72 23Q80 35 99 25T139 25"/>
+            ${[0,1].map(side=>`<g transform="${side?'translate(144 0) scale(-1 1)':''}">
+              <g class="cthy-pinion">
+                <path class="cthy-silver" d="M65 29C40 29 38 7 11 11Q24 13 30 20L22 19Q32 29 48 30L40 33Q54 35 65 29Z"/>
+                <path class="cthy-briar" d="M66 29Q43 24 37 3L36 13Q28 5 13 6Q29 10 32 20L21 15Q30 29 46 29L41 35Q55 30 66 29Z"/>
+                <path d="M12 8Q32 10 43 23Q50 30 64 29M33 19L27 12M47 26L43 17" stroke="var(--cthy-gold)" stroke-width=".9"/>
+              </g>
+              <path class="cthy-coronet" d="M72 34L53 30L48 12L60 23L61 9L72 24Z"/>
+              <path d="M72 33L54 28L50 16M55 31L72 36" stroke="var(--cthy-gold)" stroke-width="1.3"/>
+            </g>`).join("")}
+            <path class="cthy-memory-blade" d="M72 1L77 17L74 25L72 39L70 25L67 17Z"/>
+            <path class="cthy-gemlight" d="M72 12L76 22L72 29L68 22Z"/>
+            ${[8,26,44,72,100,118,136].map((x,i)=>`<circle cx="${x}" cy="${[29,35,39,41,39,35,29][i]}" r="1.25" style="--i:${Math.abs(i-3)}"/>`).join("")}
+          </svg>
         </span>`,
       },
       syncPanel: {
@@ -78,7 +98,9 @@ registerTheme({
         className: "cthy-triad-panel",
         html: `<span class="cthy-triad-copy" data-theme-part="sync-copy"><small>${config.syncLabel}</small><b>${config.syncTitle} <strong>${config.syncValue}</strong><em>/${config.syncTotal}</em></b></span>
         <span class="cthy-triad-core" data-theme-part="sync-core" data-cthy-sync-fx="dual-crown-tide-v2" aria-hidden="true"><svg viewBox="0 0 48 48"><g class="cthy-sync-halo" fill="none"><circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="15" stroke-dasharray="3 4"/><path d="M4 25h7m26 0h7M24 4v7m0 26v7"/></g><g class="cthy-sync-blades"><path style="--i:0" d="m24 5 3 17-3 8-3-8Z"/><path style="--i:1" d="m9 14 12 10 2 7-7-3-11-9Z"/><path style="--i:2" d="m39 14-12 10-2 7 7-3 11-9Z"/></g><circle class="cthy-sync-gem" cx="24" cy="31" r="3"/></svg><b>${config.syncCore}</b><small>${config.syncCoreLabel}</small></span>
-        <span class="cthy-triad-meter" data-theme-part="sync-meter">${Array.from({ length: 11 }, (_, i) => `<i style="--i:${i};--h:${9 + ((i * 5) % 16)}px"><b></b></i>`).join("")}</span>
+        <span class="cthy-triad-meter" data-theme-part="sync-meter">
+          ${[5,9,23,10,6,29,6,10,23,9,5].map((h,i)=>`<i class="${h>20?'cthy-sword':'cthy-wake'}" style="--h:${h}px;--i:${Math.abs(5-i)};--delay:${i === 2 ? 0 : i === 8 ? .48 : .96}s"><b></b></i>`).join("")}
+        </span>
         <span class="cthy-triad-state" data-theme-part="sync-state"><small>${config.syncStateLabel}</small><b><i></i>${config.syncState}</b></span>`,
       },
       composerAccessory: {

@@ -234,8 +234,6 @@ internal sealed class ArchiveThemeFixture : IDisposable
             schemaVersion = 2,
             id = "fixture.archive-theme",
             name = "Fixture Archive Theme",
-            version = "1.0",
-            author = "Tests",
             engineVersion = 2,
             type = "advanced",
             template = new { id = "flagship", version = "1.0", style = "shared" },

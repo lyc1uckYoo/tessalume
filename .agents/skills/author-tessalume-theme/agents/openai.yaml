@@ -1,4 +1,4 @@
 interface:
-  display_name: "Tessalume Flagship Theme Author"
-  short_description: "Create, upgrade and verify flagship themes in place"
-  default_prompt: "Use $author-tessalume-theme to create, upgrade in place or repair a Tessalume Flagship Template 1.0 character theme with eleven finished assets, versioned six-slot artwork defaults, CSS ownership isolation, blocking validation, build, and runtime QA."
+  display_name: "Tessalume 旗舰主题"
+  short_description: "角色调研与编号审图、主题制作、原位优化和亮暗验收"
+  default_prompt: "使用 $author-tessalume-theme 按当前需求制作或优化主题。先定范围，按角色设计构图与动效，依据视觉验收表和模板契约验证。"

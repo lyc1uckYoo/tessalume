@@ -31,7 +31,7 @@ def projection(slot):
     for axis in ("x", "y"):
         placement["position" + axis.upper()] = measure(p["position"][axis], "kind")
         geometry["origin" + axis.upper()] = measure(p["origin"][axis], "kind")
-    return dict(e, placement=placement, themeAssetKey=slot["asset"], compositionMode="theme",
+    return dict(e, placement=placement, themeAssetKey=slot["asset"], compositionMode="custom" if slot.get("customPlacement") else "theme",
                 motion=slot.get("motion"), responsiveVariants=slot.get("responsiveVariants", []),
                 hueRotation=e["hueRotate"],
                 overlayColor=e["overlay"]["color"], overlayOpacity=e["overlay"]["opacity"])
@@ -61,7 +61,7 @@ main{flex:1;height:100vh;min-width:0}
 .composer-surface-chrome{flex-direction:column;padding:12px;gap:6px}
 textarea{background:transparent;border:0;font:14px sans-serif;resize:none}
 ._footer_fixture{display:flex;gap:6px}
-button{background:transparent;border:1px solid transparent;border-radius:16px;color:inherit;padding:4px 8px}
+button{background:transparent;border:0;border-radius:0;color:inherit;padding:4px 8px}
 </style>
 <aside class="app-shell-left-panel"><div style="padding:16px;line-height:2.5">Codex<br>新聊天<br>分支空间<br>插件<br>置顶</div>
 <div data-app-action-sidebar-project-row>项目</div><div data-app-action-sidebar-thread-row>角色档案</div>
@@ -71,8 +71,9 @@ button{background:transparent;border:1px solid transparent;border-radius:16px;co
 COMPOSER = """
 <div class="fixture-editor"><div class="composer-surface-chrome" data-composer-surface-variant="default">
 <textarea placeholder="和 Codex 一起工作"></textarea>
-<div class="_footer_fixture"><button aria-label="添加">＋</button><button>完全访问</button>
-<button style="margin-left:auto" class="_ModelPickerTrigger_fixture">模型</button>
+<div class="_footer_fixture"><button aria-label="添加">＋</button><button data-composer-navigation-target="permissions" aria-label="更改权限"><span>完全访问</span></button>
+<span role="img" aria-label="上下文用量 30%" style="margin-left:auto;align-self:center;width:16px;height:16px"><svg width="16" height="16"><circle cx="8" cy="8" r="5" stroke="currentColor" stroke-dasharray="10 22" fill="none"/></svg></span>
+<button data-composer-navigation-target="reasoning"><span class="_ModelPickerTrigger_fixture">模型</span></button>
 <button aria-label="听写">听写</button><button aria-label="发送">↑</button></div></div></div>
 """
 HOME = '<div>' * 6 + '<div data-testid="home-icon"></div>' + '</div>' * 6 + COMPOSER
@@ -83,6 +84,8 @@ TASK = """
 <div style="padding-top:22vh!important;margin:auto;width:min(65%,680px)">
 <div class="NS-message-user"><div data-user-message-bubble="true" style="width:max-content;margin-left:auto">好</div></div>
 <div class="NS-message-assistant"><div class="NS-markdown">这是亮暗阅读测试。<br>检查边框和文字对比度。<pre>const ready = true</pre></div></div>
+<div data-summary-panel-variant="summary"><div><div><section><button aria-expanded="true">文件修改</button>
+<button data-slot="thread-summary-panel-item-button">example.txt +1</button></section></div></div></div>
 </div>""" + COMPOSER + "</div>"
 
 METRICS = """() => {
@@ -99,7 +102,29 @@ METRICS = """() => {
       overflowX:e.scrollWidth>e.clientWidth+1 && e.clientWidth>0});
   }
   const sidebar='aside.app-shell-left-panel', editor='.composer-surface-chrome';
-  return {classes:document.documentElement.className, layout:root.dataset.tessalumeRightRail,
+  const frame = e => {
+    if (!e) return null;
+    const s=getComputedStyle(e);
+    return {border:s.border, radius:s.borderRadius, shadow:s.boxShadow, color:s.color,
+      fill:s.backgroundColor, visible:!!e.getClientRects().length};
+  };
+  const title=q('[data-tessalume-surface="task-title"]');
+  const controls=[...q('._footer_fixture').children].map(e=>({
+    name:e.ariaLabel || e.textContent, outer:frame(e), label:frame(e.querySelector('span'))
+  }));
+  const portraits=[...root.querySelectorAll('[data-theme-part="task-card-art"]')].map(e=>{
+    const card=e.closest('[data-theme-role]');
+    const key=card.dataset.themeRole + (card.dataset.themePriority ? '-'+card.dataset.themePriority : '');
+    const image=getComputedStyle(e).backgroundImage;
+    const selected=['','-dark'].filter(s=>{
+      const token=getComputedStyle(e).getPropertyValue('--tessalume-asset-'+key+s).trim();
+      return token && image===token;
+    }).map(s=>key+s);
+    return {key,selected,visible:!!e.getClientRects().length};
+  });
+  return {controls, portraits, title:frame(title),
+    titleMarks:title ? ['::before','::after'].map(p=>getComputedStyle(title,p).content) : [],
+    classes:document.documentElement.className, layout:root.dataset.tessalumeRightRail,
     meterDimensions:[...root.querySelectorAll('[data-theme-part="sync-meter"] > *')].map(e => [e.offsetWidth, e.offsetHeight]),
     editorOverflow:q(editor).scrollHeight > q(editor).clientHeight+1,
     sidebarSize:style(sidebar,'::after').backgroundSize,
@@ -123,7 +148,7 @@ def main():
     for folder in (theme, repo / "themes", repo / "dist", repo / "optimized-themes"):
         if out.is_relative_to(folder):
             cli.error("Choose an output directory outside themes and build output")
-    errors = validate_theme(repo, theme, None, False)
+    errors = validate_theme(repo, theme, False)
     if errors:
         cli.error("\n".join(errors))
     try:
@@ -163,6 +188,10 @@ def main():
                 key = page+"-"+mode
                 results[key]=tab.evaluate(METRICS)
                 tab.screenshot(path=out/(key+".png"))
+                action = tab.locator('._footer_fixture button').last
+                action.evaluate("e=>{e.ariaLabel='停止';e.textContent='■'}")
+                results[key]["stop"] = tab.evaluate(METRICS)["controls"][-1]
+                action.evaluate("e=>{e.ariaLabel='发送';e.textContent='↑'}")
         browser.close()
     (out/"metrics.json").write_text(json.dumps(results,indent=2,ensure_ascii=False),encoding="utf8")
     print(f"Fixture only: {manifest['id']} {digest[:12]} -> {out}")

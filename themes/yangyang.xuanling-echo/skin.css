@@ -710,61 +710,20 @@ html.xyl-theme.electron-dark .xyl-window-bar {
 .xyl-memory {
   border:1px solid var(--xyl-line);
   border-radius:18px 3px 18px 3px;
-  background:var(--xyl-memory-art) center top/100% auto no-repeat,color-mix(in srgb,var(--xyl-solid) 94%,transparent);
+  background:var(--xyl-memory-art) center top/auto 92% no-repeat,color-mix(in srgb,var(--xyl-solid) 94%,transparent);
   box-shadow:var(--xyl-shadow);
   backdrop-filter:blur(14px);
 }
 
-.xyl-memory::after {
-  content:"";
-  position:absolute;
-  z-index:0;
-  inset:52px 0 0;
-  background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--xyl-solid) 97%,transparent) 35%);
-}
-
-.electron-dark .xyl-memory::after {
-  background:linear-gradient(180deg,transparent,rgba(8,16,36,.98) 37%);
-}
-
-.xyl-memory>* {
-  position:relative;
-  z-index:1;
-}
-
-.xyl-memory small {
-  border-bottom:1px solid var(--xyl-line-gold);
-  color:var(--xyl-blue);
-  font:700 6px/1 var(--xyl-mono);
-  letter-spacing:.09em;
-}
-
-.xyl-memory p {
-  color:var(--xyl-text-2);
-  font-size:8px;
-  line-height:1.55;
-}
-
-.xyl-memory span {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  position:relative;
-  height:22px;
-  padding:3px 1px;
-  isolation:isolate;
-}
-
-.xyl-memory span::before {
-  content:"苍翎 · 六音";
-  position:absolute;
-  left:0;
-  top:-9px;
-  color:color-mix(in srgb,var(--xyl-gold) 80%,var(--xyl-text-3));
-  font:700 5px/1 var(--xyl-serif);
-  letter-spacing:.12em;
-}
-
+.xyl-memory::after {content:"";position:absolute;inset:0;background:linear-gradient(transparent 59%,var(--xyl-solid) 92%);pointer-events:none}
+.xyl-memory [data-theme-part="memory-meter"] {display:block;position:absolute;inset:auto 0 10px;height:44px;z-index:1;pointer-events:none}
+.xyl-memory svg {display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 1px 1px var(--xyl-solid))}
+.xyl-night {display:none}
+.electron-dark .xyl-night {display:inline}
+.xyl-swift {transform-origin:72px 24px;animation:xyl-glide 4.8s ease-in-out infinite}
+.xyl-gust {stroke-dasharray:32 12;animation:xyl-breeze 6s linear infinite}
+@keyframes xyl-glide {40% {transform:rotate(-6deg) scaleX(.92)}65% {transform:rotate(3deg)}}
+@keyframes xyl-breeze {to {stroke-dashoffset:-132}}
 .xyl-memory span i {
   width:12px;
   height:15px;
@@ -809,6 +768,16 @@ html.xyl-theme.electron-dark .xyl-phases i,html.xyl-theme.electron-dark .xyl-mem
   background:linear-gradient(135deg,#e3fbff 0 12%,#57d6ee 34%,#316fca 66%,#33256f);
   box-shadow:0 0 12px rgba(86,211,240,.48);
 }
+
+.xyl-memory > small:first-child {position:absolute;left:10px;bottom:-1px;z-index:2;color:var(--xyl-text);font:700 6px/1 var(--xyl-mono);letter-spacing:.09em;white-space:nowrap}
+.xyl-memory span i {position:absolute;translate:-50% -50%;width:7px;height:8px}
+.xyl-memory span i:nth-of-type(1) {left:8px;top:25px}
+.xyl-memory span i:nth-of-type(2) {left:22px;top:29px}
+.xyl-memory span i:nth-of-type(3) {left:37px;top:34px}
+.xyl-memory span i:nth-of-type(4) {left:107px;top:34px}
+.xyl-memory span i:nth-of-type(5) {left:122px;top:29px}
+.xyl-memory span i:nth-of-type(6) {left:136px;top:25px}
+
 
 /* 08 Sync-panel skin */
 /* 08 同步面板皮肤：同步率、核心环、频谱与状态读数。 */
@@ -883,17 +852,19 @@ html.xyl-theme.electron-dark .xyl-phases i,html.xyl-theme.electron-dark .xyl-mem
   transform:rotate(35deg);
 }
 
-.xyl-resonance-core>small {
+.xyl-resonance-core>small {position:absolute;clip-path:inset(50%)}
+.xyl-resonance-core>b {color:var(--xyl-text);text-shadow:0 0 3px var(--xyl-solid)}
+.xyl-resonance-meter::before {
+  content:"";
   position:absolute;
-  right:-8px;
-  bottom:-5px;
-  color:var(--xyl-gold);
-  font:700 5px/1 var(--xyl-mono);
-  letter-spacing:.06em;
-  transform:rotate(35deg);
+  width:100%;
+  height:12px;
+  border-bottom:1px solid var(--xyl-gold);
+  border-radius:50%;
+  opacity:.7;
 }
-
 .xyl-resonance-meter {
+  position:relative;
   display:flex;
   flex:1;
   align-items:center;
@@ -904,8 +875,9 @@ html.xyl-theme.electron-dark .xyl-phases i,html.xyl-theme.electron-dark .xyl-mem
 
 .xyl-resonance-meter>i {
   position:relative;
-  width:7px;
+  width:9px;
   height:var(--h);
+  clip-path:polygon(100% 0,90% 37%,62% 46%,91% 42%,68% 73%,29% 92%,15% 100%,0 72%,10% 39%,33% 57%,26% 27%);
   border-radius:82% 18% 82% 18%;
   background:linear-gradient(180deg,#ecfeff,var(--xyl-cyan) 38%,var(--xyl-blue) 76%,var(--xyl-indigo));
   box-shadow:0 0 7px color-mix(in srgb,var(--xyl-cyan) 46%,transparent);
@@ -1022,7 +994,7 @@ html.xyl-theme .xyl-task-title svg {
 }
 
 html.xyl-theme .xyl-task-title::after {
-  content:"AZURE PLUME / 09";
+  content:"AZURE PLUME / 06";
   display:inline-flex!important;
   position:static!important;
   inset:auto!important;
@@ -1034,6 +1006,8 @@ html.xyl-theme .xyl-task-title::after {
   letter-spacing:.12em;
   white-space:nowrap;
   pointer-events:none;
+  border-inline-start:1px solid var(--xyl-gold);
+  padding-inline-start:9px;
 }
 
 html.xyl-theme.electron-dark .xyl-task-header {
@@ -1052,7 +1026,7 @@ html.xyl-theme.electron-dark .xyl-task-title svg {
 }
 
 html.xyl-theme.electron-dark .xyl-task-title::after {
-  content:"XUANLING / PLUME SEAL";
+  content:"XUANLING / 06";
   color:color-mix(in srgb,var(--xyl-gold) 88%,var(--xyl-text-3));
 }
 
@@ -1418,21 +1392,7 @@ html.xyl-theme.electron-dark .composer-surface-chrome {
   border-color:rgba(74,188,224,.73)!important;
 }
 
-.xyl-theme .composer-surface-chrome::after {
-  content:"";
-  position:absolute;
-  pointer-events:none;
-  left:20px;
-  right:20px;
-  top:8px;
-  height:8px;
-  border-top:1px solid var(--xyl-cyan);
-  border-radius:50%;
-  opacity:.54;
-  animation:xyl-bowline 5s ease-in-out infinite;
-  border-top-color:var(--xyl-cyan);
-  box-shadow:0 -2px 12px color-mix(in srgb,var(--xyl-cyan) 45%,transparent);
-}
+
 
 .xyl-theme .composer-surface-chrome [class*="_footer_"] {
   position:relative;
@@ -1508,14 +1468,14 @@ html.xyl-theme.electron-dark .composer-surface-chrome {
   box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--xyl-cyan) 13%,transparent),0 4px 13px color-mix(in srgb,var(--xyl-cyan) 18%,transparent)!important;
 }
 
-.xyl-theme .composer-surface-chrome :is(button[aria-label="停止"],button[aria-label*="发送"],button[aria-label="听写"]+button,button[class~="bg-token-foreground"]) {
+.xyl-theme .composer-surface-chrome :is(button[aria-label*="停止"],button[aria-label*="stop" i],button[aria-label*="发送"],button[aria-label*="send" i],button[aria-label="听写"]+button,button[class~="bg-token-foreground"]) {
   color:#f8ffff!important;
   background:radial-gradient(circle at 34% 27%,#a4eff5 0 7%,transparent 9%),linear-gradient(145deg,#2c9ed0,#245eb3 58%,#1a3165)!important;
   border:1px solid color-mix(in srgb,var(--xyl-gold) 76%,#fff)!important;
   box-shadow:0 0 0 2px color-mix(in srgb,var(--xyl-cyan) 13%,transparent),0 6px 18px color-mix(in srgb,var(--xyl-blue) 42%,transparent),inset 0 1px rgba(255,255,255,.38)!important;
 }
 
-.xyl-theme .composer-surface-chrome :is(button[aria-label="停止"],button[aria-label*="发送"],button[aria-label="听写"]+button,button[class~="bg-token-foreground"]) svg {
+.xyl-theme .composer-surface-chrome :is(button[aria-label*="停止"],button[aria-label*="stop" i],button[aria-label*="发送"],button[aria-label*="send" i],button[aria-label="听写"]+button,button[class~="bg-token-foreground"]) svg {
   color:#f8ffff!important;
 }
 
@@ -1721,6 +1681,107 @@ html.xyl-theme.electron-dark .xyl-plume-resonance {
 /* 11 Character components */
 /* 11 角色专属组件：角色专属装饰与组件。 */
 
+html.xyl-theme [data-theme-part="identity-copy"] b {font-size:13px;line-height:1.16}
+html.xyl-theme [data-theme-part="identity-copy"] small {font-size:11px;line-height:1.2;letter-spacing:.025em}
+html.xyl-theme [data-theme-part="hero-kicker"],
+html.xyl-theme [data-theme-part="hero-note"] small {font-size:clamp(13px,.8vw,15px)}
+html.xyl-theme [data-theme-part="hero-note"] strong {font-size:clamp(15px,1vw,17px)}
+html.xyl-theme .xyl-hero-copy > p {font-size:clamp(16px,1vw,18px)}
+
+
+
+html.xyl-theme .composer-surface-chrome:focus-within::before {opacity:1;background-position:100% center}
+@media (prefers-reduced-motion:no-preference) {
+  html.xyl-theme:not([data-tessalume-motion="off"]):not([data-tessalume-motion="reduced"]) .composer-surface-chrome:focus-within::before {
+    animation:xyl-windquill 3.4s ease-in-out infinite alternate;
+  }
+}
+@keyframes xyl-windquill {from {background-position:0% center} to {background-position:100% center}}
+
+@media(max-width:920px) {html.xyl-theme .xyl-task-title::after {display:none!important}}
+html.xyl-theme .xyl-task-title span.truncate {border:0!important;box-shadow:none!important;background:transparent!important}
+html.xyl-theme:is([data-tessalume-motion="off"],[data-tessalume-motion="reduced"]) #tessalume-theme-root * {animation:none!important}
+/* The chrome supplies the editor focus ring. Keep button focus independent. */
+html.xyl-theme .composer-surface-chrome :is(textarea,[contenteditable="true"]):focus-visible {
+  outline:none!important;
+}
+/* Replace the draft crest and rail with separate character-specific layers. */
+/* One outer contour per control. Never frame the text inside it. */
+html.xyl-theme .composer-surface-chrome {
+  --edge-a:#245d9a;
+  --edge-b:#268a99;
+  isolation:isolate;
+  position:relative;
+}
+html.xyl-theme.electron-dark .composer-surface-chrome {
+  --edge-a:#84e0ff;
+  --edge-b:#b9a8ff;
+}
+html.xyl-theme .composer-surface-chrome::before,
+html.xyl-theme .composer-surface-chrome::after {
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  z-index:2;
+}
+html.xyl-theme .composer-surface-chrome::before {
+  top:1px;
+  left:50%;
+  translate:-50% 0;
+  width:min(44%,198px);
+  height:12px;
+  mask:url("data:image/svg+xml,%3Csvg xmlns%3D%22http%3A//www.w3.org/2000/svg%22 viewBox%3D%220 0 200 14%22%3E%3Cpath d%3D%22M1 8Q36 2 76 9T117 6Q146 1 199 7M46 11Q63 13 86 9%22 stroke%3D%22white%22 fill%3D%22none%22/%3E%3Cpath fill%3D%22white%22 d%3D%22M79 12Q88 3 98 3L96 6L120 0Q116 7 105 8L108 5Q98 12 79 12ZM67 1L70 6L67 10L64 6ZM133 2L136 6L133 10L130 6Z%22/%3E%3C/svg%3E") center/contain no-repeat;
+  background:linear-gradient(90deg,transparent,var(--edge-a) 28%,var(--edge-b) 50%,var(--edge-a) 72%,transparent);
+  clip-path:none;
+  transform:none;
+  opacity:1;
+}
+html.xyl-theme .composer-surface-chrome::after {
+  inset:0 16px auto;
+  border:0;
+  clip-path:none;
+  width:auto;
+  height:2px;
+  background:linear-gradient(90deg,transparent,var(--edge-b) 18%,var(--edge-a) 42%,#fff 50%,var(--edge-a) 58%,var(--edge-b) 82%,transparent);
+  background-size:175% 100%;
+  box-shadow:0 1px 8px color-mix(in srgb,var(--edge-a) 30%,transparent);
+  opacity:.68;
+  animation:xyl-edge-trace 6s ease-in-out infinite alternate;
+}
+
+html.xyl-theme .composer-surface-chrome:focus-within::after {opacity:1;animation-duration:2.7s}
+html.xyl-theme .composer-surface-chrome:focus-within::before {filter:drop-shadow(0 0 3px var(--edge-b))}
+html.xyl-theme .composer-surface-chrome [class*="_footer_"] button {
+  border-radius:999px!important;
+}
+html.xyl-theme .composer-surface-chrome [class*="_footer_"] button:not([class~="bg-token-foreground"],[aria-label*="发送"],[aria-label*="send" i],[aria-label*="停止"],[aria-label*="stop" i]) {
+  border:1px solid color-mix(in srgb,var(--edge-a) 48%,transparent)!important;
+  color:var(--xyl-text)!important;
+  background:color-mix(in srgb,var(--edge-a) 7%,transparent)!important;
+  box-shadow:none!important;
+}
+html.xyl-theme .composer-surface-chrome [class*="_footer_"] button:not(:disabled,[aria-disabled="true"]):is(:hover,:focus-visible,[aria-expanded="true"],[data-state="open"]) {
+  border-color:var(--edge-b)!important;
+  background-color:color-mix(in srgb,var(--edge-a) 18%,transparent)!important;
+}
+html.xyl-theme .composer-surface-chrome [class*="_footer_"] button:focus-visible {
+  outline:2px solid var(--edge-a)!important;
+  outline-offset:1px;
+}
+html.xyl-theme .composer-surface-chrome [class*="_footer_"] button:is(:disabled,[aria-disabled="true"]) {opacity:.55;box-shadow:none!important}
+html.xyl-theme .composer-surface-chrome :is([data-composer-navigation-target="permissions"],[data-composer-navigation-target="reasoning"],button:has([class*="_ModelPickerTrigger"])) span {
+  border:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+
+
+@keyframes xyl-edge-trace {to {background-position:100% center}}
+html.xyl-theme .composer-surface-chrome:focus-within {
+  transform:none;
+  border-color:var(--edge-a)!important;
+  box-shadow:inset 3px 0 var(--edge-b),0 0 16px color-mix(in srgb,var(--edge-a) 30%,transparent)!important;
+}
 /* 12 Theme-only media behavior */
 /* 12 主题专属响应式与动效降级：尺寸适配与减少动效。 */
 @media(prefers-reduced-motion:reduce) {
@@ -1750,6 +1811,19 @@ html.xyl-theme.electron-dark .xyl-plume-resonance {
   .xyl-plume-resonance::before,.xyl-resonance-core>i,.xyl-resonance-meter>i,.xyl-resonance-state b>i {
     animation:none!important;
   }
+}
+
+/* The native composer lives outside the theme root. */
+html.xyl-theme:is([data-tessalume-motion="off"],[data-tessalume-motion="reduced"]) .composer-surface-chrome::before,
+html.xyl-theme:is([data-tessalume-motion="off"],[data-tessalume-motion="reduced"]) .composer-surface-chrome::after {
+  animation:none!important;
+}
+@media (prefers-reduced-motion:reduce) {
+  html.xyl-theme .composer-surface-chrome::before,
+  html.xyl-theme .composer-surface-chrome::after,
+  html.xyl-theme #tessalume-theme-root *,
+  html.xyl-theme #tessalume-theme-root *::before,
+  html.xyl-theme #tessalume-theme-root *::after {animation:none!important}
 }
 
 /* 13 Character keyframes */
@@ -2088,7 +2162,7 @@ html.xyl-theme.electron-dark .xyl-plume-resonance {
 
 @keyframes xyl-resonance-wave {
   0%,100% {
-    opacity:.34;
+    opacity:.78;
     transform:translateY(3px) rotate(-36deg) scale(.78);
   }
 

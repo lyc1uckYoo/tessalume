@@ -17,10 +17,49 @@ registerTheme({
         taskLeft: { tag: "aside", className: "sk3-task-card sk3-task-left", html: `<i data-theme-part="task-card-art"></i><div data-theme-part="task-card-caption"><b>文明 · 留声</b><small>ARCHIVE ECHO / 01</small></div>` },
         taskSecondary: { tag: "aside", className: "sk3-task-card sk3-task-right sk3-task-butterfly", html: `<i data-theme-part="task-card-art"></i><div data-theme-part="task-card-caption"><b>镜海 · 蝶渡</b><small>RESONANCE TIDE / 02</small></div>` },
         taskPrimary: { tag: "aside", className: "sk3-task-card sk3-task-right sk3-task-tethys", html: `<i data-theme-part="task-card-art"></i><div data-theme-part="task-card-caption"><b>泰缇斯 · 溯算</b><small>CORE COMPUTE / 03</small></div>` },
-        memory: { tag: "aside", className: "sk3-memory", html: `<small>TETHYS · 潮汐记忆</small><p>${config.memory}</p><span data-theme-part="memory-meter">${Array.from({length:7},(_,i)=>`<i style="--n:${i}"></i>`).join("")}</span>` },
+        memory: { tag: "aside", className: "sk3-memory", html: `<small>${config.memoryLabel}</small>
+          <span class="sk3-memory-array" data-theme-part="memory-meter">
+            <svg viewBox="0 0 144 44" data-sk3-signal="tide-wings" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="sk3-nacre" x2=".3" y2="1">
+                  <stop stop-color="#d9ffff"/><stop offset=".28" stop-color="#49d0ed"/>
+                  <stop offset=".7" stop-color="#2966bf"/><stop offset="1" stop-color="#442e89"/>
+                </linearGradient>
+                <linearGradient id="sk3-dusk" x2=".85" y2="1">
+                  <stop stop-color="#9ffaff"/><stop offset=".36" stop-color="#5865d4"/>
+                  <stop offset=".78" stop-color="#211d59"/><stop offset="1" stop-color="#de9ffd"/>
+                </linearGradient>
+              </defs>
+              <g class="sk3-day" stroke="#388cc3">
+                <path d="M2 28Q20 11 39 24T72 29T105 24T142 28" stroke-width="1.5"/>
+                <path class="sk3-surf" d="M4 32Q21 24 36 31T72 33T108 31T140 32" stroke="#36bdd7"/>
+                <ellipse cx="72" cy="35" rx="31" ry="5" opacity=".6"/>
+              </g>
+              <g class="sk3-night" stroke="#a391f9" stroke-width=".8">
+                <path d="M2 29L18 10L32 26L49 17L72 35L95 17L112 26L126 10L142 29M2 29L32 26L59 36H85L112 26L142 29"/>
+                <ellipse class="sk3-surf" cx="72" cy="22" rx="62" ry="14" stroke="#78e4ff"/>
+                <path d="M18 3L20 9L25 10L20 12L18 18L16 12L11 10L16 9ZM126 3L128 9L133 10L128 12L126 18L124 12L119 10L124 9Z" fill="#fbf3ff"/>
+              </g>
+              ${[1,-1].map(side=>`<g transform="translate(72 22) scale(${side} 1)">
+                <g class="sk3-tidal-wing">
+                  <path d="M0 1Q11 -19 37 -19L27 -7L31 -8Q24 2 10 3L23 6Q16 12 10 11L5 19Z" stroke="var(--sk3-wing-edge)" fill="var(--sk3-wing)"/>
+                  <path d="M2 1L32 -16L20 -4ZM5 4L18 6L10 9Z" fill="#c5faff" opacity=".82"/>
+                  <path d="M2 1L16 -12L19 -8L32 -16M3 4L9 12L10 7L20 6M1 0Q1 -9 7 -13" stroke="#f4f9ff" stroke-width=".75"/>
+                  <circle cx="17" cy="-9" r="1.5" fill="#fff8bc"/>
+                  <circle cx="9" cy="7" r="1.1" fill="white"/>
+                </g>
+              </g>`).join("")}
+              <path d="M72 8L77 21L72 37L67 21Z" fill="#254693" stroke="#ffeab0"/>
+              <path d="M72 12L73 20L79 22L73 23L72 32L71 23L65 22L71 20Z" fill="#dfffff"/>
+            </svg>
+            ${[[5,27],[18,17],[32,26],[72,22],[112,26],[126,17],[139,27]].map(([x,y],i)=>`<i style="--n:${i};left:${x}px;top:${y}px"></i>`).join("")}</span>` },
         syncPanel: { tag: "div", className: "sk3-link-sync", html: `<span class="sk3-sync-copy" data-theme-part="sync-copy"><small>TETHYS · PROBABILITY SEA</small><b>潮汐同步 <strong>97</strong><em>/ 100</em></b></span>
           <span class="sk3-orbit" data-theme-part="sync-core"><i></i><i></i><i></i><b></b><small>SONATA OF SHORES</small></span>
-          <span class="sk3-sync-spectrum" data-theme-part="sync-meter">${Array.from({length:18},(_,i)=>`<i style="--i:${i};--h:${6 + (i % 5) * 4}px"></i>`).join("")}</span>
+          <span class="sk3-sync-spectrum" data-theme-part="sync-meter"><svg viewBox="0 0 100 32" fill="none" aria-hidden="true">
+              <path d="M0 16Q12 -6 25 16T50 16T75 16T100 16" stroke="var(--sk3-cyan)"/>
+              <path d="M0 16Q12 38 25 16T50 16T75 16T100 16" stroke="var(--sk3-violet)"/>
+            </svg>
+            ${Array.from({length:18},(_,i)=>`<i style="--i:${i};left:${(i%9+1)*10}%;top:${50+(i<9?1:-1)*34*Math.sin((i%9+1)*Math.PI*.4)}%"></i>`).join("")}</span>
           <span class="sk3-sync-state" data-theme-part="sync-state"><small>BLACK SHORES</small><b>共鸣</b></span>` },
         composerAccessory: { tag: "div", className: "sk3-weapon-charm", html: `<svg class="sk3-stellar-symphony" viewBox="0 0 100 100" aria-hidden="true">
             <defs>

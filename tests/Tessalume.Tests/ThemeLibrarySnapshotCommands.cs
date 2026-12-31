@@ -50,9 +50,26 @@ internal static partial class TestSuite
                     ArrangeMainSurface(window);
                     await window.HeroReady;
                     ArrangeMainSurface(window);
-                    Ensure(window.ThemeItems.ActualHeight > 0 && window.HeroImage.Source is not null,
+                    Ensure(window.ThemeItems.ActualHeight > 0 && window.HeroSurface.Fill is System.Windows.Media.ImageBrush { ImageSource: not null },
                         "The theme library cards and artwork must be visible in the product layout.");
                     SaveWindowContent(window, librarySnapshotPath);
+                    if (window.Filmstrip.ScrollableWidth > 0.5)
+                    {
+                        var card = (FrameworkElement)window.ThemeItems.ItemContainerGenerator.ContainerFromIndex(0);
+                        Ensure(card.ActualWidth > 0 && Math.Abs(window.Filmstrip.ViewportWidth / card.ActualWidth -
+                            Math.Round(window.Filmstrip.ViewportWidth / card.ActualWidth)) < 0.01,
+                            "A page must fit complete preview cards.");
+                        window.Filmstrip.ScrollToLeftEnd();
+                        window.AdaptiveViewport.UpdateLayout();
+                        Ensure(!window.PreviousPageButton.IsEnabled && window.NextPageButton.IsEnabled,
+                            "Only forward paging should be available at the beginning.");
+                        window.Filmstrip.ScrollToRightEnd();
+                        window.AdaptiveViewport.UpdateLayout();
+                        Ensure(window.PreviousPageButton.IsEnabled && !window.NextPageButton.IsEnabled,
+                            "Only backward paging should be available at the end.");
+                        window.Filmstrip.ScrollToLeftEnd();
+                        window.AdaptiveViewport.UpdateLayout();
+                    }
                     ArrangeMainSurface(window, new Size(window.MinWidth, window.MinHeight));
                     Ensure(window.Filmstrip.ViewportWidth > 0 && window.ActivateButton.ActualWidth > 0,
                         "The compact launcher must keep browsing and activation available.");
@@ -61,7 +78,7 @@ internal static partial class TestSuite
                     if (!string.IsNullOrWhiteSpace(libraryDarkSnapshotPath))
                     {
                         SetStudioThemeForSnapshot(window, true);
-                        await window.HeroReady;
+                        await Task.WhenAll(window.HeroReady, window.PreviewsReady);
                         ArrangeMainSurface(window);
                         SaveWindowContent(window, libraryDarkSnapshotPath);
                         SetStudioThemeForSnapshot(window, false);

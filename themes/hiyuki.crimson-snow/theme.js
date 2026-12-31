@@ -14,7 +14,47 @@ registerTheme({
         taskLeft: { tag: "aside", className: "hy3-task-card hy3-task-left", html: `<i data-theme-part="task-card-art"></i><div data-theme-part="task-card-caption"><b>愿望 · 结绳</b><small>VOW RECORD / 01</small></div>` },
         taskSecondary: { tag: "aside", className: "hy3-task-card hy3-task-right hy3-task-present", html: `<i data-theme-part="task-card-art"></i><div data-theme-part="task-card-caption"><b>常世 · 居合</b><small>PRESENT SELF / 02</small></div>` },
         taskPrimary: { tag: "aside", className: "hy3-task-card hy3-task-right hy3-task-foreclaimed", html: `<i data-theme-part="task-card-art"></i><div data-theme-part="task-card-caption"><b>预求 · 归刃</b><small>FORECLAIMED / 03</small></div>` },
-        memory: { tag: "aside", className: "hy3-memory", html: `<small>SPECIAL RESPONSE · 愿望档案</small><p>${config.memory}</p><span class="hy3-memory-sigil" data-theme-part="memory-meter" aria-hidden="true"><svg viewBox="0 0 122 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path class="hy3-memory-vow" d="M8 20c10-15 23-15 32-3 8 11 18 11 27-2 10-15 24-13 32 1 6 10 12 10 18 2"/><path class="hy3-memory-orbit" d="M46 16c4-8 10-12 15-12s11 4 15 12c-4 8-10 12-15 12s-11-4-15-12Z"/><path class="hy3-memory-frost" d="m61 7 2.7 6.3L70 16l-6.3 2.7L61 25l-2.7-6.3L52 16l6.3-2.7L61 7Z"/><path class="hy3-memory-echo" d="M22 26h18M82 26h18"/></svg></span>` },
+        memory: { tag: "aside", className: "hy3-memory", html: `<small>${config.memoryLabel}</small>
+          <span class="hy3-memory-sigil" data-theme-part="memory-meter" aria-hidden="true"><svg viewBox="0 0 144 44" fill="none" data-hy3-signal="vow-reflection">
+            <defs>
+              <linearGradient id="hy3-rime" x2=".32" y2="1">
+                <stop stop-color="#f9ffff"/><stop offset=".35" stop-color="#88e9ff"/>
+                <stop offset=".58" stop-color="#5680c1"/><stop offset="1" stop-color="#263764"/>
+              </linearGradient>
+              <linearGradient id="hy3-lacquer" x2=".18" y2="1">
+                <stop stop-color="#ffdbc4"/><stop offset=".37" stop-color="#ed425c"/>
+                <stop offset="1" stop-color="#790d36"/>
+              </linearGradient>
+            </defs>
+            ${[0,1].map(i=>`<g transform="translate(${144*i} 0) scale(${1-2*i} 1)">
+              <g class="hy3-vow-side">
+                <path d="M2 27C17 3 35 38 51 18Q43 5 36 14C27 28 50 34 69 21" stroke="#a52f4b" stroke-width="2.4"/>
+                <path d="M2 26C17 2 35 37 51 17Q43 4 36 13C27 27 50 33 69 20" stroke="#ffc9a4" stroke-width=".9"/>
+                <path d="M19 18V29M12 26Q17 30 26 26" stroke="#966938"/>
+                <path d="M19 25L24 30L19 38L14 30Z" fill="url(#hy3-lacquer)" stroke="#dea45b"/>
+                <path d="M25 10L30 4L31 11L26 15ZM40 31L32 33L39 36Z" fill="url(#hy3-rime)" stroke="#74a7cd"/>
+              </g>
+              <g class="hy3-mirror-side">
+                <path d="M58 30L7 7L36 14L25 4L54 15L43 3L65 17Z" fill="url(#hy3-rime)" stroke="#b7e3ff" stroke-width=".8"/>
+                <path d="M57 30L7 7L35 14L55 26L28 6L54 15L63 23" fill="#243572" stroke="#8edbff" stroke-width=".6"/>
+                <path d="M5 36L33 21L25 30L58 26L28 38L36 31Z" fill="url(#hy3-lacquer)" stroke="#ff95ae" stroke-width=".7"/>
+                <path d="M10 19L15 23L7 24ZM40 36L54 32L49 39Z" fill="#d6faff"/>
+              </g>
+            </g>`).join("")}
+            <g transform="translate(11 6)"><path class="hy3-memory-vow" d="M8 20c10-15 23-15 32-3 8 11 18 11 27-2 10-15 24-13 32 1 6 10 12 10 18 2"/><path class="hy3-memory-orbit" d="M46 16c4-8 10-12 15-12s11 4 15 12c-4 8-10 12-15 12s-11-4-15-12Z"/><path class="hy3-memory-frost" d="m61 7 2.7 6.3L70 16l-6.3 2.7L61 25l-2.7-6.3L52 16l6.3-2.7L61 7Z"/><path class="hy3-memory-echo" d="M22 26h18M82 26h18"/></g>
+            <g transform="translate(72 22)">
+              <g class="hy3-snow-knot">
+                ${Array.from({length:6},(_,i)=>`<g transform="rotate(${60*i})">
+                  <path d="M0 -21L5 -13L0 -4L-5 -13Z" fill="url(#hy3-rime)" stroke="#6989bd" stroke-width=".65"/>
+                  <path d="M0 -19V-6M-6 -16L0 -10L6 -16" stroke="#fff" stroke-width="1.15"/>
+                </g>`).join("")}
+              </g>
+              <path d="M0 -11L10 -1L0 12L-10 -1Z" fill="url(#hy3-lacquer)" stroke="#ffdba2"/>
+              <path d="M-7 -1L0 -8L7 -1L0 2Z" fill="#ff99a0"/>
+              <path d="M0 -7L1 0L6 1L1 2L0 8L-1 2L-6 1L-1 0Z" fill="#fff9db"/>
+            </g>
+            <path class="hy3-cutline" d="M12 40L132 4" stroke="#e8fcff" stroke-width="1.5" pathLength="100"/>
+          </svg></span>` },
         syncPanel: { tag: "div", className: "hy3-syntax hy3-foreclaim-array", html: `<span class="hy3-syntax-copy" data-theme-part="sync-copy"><small>预求我身 · 万世霜天</small><b>寒意 <strong>III</strong><em>/III</em></b></span>
         <span class="hy3-syntax-core" data-theme-part="sync-core" aria-hidden="true">
           <i></i><i></i><i></i>

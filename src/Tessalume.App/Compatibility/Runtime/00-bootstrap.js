@@ -146,6 +146,16 @@
   compatibilityStyle.id = "tessalume-runtime-compatibility-style";
   compatibilityStyle.dataset.themeId = themeId;
   compatibilityStyle.textContent = retargetComposerCss(`
+/* Codex mounts and replaces prompts before the frame that marks their row.
+   Keep the native fill out of the first paint, including during transitions. */
+html.tessalume-theme-active [data-user-message-bubble="true"] {
+  background:transparent!important;
+  backdrop-filter:none!important;
+  transition:none!important;
+}
+html.tessalume-theme-active [data-user-message-bubble="true"]::after {
+  background:transparent!important;
+}
 /* Keep compatibility packs self-contained: older app builds do not have the
    Codex 26.1016 home toolbar rule in their embedded Template 1.0 stylesheet. */
 html.tessalume-theme-active.tessalume-is-home [data-tessalume-home-part="mode-toggle"].tessalume-empty-toggle {

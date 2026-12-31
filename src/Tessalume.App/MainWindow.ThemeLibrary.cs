@@ -56,7 +56,7 @@ public partial class MainWindow
                 string.Equals(theme.ThemeId, _activeThemeId, StringComparison.OrdinalIgnoreCase);
             _themes.Add(theme);
         }
-        if (dark != _darkMode && shouldLoadPreviews) _ = RefreshPreviewModeAsync(_darkMode);
+        if (dark != _darkMode && shouldLoadPreviews) PreviewsReady = RefreshPreviewModeAsync(_darkMode);
         ApplyArtworkDefaults(defaults);
         if (_uiInitialized && ImportInfoPanel.IsVisible) RefreshDownloads();
 
@@ -111,6 +111,7 @@ public partial class MainWindow
         }
 
         UpdateEmptyState();
+        UpdateBrowseButtons();
 
         var selectedId = preferredId ?? _selectedTheme?.ThemeId ?? PreferredHomeId;
         var preferred = _visibleThemes.FirstOrDefault(theme =>
@@ -203,11 +204,33 @@ public partial class MainWindow
 
     private async void ThemeCard_Click(object sender, RoutedEventArgs e)
     {
-        if (sender is not Button { Tag: ThemeCardModel theme })
+        if (sender is Button { Tag: ThemeCardModel theme }) await PreviewThemeAsync(theme);
+    }
+
+    private void UpdateBrowseButtons(bool busy = false)
+    {
+        PreviousThemeButton.IsEnabled = NextThemeButton.IsEnabled =
+            !busy && _visibleThemes.Where(theme => theme.IsValid).Skip(1).Any();
+    }
+
+    private async void BrowseTheme_Click(object sender, RoutedEventArgs e)
+    {
+        if (_selectedTheme is null) return;
+        var index = _visibleThemes.IndexOf(_selectedTheme);
+        if (index < 0) return;
+        var count = _visibleThemes.Count;
+        var step = sender == PreviousThemeButton ? -1 : 1;
+        for (var offset = 1; offset < count; offset++)
         {
+            var candidate = _visibleThemes[(index + step * offset + count) % count];
+            if (!candidate.IsValid) continue;
+            await PreviewThemeAsync(candidate);
             return;
         }
+    }
 
+    private async Task PreviewThemeAsync(ThemeCardModel theme)
+    {
         SelectTheme(theme);
         if (!theme.IsValid || theme.ThemeId is not { } id || id == _lastChosenThemeId) return;
         var previous = _lastChosenThemeId;

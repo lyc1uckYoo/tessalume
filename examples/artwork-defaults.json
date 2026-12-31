@@ -2,7 +2,6 @@
   "$schema": "../schemas/theme-artwork-defaults-v1.schema.json",
   "schemaVersion": 1,
   "themeId": "example.template-v1",
-  "defaultsVersion": "1.0.1",
   "slots": {
     "hero": {
       "light": {

@@ -14,9 +14,28 @@ registerTheme({
         taskLeft: { tag: "aside", className: "xyl-task-card xyl-task-card-left", html: `<i data-theme-part="task-card-art"></i><div data-theme-part="task-card-caption"><b>苍翎 · 执剑</b><small>AZURE FORM / GUARDIAN</small></div>` },
         taskSecondary: { tag: "aside", className: "xyl-task-card xyl-task-card-right xyl-task-card-human", html: `<i data-theme-part="task-card-art"></i><div data-theme-part="task-card-caption"><b>秧秧 · 羽剑</b><small>HEAVY STRIKE / HAVOC</small></div>` },
         taskPrimary: { tag: "aside", className: "xyl-task-card xyl-task-card-right xyl-task-card-fox", html: `<i data-theme-part="task-card-art"></i><div data-theme-part="task-card-caption"><b>玄翎 · 归风</b><small>PLUME ECHO / XUANLING</small></div>` },
-        memory: { tag: "aside", className: "xyl-memory", html: `<small>祀声档案 · RA2710-G</small><p>${config.memory}</p><span data-theme-part="memory-meter">${Array.from({ length: 6 }, (_, i) => `<i style="--n:${i}"></i>`).join("")}</span>` },
-        syncPanel: { tag: "div", className: "xyl-domain xyl-plume-resonance", html: `<span class="xyl-resonance-copy" data-theme-part="sync-copy"><small>湮灭共鸣 · 玄翎六音</small><b>裁羽式 <strong>VI</strong><em>/VI</em></b></span>
-        <span class="xyl-resonance-core" data-theme-part="sync-core"><i></i><i></i><i></i><b>翎</b><small>湮灭</small></span>
+        memory: { tag: "aside", className: "xyl-memory", html: `<small>${config.memoryLabel}</small>
+          <span data-theme-part="memory-meter"><svg viewBox="0 0 144 44" data-xyl-seal="true" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="xyl-gilt" x2=".23" y2="1"><stop stop-color="#fff5cd"/><stop offset=".4" stop-color="#b27b37"/><stop offset=".72" stop-color="#ffe698"/><stop offset="1" stop-color="#99602b"/></linearGradient>
+              <linearGradient id="xyl-inlay" x2=".3" y2="1"><stop stop-color="#c9ffff"/><stop offset=".5" stop-color="#468dd1"/><stop offset="1" stop-color="#172d69"/></linearGradient>
+            </defs>
+            <g class="xyl-gust" stroke="var(--xyl-blue)" stroke-width="1.1">
+              <path d="M2 26Q23 10 52 26T105 25Q132 13 142 20M8 33Q34 21 53 31T99 33Q134 20 140 26"/>
+            </g>
+            <g class="xyl-night" stroke="#9aefff"><path d="M7 13L29 5L51 18L72 7L93 18L115 5L137 13"/><circle cx="72" cy="21" r="17" fill="#172d69"/></g>
+            ${[0,1].map(side=>`<g transform="translate(${144*side} 0) scale(${1-2*side} 1)">
+              <g class="xyl-swift" stroke="url(#xyl-gilt)" fill="url(#xyl-inlay)" stroke-width=".7">
+                <path d="M72 23Q43 5 13 6L31 14L23 15L49 22L39 23L62 29L54 39L72 31Z"/>
+                <path d="M28 10L63 24L39 19L46 19Z" fill="#cafaff" stroke="none"/>
+                <path d="M67 25Q54 31 38 29Q52 37 67 30"/>
+              </g>
+            </g>`).join("")}
+            <path d="M72 7L79 23L72 40L65 23Z" fill="url(#xyl-inlay)" stroke="url(#xyl-gilt)"/>
+            <path d="M72 12L73 21L78 23L73 25L72 34L71 25L66 23L71 21Z" fill="#eaffff"/>
+          </svg>${Array.from({ length: 6 }, (_, i) => `<i style="--n:${i}"></i>`).join("")}</span>` },
+        syncPanel: { tag: "div", className: "xyl-domain xyl-plume-resonance", html: `<span class="xyl-resonance-copy" data-theme-part="sync-copy"><small>苍翎六音 · 风声</small><b>裁羽式 <strong>VI</strong><em>/VI</em></b></span>
+        <span class="xyl-resonance-core" data-theme-part="sync-core"><i></i><i></i><i></i><b>翎</b><small>苍翎</small></span>
         <span class="xyl-resonance-meter" data-theme-part="sync-meter">${Array.from({ length: 6 }, (_, i) => `<i style="--i:${i};--h:${12 + ((i * 7) % 17)}px"></i>`).join("")}</span>
         <span class="xyl-resonance-state" data-theme-part="sync-state"><small>迅刀</small><b><i></i>归风</b></span>` },
         composerAccessory: { tag: "div", className: "xyl-composer-charm", html: `<svg class="xyl-plume-blade" viewBox="0 0 100 100" aria-hidden="true">

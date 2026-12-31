@@ -228,11 +228,6 @@ public sealed partial class ThemePackageLoader
             validation.AddError("manifest.name.missing", "Theme name is required.");
         }
 
-        if (!System.Version.TryParse(manifest.Version, out _))
-        {
-            validation.AddError("manifest.version.invalid", "Theme version must be numeric, such as 1.0.0.");
-        }
-
         if (manifest.EngineVersion > SupportedEngineVersion)
         {
             validation.AddError(
@@ -283,8 +278,6 @@ public sealed partial class ThemePackageLoader
         {
             Id = manifest.Id ?? string.Empty,
             Name = manifest.Name ?? string.Empty,
-            Version = manifest.Version ?? string.Empty,
-            Author = manifest.Author ?? string.Empty,
             Description = manifest.Description ?? string.Empty,
             Type = manifest.Type ?? string.Empty,
             Capabilities = manifest.Capabilities ?? new ThemeCapabilities { Light = false, Dark = false },

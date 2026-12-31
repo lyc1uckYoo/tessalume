@@ -142,10 +142,19 @@ internal static partial class TestSuite
         var library = Path.Combine(Path.GetTempPath(), $"tessalume-library-{Guid.NewGuid():N}");
         try
         {
-            var package = await new ThemeImporter(new ThemePackageLoader()).ImportAsync(
-                fixture.Root,
-                library,
-                overwrite: false);
+            var importer = new ThemeImporter(new ThemePackageLoader());
+            try
+            {
+                await importer.ImportAsync(fixture.Root, library, false, new CancellationToken(canceled: true));
+                throw new InvalidOperationException("A canceled import must not install a theme.");
+            }
+            catch (OperationCanceledException)
+            {
+                Ensure(!Directory.Exists(Path.Combine(library, "sample.theme")),
+                    "A canceled import must leave the destination available for retry.");
+            }
+
+            var package = await importer.ImportAsync(fixture.Root, library, overwrite: false);
             Ensure(package.Manifest.Id == "sample.theme", "Imported theme id did not match.");
             Ensure(File.Exists(Path.Combine(library, "sample.theme", "manifest.json")), "Imported manifest is missing.");
             Ensure(File.Exists(Path.Combine(library, "sample.theme", "assets", "hero.png")), "Imported asset is missing.");

@@ -2,7 +2,6 @@
   "$schema": "../../schemas/theme-artwork-defaults-v1.schema.json",
   "schemaVersion": 1,
   "themeId": "aemeath.star-voyage",
-  "defaultsVersion": "1.1.8",
   "slots": {
     "hero": {
       "light": {
@@ -199,12 +198,12 @@
         "asset": "sidebar-dark",
         "placement": {
           "size": {
-            "width": "232.84295179%",
+            "width": "251.47038793320007%",
             "height": "auto"
           },
           "position": {
-            "x": "52.46360626%",
-            "y": "-79.68px"
+            "x": "52.69035159578931%",
+            "y": "-140.3144464283748px"
           },
           "scale": 1,
           "origin": {

@@ -45,7 +45,7 @@ jobs:
             throw "Invalid compatibility release tag: ${{ github.ref_name }}"
           }
           $options = @{}
-          if ($version -eq '3.0.17') { $options.MinimumAppVersion = '2.2.2' }
+          if ($version -in '3.0.17','3.0.18') { $options.MinimumAppVersion = '2.2.2' }
           .\tools\New-CompatibilityPack.ps1 -Version $version @options
 
       - name: Publish non-latest compatibility Release

@@ -2,7 +2,6 @@
   "$schema": "../../schemas/theme-artwork-defaults-v1.schema.json",
   "schemaVersion": 1,
   "themeId": "iuno.moonbow-defiance",
-  "defaultsVersion": "1.1.2",
   "slots": {
     "hero": {
       "light": {
@@ -151,12 +150,12 @@
         "asset": "sidebar-light",
         "placement": {
           "size": {
-            "width": "229.6096866096866%",
+            "width": "247.97846153846163%",
             "height": "auto"
           },
           "position": {
-            "x": "64.46629695086341%",
-            "y": "0px"
+            "x": "57.790984628993925%",
+            "y": "-79.68000000000038px"
           },
           "scale": 1,
           "origin": {
@@ -199,12 +198,12 @@
         "asset": "sidebar-dark",
         "placement": {
           "size": {
-            "width": "215.5953257269047%",
+            "width": "251.4703879278617%",
             "height": "auto"
           },
           "position": {
-            "x": "61.3775050986783%",
-            "y": "0px"
+            "x": "50.06219574414704%",
+            "y": "-90.01436658932735px"
           },
           "scale": 1,
           "origin": {

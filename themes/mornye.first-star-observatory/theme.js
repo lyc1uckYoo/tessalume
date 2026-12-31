@@ -12,11 +12,6 @@ registerTheme({
       secondaryMeta: copy("secondaryCardMeta", "WOOLLEN DREAM / 02"),
       primaryTitle: copy("primaryCardTitle", "宙算仪轨"),
       primaryMeta: copy("primaryCardMeta", "COSMOCALC RITE / 03"),
-      memoryLabel: copy("memoryLabel", "星枢记忆档案"),
-      memoryLightCode: copy("memoryLightCode", "FS-03"),
-      memoryDarkCode: copy("memoryDarkCode", "WD-07"),
-      memoryLight: copy("memoryLight", "教授离席片刻，三枚星枢仍在晨光中继续推演，将第一颗星的轨迹收进档案。"),
-      memoryDark: copy("memoryDark", "透明伞倚在望远镜旁，呢绒围巾留住雪夜余温；未完成的星图等待她回来。"),
     };
     root.setAttribute("aria-hidden", "true");
 
@@ -103,18 +98,45 @@ registerTheme({
       memory: {
         tag: "aside",
         className: "mny-memory",
-        html: `<small class="mny-memory-heading">
-            <i aria-hidden="true"></i><span>${cardCopy.memoryLabel}</span>
-            <b class="mny-light-only">${cardCopy.memoryLightCode}</b>
-            <b class="mny-dark-only">${cardCopy.memoryDarkCode}</b>
-          </small>
-          <p><span class="mny-light-only">${cardCopy.memoryLight}</span><span class="mny-dark-only">${cardCopy.memoryDark}</span></p>
+        html: `<small class="mny-memory-heading"><i aria-hidden="true"></i><span>${config.memoryLabel}</span></small>
           <span class="mny-memory-observatory" data-theme-part="memory-meter" aria-label="莫宁星枢演算记忆档案">
+            <svg viewBox="0 0 144 44" data-mny-signal="segmented-optics" fill="none">
+              <defs>
+                <linearGradient id="mny-alloy" x2=".28" y2="1">
+                  <stop stop-color="#fff2cb"/><stop offset=".35" stop-color="#996031"/>
+                  <stop offset=".62" stop-color="#ffe3a1"/><stop offset="1" stop-color="#af7541"/>
+                </linearGradient>
+                <linearGradient id="mny-glass" x2=".75" y2="1">
+                  <stop stop-color="#faffff"/><stop offset=".45" stop-color="#72deed"/>
+                  <stop offset=".53" stop-color="#518ac4"/><stop offset="1" stop-color="#584bb0"/>
+                </linearGradient>
+              </defs>
+              ${[0,1].map(side=>`<g transform="translate(${144*side} 0) scale(${1-2*side} 1)">
+                <g class="mny-day">
+                  <path d="M3 12L17 22H39L55 32M10 35L32 11L63 23" stroke="#5c6caa" stroke-width=".9"/>
+                  ${[0,1,2].map(i=>`<g transform="translate(${9+16*i} ${14+i*4}) skewY(16)">
+                    <path d="M0 -7H13V6H0Z" fill="url(#mny-glass)" stroke="#304a8b" stroke-width=".7"/>
+                    <path d="M0 0H13M4 -7V6M9 -7V6" stroke="#bff6ff" stroke-width=".7"/>
+                  </g>`).join("")}
+                  <path class="mny-ray" pathLength="100" d="M2 6L24 17L56 22M9 36L41 28L61 22" stroke="#36b6cd" stroke-width="1.5"/>
+                </g>
+                <g class="mny-night">
+                  ${[0,1,2].map(i=>`<path transform="translate(0 ${i*3})" d="M2 22C15 -5 35 43 48 19S27 5 40 20L61 27" stroke="url(#mny-alloy)" stroke-width="1.5"/>`).join("")}
+                  <path class="mny-ray" pathLength="100" d="M3 28C19 0 34 41 54 20" stroke="#ffebb8" stroke-width="2"/>
+                  <path d="M16 7L18 14L25 16L18 18L16 25L14 18L7 16L14 14Z" fill="#ffd188" stroke="#fff5c2"/>
+                  <path d="M24 27L26 31L30 33L26 35L24 39L22 35L18 33L22 31Z" fill="#cdb5ff"/>
+                </g>
+              </g>`).join("")}
+              <g transform="translate(72 22)">
+                <path d="M0 -21L18 -10V10L0 21L-18 10V-10Z" fill="#27264b" stroke="url(#mny-alloy)" stroke-width="1.6"/>
+                ${Array.from({length:6},(_,i)=>`<g transform="rotate(${i*60})">
+                  <path class="mny-mirror" style="--step:${i}" d="M0 -19L8 -14V-6L0 -2L-8 -6V-14Z" fill="url(#mny-glass)" stroke="#fff4d1" stroke-width=".65"/>
+                </g>`).join("")}
+                <path d="M0 -10L9 -5V5L0 10L-9 5V-5Z" fill="#29234e" stroke="url(#mny-alloy)" stroke-width="1.6"/>
+                <path d="M0 -10L2 -2L9 0L2 2L0 10L-2 2L-9 0L-2 -2Z" fill="#fff6c6"/>
+              </g>
+            </svg>
             <span class="mny-memory-prism" aria-hidden="true"><i></i><i></i><i></i><b></b></span>
-            <span class="mny-memory-reading">
-              <b class="mny-light-only">FIRST STAR</b><b class="mny-dark-only">WOOLLEN DREAM</b>
-              <small>ARCHIVE · 97.8</small>
-            </span>
             <span class="mny-memory-phases" aria-hidden="true">${Array.from({ length: 5 }, (_, index) => `<i style="--mny-memory-index:${index}"></i>`).join("")}</span>
           </span>`,
       },
@@ -128,14 +150,19 @@ registerTheme({
           <span class="mny-sync-core" data-theme-part="sync-core" aria-label="改良星栈三节点演算核心">
             <svg viewBox="0 0 36 36" aria-hidden="true">
               <path d="M18 3L23 8L18 13L13 8Z"></path>
-              <path d="M18 13L24 19L18 25L12 19Z"></path>
-              <path d="M18 25L22 29L18 33L14 29Z"></path>
-              <path class="mny-sync-link" d="M18 8V29M8 18H28"></path>
+              <path d="M9 19L14 24L9 29L4 24Z"></path>
+              <path d="M27 19L32 24L27 29L22 24Z"></path>
+              <path class="mny-sync-link" d="M18 8L9 24H27ZM18 8V19L9 24M18 19L27 24"></path>
             </svg>
             <b>${config.syncCore}</b><small>${config.syncCoreLabel}</small>
           </span>
           <span class="mny-sync-meter" data-theme-part="sync-meter" aria-label="双路义肢能量收敛">
-            ${Array.from({ length: 9 }, (_, index) => `<i style="--mny-index:${index};--mny-level:${10 + (index % 5) * 4}px"></i>`).join("")}
+            <svg viewBox="0 0 96 32" fill="none" aria-hidden="true">
+              <path d="M1 5H26L40 16H56L70 5H95M1 27H26L40 16H56L70 27H95" stroke="var(--mny-gold)" stroke-width="1.3"/>
+              <path d="M3 11H20L32 16L20 21H3M93 11H76L64 16L76 21H93" stroke="var(--mny-cyan)"/>
+              <path d="M48 3L59 10V22L48 29L37 22V10Z" fill="#25264e" stroke="var(--mny-gold)" stroke-width="2"/>
+            </svg>
+            ${[[7,5],[23,5],[7,27],[23,27],[48,16],[73,5],[89,5],[73,27],[89,27]].map(([x,y],i)=>`<i style="left:${x/96*100}%;top:${y/32*100}%;--dx:${(48-x)*.23}px;--dy:${(16-y)*.23}px;--lag:${Math.abs(48-x)*-.025}s"></i>`).join("")}
           </span>
           <span class="mny-sync-state" data-theme-part="sync-state"><small>${config.syncStateLabel}</small><b><i></i>${config.syncState}</b></span>`,
       },

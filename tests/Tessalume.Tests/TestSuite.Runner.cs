@@ -250,72 +250,6 @@ internal static partial class TestSuite
                 quickDarkPath);
         }
 
-        if (args is [
-                "--pet-gallery-snapshots",
-                var petGalleryLightPath,
-                var petGalleryDarkPath,
-                var petDevelopmentLightPath,
-                var petDevelopmentDarkPath,
-                .. var petSnapshotOptions] && petSnapshotOptions.Length <= 1)
-        {
-            return await RenderPetGallerySnapshotsAsync(
-                petGalleryLightPath,
-                petGalleryDarkPath,
-                petDevelopmentLightPath,
-                petDevelopmentDarkPath,
-                petSnapshotOptions.Length == 1 ? petSnapshotOptions[0] : "phoebe-jiubi");
-        }
-
-        if (args is [
-                "--pet-center-v5-snapshots",
-                var petV5Light1600Path,
-                var petV5Dark1366Path,
-                var petV5Light1266Path,
-                var petV5Compact900Path])
-        {
-            return await RenderPetCenterV5SnapshotsAsync(
-                petV5Light1600Path,
-                petV5Dark1366Path,
-                petV5Light1266Path,
-                petV5Compact900Path);
-        }
-
-        if (args is [
-                "--pet-center-v4-snapshots",
-                var petV4Light1600Path,
-                var petV4Dark1366Path,
-                var petV4Light1266Path,
-                var petV4Compact900Path])
-        {
-            return await RenderPetCenterV4SnapshotsAsync(
-                petV4Light1600Path,
-                petV4Dark1366Path,
-                petV4Light1266Path,
-                petV4Compact900Path);
-        }
-
-        if (args is [
-                "--pet-center-snapshots",
-                var petLightSnapshotPath,
-                var petDarkSnapshotPath,
-                var petCompactSnapshotPath])
-        {
-            return await RenderPetCenterSnapshotsAsync(
-                petLightSnapshotPath,
-                petDarkSnapshotPath,
-                petCompactSnapshotPath);
-        }
-
-        if (args is [
-                "--pet-center-snapshots",
-                var basicPetLightSnapshotPath,
-                var basicPetDarkSnapshotPath])
-        {
-            return await RenderPetCenterSnapshotsAsync(
-                basicPetLightSnapshotPath,
-                basicPetDarkSnapshotPath);
-        }
-
         if (args is ["--artwork-library-delete-snapshots", var libraryDeleteOutputDirectory])
         {
             return await RenderArtworkLibraryDeleteSnapshotsAsync(libraryDeleteOutputDirectory);
@@ -355,13 +289,6 @@ internal static partial class TestSuite
             ("automatic update workflow is connected to the product UI", AutomaticUpdateWorkflowIsConnectedAsync),
             ("startup stays opt-in and cleans the predecessor brand", StartupRegistrationStaysOptInAsync),
             ("valid package loads", ValidPackageLoadsAsync),
-            ("pet packages reject unsafe or inconsistent assets", PetPackageValidationRejectsUnsafeOrInconsistentAssetsAsync),
-            ("pet installer transactions are atomic and scoped", PetInstallerTransactionsAreAtomicAndScopedAsync),
-            ("pet status state and ID scanning stay truthful", PetStatusStateAndIdScanningRemainTruthfulAsync),
-            ("built-in pet package publishes and extracts safely", BuiltInPetPackageIsPublishedAndExtractedSafelyAsync),
-            ("qingxiao pet publishes and installs from release package", QingxiaoPetPublishesAndInstallsFromReleasePackageAsync),
-            ("published pet sources stay separate and packages validate", PublishedPetSourcesStaySeparateAndPackagesValidateAsync),
-            ("pet gallery uses one refreshable package library", PetGalleryUsesOneRefreshablePackageLibraryAsync),
             ("path traversal is rejected", PathTraversalIsRejectedAsync),
             ("remote CSS is rejected", RemoteCssIsRejectedAsync),
             ("null manifest sections produce validation", NullManifestSectionsProduceValidationAsync),
@@ -382,6 +309,7 @@ internal static partial class TestSuite
             ("skipped pet overlays retain the processed marker", SkippedPetOverlaysRetainProcessedMarkerAsync),
             ("Codex quota reader supports legacy and grouped limits", CodexUsageReaderSupportsLegacyAndGroupedLimitsAsync),
             ("display preferences change effective runtime styles", DisplayPreferencesChangeEffectiveRuntimeStylesAsync),
+            ("developer artwork edits survive a clean rebuild", DeveloperArtworkDefaultsRoundTripAsync),
             ("artwork adjustments normalize invalid values", ArtworkAdjustmentsAreRuntimeOwnedAsync),
             ("artwork workbench supports precise input and image-source actions", ArtworkWorkbenchSupportsPreciseInputAndSourceActionsAsync),
             ("artwork workbench history and display settings work", ArtworkWorkbenchHistoryAndDisplaySettingsWorkAsync),
@@ -423,13 +351,11 @@ internal static partial class TestSuite
             ("artwork library deletion failures preserve catalogs", ArtworkLibraryDeletionFailuresPreserveWritableAndReadOnlyCatalogsAsync),
             ("artwork library deleted imports survive backup round trip", ArtworkLibraryDeletedImportsSurviveBackupRoundTripAsync),
             ("artwork library deletion confirmation preserves applied state", ArtworkLibraryDeletionConfirmationAndNavigationPreserveAppliedStateAsync),
-            ("theme library state is normalized and version aware", ThemeLibraryStateIsNormalizedAndVersionAwareAsync),
+            ("theme library state is normalized", ThemeLibraryStateIsNormalizedAsync),
             ("theme library selection and recent sorting work", ThemeLibrarySelectionAndRecentSortingWorkAsync),
             ("cold-start settings are immediately interactive", ColdStartSettingsAreImmediatelyInteractiveAsync),
             ("navigation routes keep dense workflows separated", NavigationRoutesKeepDenseWorkflowsSeparatedAsync),
             ("WPF shell loads split resources", WpfShellLoadsSplitResourcesAsync),
-            ("pet realtime atlas matches current Codex behavior", PetPreviewClockMatchesCurrentCodexDesktopAsync),
-            ("pet center view renders and adapts without external effects", PetCenterViewRendersAndAdaptsWithoutExternalEffectsAsync),
             ("long product dialogs keep a fixed header and scrollable body", LongProductDialogUsesScrollableBodyAsync),
             ("portable backup round-trips user data and imported themes", PortableBackupRoundTripsUserDataAndImportedThemesAsync),
             ("portable backup rejects corruption, cancellation, and rolls back", PortableBackupRejectsCorruptionCancellationAndRollsBackAsync),
@@ -443,6 +369,7 @@ internal static partial class TestSuite
             ("open advanced template loads with a stable revision hash", OpenAdvancedTemplateLoadsWithStableRevisionHashAsync),
             ("advanced import keeps script and revision hash tracks changes", AdvancedImportKeepsScriptAndTracksChangesAsync),
             ("update helper accepts renamed portable executables without leaving its root", UpdateHelperAcceptsRenamedPortableExecutableWithinItsRootAsync),
+            ("static update feed shares discovery and falls back safely", StaticUpdateFeedAsync),
             ("release updater checks downloads and verifies SHA-256", ReleaseUpdaterChecksAndDownloadsAsync),
             ("release updater applies verified deltas with full fallback", ReleaseUpdaterUsesVerifiedDeltaAndFallsBackAsync),
             ("incremental update packs are deterministic and exact", DeltaUpdatePackIsDeterministicAndExactAsync),

@@ -312,7 +312,11 @@ html.cthy-theme.electron-dark aside :is(button,a) {
   border-radius:22px 3px 22px 3px;
   background:linear-gradient(135deg,transparent 0 48%,color-mix(in srgb,var(--cthy-cyan) 16%,transparent) 49% 50%,transparent 51%);
   box-shadow:inset 0 0 38px color-mix(in srgb,var(--cthy-blue) 8%,transparent);
-  animation:cthy-banner-lattice 7.2s ease-in-out infinite;
+}
+@media (prefers-reduced-motion:no-preference) {
+  html.cthy-theme:not([data-tessalume-motion="off"],[data-tessalume-motion="reduced"]) .cthy-home>div:first-child>div:first-child>div:first-child::after {
+    animation:cthy-banner-lattice 7.2s ease-in-out infinite;
+  }
 }
 
 .cthy-theme.electron-dark .cthy-home>div:first-child>div:first-child>div:first-child::after {
@@ -650,50 +654,45 @@ html.cthy-theme .cthy-window-bar {
 }
 
 /* 07 Memory skin */
-/* 07 记忆组件皮肤：亮色银蓝冠冕与暗色黑潮荆棘的同一段记忆。 */
 .cthy-memory {
+  --cthy-paper:#eff7ff;
+  --cthy-glass:#80dfff;
+  --cthy-depth:#224fb8;
   overflow:hidden;
   border:1px solid color-mix(in srgb,var(--cthy-blue) 52%,var(--cthy-gold));
   border-radius:18px 3px 18px 3px;
-  background:var(--cthy-memory-art) center top/cover no-repeat,color-mix(in srgb,var(--cthy-solid) 95%,transparent);
+  background:var(--cthy-memory-art) center top/auto 92% no-repeat,var(--cthy-paper);
   box-shadow:var(--cthy-shadow);
-  backdrop-filter:blur(14px);
 }
-
+.electron-dark .cthy-memory {
+  --cthy-paper:#050c1d;
+  --cthy-glass:#9f99ff;
+  --cthy-depth:#28196c;
+}
 .cthy-memory::after {
   content:"";
   position:absolute;
-  z-index:0;
-  inset:42px 0 0;
-  background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--cthy-solid) 91%,transparent) 33%,color-mix(in srgb,var(--cthy-solid) 98%,transparent));
+  inset:0;
+  background:linear-gradient(transparent 57%,var(--cthy-paper) 92%);
+  pointer-events:none;
 }
-
-.cthy-theme.electron-dark .cthy-memory::after {
-  background:linear-gradient(180deg,transparent,rgba(5,12,29,.8) 35%,rgba(5,12,29,.97));
-}
-
-.cthy-memory>* {
-  position:relative;
-  z-index:1;
-}
-
-.cthy-memory>small {
-  color:var(--cthy-blue);
+.cthy-memory > small:first-child {
+  position:absolute;
+  left:10px;
+  bottom:-1px;
+  z-index:2;
+  color:var(--cthy-text);
   font:700 6px/1 var(--cthy-mono);
-  letter-spacing:.08em;
+  letter-spacing:.1em;
+  white-space:nowrap;
 }
-
-.cthy-memory>p {
-  color:var(--cthy-text-2);
-  font-size:8px;
-  line-height:1.6;
-}
-
 .cthy-memory-crown {
-  display:block;
-  filter:drop-shadow(0 0 7px color-mix(in srgb,var(--cthy-blue) 32%,transparent));
+  position:absolute;
+  inset:auto 0 10px;
+  height:46px;
+  z-index:1;
+  pointer-events:none;
 }
-
 .cthy-memory-crown svg {
   width:100%;
   height:100%;
@@ -702,30 +701,29 @@ html.cthy-theme .cthy-window-bar {
   stroke:var(--cthy-blue);
   stroke-linecap:round;
   stroke-linejoin:round;
+  filter:drop-shadow(0 1px 2px var(--cthy-paper));
 }
-
-.cthy-memory-tide {
-  stroke-width:1.2;
-  stroke-dasharray:8 5;
-  animation:cthy-memory-tide 7s linear infinite;
-}
-
-.cthy-memory-thorn {
-  stroke:var(--cthy-gold);
-  stroke-width:1.1;
-}
-
-.cthy-memory-blade {
-  fill:var(--cthy-cyan);
-  stroke:var(--cthy-solid);
-  stroke-width:.8;
-}
-
+.cthy-memory-tide {stroke-width:1;stroke-dasharray:18 8;animation:cthy-memory-tide 7s linear infinite}
+.cthy-memory-thorn {stroke:var(--cthy-gold);stroke-width:1}
+.cthy-pinion {transform-origin:65px 29px;animation:cthy-updraft 6s ease-in-out infinite}
+.cthy-silver,.cthy-coronet,.cthy-memory-blade {fill:url(#cthy-enamel);stroke-width:.8}
+.cthy-briar,.electron-dark .cthy-silver {display:none}
+.electron-dark .cthy-briar {display:inline;fill:#141039;stroke:#afa3fc}
+.electron-dark .cthy-pinion {animation:cthy-riptide 6s ease-in-out infinite}
+.cthy-coronet {stroke:var(--cthy-gold)}
+.cthy-memory-blade {animation:cthy-descend 6s ease-in-out infinite}
+.cthy-gemlight {fill:var(--cthy-depth);stroke:#ffedb8;animation:cthy-coronation 6s ease-in-out infinite}
 .cthy-memory-crown circle {
   fill:var(--cthy-iris);
   stroke:none;
-  animation:cthy-memory-pulse calc(1.5s + var(--i)*.11s) ease-in-out calc(var(--i)*-.13s) infinite;
+  transform-box:fill-box;
+  transform-origin:center;
+  animation:cthy-memory-pulse 3s ease-in-out calc(var(--i)*.22s) infinite;
 }
+@keyframes cthy-updraft {0%,100% {transform:rotate(-5deg)} 45% {transform:rotate(8deg)}}
+@keyframes cthy-riptide {0%,100% {transform:rotate(-10deg) scaleX(.84)} 40%,63% {transform:rotate(1deg) scaleX(1)}}
+@keyframes cthy-descend {0%,100% {translate:0 -4px} 40%,76% {translate:0 1px}}
+@keyframes cthy-coronation {0%,30%,75%,100% {opacity:.64} 44% {opacity:1;filter:drop-shadow(0 0 4px #ffe798) brightness(1.6)}}
 
 /* 08 Sync-panel skin */
 /* 08 同步面板皮肤：三柄剑影、风潮核心与逐段共鸣频谱。 */
@@ -896,23 +894,31 @@ html.cthy-theme.electron-dark .cthy-triad-panel {
 
 .cthy-triad-meter i {
   display:block;
-  width:4px;
+  width:2px;
   height:var(--h);
-  clip-path:polygon(50% 0,100% 25%,72% 100%,28% 100%,0 25%);
-  background:linear-gradient(var(--cthy-gold),var(--cthy-cyan),var(--cthy-blue));
-  box-shadow:0 0 5px color-mix(in srgb,var(--cthy-cyan) 30%,transparent);
   transform-origin:bottom;
-  animation:cthy-meter calc(1.3s + var(--i)*.035s) ease-in-out calc(var(--i)*-.11s) infinite alternate;
+  background:var(--cthy-cyan);
 }
-
+.cthy-triad-meter .cthy-wake {
+  clip-path:polygon(50% 0,100% 65%,50% 100%,0 65%);
+  animation:cthy-meter 2.2s ease-in-out calc(var(--i)*-.18s) infinite alternate;
+}
+.cthy-triad-meter .cthy-sword {
+  position:relative;
+  width:11px;
+  clip-path:polygon(50% 0,70% 22%,62% 65%,100% 55%,90% 74%,59% 76%,59% 93%,68% 96%,50% 100%,32% 96%,41% 93%,41% 76%,10% 74%,0 55%,38% 65%,30% 22%);
+  background:linear-gradient(90deg,var(--cthy-gold) 30%,var(--cthy-blue) 31% 50%,var(--cthy-cyan) 51% 69%,var(--cthy-gold) 70%);
+  animation:cthy-draw 6s ease-in-out var(--delay) infinite;
+}
 .cthy-triad-meter i b {
   display:block;
-  width:100%;
-  height:35%;
-  border-radius:inherit;
-  background:#fff;
-  opacity:.58;
+  height:3px;
+  background:var(--cthy-gold);
 }
+.cthy-triad-meter .cthy-sword b {animation:cthy-edge 6s ease-in-out var(--delay) infinite}
+@keyframes cthy-draw {0%,100% {transform:scaleY(.66)} 18%,75% {transform:scaleY(1)}}
+@keyframes cthy-edge {0% {translate:0 18px} 20%,100% {translate:0 -4px}}
+html.cthy-theme[data-tessalume-motion="reduced"] :is(.cthy-memory-crown *,.cthy-triad-meter *) {animation:none!important}
 
 .cthy-triad-state b {
   display:flex;
@@ -1019,7 +1025,11 @@ html.cthy-theme .cthy-task-title svg {
   filter:drop-shadow(0 0 6px color-mix(in srgb,var(--cthy-cyan) 42%,transparent));
 }
 
+html.cthy-theme .cthy-task-title > span:not(.truncate):has(> svg:only-child) {flex:none!important}
+html.cthy-theme .cthy-task-title:focus-visible {outline:2px solid var(--cthy-blue);outline-offset:2px}
 html.cthy-theme .cthy-task-title::after {
+  border-inline-start:1px solid var(--cthy-gold);
+  padding-inline-start:9px;
   content:"GALE BLADE / III";
   display:inline-flex!important;
   position:static!important;
@@ -1049,6 +1059,7 @@ html.cthy-theme.electron-dark .cthy-task-title::after {
 }
 
 @media (max-width:920px) {
+  html.cthy-theme .cthy-task-title::after {display:none!important}
   html.cthy-theme .cthy-task-title[data-tessalume-surface="task-title"]:has(button.truncate) {
     width:max-content!important;
     max-width:var(--tessalume-task-title-primary-width,max(160px,calc(100vw - 390px)))!important;
@@ -1395,11 +1406,12 @@ html.cthy-theme.cthy-is-home .composer-surface-chrome[data-composer-utility-bar-
 
 .cthy-theme .composer-surface-chrome [class*="_footer_"] button {
   position:relative;
-  border-color:var(--cthy-control-line)!important;
+  border-radius:999px!important;
+  border:1px solid var(--cthy-control-line)!important;
   transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,filter .18s ease!important;
 }
 
-.cthy-theme .composer-surface-chrome [class*="_footer_"] button:hover {
+.cthy-theme .composer-surface-chrome [class*="_footer_"] button:not(:disabled,[aria-disabled="true"]):is(:hover,:focus-visible,[aria-expanded="true"]) {
   transform:translateY(-1px);
   border-color:color-mix(in srgb,var(--cthy-gold) 65%,var(--cthy-blue))!important;
   filter:brightness(1.08);
@@ -1509,6 +1521,23 @@ html.cthy-theme.cthy-is-home .composer-surface-chrome[data-composer-utility-bar-
   animation:cthy-weapon-ribbon 3.8s ease-in-out infinite alternate;
 }
 
+html.cthy-theme .composer-surface-chrome [class*="_footer_"] button:is(:disabled,[aria-disabled="true"]) {
+  opacity:.55;
+  filter:saturate(.45);
+  box-shadow:none!important;
+}
+html.cthy-theme .composer-surface-chrome [class*="_footer_"] button:enabled:not([aria-disabled="true"]):active {filter:brightness(.86)}
+html.cthy-theme .composer-surface-chrome [class*="_footer_"] button:focus-visible {outline:2px solid var(--cthy-gold)!important;outline-offset:2px}
+
+html.cthy-theme .composer-surface-chrome [class*="_footer_"] :is([data-composer-navigation-target="permissions"],[data-composer-navigation-target="reasoning"],button:has([class*="_ModelPickerTrigger"])) span {
+  border:0!important;
+  box-shadow:none!important;
+}
+
+html.cthy-theme .composer-surface-chrome :is(textarea,[contenteditable="true"]):focus-visible {
+  outline:none!important;
+}
+
 /* 11 Character components */
 /* 11 角色专属组件：鸢尾高光、荆棘分隔、风潮交互状态与微型材质。 */
 .cthy-theme ::selection {
@@ -1553,6 +1582,16 @@ html.cthy-theme.cthy-is-home .composer-surface-chrome[data-composer-utility-bar-
   opacity:.5;
 }
 
+html.cthy-theme [data-theme-part="identity-copy"] b {font-size:13px;line-height:1.16}
+html.cthy-theme [data-theme-part="identity-copy"] small {font-size:11px;line-height:1.2;letter-spacing:.025em}
+html.cthy-theme [data-theme-part="hero-kicker"],
+html.cthy-theme [data-theme-part="hero-note"] small {font-size:clamp(13px,.8vw,15px)}
+html.cthy-theme [data-theme-part="hero-note"] strong {font-size:clamp(15px,1vw,17px)}
+html.cthy-theme .cthy-hero-copy > p {font-size:clamp(16px,1vw,18px)}
+
+
+html.cthy-theme:has(.composer-surface-chrome:focus-within) .cthy-crown-charm {filter:drop-shadow(0 0 4px var(--cthy-gold))}
+
 /* 12 Theme-only media behavior */
 /* 12 主题专属响应式与动效降级：只降低装饰强度，不改写模板几何。 */
 @media (max-width:1100px) {
@@ -1565,6 +1604,19 @@ html.cthy-theme.cthy-is-home .composer-surface-chrome[data-composer-utility-bar-
   #tessalume-theme-root[data-tessalume-template-version="1.0"] * {
     animation:none!important;
   }
+}
+
+/* The native composer lives outside the theme root. */
+html.cthy-theme:is([data-tessalume-motion="off"],[data-tessalume-motion="reduced"]) .composer-surface-chrome::before,
+html.cthy-theme:is([data-tessalume-motion="off"],[data-tessalume-motion="reduced"]) .composer-surface-chrome::after {
+  animation:none!important;
+}
+@media (prefers-reduced-motion:reduce) {
+  html.cthy-theme .composer-surface-chrome::before,
+  html.cthy-theme .composer-surface-chrome::after,
+  html.cthy-theme #tessalume-theme-root *,
+  html.cthy-theme #tessalume-theme-root *::before,
+  html.cthy-theme #tessalume-theme-root *::after {animation:none!important}
 }
 
 /* 13 Character keyframes */

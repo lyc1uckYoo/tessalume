@@ -639,7 +639,6 @@ internal static partial class TestSuite
 
     private static Task RunArtworkLibraryExperienceAsync(Func<ArtworkLibraryExperienceFixture, Task> test)
     {
-        var repositoryRoot = FindRepositoryRoot();
         var root = Path.Combine(ArtworkLibraryQaTemporaryRoot, $".test-data-{Guid.NewGuid():N}");
         var data = Path.Combine(root, "data");
         Directory.CreateDirectory(data);
@@ -664,11 +663,8 @@ internal static partial class TestSuite
                 {
                     window = new MainWindow(new PortableLayout(root, Path.Combine(root, "themes"), data));
                     InvokeMainWindowMethod(window, "EnsureMainUiInitialized");
-                    await AttachArtworkSnapshotThemeAsync(window, repositoryRoot);
+                    var package = await AttachArtworkSnapshotThemeAsync(window);
                     await InvokeMainWindowTaskAsync(window, "ResolveThemeArtworkDefaultsAsync", CancellationToken.None);
-                    var loaded = await new ThemePackageLoader().LoadAsync(
-                        Path.Combine(repositoryRoot, "themes", "cartethyia.gale-tide-crown"));
-                    var package = loaded.Package ?? throw new InvalidOperationException(FormatIssues(loaded.Validation));
                     Ensure(window.ArtworkLibraryHost.Child is null, "The image library must be lazy.");
                     InvokeMainWindowMethod(window, "NavigateTo", AppRoute.ArtworkLibrary);
                     var service = window.LibraryService;

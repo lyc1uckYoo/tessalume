@@ -2,7 +2,6 @@
   "$schema": "../../schemas/theme-artwork-defaults-v1.schema.json",
   "schemaVersion": 1,
   "themeId": "qingxiao.cloudsword-gate",
-  "defaultsVersion": "1.1.3",
   "slots": {
     "hero": {
       "light": {
@@ -14,12 +13,12 @@
           },
           "position": {
             "x": "center",
-            "y": "32.853528%"
+            "y": "0%"
           },
           "scale": 1,
           "origin": {
             "x": "center",
-            "y": "32.853528%"
+            "y": "0%"
           },
           "mirrorX": false,
           "mirrorY": false
@@ -65,12 +64,12 @@
           },
           "position": {
             "x": "center",
-            "y": "33.95640045%"
+            "y": "0%"
           },
           "scale": 1,
           "origin": {
             "x": "center",
-            "y": "33.95640045%"
+            "y": "0%"
           },
           "mirrorX": false,
           "mirrorY": false
@@ -113,12 +112,12 @@
         "asset": "sidebar-light",
         "placement": {
           "size": {
-            "width": "191.53846153846152%",
+            "width": "232.84295178505707%",
             "height": "auto"
           },
           "position": {
-            "x": "53.72598627073092%",
-            "y": "0px"
+            "x": "49.02343535741636%",
+            "y": "-79.68000000000012px"
           },
           "scale": 1,
           "origin": {
@@ -161,12 +160,12 @@
         "asset": "sidebar-dark",
         "placement": {
           "size": {
-            "width": "191.53846153846152%",
+            "width": "236.76896578064535%",
             "height": "auto"
           },
           "position": {
-            "x": "39.317716703041064%",
-            "y": "0px"
+            "x": "42.2630401278523%",
+            "y": "-340.55976518088266px"
           },
           "scale": 1,
           "origin": {
@@ -215,13 +214,13 @@
             "height": "auto"
           },
           "position": {
-            "x": "center",
-            "y": "center"
+            "x": "97.57520973019619%",
+            "y": "35.31725627313852%"
           },
-          "scale": 1,
+          "scale": 1.166400000000001,
           "origin": {
-            "x": "50%",
-            "y": "50%"
+            "x": "97.57520973019619%",
+            "y": "35.31725627313852%"
           },
           "mirrorX": false,
           "mirrorY": false
@@ -291,13 +290,13 @@
             "height": "auto"
           },
           "position": {
-            "x": "33.57292521447953%",
-            "y": "center"
+            "x": "95.1112718720627%",
+            "y": "91.58011106540499%"
           },
-          "scale": 1,
+          "scale": 1.1664000000000008,
           "origin": {
-            "x": "33.57292521447953%",
-            "y": "center"
+            "x": "95.1112718720627%",
+            "y": "91.58011106540499%"
           },
           "mirrorX": false,
           "mirrorY": false

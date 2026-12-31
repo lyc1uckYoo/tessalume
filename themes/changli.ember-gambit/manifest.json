@@ -1,0 +1,74 @@
+{
+  "$schema": "../../schemas/theme-manifest-v2.schema.json",
+  "schemaVersion": 2,
+  "id": "changli.ember-gambit",
+  "name": "长离 · 烬羽弈天",
+  "description": "今州高阁对弈，月桂泉畔暂歇。长离以棋谱记下故人相逢，以四重离火照亮下一手。",
+  "engineVersion": 2,
+  "type": "advanced",
+  "template": {
+    "id": "flagship",
+    "version": "1.0",
+    "style": "shared"
+  },
+  "capabilities": {
+    "light": true,
+    "dark": true
+  },
+  "entryPoints": {
+    "css": "skin.css",
+    "script": "theme.js",
+    "artworkDefaults": "artwork-defaults.json"
+  },
+  "previews": {
+    "light": "assets/hero-light.png",
+    "dark": "assets/hero-dark.png"
+  },
+  "assets": {
+    "hero-light": "assets/hero-light.png",
+    "hero-dark": "assets/hero-dark.png",
+    "sidebar-light": "assets/sidebar-light.png",
+    "sidebar-dark": "assets/sidebar-dark.png",
+    "chat-light": "assets/chat-light.png",
+    "chat-dark": "assets/chat-dark.png",
+    "task-left": "assets/task-left.png",
+    "task-right-secondary": "assets/task-right-secondary.png",
+    "task-right-primary": "assets/task-right-primary.png",
+    "memory-light": "assets/memory-light.png",
+    "memory-dark": "assets/memory-dark.png"
+  },
+  "config": {
+    "qualityGate": "flagship-complete-1",
+    "title": "长离 · 烬羽弈天",
+    "subtitle": "茶还温着，这一手，留给你。",
+    "status": "CHANGLI  /  JINZHOU",
+    "kickerLight": "CHANGLI   /   JINZHOU",
+    "kickerDark": "CHANGLI   /   LAUREL",
+    "headingLight": "长离",
+    "headingLightAccent": "烬羽弈天",
+    "headingDark": "长离",
+    "headingDarkAccent": "桂影浮月",
+    "motionLabel": "朱雀衔火，黑白落子",
+    "noteLabel": "弈局",
+    "noteLight": "乘霄山 · 待君落子",
+    "noteDark": "月桂下 · 暂歇一局",
+    "leftCardTitle": "弈者含笑",
+    "leftCardMeta": "I   /   COUNSELOR",
+    "secondaryCardTitle": "桂影流金",
+    "secondaryCardMeta": "II   /   LAUREL NYMPH",
+    "primaryCardTitle": "丹煌灼羽",
+    "primaryCardMeta": "III   /   TRUE SIGHT",
+    "memoryLabel": "EMBER GAMBIT / 02",
+    "syncLabel": "ENFLAMEMENT",
+    "syncTitle": "离火",
+    "syncValue": "04",
+    "syncTotal": "04",
+    "syncStateLabel": "FUSION",
+    "syncState": "心眼",
+    "pinnedSection": "珍藏棋谱",
+    "projectSection": "今州案卷"
+  },
+  "compatibility": {
+    "petOverlay": false
+  }
+}

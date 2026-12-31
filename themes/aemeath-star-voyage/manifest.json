@@ -1,10 +1,8 @@
 {
-  "$schema": "../../../schemas/theme-manifest-v2.schema.json",
+  "$schema": "../../schemas/theme-manifest-v2.schema.json",
   "schemaVersion": 2,
   "id": "aemeath.star-voyage",
   "name": "爱弥斯 · 星海远航",
-  "version": "1.0",
-  "author": "lyc1uckYoo",
   "description": "以爱弥斯、电子幽灵与隧者兵装为核心的旗舰主题。亮色描绘星炬学院晨光远航，暗色进入隧者核心与深空链接；右下双卡上方加入真实机制同步面板，左下角呈现专属长剑「永远的启明星」。",
   "engineVersion": 2,
   "type": "advanced",
@@ -46,7 +44,7 @@
     "title": "爱弥斯 · 星海远航",
     "subtitle": "把每一次告别折成航标，下一次相见就在星海尽处。",
     "status": "RA2362-G · GHOST LINK ONLINE",
-    "memory": "猜猜看，今天是团团先眨眼，还是小海豹先挥手？"
+    "memoryLabel": "STAR SIGNAL / 02"
   },
   "compatibility": {
     "petOverlay": false

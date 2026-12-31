@@ -84,7 +84,7 @@ public partial class ArtworkLibraryView
         BrowseTitleText.Text = characters ? "角色图库" :
             _items.FirstOrDefault(item => item.CharacterId == _characterId)?.CharacterName ?? _characterName ?? "角色相册";
         SearchPlaceholder.Text = characters ? "搜索角色或图片" : "搜索相册图片";
-        BackButton.Content = characters ? "← 返回角色图库" : "← 返回角色相册";
+        BackButton.Content = characters ? "返回角色图库" : "返回角色相册";
         var emptyAlbum = !characters && !_items.Any(item => item.CharacterId == _characterId);
         EmptyTitle.Text = emptyAlbum ? "这个相册还没有图片" : "还没有匹配的图片";
         EmptyDescription.Text = emptyAlbum ? "可以导入新图片，或返回全部角色。" : "试试其他搜索，或导入喜欢的图片。";

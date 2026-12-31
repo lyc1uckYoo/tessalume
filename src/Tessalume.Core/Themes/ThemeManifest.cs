@@ -14,12 +14,6 @@ public sealed record ThemeManifest
     [JsonPropertyName("name")]
     public string Name { get; init; } = string.Empty;
 
-    [JsonPropertyName("version")]
-    public string Version { get; init; } = string.Empty;
-
-    [JsonPropertyName("author")]
-    public string Author { get; init; } = string.Empty;
-
     [JsonPropertyName("description")]
     public string Description { get; init; } = string.Empty;
 

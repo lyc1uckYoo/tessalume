@@ -1,6 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
+    <DefineConstants Condition="'$(LocalDevelopment)' == 'True'">$(DefineConstants);LOCAL_DEVELOPMENT</DefineConstants>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net8.0-windows10.0.17763.0</TargetFramework>
     <Nullable>enable</Nullable>
@@ -13,9 +14,8 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <Description>Open-source visual theme studio for Codex desktop</Description>
     <Authors>$(AssemblyName) Contributors</Authors>
-    <Version>2.5.0</Version>
+    <Version>2.6.0</Version>
     <BuiltInThemesRoot Condition="'$(BuiltInThemesRoot)' == ''">..\..\themes</BuiltInThemesRoot>
-    <BuiltInPetsRoot Condition="'$(BuiltInPetsRoot)' == ''">..\..\pets</BuiltInPetsRoot>
   </PropertyGroup>
 
   <ItemGroup>
@@ -55,9 +55,6 @@
     <EmbeddedResource Include="$(BuiltInThemesRoot)\*\**\*"
                       Exclude="$(BuiltInThemesRoot)\**\.legacy\**;$(BuiltInThemesRoot)\**\.references\**;$(BuiltInThemesRoot)\**\.sources\**;$(BuiltInThemesRoot)\.optimizer-cache.json">
       <LogicalName>Tessalume.BuiltInThemes/$([System.String]::Copy('%(RecursiveDir)').Replace('\', '/'))%(Filename)%(Extension)</LogicalName>
-    </EmbeddedResource>
-    <EmbeddedResource Include="$(BuiltInPetsRoot)\*\**\*">
-      <LogicalName>Tessalume.BuiltInPets/%(RecursiveDir)%(Filename)%(Extension)</LogicalName>
     </EmbeddedResource>
   </ItemGroup>
 

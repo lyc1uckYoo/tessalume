@@ -16,7 +16,6 @@ internal sealed record ArtworkThemeDefaultsLoadResult(
     private static ThemeArtworkDefaultsDocument CreateFallback(string themeId) => new()
     {
         ThemeId = themeId,
-        DefaultsVersion = "standard-fallback",
         Slots = new ThemeArtworkDefaultSlots
         {
             Hero = CreateModes("hero"),
@@ -131,11 +130,10 @@ internal sealed class ArtworkThemeDefaultsStore
                 JsonOptions);
             if (document is null ||
                 document.SchemaVersion != 1 ||
-                !string.Equals(document.ThemeId, themeId, StringComparison.OrdinalIgnoreCase) ||
-                !Version.TryParse(document.DefaultsVersion, out _))
+                !string.Equals(document.ThemeId, themeId, StringComparison.OrdinalIgnoreCase))
             {
                 throw new InvalidDataException(
-                    "主题推荐构图的 schema、themeId 或 defaultsVersion 无效。");
+                    "主题推荐构图的 格式或主题 ID 无效。");
             }
             ThemeArtworkDefaultsValidator.Validate(document);
             var normalized = document.Normalize();

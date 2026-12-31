@@ -24,8 +24,10 @@ public partial class MainWindow
         var installed = _themes.Select(t => t.ThemeId).ToHashSet(StringComparer.OrdinalIgnoreCase);
         var missing = _catalog.Where(t => !installed.Contains(t.Id)).ToArray();
         DownloadList.ItemsSource = missing;
+        DownloadAllButton.Visibility = missing.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
+        DownloadsComplete.Visibility = missing.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
         DownloadAllButton.IsEnabled = missing.Length != 0;
-        DownloadSummary.Text = missing.Length == 0 ? "官方主题均已安装" :
+        DownloadSummary.Text = missing.Length == 0 ? "官方主题" :
             $"可下载 {missing.Length} 款 · 共 {missing.Sum(t => t.Size) / 1048576d:F1} MB";
     }
 
@@ -37,6 +39,7 @@ public partial class MainWindow
         ThemeDownload[] queue = sender is Button { Tag: ThemeDownload item }
             ? [item] : (ThemeDownload[])DownloadList.ItemsSource;
         using var cancellation = _downloadCancellation = new();
+        DownloadAllButton.Visibility = Visibility.Collapsed;
         StopDownloads.Visibility = Visibility.Visible;
         DownloadList.IsEnabled = DownloadAllButton.IsEnabled = false;
         var installed = 0;
@@ -85,7 +88,8 @@ public partial class MainWindow
         {
             try
             {
-                if (installed > 0 && _disposeStarted == 0) await ReloadThemesAsync();
+                if (_disposeStarted == 0 && (installed > 0 || cancellation.IsCancellationRequested))
+                    await ReloadThemesAsync();
             }
             catch (Exception ex)
             {
@@ -96,7 +100,7 @@ public partial class MainWindow
             DownloadList.IsEnabled = true;
             StopDownloads.Visibility = Visibility.Collapsed;
             RefreshDownloads();
-            if (failed > 0 || cancellation.IsCancellationRequested)
+            if (failed > 0 || (cancellation.IsCancellationRequested && installed < queue.Length))
                 DownloadSummary.Text = $"已安装 {installed} 款 · " + (failed > 0
                     ? $"{failed} 款失败。{firstFailure}"
                     : "已取消，其余主题可稍后继续下载。");

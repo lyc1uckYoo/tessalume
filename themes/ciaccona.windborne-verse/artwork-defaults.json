@@ -2,7 +2,6 @@
   "$schema": "../../schemas/theme-artwork-defaults-v1.schema.json",
   "schemaVersion": 1,
   "themeId": "ciaccona.windborne-verse",
-  "defaultsVersion": "1.1.2",
   "slots": {
     "hero": {
       "light": {
@@ -113,17 +112,17 @@
         "asset": "sidebar-light",
         "placement": {
           "size": {
-            "width": "cover",
+            "width": "271.5880189620906%",
             "height": "auto"
           },
           "position": {
-            "x": "51.67875051%",
-            "y": "100%"
+            "x": "50.71841915103865%",
+            "y": "-258.67315200000013px"
           },
-          "scale": 1.1664,
+          "scale": 1,
           "origin": {
-            "x": "51.67875051%",
-            "y": "100%"
+            "x": "center",
+            "y": "center"
           },
           "mirrorX": false,
           "mirrorY": false
@@ -164,17 +163,17 @@
         "asset": "sidebar-dark",
         "placement": {
           "size": {
-            "width": "cover",
+            "width": "251.47038792786165%",
             "height": "auto"
           },
           "position": {
-            "x": "71.4108347%",
-            "y": "100%"
+            "x": "70.22129407331335%",
+            "y": "-165.7344000000002px"
           },
-          "scale": 1.1664,
+          "scale": 1,
           "origin": {
-            "x": "71.4108347%",
-            "y": "100%"
+            "x": "center",
+            "y": "center"
           },
           "mirrorX": false,
           "mirrorY": false

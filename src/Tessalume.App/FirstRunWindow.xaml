@@ -2,127 +2,76 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:Tessalume.App"
-        Width="760" Height="440" WindowStyle="None" AllowsTransparency="True"
+        Width="564" SizeToContent="Height" WindowStyle="None" AllowsTransparency="True"
         Background="Transparent" WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
         ShowInTaskbar="False" FontFamily="Microsoft YaHei UI" UseLayoutRounding="True"
         KeyDown="Window_KeyDown"
         TextOptions.TextFormattingMode="Display" TextOptions.TextRenderingMode="Grayscale" TextOptions.TextHintingMode="Fixed">
     <Window.Resources>
-        <SolidColorBrush x:Key="WelcomeSurface" Color="#FBFFFF" />
-        <SolidColorBrush x:Key="WelcomeSurfaceAlt" Color="#F1FAFA" />
-        <SolidColorBrush x:Key="WelcomeBorder" Color="#D7EAE9" />
-        <SolidColorBrush x:Key="WelcomeText" Color="#17262E" />
-        <SolidColorBrush x:Key="WelcomeMuted" Color="#5D727C" />
-        <SolidColorBrush x:Key="WelcomeSubtle" Color="#92AAA9" />
-        <SolidColorBrush x:Key="WelcomeAccent" Color="#0D918A" />
-        <SolidColorBrush x:Key="WelcomeAccentSoft" Color="#EDFFFE" />
-        <SolidColorBrush x:Key="WelcomePositive" Color="#24B987" />
-        <SolidColorBrush x:Key="WelcomePositiveSoft" Color="#EAF9F4" />
-        <SolidColorBrush x:Key="WelcomeAmber" Color="#D88A24" />
-        <SolidColorBrush x:Key="WelcomeAmberSoft" Color="#FFF5E7" />
-
-        <Style x:Key="WelcomeButton" TargetType="Button">
-            <Setter Property="Height" Value="42" />
-            <Setter Property="MinWidth" Value="112" />
-            <Setter Property="Padding" Value="18,0" />
-            <Setter Property="Background" Value="{DynamicResource WelcomeSurfaceAlt}" />
-            <Setter Property="Foreground" Value="{DynamicResource WelcomeText}" />
-            <Setter Property="BorderBrush" Value="{DynamicResource WelcomeBorder}" />
-            <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="FontSize" Value="11" />
-            <Setter Property="FontWeight" Value="SemiBold" />
-            <Setter Property="Cursor" Value="Hand" />
-            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Border x:Name="Chrome" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="12" Padding="{TemplateBinding Padding}">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Chrome" Property="Opacity" Value="0.88" /></Trigger>
-                            <Trigger Property="IsPressed" Value="True"><Setter TargetName="Chrome" Property="Opacity" Value="0.7" /></Trigger>
-                            <Trigger Property="IsKeyboardFocused" Value="True">
-                                <Setter TargetName="Chrome" Property="BorderBrush" Value="{DynamicResource WelcomeAccent}" />
-                                <Setter TargetName="Chrome" Property="BorderThickness" Value="2" />
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
+        <ResourceDictionary Source="Styles/DialogResources.xaml"/>
     </Window.Resources>
-
-    <Border Margin="18" Background="{DynamicResource WelcomeSurface}" BorderBrush="{DynamicResource WelcomeBorder}"
-            BorderThickness="1" CornerRadius="24" Padding="26,22,26,24">
-        <Border.Effect><DropShadowEffect Color="#081014" BlurRadius="38" ShadowDepth="12" Opacity="0.28" /></Border.Effect>
-        <Grid>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="18" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="16" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="*" />
-                <RowDefinition Height="Auto" />
-            </Grid.RowDefinitions>
-
-            <Grid MouseLeftButtonDown="Header_MouseLeftButtonDown">
-                <Grid.ColumnDefinitions><ColumnDefinition Width="64" /><ColumnDefinition Width="*" /><ColumnDefinition Width="34" /></Grid.ColumnDefinitions>
-                <Border Width="54" Height="54" CornerRadius="17" Background="{DynamicResource WelcomeAccentSoft}">
-                    <Image Width="44" Height="44" Source="{x:Static local:BrandInfo.AppLogo}" Stretch="Uniform" />
+    <Border Style="{StaticResource DialogPanel}" Padding="23,18,23,21">
+        <StackPanel>
+            <Grid MouseLeftButtonDown="Header_MouseLeftButtonDown" Background="Transparent">
+                <StackPanel Orientation="Horizontal">
+                    <Image Source="{x:Static local:BrandInfo.AppLogo}" Width="34" Height="34"/>
+                    <TextBlock Text="TESSALUME" FontFamily="Bahnschrift SemiBold" FontSize="19" Margin="11,0,0,0"
+                               Foreground="{DynamicResource DialogTextBrush}" VerticalAlignment="Center"/>
+                    <Path Data="M0 4 H34 L38 0 42 4 38 8 34 4" Stroke="{DynamicResource DialogAccentBrush}" Margin="12,0" VerticalAlignment="Center"/>
+                    <TextBlock Text="{x:Static local:BrandInfo.VersionLabel}" FontFamily="Consolas" FontSize="13"
+                               Foreground="{DynamicResource DialogMutedBrush}" VerticalAlignment="Center"/>
+                </StackPanel>
+                <Button x:Name="CloseButton" Style="{StaticResource DialogCloseButton}" HorizontalAlignment="Right"
+                        ToolTip="退出" AutomationProperties.Name="退出 Tessalume" Click="Exit_Click">
+                    <Path Data="M1 1 L12 12 M12 1 L1 12" Stroke="{Binding Foreground, ElementName=CloseButton}" StrokeThickness="1.6"/>
+                </Button>
+            </Grid>
+            <Grid Margin="0,18,0,0">
+                <Border CornerRadius="11">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0.6">
+                            <GradientStop Color="#10243C" Offset="0"/>
+                            <GradientStop Color="#183853" Offset="0.65"/>
+                            <GradientStop Color="#175463" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
                 </Border>
-                <StackPanel Grid.Column="1" Margin="4,0,12,0" VerticalAlignment="Center">
+                <Canvas Width="128" Height="132" HorizontalAlignment="Right" Margin="0,0,12,0">
+                    <Path Data="M60 7 L115 62 60 117 5 62 Z M60 24 L98 62 60 100 22 62 Z" Stroke="#5081EBE1"/>
+                    <Path Data="M14 42 L52 55 60 110 Z" Fill="#598BDCF0"/>
+                    <Path Data="M14 42 L44 27 94 27 77 43 48 41 30 48 Z" Fill="#B5ECFFFF"/>
+                    <Path Data="M52 50 L77 46 60 110 Z" Fill="#9AF5E6"/>
+                    <Path Data="M52 50 L64 48 60 110 Z" Fill="#E7FFFF"/>
+                    <Path Data="M80 64 L108 42 88 82 70 98 Z" Fill="#719DD4"/>
+                    <Path Data="M94 13 Q95 31 112 33 Q96 35 94 52 Q91 35 76 33 Q91 31 94 13 Z" Fill="#FFE0A0"/>
+                    <Path Data="M18 83 L21 90 28 93 21 96 18 103 15 96 8 93 15 90 Z M112 92 L116 96 112 100 108 96 Z" Fill="#A8FFF1"/>
+                </Canvas>
+                <StackPanel Margin="20,0,140,0" VerticalAlignment="Center">
+                    <TextBlock Text="选择你的第一款主题" FontSize="26" FontFamily="STZhongsong, SimSun" FontWeight="Bold" Foreground="White"/>
+                    <TextBlock Text="点击卡片预览，选好后再点「应用主题」。&#x0a;想回到 Codex 原来的界面，点「恢复默认」。"
+                               FontSize="14" LineHeight="23" Foreground="#DEEFFB" Margin="0,10,0,0"/>
+                </StackPanel>
+            </Grid>
+            <Grid Margin="2,21,0,20">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="26"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                <Ellipse x:Name="CodexStatusDot" Width="9" Height="9" HorizontalAlignment="Left" Margin="3,7,0,0" VerticalAlignment="Top"/>
+                <StackPanel Grid.Column="1">
+                    <TextBlock x:Name="CodexStatusText" Foreground="{DynamicResource DialogTextBrush}" FontSize="15" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="CodexStatusHintText" Foreground="{DynamicResource DialogMutedBrush}" FontSize="13" Margin="0,5,0,0" TextWrapping="Wrap"/>
+                </StackPanel>
+            </Grid>
+            <Border Height="1" Background="{DynamicResource DialogBorderBrush}"/>
+            <DockPanel Margin="0,16,0,0">
+                <Button x:Name="ContinueButton" DockPanel.Dock="Right" Style="{StaticResource DialogPrimary}" IsDefault="True"
+                        Margin="9,0,0,0" Click="Continue_Click" AutomationProperties.Name="进入主题库">
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="欢迎使用 Tessalume" Foreground="{DynamicResource WelcomeText}" FontSize="23" FontWeight="Bold" />
-                        <Border Background="{DynamicResource WelcomeAccentSoft}" CornerRadius="8" Padding="8,3" Margin="10,2,0,0" VerticalAlignment="Top">
-                        <TextBlock Text="{x:Static local:BrandInfo.VersionLabel}" Foreground="{DynamicResource WelcomeAccent}" FontSize="11" FontWeight="Bold" />
-                        </Border>
+                        <TextBlock Text="进入主题库"/>
+                        <Path Data="M1 1 L7 7 1 13 M8 1 L14 7 8 13" Stroke="{DynamicResource DialogActionTextBrush}" StrokeLineJoin="Round" StrokeThickness="1.8" Margin="10,0,0,0" VerticalAlignment="Center"/>
                     </StackPanel>
-                    <TextBlock Text="先了解三个关键动作，再开始选择你的第一套主题。" Foreground="{DynamicResource WelcomeMuted}" FontSize="11" Margin="0,6,0,0" />
-                </StackPanel>
-                <Button Grid.Column="2" Width="30" Height="30" Content="×" Background="Transparent" BorderThickness="0" FocusVisualStyle="{x:Null}" AutomationProperties.Name="关闭欢迎引导"
-                        Foreground="{DynamicResource WelcomeMuted}" FontSize="17" Cursor="Hand" ToolTip="退出" Click="Exit_Click" />
-            </Grid>
-
-            <UniformGrid Grid.Row="2" Columns="3">
-                <Border Background="{DynamicResource WelcomeSurfaceAlt}" BorderBrush="{DynamicResource WelcomeBorder}" BorderThickness="1" CornerRadius="16" Padding="16" Margin="0,0,6,0">
-                    <StackPanel><TextBlock Text="01" Foreground="{DynamicResource WelcomeAccent}" FontSize="11" FontWeight="Bold" /><TextBlock Text="选择喜欢的主题" Foreground="{DynamicResource WelcomeText}" FontSize="13" FontWeight="SemiBold" Margin="0,9,0,0" /><TextBlock Text="首次启动不会自动换肤，先浏览预览，再由你决定应用哪一套。" TextWrapping="Wrap" Foreground="{DynamicResource WelcomeMuted}" FontSize="11" LineHeight="17" Margin="0,6,0,0" /></StackPanel>
-                </Border>
-                <Border Background="{DynamicResource WelcomeSurfaceAlt}" BorderBrush="{DynamicResource WelcomeBorder}" BorderThickness="1" CornerRadius="16" Padding="16" Margin="6,0">
-                    <StackPanel><TextBlock Text="02" Foreground="{DynamicResource WelcomeAmber}" FontSize="11" FontWeight="Bold" /><TextBlock Text="必要时重新连接" Foreground="{DynamicResource WelcomeText}" FontSize="13" FontWeight="SemiBold" Margin="0,9,0,0" /><TextBlock Text="若 Codex 需要重启，软件会先提醒你保存工作，确认后才会继续。" TextWrapping="Wrap" Foreground="{DynamicResource WelcomeMuted}" FontSize="11" LineHeight="17" Margin="0,6,0,0" /></StackPanel>
-                </Border>
-                <Border Background="{DynamicResource WelcomeSurfaceAlt}" BorderBrush="{DynamicResource WelcomeBorder}" BorderThickness="1" CornerRadius="16" Padding="16" Margin="6,0,0,0">
-                    <StackPanel><TextBlock Text="03" Foreground="{DynamicResource WelcomePositive}" FontSize="11" FontWeight="Bold" /><TextBlock Text="随时恢复默认" Foreground="{DynamicResource WelcomeText}" FontSize="13" FontWeight="SemiBold" Margin="0,9,0,0" /><TextBlock Text="主题只作用于当前本机会话，可随时恢复 Codex 默认外观。" TextWrapping="Wrap" Foreground="{DynamicResource WelcomeMuted}" FontSize="11" LineHeight="17" Margin="0,6,0,0" /></StackPanel>
-                </Border>
-            </UniformGrid>
-
-            <Border Grid.Row="4" Background="{DynamicResource WelcomeAccentSoft}" BorderBrush="{DynamicResource WelcomeBorder}" BorderThickness="1" CornerRadius="16" Padding="16,13">
-                <Grid>
-                    <Grid.ColumnDefinitions><ColumnDefinition Width="38" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-                    <Grid Width="30" Height="30"><Ellipse Fill="{DynamicResource WelcomeSurface}" /><Ellipse x:Name="CodexStatusDot" Width="9" Height="9" Fill="{DynamicResource WelcomePositive}" /></Grid>
-                    <StackPanel Grid.Column="1" Margin="8,0,16,0" VerticalAlignment="Center">
-                        <TextBlock x:Name="CodexStatusText" Text="正在检查 Codex Desktop" Foreground="{DynamicResource WelcomeText}" FontSize="12" FontWeight="SemiBold" />
-                        <TextBlock x:Name="CodexStatusHintText" Text="只检查本机安装状态，不会连接网络。" Foreground="{DynamicResource WelcomeMuted}" FontSize="11" Margin="0,3,0,0" />
-                    </StackPanel>
-                    <Border Grid.Column="2" Background="{DynamicResource WelcomeSurface}" CornerRadius="9" Padding="10,5" VerticalAlignment="Center">
-                        <TextBlock Text="便携数据已准备" Foreground="{DynamicResource WelcomeAccent}" FontSize="11" FontWeight="SemiBold" />
-                    </Border>
-                </Grid>
-            </Border>
-
-            <Grid Grid.Row="6">
-                <StackPanel VerticalAlignment="Center">
-                    <TextBlock Text="以后启动时将直接显示顶部主题浮窗。" Foreground="{DynamicResource WelcomeMuted}" FontSize="11" />
-                    <TextBlock Text="你可以随时从浮窗打开完整主题库。" Foreground="{DynamicResource WelcomeMuted}" FontSize="11" Margin="0,3,0,0" />
-                </StackPanel>
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                    <Button Style="{StaticResource WelcomeButton}" Content="退出" Click="Exit_Click" AutomationProperties.Name="退出 Tessalume" />
-                    <Button x:Name="ContinueButton" Style="{StaticResource WelcomeButton}" Content="进入主题库" IsDefault="True" Margin="10,0,0,0"
-                            Background="{DynamicResource WelcomeAccent}" Foreground="White" BorderBrush="Transparent" Click="Continue_Click" AutomationProperties.Name="进入主题库" />
-                </StackPanel>
-            </Grid>
-        </Grid>
+                </Button>
+                <Button DockPanel.Dock="Right" Style="{StaticResource DialogButton}" Content="退出" Click="Exit_Click"/>
+                <TextBlock Text="下次启动可从浮窗打开主题库" VerticalAlignment="Center" Foreground="{DynamicResource DialogMutedBrush}" FontSize="13"/>
+            </DockPanel>
+        </StackPanel>
     </Border>
 </Window>

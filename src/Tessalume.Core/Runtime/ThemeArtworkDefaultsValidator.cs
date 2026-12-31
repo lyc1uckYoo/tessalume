@@ -17,6 +17,10 @@ public static class ThemeArtworkDefaultsValidator
         ValidateModes(slots.Hero, "hero");
         ValidateModes(slots.Sidebar, "sidebar");
         ValidateModes(slots.Chat, "chat");
+        ValidateModes(slots.TaskLeft, "taskLeft");
+        ValidateModes(slots.TaskRightPrimary, "taskRightPrimary");
+        ValidateModes(slots.TaskRightSecondary, "taskRightSecondary");
+        ValidateModes(slots.Memory, "memory");
     }
 
     public static void ValidateAdjustment(ThemeArtworkAdjustment adjustment)

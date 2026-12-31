@@ -514,7 +514,6 @@ def write_theme(repo_root: Path, directory_name: str, slots: dict, clean_css: bo
         "$schema": "../../schemas/theme-artwork-defaults-v1.schema.json",
         "schemaVersion": 1,
         "themeId": theme_id,
-        "defaultsVersion": "1.0.0",
         "slots": copy.deepcopy(slots),
     }
     (theme_dir / "artwork-defaults.json").write_text(

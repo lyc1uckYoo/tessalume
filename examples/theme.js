@@ -33,8 +33,12 @@ registerTheme({
         taskPrimary: { tag: "aside", className: "example-task-card example-task-card-right example-task-card-primary", html: `<i data-theme-part="task-card-art"></i>
           <div data-theme-part="task-card-caption"><b>${config.primaryCardTitle}</b><small>${config.primaryCardMeta}</small></div>` },
         memory: { tag: "aside", className: "example-memory", html: `<small>${config.memoryLabel}</small>
-          <p>${config.memory}</p>
-          <span data-theme-part="memory-meter" data-theme-draft="replace-memory-instrument">${Array.from({length:7},(_,i)=>`<i style="--i:${i}"></i>`).join("")}</span>` },
+          <span data-theme-part="memory-meter" data-theme-draft="replace-memory-instrument"><svg viewBox="0 0 144 44" aria-hidden="true">
+            <!-- Replace all three draft layers with character art and independent motion. -->
+            <g data-layer="trails" fill="none" stroke="currentColor"><path d="M3 18Q32 4 54 22M141 18Q112 4 90 22"/></g>
+            <g data-layer="emblem" fill="currentColor"><path d="M72 3L90 22L72 41L54 22Z"/></g>
+            <g data-layer="inlay" fill="var(--example-solid)"><path d="M72 9L81 22L72 35L63 22Z"/></g>
+          </svg></span>` },
         syncPanel: { tag: "div", className: "example-sync-panel", html: `<span class="example-sync-copy" data-theme-part="sync-copy">
           <small>${config.syncLabel}</small>
           <b>${config.syncTitle} <strong>${config.syncValue}</strong><em>/${config.syncTotal}</em></b>

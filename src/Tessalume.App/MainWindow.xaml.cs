@@ -14,7 +14,6 @@ using Tessalume.App.Features.Diagnostics;
 using Tessalume.App.Features.Navigation;
 using Tessalume.App.Features.Personalization;
 using Tessalume.App.Features.Personalization.ArtworkWorkbench.Infrastructure;
-using Tessalume.App.Features.Pets;
 using Tessalume.App.Infrastructure;
 using Tessalume.App.Models;
 using Tessalume.Core.Backup;
@@ -98,13 +97,9 @@ public partial class MainWindow : Window, IAsyncDisposable
 
     internal MainWindow(
         PortableLayout? layout = null,
-        PetApplicationServiceOptions? petOptions = null,
-        PetGalleryServiceOptions? petGalleryOptions = null,
         bool assetsInstalled = false)
     {
         _layout = layout ?? PortableLayout.Create();
-        _petOptions = petOptions;
-        _petGalleryOptions = petGalleryOptions;
         _personalImageStore = new PersonalImageStore(_layout.DataDirectory);
         _stateStore = new StudioStateStore(_layout.DataDirectory);
         _preferencesStore = new UiPreferencesStore(_layout.DataDirectory);
@@ -163,7 +158,6 @@ public partial class MainWindow : Window, IAsyncDisposable
 
     // These large WPF trees are created only on the first visit. Retain each
     // page so a navigation round trip preserves search, selection and drafts.
-    internal PetCenterView PetCenterPage => (PetCenterView)PetCenterPageHost.Child;
 
     private void EnsureMainUiInitialized()
     {
@@ -305,6 +299,9 @@ public partial class MainWindow : Window, IAsyncDisposable
         }
         SetEngineState("源码预览");
         await ReloadThemesAsync(PreferredHomeId, loadPreviews: true);
+        OpenQuickSwitchWindow(initialPosition: position is { } origin
+            ? new QuickBarPosition(origin.X + 24, origin.Y + 48)
+            : null);
     }
 #endif
 
@@ -326,10 +323,7 @@ public partial class MainWindow : Window, IAsyncDisposable
 
             _onboardingCompleted = true;
             await SavePreferencesAsync();
-            if (_quickSwitchVisible)
-            {
-                OpenQuickSwitchWindow();
-            }
+            OpenQuickSwitchWindow();
             SetEngineState("等待选择主题");
             SetStatus(codexInstalled
                 ? "欢迎使用 Tessalume，请选择喜欢的主题后手动应用"
@@ -340,10 +334,7 @@ public partial class MainWindow : Window, IAsyncDisposable
             return;
         }
 
-        if (_quickSwitchVisible)
-        {
-            OpenQuickSwitchWindow();
-        }
+        OpenQuickSwitchWindow();
         if (state is not null)
         {
             await TryResumeAsync(state);
@@ -353,7 +344,7 @@ public partial class MainWindow : Window, IAsyncDisposable
             SetEngineState("Codex 默认外观");
             SetStatus("请选择主题并手动应用到 Codex");
         }
-        if (!_quickSwitchVisible)
+        if (_quickSwitchWindow is not { IsVisible: true })
         {
             ShowMainInterface();
         }
@@ -411,21 +402,6 @@ public partial class MainWindow : Window, IAsyncDisposable
         _personalizationCancellation.Cancel();
         await DisposeArtworkLibraryAsync();
         _personalizationCancellation.Dispose();
-        if (_petGalleryService is not null)
-        {
-            _petGalleryService.PackagesChanged -= PetGalleryService_PackagesChanged;
-            _petGalleryService.Dispose();
-            _petGalleryService = null;
-        }
-        _petCancellation.Cancel();
-        if (_petApplicationService is not null)
-        {
-            await _petApplicationService.WaitForIdleAsync();
-            _petApplicationService.Dispose();
-            _petApplicationService = null;
-        }
-        _petCancellation.Dispose();
-        if (PetCenterPageHost?.Child is PetCenterView pets) pets.Dispose();
         _aboutUpdateService.Dispose();
         DisposeArtworkWorkbench();
         if (visualSettingsPending && !_userDataRestoreCompleted)

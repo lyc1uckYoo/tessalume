@@ -92,10 +92,17 @@ public sealed class CompatibilityUpdateClient : IDisposable
 
     public async Task<CompatibilityRelease?> CheckLatestAsync(
         Version currentPackVersion,
-        CancellationToken cancellationToken = default)
+        VersionFeed? feed = null, CancellationToken cancellationToken = default)
     {
         ThrowIfDisposed();
         ArgumentNullException.ThrowIfNull(currentPackVersion);
+        if (feed is not null)
+        {
+            var tag = RequiredString(feed.Compatibility, "tag_name");
+            return TryParseCompatibilityVersion(tag, out var latest) && latest > currentPackVersion
+                ? await ReadReleaseAsync(feed.Compatibility, latest, cancellationToken)
+                : null;
+        }
         var candidates = new List<(Version Version, JsonElement Release)>();
         for (var page = 1; page <= 5; page++)
         {
@@ -138,7 +145,12 @@ public sealed class CompatibilityUpdateClient : IDisposable
 
         if (candidates.Count == 0) return null;
         var candidate = candidates.MaxBy(item => item.Version);
-        var root = candidate.Release;
+        return await ReadReleaseAsync(candidate.Release, candidate.Version, cancellationToken);
+    }
+
+    private async Task<CompatibilityRelease> ReadReleaseAsync(
+        JsonElement root, Version version, CancellationToken cancellationToken)
+    {
         var releasePage = RequiredHttpsUri(root, "html_url");
         var notes = root.TryGetProperty("body", out var body) && body.ValueKind == JsonValueKind.String
             ? body.GetString() ?? string.Empty
@@ -190,8 +202,8 @@ public sealed class CompatibilityUpdateClient : IDisposable
         }
 
         return new CompatibilityRelease(
-            candidate.Version,
-            $"v{candidate.Version}",
+            version,
+            $"v{version}",
             notes,
             releasePage,
             downloadUri,

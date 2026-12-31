@@ -33,7 +33,41 @@ registerTheme({
       memory: {
         tag: "aside",
         className: "iun-memory",
-        html: `<small>${config.memoryLabel}</small><p>${config.memory}</p><span data-theme-part="memory-meter" aria-hidden="true">${Array.from({ length: 7 }, (_, i) => `<i style="--n:${i}"></i>`).join("")}</span>`,
+        html: `<small>${config.memoryLabel}</small>
+          <span class="iun-memory-sigil" data-theme-part="memory-meter" aria-hidden="true">
+            <svg viewBox="0 0 144 44" data-iuno-signal="lunar-draw" fill="none">
+              <defs>
+                <linearGradient id="iun-bow-metal" x2=".15" y2="1">
+                  <stop stop-color="#fff3ba"/><stop offset=".3" stop-color="#b88743"/>
+                  <stop offset=".62" stop-color="#fff2b9"/><stop offset="1" stop-color="#9a652a"/>
+                </linearGradient>
+                <radialGradient id="iun-selene" cx=".34" cy=".26" r=".78">
+                  <stop stop-color="#fff"/><stop offset=".32" stop-color="#bffaff"/>
+                  <stop offset=".76" stop-color="#659de1"/><stop offset="1" stop-color="#233977"/>
+                </radialGradient>
+              </defs>
+              ${[0,1].map(side=>`<g transform="translate(${side*144} 0) scale(${1-2*side} 1)">
+                <path d="M3 9Q28 16 72 20" stroke="var(--iun-gold)" stroke-width=".85"/>
+                <path d="M3 9C22 39 48 15 72 39L72 33Q60 19 35 22L43 17Q21 24 3 9Z" stroke="url(#iun-bow-metal)" fill="#284883"/>
+                <path d="M7 14Q19 25 37 24T70 36M27 28Q42 25 58 33" stroke="url(#iun-bow-metal)" stroke-width="1.6"/>
+                <path d="M36 29L24 32L34 33ZM42 30L34 37L47 32ZM51 32L46 39L56 34Z" fill="url(#iun-bow-metal)"/>
+                <path d="M5 3L7 8L12 10L7 11L5 16L3 11L0 10L3 8Z" fill="var(--iun-gold)"/>
+              </g>`).join("")}
+              <g class="iun-day">
+                <path d="M81 5A18 18 0 1 0 88 28A15 15 0 0 1 81 5" fill="url(#iun-bow-metal)" stroke="#a16d34"/>
+                <path d="M61 13Q51 32 77 37" stroke="#fff2bd" stroke-width="1.5"/>
+              </g>
+              <g class="iun-night">
+                <circle cx="72" cy="21" r="17" fill="url(#iun-selene)" stroke="url(#iun-bow-metal)" stroke-width="2"/>
+                <circle cx="72" cy="21" r="14" stroke="#f3ffff" stroke-dasharray="1 3"/>
+              </g>
+              <g class="iun-bow-arrow">
+                <path d="M72 40V6" stroke="#183764" stroke-width="2.6"/>
+                <path d="M72 40V6" stroke="#ffdf93"/>
+                <path d="M72 1L78 14L72 10L66 14ZM72 41L67 34V29L72 34L77 29V34Z" fill="url(#iun-bow-metal)" stroke="#906134" stroke-width=".6"/>
+              </g>
+            </svg>
+            ${[[19,13],[33,16],[47,18],[72,21],[97,18],[111,16],[125,13]].map(([x,y],i)=>`<i style="--n:${i};left:${x}px;top:${y}px"></i>`).join("")}</span>`,
       },
       syncPanel: {
         tag: "div",
@@ -41,7 +75,7 @@ registerTheme({
         html: `<span class="iun-sync-copy" data-theme-part="sync-copy"><small>${config.syncLabel}</small><b>${config.syncTitle} <strong>${config.syncValue}</strong><em>/${config.syncTotal}</em></b></span>
           <span class="iun-sync-core" data-theme-part="sync-core" data-iuno-sync-fx="septimont-moon-seal-v4" aria-hidden="true"><i></i><b>${config.syncCore}</b><small>${config.syncCoreLabel}</small></span>
           <span class="iun-sync-spectrum" data-theme-part="sync-meter">${Array.from({ length: 9 }, (_, i) => `<i style="--i:${i};--h:${7 + (i % 5) * 4}px"></i>`).join("")}</span>
-          <span class="iun-sync-state" data-theme-part="sync-state"><small>${config.syncStateLabel}</small><b><i></i>${config.syncState}</b></span>`,
+          <span class="iun-sync-state" data-theme-part="sync-state"><small class="iun-light-only">CRESCENT</small><small class="iun-dark-only">${config.syncStateLabel}</small><b><i></i>${config.syncState}</b></span>`,
       },
       composerAccessory: {
         tag: "div",

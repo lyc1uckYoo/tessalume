@@ -443,8 +443,6 @@ internal static partial class TestSuite
                 {
                     Id = "workbench.source",
                     Name = "Workbench Source",
-                    Version = "1.0.0",
-                    Author = "Tests",
                     Capabilities = new ThemeCapabilities { Light = true, Dark = true },
                 },
                 null,

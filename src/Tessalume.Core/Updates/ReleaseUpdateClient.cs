@@ -147,9 +147,10 @@ public sealed partial class ReleaseUpdateClient : IDisposable
         _userAgent = $"Tessalume/{currentVersion}";
     }
 
-    public async Task<ReleaseUpdate?> CheckLatestAsync(CancellationToken cancellationToken = default)
+    public async Task<ReleaseUpdate?> CheckLatestAsync(VersionFeed? feed = null, CancellationToken cancellationToken = default)
     {
         ThrowIfDisposed();
+        if (feed is not null) return await ReadReleaseAsync(feed.Application, cancellationToken);
         using var request = CreateRequest(_latestReleaseUri);
         using var response = await _httpClient.SendAsync(
             request,
@@ -165,7 +166,11 @@ public sealed partial class ReleaseUpdateClient : IDisposable
         response.EnsureSuccessStatusCode();
         await using var responseStream = await response.Content.ReadAsStreamAsync(cancellationToken);
         using var document = await JsonDocument.ParseAsync(responseStream, cancellationToken: cancellationToken);
-        var root = document.RootElement;
+        return await ReadReleaseAsync(document.RootElement, cancellationToken);
+    }
+
+    private async Task<ReleaseUpdate?> ReadReleaseAsync(JsonElement root, CancellationToken cancellationToken)
+    {
         if (root.TryGetProperty("draft", out var draft) && draft.GetBoolean() ||
             root.TryGetProperty("prerelease", out var prerelease) && prerelease.GetBoolean())
         {

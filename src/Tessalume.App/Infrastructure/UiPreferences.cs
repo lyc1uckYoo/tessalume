@@ -25,7 +25,11 @@ internal sealed record UiPreferences
 
     public bool OnboardingCompleted { get; init; }
 
+#if LOCAL_DEVELOPMENT
+    public bool AutomaticUpdateChecks { get; init; }
+#else
     public bool AutomaticUpdateChecks { get; init; } = true;
+#endif
 
     public QuickBarPosition? QuickSwitchPosition { get; init; }
 

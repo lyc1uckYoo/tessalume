@@ -2,7 +2,6 @@
   "$schema": "../../schemas/theme-artwork-defaults-v1.schema.json",
   "schemaVersion": 1,
   "themeId": "anna.scarlet-eden",
-  "defaultsVersion": "1.0.3",
   "slots": {
     "hero": {
       "light": {
@@ -161,17 +160,17 @@
         "asset": "sidebar-dark",
         "placement": {
           "size": {
-            "width": "cover",
+            "width": "191.53846153846152%",
             "height": "auto"
           },
           "position": {
-            "x": "center",
-            "y": "center"
+            "x": "60.971756069795326%",
+            "y": "0px"
           },
           "scale": 1,
           "origin": {
-            "x": "50%",
-            "y": "50%"
+            "x": "center",
+            "y": "center"
           },
           "mirrorX": false,
           "mirrorY": false

@@ -48,7 +48,6 @@ public partial class MainWindow
                 LocalLog.Write("Could not save recent theme usage.", exception);
                 SetStatus("主题已应用，但最近使用记录未保存");
             }
-            ScheduleCompanionPetSuggestion(package.Manifest.Id);
         }
         return result.Succeeded;
     }

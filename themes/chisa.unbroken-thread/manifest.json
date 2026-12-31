@@ -1,0 +1,79 @@
+{
+  "$schema": "../../schemas/theme-manifest-v2.schema.json",
+  "schemaVersion": 2,
+  "id": "chisa.unbroken-thread",
+  "name": "千咲 · 赤线未断",
+  "description": "星炬学院的天台上，千咲用赤线连起倒悬的城市与海滨的夏夜。",
+  "engineVersion": 2,
+  "type": "advanced",
+  "template": {
+    "id": "flagship",
+    "version": "1.0",
+    "style": "shared"
+  },
+  "capabilities": {
+    "light": true,
+    "dark": true
+  },
+  "entryPoints": {
+    "css": "skin.css",
+    "script": "theme.js",
+    "artworkDefaults": "artwork-defaults.json"
+  },
+  "previews": {
+    "light": "assets/hero-light.png",
+    "dark": "assets/hero-dark.png"
+  },
+  "assets": {
+    "hero-light": "assets/hero-light.png",
+    "hero-dark": "assets/hero-dark.png",
+    "sidebar-light": "assets/sidebar-light.png",
+    "sidebar-dark": "assets/sidebar-dark.png",
+    "chat-light": "assets/chat-light.png",
+    "chat-dark": "assets/chat-dark.png",
+    "task-left": "assets/task-left.png",
+    "task-right-secondary": "assets/task-right-secondary.png",
+    "task-right-primary": "assets/task-right-primary.png",
+    "memory-light": "assets/memory-light.png",
+    "memory-dark": "assets/memory-dark.png"
+  },
+  "config": {
+    "qualityGate": "flagship-complete-1",
+    "title": "千咲 · 赤线未断",
+    "subtitle": "风把图纸吹散了。幸好，线还在我手里。",
+    "status": "CHISA / 星炬学院",
+    "kickerLight": "工学部   /   CHISA",
+    "kickerDark": "夏夜祭   /   CHISA",
+    "headingLight": "天台之上",
+    "headingLightAccent": "赤线未断",
+    "headingDark": "烟火散尽",
+    "headingDarkAccent": "仍有回声",
+    "motionLabel": "赤线穿过剪刃",
+    "noteLabel": "随身记录",
+    "noteLight": "图纸背面的一枚糖纸",
+    "noteDark": "海风里，桃子汽水的甜味",
+    "leftCardTitle": "课间一格",
+    "leftCardMeta": "CACAO / 01",
+    "secondaryCardTitle": "海风来信",
+    "secondaryCardMeta": "PEACH / 02",
+    "primaryCardTitle": "暮色回望",
+    "primaryCardMeta": "SHEARS / 03",
+    "memoryLabel": "CHOCOLATE / 02",
+    "memoryLabelDark": "RED THREAD / 02",
+    "syncLabel": "赤线观测",
+    "syncTitle": "联结",
+    "syncValue": "06",
+    "syncTotal": "06",
+    "syncCore": "剪",
+    "syncCoreLabel": "线",
+    "syncStateLabel": "线况",
+    "syncState": "未断",
+    "accessorySymbol": "咲",
+    "accessoryLabel": "千咲团子",
+    "pinnedSection": "赤线置顶",
+    "projectSection": "工学手记"
+  },
+  "compatibility": {
+    "petOverlay": false
+  }
+}

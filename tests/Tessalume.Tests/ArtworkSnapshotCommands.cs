@@ -47,7 +47,7 @@ internal static partial class TestSuite
                         Path.Combine(repositoryRoot, "themes"),
                         data));
                     InvokeMainWindowMethod(window, "EnsureMainUiInitialized");
-                    await AttachArtworkSnapshotThemeAsync(window, repositoryRoot);
+                    await AttachArtworkSnapshotThemeAsync(window);
                     await InvokeMainWindowTaskAsync(
                         window,
                         "ResolveThemeArtworkDefaultsAsync",
@@ -161,11 +161,9 @@ internal static partial class TestSuite
         }
     }
 
-    private static async Task AttachArtworkSnapshotThemeAsync(
-        MainWindow window,
-        string repositoryRoot)
+    private static async Task<ThemePackage> AttachArtworkSnapshotThemeAsync(MainWindow window)
     {
-        var themeRoot = Path.Combine(repositoryRoot, "themes", "cartethyia.gale-tide-crown");
+        var themeRoot = ArtworkSampleDirectory();
         var loaded = await new ThemePackageLoader().LoadAsync(themeRoot);
         Ensure(loaded.Validation.IsValid, FormatIssues(loaded.Validation));
         var package = loaded.Package
@@ -175,7 +173,7 @@ internal static partial class TestSuite
             loadPreview: false)
         {
             // Screenshot fixtures exercise the fully editable local-preview path
-            // with the current published Cartethyia sidebar recommendation.
+            // with the selected source theme’s current sidebar recommendation.
             // Keeping the theme selected but unapplied makes the result independent
             // of any Codex instance that happens to be running on the developer PC.
             IsApplied = false,
@@ -187,6 +185,7 @@ internal static partial class TestSuite
             ?? throw new MissingFieldException(nameof(MainWindow), "_themes"));
         themes.Add(model);
         typeof(MainWindow).GetField("_selectedTheme", flags)?.SetValue(window, model);
+        return package;
     }
 
     private static async Task InvokeMainWindowTaskAsync(

@@ -126,7 +126,7 @@
                                 <ColumnDefinition Width="7" />
                                 <ColumnDefinition Width="0.72*" MinWidth="76" />
                                 <ColumnDefinition Width="7" />
-                                <ColumnDefinition Width="1.15*" MinWidth="78" />
+                                <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <Grid>
                                 <Grid.ColumnDefinitions>
@@ -155,10 +155,9 @@
                                     AutomationProperties.Name="工作台应用状态"
                                     AutomationProperties.LiveSetting="Polite">
                                 <Grid VerticalAlignment="Center">
-                                    <Grid.ColumnDefinitions><ColumnDefinition Width="13" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="13" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
                                     <Ellipse x:Name="SyncStatusDot" Width="6" Height="6" Fill="{DynamicResource SubtleText}" VerticalAlignment="Center" />
                                     <TextBlock x:Name="SyncStatusText" Grid.Column="1" Text="未连接" Foreground="{DynamicResource PrimaryText}" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite" />
-                                    <TextBlock x:Name="SyncStatusDetailText" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" Grid.Column="2" Text="仍可编辑与预览" Foreground="{DynamicResource MutedText}" FontSize="11" Margin="6,0,0,0" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite" />
                                 </Grid>
                             </Border>
                         </Grid>

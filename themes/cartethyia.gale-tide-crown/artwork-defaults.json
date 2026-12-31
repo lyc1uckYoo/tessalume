@@ -2,7 +2,6 @@
   "$schema": "../../schemas/theme-artwork-defaults-v1.schema.json",
   "schemaVersion": 1,
   "themeId": "cartethyia.gale-tide-crown",
-  "defaultsVersion": "1.1.2",
   "slots": {
     "hero": {
       "light": {
@@ -151,12 +150,12 @@
         "asset": "sidebar-light",
         "placement": {
           "size": {
-            "width": "255.3846153846154%",
+            "width": "297.8806153846154%",
             "height": "auto"
           },
           "position": {
-            "x": "49.68593305558948%",
-            "y": "0px"
+            "x": "39.73198763685565%",
+            "y": "-110.37251415313247px"
           },
           "scale": 1,
           "origin": {
@@ -199,12 +198,12 @@
         "asset": "sidebar-dark",
         "placement": {
           "size": {
-            "width": "255.3846153846154%",
+            "width": "275.8153846153847%",
             "height": "auto"
           },
           "position": {
-            "x": "60.8886999300453%",
-            "y": "0px"
+            "x": "51.92817641741293%",
+            "y": "-79.68000000000026px"
           },
           "scale": 1,
           "origin": {

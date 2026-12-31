@@ -787,7 +787,7 @@ html.ae3-theme.electron-dark .ae3-window-bar {
   --ae3-sky:#b1e5ff;
   border:1px solid color-mix(in srgb,var(--ae3-pink) 46%,var(--ae3-line-cyan));
   border-radius:20px 5px 20px 5px;
-  background:var(--ae3-memory-art) 48% top/120% auto no-repeat,var(--ae3-cloud);
+  background:var(--ae3-memory-art) center top/auto 92% no-repeat,var(--ae3-cloud);
   box-shadow:var(--ae3-shadow);
   overflow:hidden;
 }
@@ -801,24 +801,25 @@ html.ae3-theme.electron-dark .ae3-window-bar {
 .ae3-memory::after {
   content:"";
   position:absolute;
-  inset:91px 0 0;
+  inset:0;
   pointer-events:none;
-  background:linear-gradient(transparent,var(--ae3-cloud) 23px),
-    linear-gradient(transparent,var(--ae3-sky));
+  background:linear-gradient(transparent 60%,var(--ae3-cloud) 92%);
 }
 
 .ae3-memory .ae3-heart-resonator {
-  position:relative;
+  position:absolute;
+  inset:auto 8px 12px;
   z-index:1;
   display:block;
   color:var(--ae3-orbit);
-  width:100%;
   height:38px;
-  margin:24px auto 0;
   overflow:visible;
 }
 
 .ae3-memory .ae3-orbit-wing {
+  transform-box:view-box;
+  transform-origin:36px 20px;
+  animation:ae3-signal-wings 2.7s ease-in-out infinite;
   fill:currentColor;
   opacity:.85;
 }
@@ -844,17 +845,16 @@ html.ae3-theme.electron-dark .ae3-window-bar {
 }
 
 .ae3-memory .ae3-heart-sigil {
-  transform:scale(1.08);
   transform-origin:center;
-  filter:drop-shadow(0 0 6px rgba(255,91,164,.30));
+  filter:drop-shadow(0 1px 2px white) drop-shadow(0 0 4px #ff5ba450);
   overflow:visible;
 }
 
 html.ae3-theme.electron-dark .ae3-heart-sigil {
-  filter:drop-shadow(0 0 12px rgba(255,42,174,.78)) hue-rotate(-32deg) saturate(1.12)!important;
+  filter:drop-shadow(0 0 4px #62ceff98) drop-shadow(0 0 6px #e157ff77)!important;
 }
 
-.ae3-heart-sigil>path {
+.ae3-heart-sigil>path:not(.ae3-orbit-wing) {
   transform-box:fill-box;
   transform-origin:center;
 }
@@ -916,6 +916,20 @@ html.ae3-theme.electron-dark .ae3-heart-sigil {
 
 .electron-dark .ae3-sigil-scan {
   stroke:rgba(190,139,255,.82);
+}
+
+.ae3-memory > small:first-child {
+  position:absolute;
+  bottom:-1px;
+  left:10px;
+  z-index:1;
+  color:var(--ae3-text);
+  font:700 6px/1 "Cascadia Mono",Consolas,monospace;
+  letter-spacing:.12em;
+  text-align:left;
+  white-space:nowrap;
+  justify-content:flex-start;
+  opacity:.86;
 }
 
 /* 08 Sync-panel skin */
@@ -1051,13 +1065,13 @@ html.ae3-theme.electron-dark .ae3-heart-sigil {
 }
 
 .ae3-sync-spectrum i {
-  width:2px;
+  align-self:flex-end;
+  width:1px;
   height:var(--h);
-  border-radius:999px;
-  background:linear-gradient(var(--ae3-pink),var(--ae3-cyan));
+  background:var(--ae3-cyan);
   box-shadow:0 0 5px color-mix(in srgb,var(--ae3-cyan) 36%,transparent);
   transform-origin:center;
-  animation:ae3-sync-wave calc(1.2s + var(--i) * .017s) ease-in-out calc(var(--i) * -.07s) infinite alternate;
+  animation:ae3-sync-wave 2.7s ease-in-out calc(var(--i) * .055s) infinite;
 }
 
 .ae3-sync-glow {
@@ -1638,11 +1652,12 @@ html.ae3-theme.electron-dark .composer-surface-chrome {
 
 .ae3-theme .composer-surface-chrome [class*="_footer_"] button {
   position:relative;
-  border-color:var(--ae3-composer-control-line)!important;
+  border-radius:999px!important;
+  border:1px solid var(--ae3-composer-control-line)!important;
   transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,filter .18s ease!important;
 }
 
-.ae3-theme .composer-surface-chrome [class*="_footer_"] button:hover {
+.ae3-theme .composer-surface-chrome [class*="_footer_"] button:not(:disabled,[aria-disabled="true"]):is(:hover,:focus-visible,[aria-expanded="true"]) {
   transform:translateY(-1px);
   border-color:color-mix(in srgb,var(--ae3-gold) 68%,var(--ae3-cyan))!important;
   filter:brightness(1.07);
@@ -1705,14 +1720,14 @@ html.ae3-theme.electron-dark .composer-surface-chrome {
   box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ae3-cyan) 13%,transparent),0 4px 13px color-mix(in srgb,var(--ae3-cyan) 18%,transparent)!important;
 }
 
-.ae3-theme .composer-surface-chrome :is(button[aria-label="停止"],button[aria-label*="发送"],button[aria-label="听写"]+button,button[class~="bg-token-foreground"]) {
+.ae3-theme .composer-surface-chrome :is(button[aria-label*="停止"],button[aria-label*="stop" i],button[aria-label*="发送"],button[aria-label*="send" i],button[aria-label="听写"]+button,button[class~="bg-token-foreground"]) {
   color:#fff7fc!important;
   background:radial-gradient(circle at 34% 27%,#ffd8e9 0 7%,transparent 9%),linear-gradient(145deg,var(--ae3-pink),var(--ae3-violet) 58%,var(--ae3-cyan))!important;
   border:1px solid color-mix(in srgb,var(--ae3-gold) 76%,#fff)!important;
   box-shadow:0 0 0 2px color-mix(in srgb,var(--ae3-pink) 13%,transparent),0 6px 18px color-mix(in srgb,var(--ae3-pink) 42%,transparent),inset 0 1px rgba(255,255,255,.38)!important;
 }
 
-.ae3-theme .composer-surface-chrome :is(button[aria-label="停止"],button[aria-label*="发送"],button[aria-label="听写"]+button,button[class~="bg-token-foreground"]) svg {
+.ae3-theme .composer-surface-chrome :is(button[aria-label*="停止"],button[aria-label*="stop" i],button[aria-label*="发送"],button[aria-label*="send" i],button[aria-label="听写"]+button,button[class~="bg-token-foreground"]) svg {
   color:#fff7fc!important;
 }
 
@@ -1884,6 +1899,23 @@ html.ae3-theme.electron-dark .ae3-weapon-charm small.ae3-dark-only {
   text-shadow:0 0 7px rgba(92,227,239,.48),0 1px 5px #020611;
 }
 
+html.ae3-theme .composer-surface-chrome [class*="_footer_"] button:is(:disabled,[aria-disabled="true"]) {
+  opacity:.55;
+  filter:saturate(.45);
+  box-shadow:none!important;
+}
+html.ae3-theme .composer-surface-chrome [class*="_footer_"] button:enabled:not([aria-disabled="true"]):active {filter:brightness(.86)}
+html.ae3-theme .composer-surface-chrome [class*="_footer_"] button:focus-visible {outline:2px solid var(--ae3-gold)!important;outline-offset:2px}
+
+html.ae3-theme .composer-surface-chrome [class*="_footer_"] :is([data-composer-navigation-target="permissions"],[data-composer-navigation-target="reasoning"],button:has([class*="_ModelPickerTrigger"])) span {
+  border:0!important;
+  box-shadow:none!important;
+}
+
+html.ae3-theme .composer-surface-chrome :is(textarea,[contenteditable="true"]):focus-visible {
+  outline:none!important;
+}
+
 /* 11 Character components */
 /* 11 角色专属组件：角色专属装饰与组件。 */
 .ae3-stage {
@@ -1966,6 +1998,59 @@ html.ae3-theme.electron-dark .ae3-weapon-charm small.ae3-dark-only {
   letter-spacing:.1em;
 }
 
+
+
+.ae3-identity [data-theme-part="identity-emblem"] :is(i) {
+  transform-box:fill-box;
+  transform-origin:center;
+  animation:ae3-polestar 5.6s ease-in-out infinite;
+}
+@keyframes ae3-polestar { 36% { scale:1.45;rotate:90deg;filter:drop-shadow(0 0 3px var(--ae3-cyan)) } }
+
+html.ae3-theme .composer-surface-chrome:focus-within {
+  border-color:var(--ae3-pink)!important;
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--ae3-pink) 22%,transparent),0 8px 24px color-mix(in srgb,var(--ae3-cyan) 24%,transparent)!important;
+}
+html.ae3-theme:has(.composer-surface-chrome:focus-within) .ae3-weapon-charm {filter:drop-shadow(0 0 4px var(--ae3-cyan))}
+
+html.ae3-theme .composer-surface-chrome:focus-within::before {filter:drop-shadow(0 0 3px var(--ae3-pink));scale:1.12 1}
+
+/* 心印发射与隧者回波 */
+.ae3-star-run {stroke-dasharray:5 95;animation:ae3-star-transit 2.7s linear infinite}
+.ae3-sync-spectrum svg {
+  position:absolute;
+  inset:0 0 5px;
+  width:100%;
+  height:25px;
+  fill:none;
+  stroke:var(--ae3-pink);
+  stroke-linejoin:round;
+  stroke-linecap:round;
+}
+#ae3-return-path {stroke-width:1.2}
+.ae3-return-trace {
+  stroke:var(--ae3-cyan);
+  stroke-dasharray:14 86;
+  filter:drop-shadow(0 0 2px currentColor);
+  animation:ae3-echo-trace 2.7s linear infinite;
+}
+@keyframes ae3-signal-wings {
+  0%,21%,100% {transform:rotate(0)}
+  31% {transform:rotate(14deg)}
+  48% {transform:rotate(-8deg)}
+  70% {transform:rotate(3deg)}
+}
+@keyframes ae3-star-transit {
+  0%,23% {stroke-dashoffset:5;opacity:0}
+  32%,68% {opacity:1}
+  80%,100% {stroke-dashoffset:-100;opacity:0}
+}
+@keyframes ae3-echo-trace {
+  0% {stroke-dashoffset:14}
+  92%,100% {stroke-dashoffset:-100}
+}
+html.ae3-theme[data-tessalume-motion="reduced"] :is(.ae3-heart-sigil *,.ae3-sync-spectrum *) {animation:none!important}
+
 /* 12 Theme-only media behavior */
 /* 12 主题专属响应式与动效降级：尺寸适配与减少动效。 */
 @media(max-width:1320px) {
@@ -1979,6 +2064,19 @@ html.ae3-theme.electron-dark .ae3-weapon-charm small.ae3-dark-only {
     animation-duration:.001ms!important;
     animation-iteration-count:1!important;
   }
+}
+
+/* The native composer lives outside the theme root. */
+html.ae3-theme:is([data-tessalume-motion="off"],[data-tessalume-motion="reduced"]) .composer-surface-chrome::before,
+html.ae3-theme:is([data-tessalume-motion="off"],[data-tessalume-motion="reduced"]) .composer-surface-chrome::after {
+  animation:none!important;
+}
+@media (prefers-reduced-motion:reduce) {
+  html.ae3-theme .composer-surface-chrome::before,
+  html.ae3-theme .composer-surface-chrome::after,
+  html.ae3-theme #tessalume-theme-root *,
+  html.ae3-theme #tessalume-theme-root *::before,
+  html.ae3-theme #tessalume-theme-root *::after {animation:none!important}
 }
 
 /* 13 Character keyframes */
@@ -2012,15 +2110,9 @@ html.ae3-theme.electron-dark .ae3-weapon-charm small.ae3-dark-only {
 }
 
 @keyframes ae3-sigil-heartbeat {
-  0%,33%,100% {
-    transform:scale(1.02);
-    filter:brightness(.88);
-  }
-
-  42%,57% {
-    transform:scale(1.3);
-    filter:brightness(1.4);
-  }
+  0%,24%,47%,100% {transform:scale(.98)}
+  31% {transform:scale(1.24);filter:brightness(1.24)}
+  39% {transform:scale(1.1)}
 }
 
 @keyframes ae3-sigil-wave {

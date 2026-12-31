@@ -14,7 +14,6 @@ internal static partial class TestSuite
             BuiltInAssetInstaller.EnsureInstalled(layout);
             Ensure(BuiltInAssetInstaller.ThemeIds.SetEquals(catalog.Where(t => t.Size == 0).Select(t => t.Id)),
                 "The embedded theme must match the offline catalog.");
-            Ensure(!Directory.Exists(layout.PetsDirectory), "Theme startup must not extract pet packages.");
             foreach (var entry in catalog.Where(t => t.Size > 0))
                 Ensure(File.Exists(Path.Combine(output, "theme-packs", entry.FileName)), entry.Name);
             await RenderDownloadsAsync(layout, output);
@@ -92,7 +91,12 @@ internal static partial class TestSuite
                         System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!
                         .Invoke(window, [null, true])!;
                     if (BuiltInAssetInstaller.IsBuiltInTheme("aemeath.star-voyage"))
-                        Ensure(window.HeroLabel.Text == "AEMEATH", "A fresh library must start on Aemeath.");
+                    {
+                        var selected = typeof(MainWindow).GetField("_selectedTheme",
+                            System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)?.GetValue(window);
+                        Ensure(selected is Tessalume.App.Models.ThemeCardModel { ThemeId: "aemeath.star-voyage" },
+                            "A fresh library must start on Aemeath.");
+                    }
                     window.ImportGuideButton.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Button.ClickEvent));
                     CompletePageAnimation(window.InfoPage);
                     foreach (var dark in (bool[])[false, true])

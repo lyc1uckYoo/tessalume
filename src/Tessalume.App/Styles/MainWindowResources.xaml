@@ -116,8 +116,9 @@
         <Setter Property="FontFamily" Value="Microsoft YaHei UI" />
         <Setter Property="FocusVisualStyle" Value="{StaticResource KeyboardFocusVisual}" />
     </Style>
-    <Style x:Key="GlassButton" TargetType="Button">
-        <Setter Property="Background" Value="#E5102339"/>
+    <Style x:Key="GlassButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+        <Setter Property="Background" Value="#EF10243A"/>
+        <Setter Property="BorderBrush" Value="#8196B7CE"/>
         <Setter Property="Foreground" Value="White"/>
         <Setter Property="FontSize" Value="13"/>
         <Setter Property="Height" Value="38"/>
@@ -125,13 +126,24 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Border x:Name="Face" Background="{TemplateBinding Background}" CornerRadius="26" Padding="{TemplateBinding Padding}">
-                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                    </Border>
+                    <Grid>
+                        <Border x:Name="Face" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="9"/>
+                        <Border x:Name="Tint" CornerRadius="9" IsHitTestVisible="False"/>
+                        <ContentPresenter x:Name="Label" Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Grid>
                     <ControlTemplate.Triggers>
-                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Face" Property="Opacity" Value=".84"/></Trigger>
-                        <Trigger Property="IsPressed" Value="True"><Setter TargetName="Face" Property="Opacity" Value=".7"/></Trigger>
-                        <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Face" Property="Opacity" Value=".5"/></Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Face" Property="BorderBrush" Value="#A6FFEE"/>
+                            <Setter TargetName="Tint" Property="Background" Value="#3852D9C5"/>
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Face" Property="BorderBrush" Value="White"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Tint" Property="Background" Value="#4A041828"/>
+                            <Setter TargetName="Label" Property="RenderTransform"><Setter.Value><TranslateTransform Y="1"/></Setter.Value></Setter>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.54"/></Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
@@ -141,19 +153,46 @@
         <Setter Property="FontSize" Value="14"/>
         <Setter Property="Height" Value="40"/>
         <Setter Property="Padding" Value="16,0"/>
-        <Setter Property="Cursor" Value="Hand"/>
-        <Setter Property="Background" Value="#ED10243A"/>
+    </Style>
+    <Style x:Key="FilmstripArrow" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+        <Setter Property="Width" Value="38"/>
+        <Setter Property="Height" Value="64"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="Foreground" Value="#F3FBFF"/>
+        <Setter Property="Background" Value="#F012273C"/>
+        <Setter Property="BorderBrush" Value="#94B9CE"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Border x:Name="Action" CornerRadius="12" BorderThickness="1" BorderBrush="#668DBACB"
-                            Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}">
-                        <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                    <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="10">
+                        <Grid Width="22" Height="24">
+                            <Path Data="M8 4 L16 12 8 20" Stroke="{TemplateBinding Foreground}" StrokeThickness="2.6" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                            <Path x:Name="Trail" Data="M2 8 L6 12 2 16" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeLineJoin="Round" Opacity="0"/>
+                        </Grid>
                     </Border>
                     <ControlTemplate.Triggers>
-                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Action" Property="BorderBrush" Value="#96FFF1"/></Trigger>
-                        <Trigger Property="IsPressed" Value="True"><Setter TargetName="Action" Property="Opacity" Value=".78"/></Trigger>
-                        <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Action" Property="Opacity" Value=".52"/></Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter Property="BorderBrush" Value="#ACFFF3"/>
+                            <Setter Property="Background" Value="#23546A"/>
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" Value="#89F5DF"/>
+                            <Setter Property="BorderBrush" Value="#EEFFFF"/>
+                            <Setter Property="Foreground" Value="#092536"/>
+                            <Setter TargetName="Trail" Property="Opacity" Value="0.64"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter Property="Background" Value="#42B8AD"/>
+                            <Setter Property="Foreground" Value="#071D30"/>
+                            <Setter TargetName="Trail" Property="Opacity" Value="1"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Background" Value="#CC142435"/>
+                            <Setter Property="Foreground" Value="#8197AA"/>
+                            <Setter Property="BorderBrush" Value="#546C82"/>
+                            <Setter Property="Cursor" Value="Arrow"/>
+                            <Setter TargetName="Trail" Property="Opacity" Value="0"/>
+                        </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
@@ -179,7 +218,7 @@
             <Rectangle Grid.Column="2" Height="1.5" Fill="{DynamicResource SidebarBrandBorder}"/>
         </Grid>
     </ControlTemplate>
-    <Style x:Key="NavButton" TargetType="Button">
+    <Style x:Key="NavButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
         <Setter Property="Height" Value="59"/>
         <Setter Property="Foreground" Value="{DynamicResource PrimaryText}"/>
         <Setter Property="Background" Value="Transparent"/>
@@ -192,7 +231,11 @@
                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Grid></Border>
                     <ControlTemplate.Triggers>
-                        <Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="{DynamicResource HoverSurface}"/></Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" Value="{DynamicResource HoverSurface}"/>
+                            <Setter TargetName="RailTile" Property="BorderBrush" Value="{DynamicResource RailJade}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True"><Setter TargetName="RailTile" Property="Opacity" Value="0.7"/></Trigger>
                         <Trigger Property="Tag" Value="active">
                             <Setter TargetName="RailTile" Property="BorderBrush" Value="{DynamicResource RailJade}"/>
                             <Setter TargetName="Marker" Property="Background" Value="{DynamicResource Accent}"/>
@@ -310,6 +353,7 @@
     <Style x:Key="SettingsIconButton" TargetType="Button">
         <Setter Property="Width" Value="40" />
         <Setter Property="Height" Value="40" />
+        <Setter Property="Cursor" Value="Hand" />
         <Setter Property="Padding" Value="0" />
         <Setter Property="Foreground" Value="{DynamicResource SettingsBarPrimaryText}" />
         <Setter Property="Background" Value="{DynamicResource SettingsControlSurface}" />
@@ -770,7 +814,7 @@
     </Style>
     <Style x:Key="MetricLabelText" TargetType="TextBlock">
         <Setter Property="Foreground" Value="{DynamicResource MutedText}" />
-        <Setter Property="FontSize" Value="10" />
+        <Setter Property="FontSize" Value="12" />
     </Style>
     <Style x:Key="HomeCrispButton" TargetType="Button">
         <Setter Property="Foreground" Value="{DynamicResource PrimaryText}" />
@@ -778,7 +822,7 @@
         <Setter Property="BorderBrush" Value="{DynamicResource Border}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="Padding" Value="14,0" />
-        <Setter Property="FontSize" Value="11" />
+        <Setter Property="FontSize" Value="13" />
         <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="FocusVisualStyle" Value="{StaticResource KeyboardFocusVisual}" />
@@ -786,16 +830,16 @@
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
                     <Border x:Name="Chrome" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
-                            BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="10" SnapsToDevicePixels="True">
+                            BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="7" SnapsToDevicePixels="True">
                         <Grid>
-                            <Border x:Name="HoverTint" Background="{DynamicResource AccentSoft}" CornerRadius="10" Opacity="0" />
+                            <Border x:Name="HoverTint" Background="{DynamicResource AccentSoft}" CornerRadius="7" Opacity="0" />
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}" />
                         </Grid>
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="Chrome" Property="BorderBrush" Value="{DynamicResource Accent}" />
-                            <Setter TargetName="HoverTint" Property="Opacity" Value="0.42" />
+                            <Setter TargetName="HoverTint" Property="Opacity" Value="1" />
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True"><Setter TargetName="Chrome" Property="Opacity" Value="0.78" /></Trigger>
                         <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Chrome" Property="BorderBrush" Value="{DynamicResource Accent}" /></Trigger>

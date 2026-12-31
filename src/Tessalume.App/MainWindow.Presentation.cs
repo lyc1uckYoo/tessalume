@@ -20,9 +20,14 @@ namespace Tessalume.App;
 
 public partial class MainWindow
 {
+    internal Task PreviewsReady { get; private set; } = Task.CompletedTask;
+
     private async Task RefreshPreviewModeAsync(bool dark)
     {
-        foreach (var theme in _themes.ToArray())
+        // Refresh the current page first, even when browsing the end of the strip.
+        var start = (int)(Filmstrip.HorizontalOffset / PreviewStep);
+        var page = _visibleThemes.Skip(start).Take((int)Math.Ceiling(Filmstrip.ViewportWidth / PreviewStep));
+        foreach (var theme in page.Union(_themes).ToArray())
         {
             if (dark != _darkMode || _disposeStarted != 0) return;
             if (!theme.HasPreview) continue;
@@ -156,7 +161,7 @@ public partial class MainWindow
         SetGradientBrush("WorkspaceVeil",
             dark ? "#F4091628" : "#F9F5FBFF",
             dark ? "#C4112238" : "#D9E7F1FA");
-        _ = RefreshPreviewModeAsync(dark);
+        PreviewsReady = RefreshPreviewModeAsync(dark);
         RefreshHero();
         _quickSwitchWindow?.SetShellTheme(dark);
         SetEngineState(_engineStateText);
@@ -195,7 +200,6 @@ public partial class MainWindow
         UpdateInfoNavigationButton(FavoritesButton, _currentRoute == Features.Navigation.AppRoute.ThemeLibrary && _showFavorites);
         FavoritesButton.ToolTip = $"收藏 · {_favoriteThemeIds.Count}";
         UpdateInfoNavigationButton(DiagnosticsButton, _currentRoute == Features.Navigation.AppRoute.Diagnostics);
-        UpdateInfoNavigationButton(PetsButton, _currentRoute == Features.Navigation.AppRoute.Pets);
         UpdateInfoNavigationButton(ArtworkLibraryButton, _currentRoute == Features.Navigation.AppRoute.ArtworkLibrary);
         UpdateInfoNavigationButton(SettingsButton, _currentRoute == Features.Navigation.AppRoute.ArtworkStudio);
         UpdateInfoNavigationButton(DisplayPreferencesButton, _currentRoute == Features.Navigation.AppRoute.DisplayPreferences);
@@ -321,6 +325,7 @@ public partial class MainWindow
         ActivateButton.IsEnabled = !busy && _selectedTheme?.IsValid == true;
         RestoreButton.IsEnabled = !busy;
         CodexModeButton.IsEnabled = !busy;
+        UpdateBrowseButtons(busy);
         QuickSwitchButton.IsEnabled = !busy;
         DeleteButton.IsEnabled = !busy && _selectedTheme?.CanDelete == true;
         SettingsThemeSwitchPanel.IsEnabled = !busy;

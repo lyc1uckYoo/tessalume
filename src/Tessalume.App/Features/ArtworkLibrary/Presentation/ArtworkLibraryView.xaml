@@ -87,7 +87,7 @@
                                 <Rectangle.Fill><ImageBrush ImageSource="{Binding Thumbnail}" Stretch="Uniform" /></Rectangle.Fill>
                             </Rectangle>
                             <Border HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10" Padding="8,4" CornerRadius="7" Background="{DynamicResource HomeToolbarSurface}" Opacity="0.95">
-                                <TextBlock Text="{Binding ModeLabel}" FontSize="9.5" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryText}" />
+                                <TextBlock Text="{Binding ModeLabel}" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryText}" />
                             </Border>
                             <TextBlock Text="{Binding FavoriteLabel}" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="11,7" Foreground="#FFFFD37A" FontSize="20" />
                         </Grid>
@@ -96,8 +96,8 @@
                         <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
                         <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
                         <TextBlock Text="{Binding Name}" FontSize="13.5" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryText}" TextTrimming="CharacterEllipsis" />
-                        <TextBlock Grid.Column="1" Text="→" FontSize="13" Foreground="{DynamicResource Accent}" Margin="8,0,0,0" VerticalAlignment="Center" />
-                        <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding SourceLabel}" FontSize="9" Foreground="{DynamicResource SubtleText}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis" />
+                        <Path Grid.Column="1" Data="M1 1 L7 7 1 13 M8 1 L14 7 8 13" Stroke="{DynamicResource Accent}" StrokeThickness="1.6" StrokeLineJoin="Round" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding SourceLabel}" FontSize="11" Foreground="{DynamicResource SubtleText}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis" />
                     </Grid>
                 </StackPanel>
             </Button>
@@ -118,7 +118,7 @@
                         <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
                         <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
                         <TextBlock Text="{Binding Name}" Foreground="{DynamicResource PrimaryText}" FontSize="15.5" FontWeight="Bold" TextTrimming="CharacterEllipsis" />
-                        <TextBlock Grid.Column="1" Text="→" Foreground="{DynamicResource Accent}" FontSize="15" Margin="8,0,0,0" />
+                        <Path Grid.Column="1" Data="M1 1 L7 7 1 13 M8 1 L14 7 8 13" Stroke="{DynamicResource Accent}" StrokeThickness="1.6" StrokeLineJoin="Round" Margin="8,0,0,0" VerticalAlignment="Center"/>
                         <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding Summary}" Foreground="{DynamicResource MutedText}" FontSize="12" Margin="0,4,0,0" TextTrimming="CharacterEllipsis" />
                     </Grid>
                 </StackPanel>
@@ -152,8 +152,10 @@
             <Border Background="{DynamicResource HomeToolbarSurface}" BorderBrush="{DynamicResource HomeToolbarBorder}" BorderThickness="1" CornerRadius="12" Padding="6,4" Margin="0,0,0,10">
             <Grid x:Name="BrowseToolbar" MinHeight="38">
                 <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-                <Button x:Name="BrowseBackButton" Content="←" Visibility="Collapsed" Width="32" Height="36" Padding="0" Margin="0,0,6,0"
-                        Style="{DynamicResource HomeCrispButton}" Click="BackToCharacters_Click" ToolTip="返回角色图库" AutomationProperties.Name="返回全部角色相册" />
+                <Button x:Name="BrowseBackButton" Visibility="Collapsed" Width="32" Height="36" Padding="0" Margin="0,0,6,0"
+                        Style="{DynamicResource HomeCrispButton}" Click="BackToCharacters_Click" ToolTip="返回角色图库" AutomationProperties.Name="返回全部角色相册">
+                    <Path Data="M10 1 L3 8 10 15" Style="{DynamicResource RailStroke}"/>
+                </Button>
                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="5,0,0,0">
                     <TextBlock x:Name="BrowseTitleText" Text="角色图库" Foreground="{DynamicResource PrimaryText}" Style="{DynamicResource PageTitleText}" FontSize="22" MaxWidth="150" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" />
                     <TextBlock x:Name="LibraryCountText" Text="" Foreground="{DynamicResource MutedText}" FontSize="12" Margin="9,0,0,0" VerticalAlignment="Center" />
@@ -174,10 +176,10 @@
                 </ComboBox>
                 <ToggleButton x:Name="FavoritesOnly" Grid.Column="4" Style="{StaticResource ArtworkFavoriteFilter}" Height="38" MinWidth="76" Padding="9,0" Margin="8,0,0,0"
                               Checked="Filter_Changed" Unchecked="Filter_Changed" AutomationProperties.Name="只看收藏图片" />
-                <Button x:Name="RefreshButton" Grid.Column="5" ToolTip="刷新图库" AutomationProperties.Name="刷新图库" Style="{DynamicResource HomeCrispButton}" Height="38" Width="36" Padding="0" Margin="8,0,0,0" Click="Refresh_Click">
-                    <Path Width="13" Height="13" Data="M 19,7 L 19,3 L 15,3 M 19,3 C 16.5,1.2 12.8,1.5 10.5,3.2 C 8.7,4.5 7.7,6.4 7.5,8.4 M 5,17 L 5,21 L 9,21 M 5,21 C 7.5,22.8 11.2,22.5 13.5,20.8 C 15.3,19.5 16.3,17.6 16.5,15.6" Style="{DynamicResource NavIcon}" />
+                <Button x:Name="RefreshButton" Grid.Column="5" ToolTip="刷新图库" AutomationProperties.Name="刷新图库" Style="{DynamicResource QuietActionButton}" Width="38" Padding="0" Margin="8,0,0,0" Click="Refresh_Click">
+                    <Path Data="M2 7 A8 8 0 0 1 17 6 M17 2 V7 H12 M18 13 A8 8 0 0 1 3 14 M3 18 V13 H8" Style="{DynamicResource RailStroke}" Width="20" Height="20"/>
                 </Button>
-                <Button x:Name="ImportButton" Grid.Column="6" Content="＋ 导入图片" Style="{DynamicResource HomePrimaryActionButton}" Height="38" MinWidth="104" Padding="12,0" Margin="8,0,0,0"
+                <Button x:Name="ImportButton" Grid.Column="6" Content="导入图片" ContentTemplate="{DynamicResource GalleryLabel}" Style="{DynamicResource SecondaryActionButton}" Height="38" MinWidth="104" Padding="12,0" Margin="8,0,0,0"
                         Click="Import_Click" AutomationProperties.Name="批量导入角色图片" />
             </Grid>
             </Border>
@@ -199,16 +201,28 @@
                         <TextBlock x:Name="EmptyDescription" Text="试试其他搜索，或导入喜欢的图片。" Foreground="{DynamicResource MutedText}" FontSize="12" Margin="0,8,0,0" TextWrapping="Wrap" TextAlignment="Center" />
                     </StackPanel>
                 </Border>
-                <StackPanel x:Name="PaginationPanel" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,6,0,6">
-                    <Button x:Name="PreviousButton" Content="← 上一页" Style="{DynamicResource HomeCrispButton}" Height="32" Padding="13,0" Click="Previous_Click" />
-                    <TextBlock x:Name="PageText" Foreground="{DynamicResource MutedText}" FontSize="12" VerticalAlignment="Center" Margin="15,0" />
-                    <Button x:Name="NextButton" Content="下一页 →" Style="{DynamicResource HomeCrispButton}" Height="32" Padding="13,0" Click="Next_Click" />
+                <StackPanel x:Name="PaginationPanel" Visibility="Collapsed" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,6,0,6">
+                    <Button x:Name="PreviousButton" Style="{DynamicResource QuietActionButton}" Click="Previous_Click" AutomationProperties.Name="上一页">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Data="M9 1 L2 8 9 15" Style="{DynamicResource RailStroke}" VerticalAlignment="Center" Margin="0,0,9,0"/>
+                            <TextBlock Text="上一页"/>
+                        </StackPanel>
+                    </Button>
+                    <Border Background="{DynamicResource SurfaceElevated}" CornerRadius="8" Margin="7,0" Padding="14,0">
+                        <TextBlock x:Name="PageText" Foreground="{DynamicResource PrimaryText}" FontFamily="Consolas" FontWeight="Bold" FontSize="15" VerticalAlignment="Center"/>
+                    </Border>
+                    <Button x:Name="NextButton" Style="{DynamicResource QuietActionButton}" Click="Next_Click" AutomationProperties.Name="下一页">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="下一页"/>
+                            <Path Data="M1 1 L8 8 1 15" Style="{DynamicResource RailStroke}" VerticalAlignment="Center" Margin="9,0,0,0"/>
+                        </StackPanel>
+                    </Button>
                 </StackPanel>
             </StackPanel>
         </StackPanel>
 
         <StackPanel x:Name="DetailPage" Visibility="Collapsed">
-            <Button x:Name="BackButton" Content="← 返回图库" Style="{DynamicResource HomeCrispButton}" HorizontalAlignment="Left" Height="34" Padding="13,0" Margin="0,0,0,18"
+            <Button x:Name="BackButton" Content="返回图库" ContentTemplate="{DynamicResource GalleryLabel}" Style="{DynamicResource HomeCrispButton}" HorizontalAlignment="Left" Height="34" Padding="13,0" Margin="0,0,0,18"
                     Click="Back_Click" AutomationProperties.Name="返回图库并保留浏览位置" />
             <Grid Margin="0,0,0,20">
                 <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
@@ -243,7 +257,7 @@
                         <WrapPanel>
                             <Button x:Name="ZoomOutButton" Content="−" ToolTip="缩小构图" AutomationProperties.Name="缩小构图" Style="{DynamicResource HomeCrispButton}" Width="36" Height="34" Padding="0" Click="ZoomOut_Click" />
                             <Button x:Name="ZoomInButton" Content="＋" ToolTip="放大构图" AutomationProperties.Name="放大构图" Style="{DynamicResource HomeCrispButton}" Width="36" Height="34" Padding="0" Margin="8,0,8,0" Click="ZoomIn_Click" />
-                            <Button x:Name="ResetDraftButton" Content="重置构图" Style="{DynamicResource HomeCrispButton}" Height="34" Padding="13,0" Click="ResetDraft_Click" />
+                            <Button x:Name="ResetDraftButton" Content="重置构图" ContentTemplate="{DynamicResource ResetLabel}" Style="{DynamicResource HomeCrispButton}" Height="34" Padding="13,0" Click="ResetDraft_Click" />
                         </WrapPanel>
                     </StackPanel>
                 </Border>
@@ -280,7 +294,7 @@
                         <Button x:Name="CancelDraftButton" Content="取消预览" Style="{DynamicResource HomeCrispButton}" Height="35" Padding="12,0" Margin="0,9,0,0" Click="CancelDraft_Click" />
                         <Border BorderBrush="{DynamicResource Border}" BorderThickness="0,1,0,0" Padding="0,15,0,0" Margin="0,18,0,0">
                             <StackPanel>
-                                <Button x:Name="WorkbenchButton" Content="在图像工作台精细调节 →" ToolTip="打开当前区域已保存的图片。要继续调节此预览，请先应用。"
+                                <Button x:Name="WorkbenchButton" Content="在工作台调整" ContentTemplate="{DynamicResource CropLabel}" ToolTip="打开当前区域已保存的图片。要继续调节此预览，请先应用。"
                                         Style="{DynamicResource HomeCrispButton}" Height="35" Padding="12,0" Click="Workbench_Click" />
                                 <Grid Margin="0,9,0,0">
                                     <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="8" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>

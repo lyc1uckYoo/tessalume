@@ -7,27 +7,52 @@
     <StackPanel>
         <StackPanel x:Name="SystemHeading" Margin="0,10,0,0">
             <TextBlock Text="更新与数据" Style="{DynamicResource PageTitleText}"/>
-            <TextBlock Text="管理本机数据、启动和版本更新。" Style="{DynamicResource PageDescriptionText}"/>
+            <TextBlock Text="备份个人设置，管理开机启动和软件更新。" Style="{DynamicResource PageDescriptionText}"/>
         </StackPanel>
 
-        <StackPanel x:Name="IdentityCard" Margin="16,96,0,0" HorizontalAlignment="Left">
-            <Image Width="76" Height="76" Source="{x:Static local:BrandInfo.AppLogo}" HorizontalAlignment="Left"/>
-            <TextBlock Text="TESSALUME" FontSize="52" FontFamily="Bahnschrift SemiBold"
-                       FontWeight="Bold" Foreground="{DynamicResource PrimaryText}" Margin="0,12,0,0"/>
-            <StackPanel Orientation="Horizontal" Margin="4,4,0,22">
-                <TextBlock Text="万 棱 流 光" FontFamily="STZhongsong, SimSun" Foreground="{DynamicResource PrimaryText}" FontSize="24"/>
-                <Rectangle Height="1" Width="62" Margin="18,0" Fill="{DynamicResource Accent}"/>
-                <TextBlock Text="{x:Static local:BrandInfo.VersionLabel}" FontFamily="Consolas" FontSize="18"
-                           Foreground="{DynamicResource Accent}" VerticalAlignment="Center"/>
+        <Border x:Name="IdentityCard" Margin="0,46,0,0" MaxWidth="568" HorizontalAlignment="Stretch"
+                Style="{DynamicResource ProductCard}" Padding="0">
+            <StackPanel>
+                <Border CornerRadius="11,11,0,0" Padding="26,30">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0.6">
+                            <GradientStop Color="#0D2036" Offset="0"/>
+                            <GradientStop Color="#183B54" Offset="0.68"/>
+                            <GradientStop Color="#1A5A62" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <Grid>
+                        <Path Data="M110 0 L190 80 M84 0 L164 80 M58 0 L138 80 M10 40 L50 0 90 40 50 80 Z"
+                              Stroke="#4990DAD4" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                        <StackPanel Orientation="Horizontal">
+                            <Image Width="70" Height="70" Source="{x:Static local:BrandInfo.AppLogo}"/>
+                            <StackPanel Margin="17,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="TESSALUME" FontSize="34" FontFamily="Bahnschrift SemiBold" Foreground="White"/>
+                                <StackPanel Orientation="Horizontal" Margin="2,5,0,0">
+                                    <TextBlock Text="万 棱 流 光" FontFamily="STZhongsong, SimSun" Foreground="#C8FAF0" FontSize="18"/>
+                                    <Path Data="M0 4 H40 L44 0 48 4 44 8 40 4" Stroke="#8FE1DD" Margin="12,0" VerticalAlignment="Center"/>
+                                    <TextBlock Text="{x:Static local:BrandInfo.VersionLabel}" FontFamily="Consolas" FontSize="15" Foreground="White" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+                <StackPanel Margin="26,22">
+                    <TextBlock Text="Codex Desktop 主题管理器" Foreground="{DynamicResource PrimaryText}" FontSize="19" FontWeight="SemiBold"/>
+                    <TextBlock Text="在本机管理主题和图片，不改写 Codex 安装文件。" Foreground="{DynamicResource MutedText}" FontSize="14" Margin="0,8,0,20" TextWrapping="Wrap"/>
+                    <WrapPanel>
+                        <Button Content="项目主页" Style="{DynamicResource SecondaryActionButton}" ContentTemplate="{DynamicResource OriginalLabel}" Click="Project_Click"/>
+                        <Button Content="更新日志" Style="{DynamicResource QuietActionButton}" ContentTemplate="{DynamicResource StackLabel}" Click="Releases_Click" Margin="9,0"/>
+                        <Button Content="反馈问题" Style="{DynamicResource QuietActionButton}" ContentTemplate="{DynamicResource ParameterLabel}" Click="Issues_Click"/>
+                    </WrapPanel>
+                </StackPanel>
             </StackPanel>
-            <TextBlock Text="Codex Desktop 主题管理器" Foreground="{DynamicResource PrimaryText}" FontSize="17" Margin="4,0"/>
-            <TextBlock Text="主题在本机运行，更新时联网。不会修改 Codex 安装文件。" Foreground="{DynamicResource MutedText}" FontSize="13" Margin="4,8"/>
-        </StackPanel>
+        </Border>
 
         <Border x:Name="DataManagementCard" Style="{DynamicResource ProductCard}" Margin="0,20,0,0" Padding="18">
             <StackPanel>
                 <Grid>
-                    <StackPanel><TextBlock Text="便携数据与本机目录" Foreground="{DynamicResource PrimaryText}" FontSize="15" FontWeight="SemiBold" /><TextBlock Text="所有个性化内容都可以在这里找到。" Foreground="{DynamicResource MutedText}" FontSize="12" Margin="0,4,0,0" /></StackPanel>
+                    <StackPanel><TextBlock Text="便携数据与本机目录" Foreground="{DynamicResource PrimaryText}" FontSize="15" FontWeight="SemiBold" /><TextBlock Text="打开本机目录，或将设置和图片打包备份。" Foreground="{DynamicResource MutedText}" FontSize="12" Margin="0,4,0,0" /></StackPanel>
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
                         <Button Style="{DynamicResource QuietActionButton}" Content="打开程序目录" ContentTemplate="{DynamicResource FolderLabel}" Click="OpenRootDirectory_Click" />
                         <Button Style="{DynamicResource SecondaryActionButton}" Content="打开数据目录" ContentTemplate="{DynamicResource FolderLabel}" Margin="8,0,0,0" Click="OpenDataDirectory_Click" />

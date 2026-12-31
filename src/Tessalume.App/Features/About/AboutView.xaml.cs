@@ -95,6 +95,23 @@ public partial class AboutView : UserControl
 
     public void SetBackupStatus(string status) => BackupStatusText.Text = status;
 
+    private void Project_Click(object sender, RoutedEventArgs e) => OpenProjectPage("");
+    private void Releases_Click(object sender, RoutedEventArgs e) => OpenProjectPage("/releases");
+    private void Issues_Click(object sender, RoutedEventArgs e) => OpenProjectPage("/issues/new/choose");
+
+    private void OpenProjectPage(string path)
+    {
+        var url = $"https://github.com/{BrandInfo.RepositoryOwner}/{BrandInfo.RepositoryName}{path}";
+        try
+        {
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(url) { UseShellExecute = true });
+        }
+        catch (System.ComponentModel.Win32Exception)
+        {
+            ProductDialogWindow.ShowMessage(Window.GetWindow(this), "无法打开浏览器", $"请在浏览器中打开 {url}");
+        }
+    }
+
     private void OpenRootDirectory_Click(object sender, RoutedEventArgs e) =>
         OpenRootDirectoryRequested?.Invoke(this, EventArgs.Empty);
 

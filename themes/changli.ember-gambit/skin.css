@@ -1,0 +1,893 @@
+/* 01 Light and dark tokens */
+/* 01 亮暗色令牌：统一管理亮色与暗色主题变量。 */
+html.changli-theme {
+  --changli-bg:#faf3ea;
+  --changli-bg-2:#fffaf3;
+  --changli-solid:#fff;
+  --changli-panel:rgba(255,255,255,.94);
+  --changli-sidebar:#f6eae0;
+  --changli-text:#251619;
+  --changli-text-2:#4e302d;
+  --changli-text-3:#704d40;
+  --changli-accent:#9b2324;
+  --changli-accent-2:#aa371b;
+  --changli-gold:#805318;
+  --changli-line:rgba(133,77,33,.24);
+  --changli-line-strong:rgba(161,46,28,.48);
+  --changli-shadow:0 18px 48px rgba(90,40,20,.18);
+  --changli-memory-art:var(--tessalume-asset-memory-light);
+  --changli-display:"Microsoft YaHei UI","Segoe UI",sans-serif;
+  --changli-serif:"STKaiti","KaiTi",serif;
+  --changli-mono:"Cascadia Code",Consolas,monospace;
+  --changli-send:#fff;
+  color-scheme:light;
+}
+
+html.changli-theme.electron-dark {
+  --changli-bg:#130d14;
+  --changli-bg-2:#21131b;
+  --changli-solid:#27161b;
+  --changli-panel:rgba(39,22,27,.95);
+  --changli-sidebar:#170e14;
+  --changli-text:#fff8e9;
+  --changli-text-2:#f3dbcb;
+  --changli-text-3:#d4afa0;
+  --changli-accent:#ff9481;
+  --changli-accent-2:#ffaf6d;
+  --changli-gold:#f7cc89;
+  --changli-line:rgba(236,166,108,.28);
+  --changli-line-strong:rgba(255,158,111,.54);
+  --changli-shadow:0 20px 58px rgba(0,0,0,.58);
+  --changli-memory-art:var(--tessalume-asset-memory-dark);
+  --changli-send:#290b09;
+  color-scheme:dark;
+}
+
+html.changli-theme:not(.electron-dark) .changli-dark-only,
+html.changli-theme.electron-dark .changli-light-only {
+  display:none!important;
+}
+
+.changli-theme {
+  --color-background:var(--changli-bg)!important;
+  --color-background-secondary:var(--changli-bg-2)!important;
+  --color-background-surface:var(--changli-bg)!important;
+  --color-background-panel:var(--changli-panel)!important;
+  --color-background-elevated-primary:var(--changli-solid)!important;
+  --color-background-elevated-secondary:var(--changli-bg-2)!important;
+  --color-border:var(--changli-line)!important;
+  --color-text-foreground:var(--changli-text)!important;
+  --color-text-foreground-secondary:var(--changli-text-2)!important;
+  --color-text-foreground-tertiary:var(--changli-text-3)!important;
+  --color-accent-blue:var(--changli-accent)!important;
+  --color-text-accent:var(--changli-accent-2)!important;
+  --token-main-surface-background:var(--changli-bg)!important;
+  --token-sidebar-background:var(--changli-sidebar)!important;
+}
+
+/* 02 App and native planes */
+/* 02 应用与原生平面：应用底色、窗口栏与原生页面承载层。 */
+/* hero/sidebar/chat 原图、构图、图像效果和遮罩由 artwork-defaults.json + 共享运行时绘制。 */
+html.changli-theme,.changli-theme body,.changli-theme #root {
+  background:var(--changli-bg)!important;
+  color:var(--changli-text)!important;
+}
+
+.changli-theme body {
+  font-family:var(--changli-display);
+}
+
+html.changli-theme main.changli-main {
+  background:radial-gradient(circle at 78% 12%,color-mix(in srgb,var(--changli-accent) 12%,transparent),transparent 28%),
+    linear-gradient(145deg,var(--changli-bg-2),var(--changli-bg))!important;
+}
+
+html.changli-theme aside.app-shell-left-panel {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  border-right:1px solid var(--changli-line)!important;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--changli-sidebar) 98%,transparent),color-mix(in srgb,var(--changli-sidebar) 72%,transparent) 30%,transparent 100%)!important;
+  box-shadow:12px 0 40px color-mix(in srgb,var(--changli-accent) 14%,transparent)!important;
+}
+
+html.changli-theme aside.app-shell-left-panel>* {
+  position:relative;
+  z-index:1;
+}
+
+html.changli-theme aside.app-shell-left-panel::after {
+  content:"";
+  position:absolute;
+  z-index:0;
+  inset:0;
+  pointer-events:none;
+}
+
+html.changli-theme.changli-is-task main.changli-main {
+  background:linear-gradient(145deg,var(--changli-bg-2),var(--changli-bg))!important;
+}
+
+html.changli-theme.electron-dark.changli-is-task main.changli-main {
+  background:linear-gradient(145deg,var(--changli-bg),var(--changli-bg-2))!important;
+}
+
+html.changli-theme.changli-is-settings .changli-settings-surface {
+  background:transparent!important;
+}
+
+/* 03 Sidebar skin */
+/* 03 左栏皮肤：只设计导航平面、项目行、会话行与分组标题，不在 CSS 中绘制左栏图片或遮罩。 */
+html.changli-theme aside [data-app-action-sidebar-project-row] {
+  --phase:var(--changli-accent);
+  border:1px solid color-mix(in srgb,var(--phase) 45%,var(--changli-line))!important;
+  border-radius:18px 3px 18px 3px!important;
+  background:linear-gradient(100deg,color-mix(in srgb,var(--changli-solid) 85%,transparent),color-mix(in srgb,var(--changli-solid) 24%,transparent) 42%,transparent)!important;
+  box-shadow:inset 3px 0 var(--phase),0 8px 23px color-mix(in srgb,var(--phase) 12%,transparent)!important;
+}
+
+html.changli-theme aside [data-app-action-sidebar-thread-row] {
+  border:1px solid transparent!important;
+  border-left-color:color-mix(in srgb,var(--changli-accent) 58%,var(--changli-line))!important;
+  border-radius:2px 13px 13px 2px!important;
+  color:var(--changli-text-2)!important;
+}
+
+html.changli-theme aside [data-app-action-sidebar-thread-row]:hover,html.changli-theme aside [data-app-action-sidebar-thread-row][aria-current="page"],html.changli-theme aside [data-app-action-sidebar-thread-active="true"] {
+  color:var(--changli-text)!important;
+  border-color:var(--changli-line-strong)!important;
+  background:color-mix(in srgb,var(--changli-solid) 82%,transparent)!important;
+}
+
+html.changli-theme aside [data-app-action-sidebar-project-row] :is(button,svg),
+html.changli-theme aside [data-app-action-sidebar-thread-row] :is(button,svg) {
+  color:inherit!important;
+}
+
+html.changli-theme aside :is([data-sidebar-section-heading],[class*="sectionHeading"],[class*="section-title"]) {
+  color:var(--changli-text-3)!important;
+  font-family:var(--changli-mono)!important;
+  letter-spacing:.08em;
+}
+
+html.changli-theme aside :is([data-app-action-sidebar-project-row],[data-app-action-sidebar-thread-row],[data-sidebar-section-heading]) {
+  text-shadow:0 0 2px var(--changli-solid),0 0 4px var(--changli-solid),0 1px 3px var(--changli-solid);
+}
+
+/* 04 Home skin */
+/* 04 首页皮肤：只设计主标题、角色装饰与快捷卡片；首页原图与最终构图由共享运行时负责。 */
+.changli-theme .changli-home>div:first-child>div:first-child>div:first-child::before {
+  content:"";
+}
+
+.changli-theme .changli-home>div:first-child>div:first-child>div:first-child::after {
+  content:"";
+  border:1px solid color-mix(in srgb,var(--changli-gold) 44%,transparent);
+  border-radius:20px 2px 20px 2px;
+}
+
+.changli-home .group\/home-suggestions button {
+  border:1px solid var(--changli-line)!important;
+  border-radius:18px 3px 18px 3px!important;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--changli-solid) 93%,transparent),color-mix(in srgb,var(--changli-accent) 7%,var(--changli-bg-2)))!important;
+  box-shadow:0 10px 29px color-mix(in srgb,var(--changli-accent) 15%,transparent)!important;
+}
+
+.changli-hero-copy {
+  color:var(--changli-text);
+}
+
+.changli-hero-copy {text-shadow:0 1px 3px var(--changli-solid),0 0 6px var(--changli-solid)}
+.changli-hero-kicker {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  color:var(--changli-accent);
+  font:700 clamp(13px,.85vw,15px)/1.35 var(--changli-mono);
+  letter-spacing:.1em;
+}
+
+.changli-hero-kicker i {
+  width:7px;
+  height:7px;
+  border:1px solid var(--changli-accent-2);
+  border-radius:50%;
+  background:var(--changli-accent);
+  box-shadow:0 0 13px var(--changli-accent-2);
+  animation:changli-spark 1.9s ease-in-out infinite;
+}
+
+.changli-hero-copy h1 {
+  margin:24px 0 13px;
+  color:var(--changli-text);
+  font:800 clamp(44px,4.2vw,74px)/1.02 var(--changli-serif);
+  letter-spacing:.04em;
+}
+
+.changli-hero-copy h1 em {
+  color:var(--changli-accent);
+  font-style:normal;
+}
+
+.changli-hero-copy>p {
+  max-width:500px;
+  margin:0;
+  color:var(--changli-text-2);
+  font-size:clamp(16px,1.05vw,18px);
+  font-weight:500;
+  line-height:1.55;
+}
+
+.changli-hero-motion {display:flex;align-items:center}
+
+.changli-tableau {width:100%;height:100%;overflow:visible;color:var(--changli-accent)}
+.changli-ash {animation:changli-drift 5s ease-in-out calc(-1.4s * var(--move)) infinite}
+.changli-bird {animation:changli-fire 3.6s ease-in-out infinite}
+.changli-stone {
+  transform-box:fill-box;
+  transform-origin:center;
+  animation:changli-play 9s ease-in-out calc(-1.6s * var(--move)) infinite;
+}
+.changli-hero-note {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:5px 12px;
+}
+
+.changli-hero-note small {
+  color:var(--changli-gold);
+  font:700 clamp(13px,.85vw,15px)/1.35 var(--changli-serif);
+  letter-spacing:.08em;
+}
+
+.changli-hero-note strong {
+  padding-left:12px;
+  border-left:2px solid var(--changli-accent);
+  color:var(--changli-text);
+  font:700 clamp(15px,1vw,17px)/1.35 var(--changli-serif);
+}
+
+/* 05 Identity skin */
+/* 05 身份组件皮肤：主题身份牌与状态标记。 */
+html.changli-theme .changli-window-bar {
+  border-bottom:1px solid var(--changli-line)!important;
+  background:color-mix(in srgb,var(--changli-solid) 94%,transparent)!important;
+  box-shadow:0 4px 22px color-mix(in srgb,var(--changli-accent) 10%,transparent);
+  backdrop-filter:blur(20px);
+}
+
+.changli-identity {
+  border:1px solid var(--changli-line-strong);
+  border-radius:20px 4px 20px 4px;
+  background:color-mix(in srgb,var(--changli-solid) 92%,transparent);
+  box-shadow:var(--changli-shadow);
+  backdrop-filter:blur(17px);
+}
+
+
+.changli-identity [data-theme-part="identity-emblem"] svg {
+  width:100%;
+  color:var(--changli-accent);
+  filter:drop-shadow(0 1px 2px var(--changli-line));
+}
+.changli-identity [data-theme-part="identity-copy"] {
+  display:flex;
+  flex-direction:column;
+}
+
+.changli-identity [data-theme-part="identity-copy"] b {
+  color:var(--changli-text);
+  display:block;
+  font-size:13px;
+  line-height:1.15;
+}
+
+.changli-identity [data-theme-part="identity-copy"] small {
+  display:block;
+  margin-top:1px;
+  color:var(--changli-text-3);
+  font:700 11px/1.1 var(--changli-mono);
+  letter-spacing:.09em;
+}
+
+.changli-identity [data-theme-part="identity-status"] {
+  width:7px;
+  height:7px;
+  margin-left:auto;
+  border-radius:50%;
+  background:var(--changli-accent-2);
+  box-shadow:0 0 12px var(--changli-accent-2);
+  animation:changli-spark 1.7s ease-in-out infinite;
+}
+
+/* 06 Task-card skin */
+/* 06 任务卡皮肤：左卡与右侧双任务卡。 */
+.changli-task-card {
+  overflow:hidden;
+  border:1px solid var(--changli-line-strong);
+  background:var(--changli-panel);
+  box-shadow:0 22px 56px rgba(0,0,0,.29);
+}
+
+.changli-task-card [data-theme-part="task-card-art"] {
+  position:absolute;
+  inset:0;
+  background-repeat:no-repeat;
+  background-size:cover;
+  filter:saturate(1.05) contrast(1.03);
+}
+
+.changli-task-card-left [data-theme-part="task-card-art"] {
+  background-image:var(--tessalume-asset-task-left);
+  background-position:50% 18%;
+}
+
+.changli-task-card-secondary [data-theme-part="task-card-art"] {
+  background-image:var(--tessalume-asset-task-right-secondary);
+  background-position:50% 18%;
+}
+
+.changli-task-card-primary [data-theme-part="task-card-art"] {
+  background-image:var(--tessalume-asset-task-right-primary);
+  background-position:50% 18%;
+}
+
+.changli-task-card::before {
+  content:"";
+  position:absolute;
+  z-index:2;
+  inset:8px;
+  border:1px solid color-mix(in srgb,var(--changli-gold) 64%,transparent);
+  border-radius:inherit;
+  pointer-events:none;
+}
+
+.changli-task-card-secondary::before {
+  border-color:color-mix(in srgb,var(--changli-accent) 62%,transparent);
+}
+
+.changli-task-card::after {
+  content:"";
+  position:absolute;
+  z-index:1;
+  inset:0;
+  background:linear-gradient(180deg,transparent 53%,rgba(32,9,14,.94));
+}
+
+.changli-task-card [data-theme-part="task-card-caption"] {
+  color:#fffaf0;
+}
+
+.changli-task-card [data-theme-part="task-card-caption"] b {
+  font:800 12px/1 var(--changli-serif);
+  letter-spacing:.12em;
+}
+
+.changli-task-card [data-theme-part="task-card-caption"] small {
+  margin-top:5px;
+  color:#ffd8a3;
+  font:700 8px/1.2 var(--changli-mono);
+  letter-spacing:.1em;
+}
+
+.changli-task-card-left {
+  animation:changli-card-left 7s ease-in-out infinite;
+}
+
+.changli-task-card-secondary {
+  animation:changli-card-secondary 6.4s ease-in-out infinite;
+}
+
+.changli-task-card-primary {
+  animation:changli-card-primary 6.4s ease-in-out infinite;
+}
+
+/* 07 Memory skin */
+/* 07 记忆组件皮肤：记忆卡、落子 SVG 与相关动效样式。 */
+.changli-memory {
+  border:1px solid var(--changli-line);
+  border-radius:18px 3px 18px 3px;
+  background:var(--changli-memory-art) center top/auto 92% no-repeat,
+    color-mix(in srgb,var(--changli-solid) 95%,transparent);
+  box-shadow:var(--changli-shadow);
+  backdrop-filter:blur(14px);
+}
+
+.changli-memory::after {
+  content:"";
+  position:absolute;
+  z-index:0;
+  inset:0;
+  background:linear-gradient(transparent 59%,var(--changli-solid) 92%);
+}
+
+.changli-memory>* {
+  position:relative;
+  z-index:1;
+}
+
+.changli-memory > small:first-child {
+  position:absolute;
+  left:10px;
+  bottom:-1px;
+  z-index:2;
+  font:700 6px/1 var(--changli-mono);
+  letter-spacing:.09em;
+  color:var(--changli-text);
+  white-space:nowrap;
+}
+.changli-memory [data-theme-part="memory-meter"] {
+  position:absolute;
+  inset:auto 0 10px;
+  height:44px;
+  color:var(--changli-accent);
+  pointer-events:none;
+  filter:drop-shadow(0 1px 1px var(--changli-solid));
+}
+
+.changli-memory svg {width:100%;height:44px;display:block;overflow:visible}
+.changli-memory .changli-stone {animation:none}
+.changli-memory svg > g:first-child {stroke:color-mix(in srgb,var(--changli-accent) 55%,var(--changli-gold))}
+.changli-memory .changli-stone:last-child {animation:changli-place 6s ease-in-out infinite}
+.changli-line,.changli-vein {
+  stroke-dasharray:100;
+  filter:drop-shadow(0 0 2px #ff6821);
+  animation:changli-trace 6s ease-in-out infinite;
+}
+.changli-vein {animation-delay:calc(.35s * var(--move));animation-duration:3.2s}
+.changli-ring {animation:changli-ripple 6s ease-out infinite}
+.changli-flare {animation:changli-rise 6s ease-in-out infinite;transform-origin:bottom;transform-box:fill-box}
+.changli-pinions {transform-origin:64px 30px;animation:changli-fan 6s ease-in-out infinite}
+@keyframes changli-fan {55%,72% {transform:rotate(5deg);filter:drop-shadow(0 0 2px #ff813d)}}
+@keyframes changli-place {
+  0%,15% {opacity:0;transform:translateY(-7px)}
+  23%,92% {opacity:1;transform:none}
+  100% {opacity:0}
+}
+@keyframes changli-trace {
+  0%,24% {stroke-dashoffset:100}
+  55%,69% {stroke-dashoffset:0}
+  94%,100% {stroke-dashoffset:-100}
+}
+@keyframes changli-ripple {
+  0%,51% {opacity:0;transform:scale(.65)}
+  56% {opacity:1}
+  80%,100% {opacity:0;transform:scale(2.25)}
+}
+@keyframes changli-rise {
+  0%,49%,94%,100% {transform:scaleY(.72);opacity:.85}
+  60%,76% {transform:skewX(-9deg);opacity:1}
+  68% {transform:scaleY(.78) skewX(8deg)}
+}
+html[data-tessalume-motion="off"] #tessalume-theme-root .changli-stage * {animation:none!important}
+
+/* 08 Sync-panel skin */
+/* 08 同步面板皮肤：同步率、朱雀、离火与状态读数。 */
+.changli-sync-panel {
+  border:1px solid color-mix(in srgb,var(--changli-accent) 58%,var(--changli-gold));
+  border-radius:5px 20px 5px 20px;
+  background:linear-gradient(108deg,color-mix(in srgb,var(--changli-solid) 98%,transparent),color-mix(in srgb,var(--changli-accent) 8%,var(--changli-solid)),color-mix(in srgb,var(--changli-gold) 10%,var(--changli-solid)));
+  box-shadow:0 13px 34px color-mix(in srgb,var(--changli-accent) 22%,transparent);
+}
+
+.changli-sync-copy small,.changli-sync-state small {
+  color:var(--changli-text-3);
+  display:block;
+  margin-bottom:3px;
+  font:700 8px/1.2 var(--changli-mono);
+}
+
+.changli-sync-copy b {
+  color:var(--changli-text);
+  font:700 11px/1 var(--changli-serif);
+}
+
+.changli-sync-copy strong {
+  color:var(--changli-accent);
+  font:800 13px/1 var(--changli-mono);
+}
+
+.changli-sync-copy em {
+  color:var(--changli-text-3);
+  font:700 7px/1 var(--changli-mono);
+  font-style:normal;
+}
+
+
+.changli-sync-core {color:var(--changli-accent)}
+.changli-sync-core svg {width:100%;height:100%}
+.changli-sync-meter {flex:1;display:flex;align-items:center;color:var(--changli-accent)}
+.changli-sync-meter svg {
+  width:25%;height:26px;
+  animation:changli-kindle 3.2s ease-in-out calc(.35s * var(--move)) infinite;
+}
+.changli-sync-state b {
+  color:var(--changli-gold);
+  font:800 9px/1 var(--changli-serif);
+}
+
+.changli-sync-state b i {
+  display:inline-block;
+  width:6px;
+  height:6px;
+  margin-right:4px;
+  border-radius:50%;
+  background:var(--changli-accent-2);
+  box-shadow:0 0 8px var(--changli-accent-2);
+  animation:changli-spark 2.4s ease-in-out infinite;
+}
+
+/* 09 Message and output frames */
+/* 09 消息与输出框架：任务标题、消息气泡、聊天背景与环境信息。 */
+/* 聊天原图与可读性遮罩只来自 artwork-defaults.json；消息填充保持透明但保留角色边框。 */
+.changli-task-header {
+  border:1px solid var(--changli-line-strong)!important;
+  border-radius:18px 3px 18px 3px!important;
+  background:color-mix(in srgb,var(--changli-solid) 90%,transparent)!important;
+}
+
+html.changli-theme .changli-task-title {
+  color:var(--changli-text)!important;
+  border:1px solid var(--changli-line-strong)!important;
+  border-radius:16px 3px 16px 3px!important;
+  background:linear-gradient(100deg,color-mix(in srgb,var(--changli-accent) 10%,var(--changli-solid)),color-mix(in srgb,var(--changli-gold) 8%,transparent))!important;
+  box-shadow:inset 3px 0 var(--changli-accent),0 6px 20px color-mix(in srgb,var(--changli-accent) 16%,transparent)!important;
+}
+
+html.changli-theme .changli-task-title::after {
+  content:"EMBER / IV";
+  display:inline-flex!important;
+  position:static!important;
+  flex:none!important;
+  margin-left:10px!important;
+  padding-left:10px;
+  border-left:1px solid var(--changli-gold);
+  color:var(--changli-accent);
+  font:700 8px/1 var(--changli-mono);
+  letter-spacing:.12em;
+  white-space:nowrap;
+  pointer-events:none;
+}
+html.changli-theme.electron-dark .changli-task-title::after {content:"NIGHTFIRE / IV"}
+html.changli-theme .changli-task-title svg {flex:none!important}
+html.changli-theme .changli-task-title:focus-visible {outline:2px solid var(--changli-accent);outline-offset:2px}
+@media (max-width:920px) {
+  html.changli-theme .changli-task-title::after {display:none!important}
+}
+html.changli-theme .changli-task-title :is(button,svg) {
+  color:inherit!important;
+}
+
+html.changli-theme .changli-task-title button:hover,
+html.changli-theme .changli-task-title button:focus-visible {
+  color:var(--changli-accent)!important;
+}
+
+html.changli-theme .changli-task-header {
+  background:linear-gradient(105deg,var(--changli-solid),color-mix(in srgb,var(--changli-accent) 9%,var(--changli-solid)),var(--changli-solid))!important;
+  box-shadow:inset 0 -1px var(--changli-line-strong),0 6px 18px color-mix(in srgb,var(--changli-accent) 12%,transparent);
+}
+
+html.changli-theme .changli-task-title svg {
+  color:var(--changli-gold)!important;
+  filter:drop-shadow(0 1px 3px var(--changli-line));
+}
+
+html.changli-theme .changli-task-title :is([role="status"],[class*="badge"]) {
+  color:var(--changli-gold)!important;
+  border:1px solid var(--changli-line);
+  border-radius:3px 9px;
+}
+
+html.changli-theme .changli-task-title button:focus-visible {
+  outline:2px solid var(--changli-accent);
+  outline-offset:2px;
+}
+
+.changli-message-assistant .changli-markdown {
+  padding:16px 25px 18px!important;
+  color:var(--changli-text)!important;
+  border:1px solid var(--changli-line-strong)!important;
+  border-left:3px solid var(--changli-accent-2)!important;
+  border-radius:5px 20px 20px 20px!important;
+}
+
+.changli-message-user [data-user-message-bubble="true"] {
+  padding:13px 22px 14px!important;
+  color:var(--changli-text)!important;
+  border:1px solid var(--changli-line-strong)!important;
+  border-right:3px double var(--changli-gold)!important;
+  border-radius:24px 6px 24px 24px!important;
+}
+
+.changli-chat-paper {
+  border-left:1px solid color-mix(in srgb,var(--changli-accent) 30%,transparent);
+  border-right:1px solid color-mix(in srgb,var(--changli-gold) 34%,transparent);
+}
+
+.changli-output-panel {
+  color:var(--changli-text)!important;
+  border:1px solid var(--changli-line-strong)!important;
+  border-radius:22px 5px 22px 5px!important;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--changli-solid) 94%,var(--changli-accent) 6%),color-mix(in srgb,var(--changli-panel) 92%,var(--changli-gold) 8%))!important;
+  box-shadow:var(--changli-shadow)!important;
+}
+
+.changli-output-panel>div>section {
+  border:1px solid var(--changli-line)!important;
+  border-radius:15px 3px 15px 3px!important;
+  background:color-mix(in srgb,var(--changli-panel) 92%,transparent)!important;
+}
+
+.changli-output-panel>div>section>header {
+  color:var(--changli-gold)!important;
+  border-bottom:1px solid color-mix(in srgb,var(--changli-gold) 42%,var(--changli-line))!important;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--changli-accent) 10%,var(--changli-solid)),color-mix(in srgb,var(--changli-gold) 8%,var(--changli-panel)))!important;
+}
+
+.changli-output-panel [data-slot="thread-summary-panel-item-button"] {
+  color:var(--changli-text-2)!important;
+  border:1px solid transparent!important;
+  border-left:2px solid var(--changli-accent-2)!important;
+  border-radius:9px 3px 9px 3px!important;
+  background:color-mix(in srgb,var(--changli-solid) 76%,transparent)!important;
+}
+
+.changli-output-panel [data-slot="thread-summary-panel-item-button"]:hover {
+  color:var(--changli-text)!important;
+  border-color:var(--changli-line-strong)!important;
+}
+
+.changli-message-assistant .changli-markdown,
+.changli-message-user [data-user-message-bubble="true"] {
+  position:relative;
+  text-shadow:1px 0 1px var(--changli-solid),-1px 0 1px var(--changli-solid),0 1px 1px var(--changli-solid),0 -1px 1px var(--changli-solid),0 0 5px var(--changli-solid);
+  box-shadow:0 8px 24px color-mix(in srgb,var(--changli-accent) 10%,transparent)!important;
+}
+
+.changli-message-assistant .changli-markdown :is(pre,code),
+.changli-message-user [data-user-message-bubble="true"] code {text-shadow:none}
+
+.changli-output-panel>div>section>header {
+  background:linear-gradient(105deg,var(--changli-line),transparent 85%);
+  box-shadow:inset 3px 0 var(--changli-gold);
+}
+
+.changli-output-panel :is([data-slot="thread-summary-panel-item"],[data-slot="thread-summary-panel-item-link"]) {
+  color:var(--changli-text-2)!important;
+  border-radius:3px 10px;
+}
+
+.changli-output-panel :is([data-slot="thread-summary-panel-item-button"],[data-slot="thread-summary-panel-item-link"]):is(:hover,:focus-visible) {
+  background:color-mix(in srgb,var(--changli-accent) 10%,var(--changli-solid))!important;
+  box-shadow:inset 2px 0 var(--changli-accent);
+}
+
+.changli-output-panel [data-slot="thread-summary-panel-item-button"] svg {color:var(--changli-gold)!important}
+
+/* 10 Composer skin */
+/* 10 输入框皮肤：输入区、占位文字与发送控件。 */
+
+.changli-blade {
+  width:100%;height:100%;color:var(--changli-accent);
+  overflow:visible;
+  filter:drop-shadow(0 3px 4px #5e17074d);
+  animation:changli-blade 6s ease-in-out infinite;
+}
+html.changli-theme:has(.composer-surface-chrome:focus-within) .changli-blade {
+  color:#eb411c;
+  filter:drop-shadow(0 0 5px #ff9a41);
+}
+html.changli-theme .composer-surface-chrome {
+  position:relative;
+  --rim:color-mix(in srgb,var(--changli-accent) 68%,var(--changli-gold));
+  --metal:var(--changli-gold);
+  color:var(--changli-text)!important;
+  border:1px solid var(--rim)!important;
+  border-radius:24px 4px 24px 4px!important;
+  background:linear-gradient(115deg,color-mix(in srgb,var(--changli-solid) 92%,var(--changli-accent)),var(--changli-solid) 42%,color-mix(in srgb,var(--changli-solid) 91%,var(--changli-gold)))!important;
+  box-shadow:inset 3px 0 var(--rim),inset 0 1px var(--changli-line),0 0 0 1px var(--changli-line),var(--changli-shadow)!important;
+  transition:border-color .24s,box-shadow .24s;
+}
+
+html.changli-theme .composer-surface-chrome:focus-within {
+  border-color:var(--metal)!important;
+  box-shadow:inset 3px 0 var(--rim),0 0 0 2px var(--changli-line),0 0 22px var(--changli-line-strong),var(--changli-shadow)!important;
+}
+
+
+html.changli-theme .composer-surface-chrome::before,
+html.changli-theme .composer-surface-chrome::after {
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  z-index:2;
+  top:2px;
+  right:24px;
+  height:10px;
+  width:min(29%,188px);
+}
+html.changli-theme .composer-surface-chrome::before {
+  background:linear-gradient(100deg,transparent,var(--metal) 55%,var(--rim));
+  clip-path:polygon(0 90%,46% 62%,36% 12%,62% 61%,51% 4%,78% 56%,69% 0,100% 55%,80% 100%);
+}
+html.changli-theme .composer-surface-chrome::after {
+  background:linear-gradient(95deg,var(--rim),#ff972e,var(--metal));
+  clip-path:polygon(0 100%,50% 70%,42% 43%,71% 73%,62% 17%,86% 63%,80% 20%,100% 55%,78% 96%);
+  transform-origin:right;
+  animation:changli-plume 4.8s ease-in-out infinite;
+}
+html.changli-theme .composer-surface-chrome:focus-within {--rim:var(--changli-accent-2);--metal:#df8d29}
+html.changli-theme .composer-surface-chrome [contenteditable="true"]:focus {outline:none}
+html.changli-theme .composer-surface-chrome :is(textarea,input,[contenteditable="true"],[class*="placeholder"]) {
+  color:var(--changli-text)!important;
+  caret-color:var(--changli-accent-2)!important;
+}
+
+html.changli-theme .composer-surface-chrome :is(textarea,input)::placeholder,
+html.changli-theme .composer-surface-chrome [contenteditable="true"]:empty::before {
+  color:var(--changli-text-3)!important;
+  opacity:1!important;
+}
+
+html.changli-theme .composer-surface-chrome [class*="_footer_"] button {
+  border:1px solid var(--changli-line-strong)!important;
+  border-radius:999px!important;
+  color:var(--changli-text-2)!important;
+}
+
+html.changli-theme .composer-surface-chrome [class*="_footer_"] button:where(:not(:disabled,[aria-disabled="true"])):hover {
+  color:var(--changli-accent)!important;
+  border-color:var(--changli-line-strong)!important;
+}
+
+html.changli-theme .composer-surface-chrome button:has([class*="_ModelPickerTrigger"]),
+html.changli-theme .composer-surface-chrome button:has([class*="_labelXs_"]) {
+  color:var(--changli-text)!important;
+  background:color-mix(in srgb,var(--changli-solid) 88%,var(--changli-accent) 12%)!important;
+}
+
+html.changli-theme .composer-surface-chrome button:is([aria-label*="添加"],[aria-label*="Add" i]) {
+  color:var(--changli-accent)!important;
+}
+
+html.changli-theme .composer-surface-chrome :is([role="img"][aria-label*="上下文"],[role="img"][aria-label*="context" i],[role="img"][aria-label*="%"]):has(svg) {
+  border-radius:50%;box-shadow:0 0 0 1px var(--changli-line-strong);
+  color:var(--changli-gold)!important;
+}
+
+html.changli-theme .composer-surface-chrome button:is([aria-label*="听写"],[aria-label*="dictation" i]) {
+  color:var(--changli-accent-2)!important;
+}
+
+html.changli-theme .composer-surface-chrome [class*="_footer_"] {
+  border-top:1px solid var(--changli-line);
+  background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--changli-gold) 6%,transparent),transparent);
+}
+html.changli-theme .composer-surface-chrome [class*="_footer_"] button:where(:not(:disabled,[aria-disabled="true"])):is(:hover,:focus-visible,[aria-expanded="true"],[data-state="open"]) {
+  box-shadow:inset 0 -2px var(--changli-gold);
+  color:var(--changli-accent)!important;
+}
+html.changli-theme .composer-surface-chrome [class*="_footer_"] button:is([class~="bg-token-foreground"],[aria-label*="发送"],[aria-label*="send" i],[aria-label*="停止"],[aria-label*="stop" i]) {
+  background:linear-gradient(145deg,color-mix(in srgb,var(--changli-accent) 70%,black),color-mix(in srgb,var(--changli-accent-2) 55%,black))!important;
+  color:white!important;
+  border-color:var(--changli-gold)!important;
+  box-shadow:0 2px 9px var(--changli-line-strong);
+}
+
+html.changli-theme .composer-surface-chrome :is([class*="_footer_"] button,button:has([class*="_ModelPickerTrigger"]),button[aria-label*="添加"],button[aria-label*="听写"]) {
+  transition:box-shadow .18s,border-color .18s,filter .18s;
+}
+html.changli-theme .composer-surface-chrome :is(button,[role="button"]):not(:disabled,[aria-disabled="true"]):is(:hover,:focus-visible) {
+  border-color:var(--metal)!important;
+  box-shadow:0 0 9px var(--changli-line-strong);
+}
+html.changli-theme .composer-surface-chrome button:enabled:active {filter:brightness(.86)}
+html.changli-theme .composer-surface-chrome button:is(:disabled,[aria-disabled="true"]) {filter:saturate(.45);box-shadow:none!important}
+html.changli-theme .composer-surface-chrome [role="img"][aria-label*="%"] svg {filter:drop-shadow(0 0 3px var(--rim))}
+html.changli-theme .composer-surface-chrome :is(textarea,input)::placeholder {color:var(--changli-text-2)!important}
+
+html.changli-theme .composer-surface-chrome [class*="_footer_"] button:focus-visible {outline:2px solid var(--changli-gold)!important;outline-offset:2px}
+
+html.changli-theme .composer-surface-chrome [class*="_footer_"] :is([data-composer-navigation-target="permissions"],[data-composer-navigation-target="reasoning"],button:has([class*="_ModelPickerTrigger"])) span {
+  border:0!important;
+  box-shadow:none!important;
+}
+
+html.changli-theme .composer-surface-chrome :is(textarea,[contenteditable="true"]):focus-visible {
+  outline:none!important;
+}
+
+/* 11 Character components */
+/* 11 角色专属组件：角色专属装饰与组件。 */
+
+html.changli-theme aside.app-shell-left-panel [data-app-action-sidebar-thread-row]:not(:hover,[aria-current="page"]) {
+  color:var(--changli-text)!important;
+  background:linear-gradient(95deg,color-mix(in srgb,var(--changli-solid) 72%,transparent),transparent 78%)!important;
+}
+html.changli-theme aside.app-shell-left-panel [data-app-action-sidebar-project-row]:is(:hover,:focus-within) {
+  border-color:var(--changli-gold)!important;
+}
+.changli-message-assistant .changli-markdown::before,
+.changli-message-user [data-user-message-bubble="true"]::before {
+  content:"";
+  position:absolute;
+  width:26px;height:7px;
+  border:1px solid var(--changli-gold);
+  border-radius:100% 0;
+  pointer-events:none;
+}
+.changli-message-assistant .changli-markdown::before {top:4px;left:9px;box-shadow:5px 3px var(--changli-line)}
+.changli-message-user [data-user-message-bubble="true"]::before {bottom:4px;right:9px;box-shadow:-5px -3px var(--changli-line)}
+.changli-markdown :is(a,h2,h3) {color:var(--changli-accent)!important}
+.changli-hero-kicker i,.changli-identity [data-theme-part="identity-status"],.changli-sync-state b i {border-radius:90% 0}
+.changli-home .group\/home-suggestions button:is(:hover,:focus-visible) {color:var(--changli-accent)!important;border-color:var(--changli-gold)!important}
+
+.changli-identity [data-theme-part="identity-emblem"] :is(svg > path:last-child) {
+  transform-box:fill-box;
+  transform-origin:center;
+  animation:changli-ember-knot 5.6s ease-in-out infinite;
+}
+@keyframes changli-ember-knot { 36% { rotate:90deg;scale:.72;fill:var(--changli-accent) } }
+
+/* 12 Theme-only media behavior */
+/* 12 主题专属响应式与动效降级：尺寸适配与减少动效。 */
+
+html[data-tessalume-motion="reduced"] #tessalume-theme-root [class^="changli-"],
+html[data-tessalume-motion="reduced"] #tessalume-theme-root [class^="changli-"] * {animation:none!important}
+html[data-tessalume-motion="off"].changli-theme .composer-surface-chrome::before,
+html[data-tessalume-motion="off"].changli-theme .composer-surface-chrome::after,
+html[data-tessalume-motion="reduced"].changli-theme .composer-surface-chrome::before,
+html[data-tessalume-motion="reduced"].changli-theme .composer-surface-chrome::after {animation:none}
+
+@media (prefers-reduced-motion:reduce) {
+  html.changli-theme .composer-surface-chrome::before,
+  html.changli-theme .composer-surface-chrome::after {animation:none}
+  #tessalume-theme-root[data-tessalume-template-version="1.0"] * {
+    animation:none!important;
+  }
+}
+
+/* 13 Character keyframes */
+/* 13 角色专属关键帧：主题动画时间轴。 */
+
+@keyframes changli-play {
+  0%,14%,100% {opacity:0;transform:translateY(-4px) scale(.85)}
+  22%,90% {opacity:1;transform:none}
+}
+@keyframes changli-fire {50% {filter:drop-shadow(0 0 4px #ff7a29);color:var(--changli-accent-2)}}
+@keyframes changli-drift {50% {transform:translate(5px,-5px) rotate(11deg);color:var(--changli-gold)}}
+@keyframes changli-kindle {40% {transform:translateY(-3px);color:#ff8025;filter:drop-shadow(0 0 2px #ff7e2b)}}
+@keyframes changli-blade {50% {transform:translateY(-3px) rotate(-5deg)}}
+@keyframes changli-plume {50% {transform:scaleX(.77);opacity:.54}}
+@keyframes changli-spark {50% {background:var(--changli-gold);box-shadow:0 0 7px #f27d36}}
+@keyframes changli-card-left {
+  0%,100% {
+    transform:translateY(0) rotate(1deg);
+  }
+
+  50% {
+    transform:translateY(-8px) rotate(-.4deg);
+  }
+}
+
+@keyframes changli-card-secondary {
+  0%,100% {
+    transform:translate3d(0,-24px,0) rotate(-1deg);
+  }
+
+  50% {
+    transform:translate3d(-4px,14px,0) rotate(.8deg);
+  }
+}
+
+@keyframes changli-card-primary {
+  0%,100% {
+    transform:translate3d(4px,14px,0) rotate(.8deg);
+  }
+
+  50% {
+    transform:translate3d(0,-24px,0) rotate(-1deg);
+  }
+}

@@ -100,10 +100,14 @@ public partial class MainWindow
         {
             var active = _themes.FirstOrDefault(theme =>
                 string.Equals(theme.ThemeId, _activeThemeId, StringComparison.OrdinalIgnoreCase));
-            if (active is not null) return active;
+            if (active is { IsValid: true }) return active;
         }
 
-        return _selectedTheme;
+        // An empty favorites view clears its selection without removing installed themes.
+        if (_selectedTheme is { IsValid: true }) return _selectedTheme;
+        return _themes.FirstOrDefault(theme => theme.IsValid &&
+                   string.Equals(theme.ThemeId, PreferredHomeId, StringComparison.OrdinalIgnoreCase))
+               ?? _themes.FirstOrDefault(theme => theme.IsValid);
     }
 
     private void UpdateSettingsVisualHeader()

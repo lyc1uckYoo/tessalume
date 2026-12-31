@@ -25,21 +25,24 @@
 html.xmf-theme {
   --xmf-bg:#f1ede8;
   --xmf-bg-2:#f8f4ee;
-  --xmf-solid:#fffaf3;
+  --xmf-solid:#fffbee;
   --xmf-panel:rgba(255,250,243,.93);
   --xmf-sidebar:#f0e8df;
   --xmf-text:#302326;
   --xmf-text-2:#6f5658;
   --xmf-text-3:#9a7c78;
-  --xmf-blue:#b52b35;
+  --xmf-blue:#925608;
   --xmf-cyan:#3e9a8b;
-  --xmf-gold:#bd8b3f;
+  --xmf-gold:#be8817;
   --xmf-indigo:#49151f;
   --xmf-violet:#8b3947;
-  --xmf-line:rgba(157,54,61,.24);
+  --xmf-line:rgba(152,100,16,.32);
   --xmf-line-gold:rgba(189,139,63,.50);
   --xmf-shadow:0 16px 44px rgba(94,47,46,.18);
   --xmf-memory-art:var(--tessalume-asset-memory-light);
+  --xmf-task-right-secondary-art:var(--tessalume-asset-task-right-secondary);
+  --xmf-task-right-primary-art:var(--tessalume-asset-task-right-primary);
+  --xmf-task-left-art:var(--tessalume-asset-task-left);
   --xmf-display:"Microsoft YaHei UI","Segoe UI",sans-serif;
   --xmf-serif:"STKaiti","KaiTi",serif;
   --xmf-mono:"Cascadia Code",Consolas,monospace;
@@ -57,8 +60,8 @@ html.xmf-theme {
 html.xmf-theme.electron-dark {
   --xmf-bg:#080708;
   --xmf-bg-2:#110b0e;
-  --xmf-solid:#191014;
-  --xmf-panel:rgba(24,14,18,.94);
+  --xmf-solid:#270e14;
+  --xmf-panel:rgba(38,10,16,.94);
   --xmf-sidebar:#0b080a;
   --xmf-text:#fff2ed;
   --xmf-text-2:#d9bbb5;
@@ -72,6 +75,9 @@ html.xmf-theme.electron-dark {
   --xmf-line-gold:rgba(215,170,94,.47);
   --xmf-shadow:0 20px 56px rgba(0,0,0,.64);
   --xmf-memory-art:var(--tessalume-asset-memory-dark);
+  --xmf-task-right-secondary-art:var(--tessalume-asset-task-right-secondary-dark);
+  --xmf-task-right-primary-art:var(--tessalume-asset-task-right-primary-dark);
+  --xmf-task-left-art:var(--tessalume-asset-task-left-dark);
   color-scheme:dark;
   --xmf-composer-control:linear-gradient(145deg,rgba(73,25,34,.74),rgba(27,15,20,.90));
   --xmf-composer-control-strong:linear-gradient(135deg,rgba(116,22,40,.88),rgba(47,21,26,.94));
@@ -134,7 +140,7 @@ html.xmf-theme aside.app-shell-left-panel::after {
 }
 
 html.xmf-theme aside.app-shell-left-panel::before {
-  content:"DREAMZHOU · MOONHEART FOX";
+  content:"HSIN · 梦州";
   position:absolute;
   z-index:2;
   right:-67px;
@@ -458,23 +464,7 @@ html.xmf-theme:not(.electron-dark) [data-tessalume-surface="sidebar"] .xmf-secti
   border-radius:50%;
   background:linear-gradient(90deg,var(--xmf-blue) 50%,transparent 51%);
   box-shadow:0 0 13px var(--xmf-cyan);
-  animation:xmf-pulse 1.9s ease-in-out infinite;
-}
 
-.xmf-phases i:nth-child(1) {
-  background:var(--xmf-indigo);
-}
-
-.xmf-phases i:nth-child(2) {
-  background:linear-gradient(90deg,var(--xmf-indigo) 66%,var(--xmf-solid) 67%);
-}
-
-.xmf-phases i:nth-child(3) {
-  background:linear-gradient(90deg,var(--xmf-indigo) 50%,var(--xmf-solid) 51%);
-}
-
-.xmf-phases i:nth-child(4) {
-  background:radial-gradient(circle,var(--xmf-solid) 0 62%,var(--xmf-blue) 64%);
 }
 
 .xmf-home .group\/home-suggestions button::after {
@@ -494,145 +484,6 @@ html.xmf-theme:not(.electron-dark) [data-tessalume-surface="sidebar"] .xmf-secti
   -webkit-background-clip:text;
   background-clip:text;
   color:transparent;
-}
-
-.xmf-phases::after {
-  content:"";
-  position:absolute;
-  left:13px;
-  right:13px;
-  top:50%;
-  height:1px;
-  background:linear-gradient(90deg,transparent 0 2%,color-mix(in srgb,var(--xmf-blue) 70%,transparent) 18%,var(--xmf-gold) 49%,color-mix(in srgb,var(--xmf-cyan) 70%,transparent) 79%,transparent 98%);
-  z-index:-1;
-  opacity:.76;
-}
-
-.xmf-phases i {
-  width:22px;
-  height:22px;
-  border:1px solid color-mix(in srgb,var(--xmf-gold) 76%,var(--xmf-line));
-  border-radius:50%;
-  background:radial-gradient(circle at 35% 30%,#fffdf4 0 8%,#f5dca2 38%,#bd8b3f 70%,#7b2631 100%);
-  box-shadow:0 0 0 3px color-mix(in srgb,var(--xmf-solid) 80%,transparent),0 0 13px color-mix(in srgb,var(--xmf-blue) 28%,transparent);
-  position:relative;
-  z-index:2;
-  flex:0 0 22px;
-  overflow:hidden;
-  animation:xmf-fox-moon 10s ease-in-out infinite;
-}
-
-.xmf-phases i::before {
-  content:"";
-  position:absolute;
-  inset:-2px;
-  border-radius:50%;
-  background:radial-gradient(circle at 28% 25%,rgba(255,238,224,.38),transparent 19%),linear-gradient(105deg,rgba(61,16,28,.96),rgba(138,32,47,.84));
-  transform:translateX(108%);
-  animation:xmf-fox-eclipse 10s cubic-bezier(.55,0,.25,1) infinite;
-}
-
-.xmf-phases i::after {
-  content:"";
-  position:absolute;
-  z-index:2;
-  left:4px;
-  top:3px;
-  width:4px;
-  height:4px;
-  border-radius:60% 40% 60% 40%;
-  background:#fff2cc;
-  box-shadow:0 0 7px #fff0bd;
-  opacity:.78;
-}
-
-.xmf-phases .xmf-phase-new {
-  animation-delay:-8s;
-}
-
-.xmf-phases .xmf-phase-new::before {
-  animation-delay:-8s;
-}
-
-.xmf-phases .xmf-phase-wax {
-  animation-delay:-6s;
-}
-
-.xmf-phases .xmf-phase-wax::before {
-  animation-delay:-6s;
-}
-
-.xmf-phases .xmf-phase-full {
-  animation-delay:-4s;
-}
-
-.xmf-phases .xmf-phase-full::before {
-  animation-delay:-4s;
-}
-
-.xmf-phases .xmf-phase-wane {
-  animation-delay:-2s;
-}
-
-.xmf-phases .xmf-phase-wane::before {
-  animation-delay:-2s;
-}
-
-.xmf-phases .xmf-phase-eclipse {
-  animation-delay:0s;
-}
-
-.xmf-phases .xmf-phase-eclipse::before {
-  animation-delay:0s;
-}
-
-.xmf-phases b {
-  position:absolute;
-  left:4px;
-  top:1px;
-  width:36px;
-  height:36px;
-  border:0;
-  border-radius:0;
-  animation:xmf-fox-seal 10s cubic-bezier(.55,0,.25,1) infinite;
-  z-index:3;
-  background:conic-gradient(from 45deg,transparent 0 38%,var(--xmf-gold) 39% 43%,transparent 44% 88%,var(--xmf-blue) 89% 93%,transparent 94%);
-  filter:drop-shadow(0 0 5px color-mix(in srgb,var(--xmf-blue) 72%,transparent));
-  transform:rotate(45deg);
-}
-
-.xmf-phases b::before {
-  content:"";
-  position:absolute;
-  inset:12px;
-  border-radius:50%;
-  background:var(--xmf-blue);
-  box-shadow:0 0 9px var(--xmf-blue);
-}
-
-.xmf-phases b::after {
-  content:"心";
-  position:absolute;
-  inset:8px;
-  color:#fff6de;
-  font:700 11px/20px var(--xmf-serif);
-  text-align:center;
-  transform:rotate(-45deg);
-  text-shadow:0 0 5px #9c2335;
-}
-
-html.xmf-theme.electron-dark .xmf-phases i {
-  background:radial-gradient(circle at 35% 30%,#fff5d0 0 7%,#e4a75b 33%,#c43d4b 63%,#4d0d19 100%);
-  border-color:rgba(238,144,89,.88);
-  box-shadow:0 0 0 3px rgba(20,8,11,.75),0 0 16px rgba(240,68,79,.45);
-}
-
-html.xmf-theme.electron-dark .xmf-phases i::before {
-  background:linear-gradient(105deg,rgba(7,5,7,.99),rgba(75,9,24,.9));
-}
-
-html.xmf-theme.electron-dark .xmf-phases::after {
-  background:linear-gradient(90deg,transparent 0 2%,rgba(240,68,79,.78) 18%,#e6b15f 49%,rgba(80,181,163,.72) 79%,transparent 98%);
 }
 
 .xmf-hero-copy h1 {
@@ -741,7 +592,7 @@ html.xmf-theme.electron-dark .xmf-phases::after {
   border-radius:50%;
   background:var(--xmf-cyan);
   box-shadow:0 0 12px var(--xmf-cyan);
-  animation:xmf-pulse 1.7s infinite;
+
 }
 
 html.xmf-theme .xmf-window-bar {
@@ -763,7 +614,7 @@ html.xmf-theme.electron-dark .xmf-window-bar {
   border-radius:50%;
   background:radial-gradient(circle at 50% 56%,#fff8ef 0 20%,transparent 22%),conic-gradient(from 210deg,var(--xmf-blue),var(--xmf-gold),var(--xmf-cyan),var(--xmf-blue));
   box-shadow:inset 0 0 0 7px var(--xmf-solid),0 0 18px color-mix(in srgb,var(--xmf-blue) 38%,transparent);
-  animation:xmf-moon-turn 15s linear infinite;
+
 }
 
 /* 06 Task-card skin */
@@ -827,40 +678,34 @@ html.xmf-theme.electron-dark .xmf-window-bar {
 .xmf-task-card-left {
   border-radius:24px 4px 24px 4px;
   transform:rotate(1deg);
-  animation:xmf-card-left 7s ease-in-out infinite;
+
 }
 
 .xmf-task-card-left>i {
-  background-image:var(--tessalume-asset-task-left);
+  background-image:var(--xmf-task-left-art);
   background-position:50% 18%;
 }
 
 .xmf-task-card-right>i {
-  background-image:var(--tessalume-asset-task-right-secondary);
+  background-image:var(--xmf-task-right-secondary-art);
   background-position:51% 20%;
 }
 
 .xmf-task-card-right {
   border-radius:5px 32px 5px 32px;
   transform:rotate(-.4deg);
-  animation:xmf-card-right 7.8s ease-in-out infinite;
+
 }
 
-.xmf-task-card-human {
-  animation:xmf-card-human-alt 6.4s ease-in-out infinite;
-}
 
 .xmf-task-card-human>i {
-  background-image:var(--tessalume-asset-task-right-secondary);
+  background-image:var(--xmf-task-right-secondary-art);
   background-position:50% 18%;
 }
 
-.xmf-task-card-fox {
-  animation:xmf-card-fox-alt 6.4s ease-in-out infinite;
-}
 
 .xmf-task-card-fox>i {
-  background-image:var(--tessalume-asset-task-right-primary);
+  background-image:var(--xmf-task-right-primary-art);
   background-position:50% 22%;
 }
 
@@ -896,114 +741,15 @@ html.xmf-theme.electron-dark .xmf-window-bar {
 .xmf-memory {
   border:1px solid var(--xmf-line);
   border-radius:18px 3px 18px 3px;
-  background:var(--xmf-memory-art) center top/100% auto no-repeat,color-mix(in srgb,var(--xmf-solid) 94%,transparent);
+  background:var(--xmf-memory-art) center top/auto 92% no-repeat,color-mix(in srgb,var(--xmf-solid) 94%,transparent);
   box-shadow:var(--xmf-shadow);
   backdrop-filter:blur(14px);
   overflow:hidden;
 }
 
-.xmf-memory::after {
-  content:"";
-  position:absolute;
-  z-index:0;
-  inset:52px 0 0;
-  background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--xmf-solid) 97%,transparent) 35%);
-}
-
-.electron-dark .xmf-memory::after {
-  background:linear-gradient(180deg,transparent,rgba(8,16,36,.98) 37%);
-}
-
-.xmf-memory>* {
-  position:relative;
-  z-index:1;
-}
-
-.xmf-memory small {
-  display:block;
-  padding-bottom:6px;
-  border-bottom:1px solid var(--xmf-line-gold);
-  color:var(--xmf-blue);
-  font:700 6px/1 var(--xmf-mono);
-  letter-spacing:.09em;
-}
-
-.xmf-memory p {
-  margin:9px 0;
-  color:var(--xmf-text-2);
-  font-size:8px;
-  line-height:1.55;
-}
-
-.xmf-memory span {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  position:relative;
-  height:22px;
-  padding:2px 1px;
-  isolation:isolate;
-}
-
-.xmf-memory span::before {
-  content:"岁序 · 七曜";
-  position:absolute;
-  left:0;
-  top:-9px;
-  color:color-mix(in srgb,var(--xmf-gold) 75%,var(--xmf-text-3));
-  font:700 5px/1 var(--xmf-serif);
-  letter-spacing:.11em;
-}
-
-.xmf-memory span i {
-  width:13px;
-  height:13px;
-  border:1px solid var(--xmf-line-gold);
-  border-radius:50%;
-  background:radial-gradient(circle at 34% 27%,#fffef3 0 10%,#f2d99a 37%,#c28b3f 70%,#781c2d 100%);
-  animation:xmf-seven-moons 6.3s ease-in-out infinite;
-  position:relative;
-  z-index:1;
-  overflow:hidden;
-  border-color:color-mix(in srgb,var(--xmf-gold) 78%,var(--xmf-line));
-  box-shadow:0 0 0 1px color-mix(in srgb,var(--xmf-solid) 76%,transparent),0 0 8px color-mix(in srgb,var(--xmf-blue) 35%,transparent);
-  animation-delay:calc(var(--n) * -.9s);
-}
-
-.xmf-memory span i::before {
-  content:"";
-  position:absolute;
-  inset:-2px;
-  border-radius:50%;
-  background:linear-gradient(100deg,#35101c,#a42d3d);
-  transform:translateX(105%);
-  animation:xmf-seven-eclipse 6.3s cubic-bezier(.5,0,.25,1) infinite;
-  animation-delay:calc(var(--n) * -.9s);
-}
-
-.xmf-memory span i::after {
-  content:"";
-  position:absolute;
-  left:3px;
-  top:2px;
-  width:3px;
-  height:3px;
-  border-radius:50%;
-  background:#fff8d8;
-  box-shadow:0 0 5px #fff1a8;
-  opacity:.8;
-}
-
-html.xmf-theme.electron-dark .xmf-memory span i {
-  background:radial-gradient(circle at 34% 27%,#fff1c9 0 8%,#e5a153 36%,#c53e4c 66%,#410914 100%);
-  border-color:rgba(231,151,83,.82);
-  box-shadow:0 0 0 1px rgba(22,8,11,.82),0 0 9px rgba(240,68,79,.46);
-}
-
-html.xmf-theme.electron-dark .xmf-memory span i::before {
-  background:linear-gradient(100deg,#050506,#650b21);
-}
-
+.xmf-memory::after {content:"";position:absolute;inset:0;background:linear-gradient(transparent 59%,var(--xmf-solid) 92%);pointer-events:none}
+.xmf-memory [data-theme-part="memory-meter"] {display:block;position:absolute;inset:auto 0 10px;height:44px;z-index:1;pointer-events:none}
+.xmf-memory svg {display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 1px 1px var(--xmf-solid))}
 .xmf-heart-covenant {
   border:1px solid color-mix(in srgb,var(--xmf-blue) 56%,var(--xmf-gold));
   border-radius:5px 20px 5px 20px;
@@ -1029,7 +775,7 @@ html.xmf-theme.electron-dark .xmf-memory span i::before {
   height:1px;
   background:linear-gradient(90deg,transparent,var(--xmf-blue),#fff3cc,var(--xmf-cyan),transparent);
   box-shadow:0 0 11px color-mix(in srgb,var(--xmf-blue) 76%,transparent);
-  animation:xmf-covenant-scan 5.6s cubic-bezier(.45,0,.25,1) infinite;
+
 }
 
 .xmf-heart-covenant::after {
@@ -1052,32 +798,6 @@ html.xmf-theme.electron-dark .xmf-memory span i::before {
   width:96px;
   height:96px;
   overflow:visible;
-}
-
-.xmf-heart-halo,.xmf-heart-crescent,.xmf-heart-jewel,.xmf-heart-tassels,.xmf-heart-sparks {
-  transform-box:fill-box;
-  transform-origin:center;
-}
-
-.xmf-heart-halo {
-  animation:xmf-heart-halo 12s linear infinite;
-}
-
-.xmf-heart-crescent {
-  animation:xmf-heart-crescent 5.6s ease-in-out infinite;
-}
-
-.xmf-heart-jewel {
-  animation:xmf-heart-jewel 2.9s ease-in-out infinite;
-}
-
-.xmf-heart-tassels {
-  transform-origin:50% 15%;
-  animation:xmf-heart-tassels 4.2s ease-in-out infinite;
-}
-
-.xmf-heart-sparks {
-  animation:xmf-heart-sparks 3.1s ease-in-out infinite;
 }
 
 /* 08 Sync-panel skin */
@@ -1130,51 +850,6 @@ html.xmf-theme.electron-dark .xmf-memory span i::before {
   box-shadow:0 0 15px color-mix(in srgb,var(--xmf-blue) 35%,transparent),inset 0 0 8px color-mix(in srgb,var(--xmf-gold) 22%,transparent);
 }
 
-.xmf-covenant-seal::before,.xmf-covenant-seal::after {
-  content:"";
-  position:absolute;
-  inset:4px;
-  border:1px dashed color-mix(in srgb,var(--xmf-gold) 82%,transparent);
-  border-radius:50%;
-  animation:xmf-covenant-orbit 9s linear infinite;
-}
-
-.xmf-covenant-seal::after {
-  inset:8px;
-  border-style:solid;
-  border-color:color-mix(in srgb,var(--xmf-cyan) 68%,transparent);
-  animation-direction:reverse;
-  animation-duration:6.5s;
-}
-
-.xmf-covenant-seal>i {
-  position:absolute;
-  width:46px;
-  height:1px;
-  background:linear-gradient(90deg,transparent,var(--xmf-blue),#fff0c7,var(--xmf-blue),transparent);
-  transform:rotate(-32deg);
-  filter:drop-shadow(0 0 4px var(--xmf-blue));
-}
-
-.xmf-covenant-seal>b {
-  position:relative;
-  z-index:2;
-  color:#fff7e8;
-  font:800 10px/1 var(--xmf-serif);
-  text-shadow:0 0 7px #871b2d;
-  animation:xmf-covenant-heart 2.4s ease-in-out infinite;
-}
-
-.xmf-covenant-seal>small {
-  position:absolute;
-  z-index:2;
-  right:2px;
-  bottom:4px;
-  color:#ffe4b2;
-  font:700 4px/1 var(--xmf-serif);
-  letter-spacing:.04em;
-}
-
 .xmf-covenant-flames {
   position:relative;
   z-index:2;
@@ -1193,23 +868,6 @@ html.xmf-theme.electron-dark .xmf-memory span i::before {
   top:50%;
   height:1px;
   background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--xmf-blue) 48%,transparent),color-mix(in srgb,var(--xmf-gold) 58%,transparent),transparent);
-}
-
-.xmf-covenant-flames>i {
-  position:relative;
-  width:3px;
-  height:var(--h);
-  border-radius:70% 70% 45% 45%;
-  background:linear-gradient(180deg,#fff0b9 0 8%,var(--xmf-gold) 28%,var(--xmf-blue) 70%,var(--xmf-indigo));
-  box-shadow:0 0 6px color-mix(in srgb,var(--xmf-blue) 42%,transparent);
-  transform-origin:50% 80%;
-  animation:xmf-covenant-flame calc(1.35s + var(--i)*.035s) ease-in-out calc(var(--i)*-.11s) infinite alternate;
-}
-
-.xmf-covenant-flames>i:nth-child(5) {
-  width:4px;
-  filter:saturate(1.2);
-  box-shadow:0 0 9px var(--xmf-blue);
 }
 
 .xmf-covenant-state {
@@ -1236,15 +894,6 @@ html.xmf-theme.electron-dark .xmf-memory span i::before {
   font:800 9px/1 var(--xmf-serif);
   letter-spacing:.08em;
   text-shadow:0 0 9px color-mix(in srgb,var(--xmf-gold) 42%,transparent);
-}
-
-.xmf-covenant-state b i {
-  width:5px;
-  height:5px;
-  border-radius:50%;
-  background:var(--xmf-cyan);
-  box-shadow:0 0 8px var(--xmf-cyan);
-  animation:xmf-covenant-heart 2.4s ease-in-out infinite;
 }
 
 /* 09 Message and output frames */
@@ -1322,7 +971,7 @@ html.xmf-theme .xmf-task-title svg {
 }
 
 html.xmf-theme .xmf-task-title::after {
-  content:"HEART SEAL / 09";
+  content:"照世";
   display:inline-flex!important;
   position:static!important;
   inset:auto!important;
@@ -1334,6 +983,8 @@ html.xmf-theme .xmf-task-title::after {
   letter-spacing:.12em;
   white-space:nowrap;
   pointer-events:none;
+  border-inline-start:1px solid var(--xmf-gold);
+  padding-inline-start:9px;
 }
 
 html.xmf-theme.electron-dark .xmf-task-header {
@@ -1352,7 +1003,7 @@ html.xmf-theme.electron-dark .xmf-task-title svg {
 }
 
 html.xmf-theme.electron-dark .xmf-task-title::after {
-  content:"MOON FOX / 09";
+  content:"应世";
   color:color-mix(in srgb,var(--xmf-gold) 88%,var(--xmf-text-3));
 }
 
@@ -1395,7 +1046,7 @@ html.xmf-theme.electron-dark .xmf-task-title::after {
 }
 
 .xmf-output-panel::before {
-  content:"MOON FOX  /  FIELD LEDGER";
+  content:"玄方";
   position:absolute;
   z-index:3;
   left:14px;
@@ -1540,7 +1191,7 @@ html.xmf-theme.electron-dark .xmf-output-panel :is([data-slot="thread-summary-pa
 }
 
 .xmf-message-assistant .xmf-markdown::before {
-  content:"岁序回响 · " attr(data-xmf-message);
+  content:"回响";
   position:absolute;
   left:20px;
   top:8px;
@@ -1550,7 +1201,7 @@ html.xmf-theme.electron-dark .xmf-output-panel :is([data-slot="thread-summary-pa
 }
 
 .xmf-message-assistant .xmf-markdown::after {
-  content:"HUMAN FORM  ◇  HEARTFIRE  ◇  TRUE FOX";
+  content:"";
   position:absolute;
   left:20px;
   right:20px;
@@ -1564,7 +1215,7 @@ html.xmf-theme.electron-dark .xmf-output-panel :is([data-slot="thread-summary-pa
 }
 
 .xmf-output-header::after {
-  content:"岁序裁定";
+  content:"机枢";
   position:static;
   align-self:center;
   margin-left:auto!important;
@@ -1585,7 +1236,7 @@ html.xmf-theme .xmf-message-user {
 }
 
 html.xmf-theme .xmf-message-user [data-user-message-bubble="true"]::before {
-  content:"◇  心  ·  月  ·  狐  ◇";
+  content:"寄心";
   position:absolute;
   z-index:1;
   left:18px;
@@ -1648,7 +1299,7 @@ html.xmf-theme .xmf-message-assistant {
   position:relative!important;
   padding-left:18px!important;
   text-align:left!important;
-  border-left:2px solid color-mix(in srgb,var(--xmf-blue) 68%,transparent)!important;
+  border-left:0!important;
 }
 
 html.xmf-theme .xmf-message-assistant .xmf-markdown {
@@ -1724,7 +1375,7 @@ html.xmf-theme .xmf-message-user [data-user-message-bubble="true"] {
 html.xmf-theme .composer-surface-chrome {
   position:relative!important;
   color:#39272a!important;
-  background:linear-gradient(145deg,#fffaf3,#f3e8e1)!important;
+  background:linear-gradient(145deg,#fffbee,#f3e8e1)!important;
   border:1px solid rgba(48,128,176,.62)!important;
   border-radius:24px 4px 24px 4px!important;
   box-shadow:0 0 0 1px rgba(189,139,63,.14),0 20px 53px rgba(99,48,47,.21),inset 0 1px rgba(255,255,255,.98)!important;
@@ -1740,21 +1391,7 @@ html.xmf-theme.electron-dark .composer-surface-chrome {
   border-color:rgba(237,65,78,.72)!important;
 }
 
-.xmf-theme .composer-surface-chrome::after {
-  content:"";
-  position:absolute;
-  pointer-events:none;
-  left:20px;
-  right:20px;
-  top:8px;
-  height:8px;
-  border-top:1px solid var(--xmf-cyan);
-  border-radius:50%;
-  opacity:.54;
-  animation:xmf-bowline 5s ease-in-out infinite;
-  border-top-color:var(--xmf-blue);
-  box-shadow:0 -2px 12px color-mix(in srgb,var(--xmf-blue) 45%,transparent);
-}
+
 
 .xmf-theme .composer-surface-chrome [class*="_footer_"] {
   position:relative;
@@ -1812,20 +1449,20 @@ html.xmf-theme.electron-dark .composer-surface-chrome {
   box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--xmf-cyan) 13%,transparent),0 4px 13px color-mix(in srgb,var(--xmf-cyan) 18%,transparent)!important;
 }
 
-.xmf-theme .composer-surface-chrome :is(button[aria-label="停止"],button[aria-label*="发送"],button[aria-label="听写"]+button,button[class~="bg-token-foreground"]) {
+.xmf-theme .composer-surface-chrome :is(button[aria-label*="停止"],button[aria-label*="stop" i],button[aria-label*="发送"],button[aria-label*="send" i],button[aria-label="听写"]+button,button[class~="bg-token-foreground"]) {
   color:#fff8e7!important;
   background:radial-gradient(circle at 34% 27%,#ffaaa1 0 7%,transparent 9%),linear-gradient(145deg,#f04a56,#a51f39 58%,#541424)!important;
   border:1px solid color-mix(in srgb,var(--xmf-gold) 76%,#fff)!important;
   box-shadow:0 0 0 2px color-mix(in srgb,var(--xmf-blue) 13%,transparent),0 6px 18px color-mix(in srgb,var(--xmf-blue) 42%,transparent),inset 0 1px rgba(255,255,255,.38)!important;
 }
 
-.xmf-theme .composer-surface-chrome :is(button[aria-label="停止"],button[aria-label*="发送"],button[aria-label="听写"]+button,button[class~="bg-token-foreground"]) svg {
+.xmf-theme .composer-surface-chrome :is(button[aria-label*="停止"],button[aria-label*="stop" i],button[aria-label*="发送"],button[aria-label*="send" i],button[aria-label="听写"]+button,button[class~="bg-token-foreground"]) svg {
   color:#fff8e7!important;
 }
 
 .xmf-composer-charm {
   filter:drop-shadow(0 9px 16px color-mix(in srgb,#9f263b 28%,transparent));
-  animation:xmf-heart-pendant-float 5.2s ease-in-out infinite;
+
 }
 
 .xmf-composer-charm small {
@@ -1851,6 +1488,275 @@ html.xmf-theme.electron-dark .composer-surface-chrome {
   box-sizing:border-box;
 }
 
+@media(max-width:920px) {html.xmf-theme .xmf-task-title::after {display:none!important}}
+html.xmf-theme .xmf-task-title span.truncate {border:0!important;box-shadow:none!important;background:transparent!important}
+html.xmf-theme:is([data-tessalume-motion="off"],[data-tessalume-motion="reduced"]) #tessalume-theme-root * {animation:none!important}
+/* The chrome supplies the editor focus ring. Keep button focus independent. */
+html.xmf-theme .composer-surface-chrome :is(textarea,[contenteditable="true"]):focus-visible {
+  outline:none!important;
+}
+/* Replace the draft crest and rail with separate character-specific layers. */
+/* One outer contour per control. Never frame the text inside it. */
+html.xmf-theme .composer-surface-chrome {
+  --edge-a:#a0314d;
+  --edge-b:#a3762b;
+  isolation:isolate;
+  position:relative;
+}
+html.xmf-theme.electron-dark .composer-surface-chrome {
+  --edge-a:#ff91a7;
+  --edge-b:#ffdb8b;
+}
+html.xmf-theme .composer-surface-chrome::before,
+html.xmf-theme .composer-surface-chrome::after {
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  z-index:2;
+}
+html.xmf-theme .composer-surface-chrome::before {
+  top:1px;
+  left:50%;
+  translate:-50% 0;
+  width:min(44%,198px);
+  height:12px;
+
+  background:linear-gradient(90deg,transparent,var(--edge-a) 28%,var(--edge-b) 50%,var(--edge-a) 72%,transparent);
+  clip-path:none;
+  transform:none;
+  opacity:1;
+}
+html.xmf-theme .composer-surface-chrome::after {
+  inset:0 16px auto;
+  border:0;
+  clip-path:none;
+  width:auto;
+  height:2px;
+  background:linear-gradient(90deg,transparent,var(--edge-b) 18%,var(--edge-a) 42%,#fff 50%,var(--edge-a) 58%,var(--edge-b) 82%,transparent);
+  background-size:175% 100%;
+  box-shadow:0 1px 8px color-mix(in srgb,var(--edge-a) 30%,transparent);
+  opacity:.68;
+
+}
+
+html.xmf-theme .composer-surface-chrome:focus-within::after {opacity:1;animation-duration:2.7s}
+html.xmf-theme .composer-surface-chrome:focus-within::before {filter:drop-shadow(0 0 3px var(--edge-b))}
+html.xmf-theme .composer-surface-chrome [class*="_footer_"] button {
+  border-radius:999px!important;transition:border-color .2s,background-color .2s,color .2s;
+}
+html.xmf-theme .composer-surface-chrome [class*="_footer_"] button:not([class~="bg-token-foreground"],[aria-label*="发送"],[aria-label*="send" i],[aria-label*="停止"],[aria-label*="stop" i]) {
+  border:1px solid color-mix(in srgb,var(--edge-a) 62%,transparent)!important;
+  color:var(--xmf-text)!important;
+  background:color-mix(in srgb,var(--edge-a) 7%,transparent)!important;
+  box-shadow:none!important;
+}
+html.xmf-theme .composer-surface-chrome [class*="_footer_"] button:not(:disabled,[aria-disabled="true"]):is(:hover,:focus-visible,[aria-expanded="true"],[data-state="open"]) {
+  border-color:var(--edge-b)!important;
+  background-color:color-mix(in srgb,var(--edge-a) 18%,transparent)!important;
+}
+html.xmf-theme .composer-surface-chrome [class*="_footer_"] button:focus-visible {
+  outline:2px solid var(--edge-a)!important;
+  outline-offset:1px;
+}
+html.xmf-theme .composer-surface-chrome [class*="_footer_"] button:is(:disabled,[aria-disabled="true"]) {opacity:.55;box-shadow:none!important}
+html.xmf-theme .composer-surface-chrome :is([data-composer-navigation-target="permissions"],[data-composer-navigation-target="reasoning"],button:has([class*="_ModelPickerTrigger"])) span {
+  border:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+
+
+
+html.xmf-theme .composer-surface-chrome:focus-within {
+  transform:none;
+  border-color:var(--edge-a)!important;
+  box-shadow:inset 3px 0 var(--edge-b),0 0 16px color-mix(in srgb,var(--edge-a) 30%,transparent)!important;
+}
+/* 应世：朱漆、月灯和梁鸢。照世：活字、金纹与悬城。 */
+html.xmf-theme {
+  --xmf-ink:#583719;
+  --xmf-ruby:#d39a1c;
+  --xmf-lit:#fff4bd;
+  --xmf-metal:#80500b;
+  --xmf-text-3:#775759;
+  --xmf-cyan:#805921;
+  --xmf-emblem:polygon(50% 0,90% 24%,90% 76%,50% 100%,10% 76%,10% 24%);
+}
+html.xmf-theme.electron-dark {
+  --xmf-ink:#302840;
+  --xmf-ruby:#cb453e;
+  --xmf-lit:#fff2c0;
+  --xmf-metal:#f9d594;
+  --xmf-blue:#ff7971;
+  --xmf-cyan:#ffb281;
+  --xmf-gold:#ebbf79;
+  --xmf-text-3:#dcc3ab;
+  --xmf-line:#fa544978;
+  --xmf-line-gold:#ff865e91;
+  --xmf-emblem:polygon(50% 0,61% 36%,100% 50%,61% 64%,50% 100%,39% 64%,0 50%,39% 36%);
+}
+.xmf-stage svg,.xmf-heart-pendant svg,.xmf-heart-covenant svg {width:100%;height:100%;display:block;overflow:visible;pointer-events:none;color:var(--xmf-metal)}
+.xmf-night,.electron-dark .xmf-day {display:none}
+.electron-dark .xmf-night {display:inline}
+.xmf-lamp {transform-origin:0 -20px;animation:xmf-wind 5.8s ease-in-out infinite}
+.xmf-wing {animation:xmf-wingbeat 6s ease-in-out infinite}
+.xmf-bird {animation:xmf-glide 6s ease-in-out infinite}
+.xmf-step {animation:xmf-lift 5s ease-in-out calc(var(--n)*-.26s) infinite}
+.xmf-night .xmf-step {animation-name:xmf-kindle;animation-duration:6.2s}
+.xmf-stitch {stroke-dasharray:3 5 38 6;animation:xmf-weave 12s linear infinite}
+.xmf-phases svg {max-width:100%;height:100%;filter:drop-shadow(0 1px 2px var(--xmf-solid))}
+.xmf-hero-copy .xmf-kicker,.xmf-oracle-note small {font-size:13px;color:var(--xmf-metal)}
+.xmf-hero-copy .xmf-kicker i,.xmf-identity>i,.xmf-project-heading::before {
+  clip-path:var(--xmf-emblem);background:var(--xmf-blue);box-shadow:none;border:0;animation:xmf-kindle 4s ease-in-out infinite;
+}
+.xmf-hero-copy>p {font-size:clamp(16px,1vw,18px)}
+.xmf-oracle-note strong {font-size:15px}
+.electron-dark .xmf-hero-copy h1 em {background-image:linear-gradient(115deg,#ffb475,#ff5148 46%,#ff9584)}
+.xmf-identity>span,.xmf-covenant-seal {background:none;box-shadow:none;border:0;animation:none}
+.xmf-identity b {font-size:13px}
+.xmf-identity small {font-size:11px}
+.xmf-task-card>div>svg {width:100%;height:17px;color:#ffe5ab}
+.xmf-task-card>div {align-items:center;gap:2px}
+.xmf-task-card>div b {text-shadow:0 1px 5px #190d0e}
+.xmf-task-card::after {background:linear-gradient(transparent 59%,#1b0e1b55 74%,#180b18dc)}
+.xmf-task-card::before {inset:5px;border-color:#ffdea475}
+.xmf-task-card-left {animation:xmf-drift 8s ease-in-out infinite}
+.xmf-task-card-human,.xmf-task-card-fox {animation:xmf-drift 8.4s ease-in-out infinite}
+.xmf-task-card-fox {animation-delay:-4.2s}
+.xmf-memory > small:first-child {
+  position:absolute;
+  bottom:3px;
+  left:10px;
+  z-index:2;
+  font:700 7px/1 var(--xmf-mono);
+  letter-spacing:.12em;
+  color:var(--xmf-text);
+  white-space:nowrap;
+}
+.xmf-memory [data-theme-part="memory-meter"] {bottom:11px;height:38px}
+.xmf-memory::after {background:linear-gradient(transparent 60%,var(--xmf-solid) 98%)}
+.xmf-heart-covenant {background:linear-gradient(115deg,var(--xmf-solid),color-mix(in srgb,var(--xmf-gold) 10%,var(--xmf-solid)));border-color:var(--xmf-line-gold)}
+.xmf-heart-covenant::after {border:0;background:none}
+.xmf-heart-covenant::before {inset:auto 9% 1px;width:82%;height:1px;box-shadow:none;background:linear-gradient(90deg,transparent,var(--xmf-metal),transparent);animation:xmf-thread 7s ease-in-out infinite}
+.xmf-covenant-copy {min-width:64px}
+.xmf-covenant-copy>small {font-size:10px}
+.xmf-covenant-copy>b {font-size:13px;margin-top:4px}
+.xmf-covenant-state>b {font-size:12px;margin:0;color:var(--xmf-metal)}
+.xmf-covenant-flames {min-width:0}
+.xmf-covenant-flames svg {height:32px;max-width:120px}
+.xmf-covenant-flames::before {opacity:.35}
+.xmf-covenant-seal svg {height:36px}
+.xmf-heart-covenant[data-tessalume-auto-hidden="true"] * {animation-play-state:paused!important}
+html.xmf-theme aside :is([data-app-action-sidebar-thread-row],[data-app-action-sidebar-project-row]) {
+  transition:box-shadow .24s ease,background-color .24s ease;
+}
+html.xmf-theme aside :is([data-app-action-sidebar-thread-row],[data-app-action-sidebar-project-row]):is(:hover,:focus-within,[aria-current="page"],[data-active="true"]) {
+  box-shadow:inset 3px 0 var(--xmf-blue),inset 14px 0 18px -16px var(--xmf-gold)!important;
+}
+html.xmf-theme aside [data-app-action-sidebar-thread-row]::before {clip-path:var(--xmf-emblem);background:var(--xmf-blue)!important;transition:rotate .35s}
+html.xmf-theme aside [data-app-action-sidebar-thread-row]:hover::before {rotate:90deg}
+html.xmf-theme .xmf-task-header,html.xmf-theme.electron-dark .xmf-task-header {
+  border:0!important;background:linear-gradient(90deg,var(--xmf-solid),var(--xmf-panel) 54%,transparent)!important;box-shadow:none!important;
+}
+html.xmf-theme .xmf-task-title {
+  min-width:0;transition:border-color .22s,box-shadow .22s;
+}
+html.xmf-theme .xmf-task-title[data-tessalume-surface="task-title"]:is(:hover,:focus-within) {
+  border-color:var(--xmf-metal)!important;
+  box-shadow:inset 3px 0 var(--xmf-blue),0 2px 12px color-mix(in srgb,var(--xmf-metal) 24%,transparent)!important;
+}
+html.xmf-theme .xmf-task-title::before {
+  content:"";flex:0 0 16px;height:19px;margin-right:6px;
+  background:linear-gradient(var(--xmf-metal),var(--xmf-blue));
+  mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2018%2022%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%201L17%2010L9%2020L1%2010ZM9%205L12%2010L9%2015L6%2010ZM2%206V3H5M13%203H16V6%22/%3E%3C/svg%3E") center/contain no-repeat;
+}
+html.xmf-theme.electron-dark .xmf-task-title::before {
+  mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2018%2022%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%200V4M4%204H14M5%205Q-2%2010%205%2015H13Q20%2010%2013%205ZM8%205Q5%2010%208%2015M10%205Q13%2010%2010%2015M4%2016H14M9%2016V22M6%2018V20M12%2018V20%22/%3E%3C/svg%3E");
+}
+html.xmf-theme .xmf-task-title::after {font-size:11px;color:var(--xmf-metal);padding-left:9px;border-left:1px solid var(--xmf-line-gold)}
+html.xmf-theme .xmf-message-assistant .xmf-markdown,html.xmf-theme .xmf-message-user [data-user-message-bubble="true"] {
+  border:1px solid var(--xmf-line-gold)!important;
+  box-shadow:inset 3px 0 var(--xmf-blue)!important;transition:border-color .25s;
+}
+html.xmf-theme .xmf-message-user [data-user-message-bubble="true"] {
+  border-radius:17px 3px 17px 17px!important;box-shadow:inset -3px 0 var(--xmf-metal)!important;min-width:76px;
+}
+html.xmf-theme .xmf-message-assistant .xmf-markdown::before,html.xmf-theme .xmf-message-user [data-user-message-bubble="true"]::before {
+  font:700 10px/1 var(--xmf-serif);white-space:nowrap;color:var(--xmf-blue);
+}
+html.xmf-theme .xmf-message-assistant .xmf-markdown::after {height:4px;border-top:1px solid var(--xmf-line-gold)}
+html.xmf-theme .xmf-message-user [data-user-message-bubble="true"]::after {width:12px;height:12px;right:-5px;transform:rotate(45deg);border:1px solid var(--xmf-metal);border-radius:1px}
+html.xmf-theme .xmf-output-header::after {border:none;color:var(--xmf-metal);font-size:10px}
+html.xmf-theme .xmf-output-panel [data-slot]:is(button,a):hover {box-shadow:inset 2px 0 var(--xmf-metal)!important}
+html.xmf-theme .composer-surface-chrome,html.xmf-theme.electron-dark .composer-surface-chrome {
+  --edge-a:var(--xmf-blue);--edge-b:var(--xmf-metal);
+  background:linear-gradient(112deg,var(--xmf-solid),var(--xmf-panel) 68%,color-mix(in srgb,var(--xmf-solid) 91%,var(--xmf-gold)))!important;
+  border:1px solid var(--xmf-line-gold)!important;box-shadow:0 10px 32px #1f0d191c!important;
+  transition:border-color .3s,box-shadow .3s;
+}
+html.xmf-theme .composer-surface-chrome:focus-within,html.xmf-theme.electron-dark .composer-surface-chrome:focus-within {
+  border-color:var(--edge-a)!important;box-shadow:0 0 18px color-mix(in srgb,var(--edge-b) 23%,transparent),inset 0 1px var(--edge-b)!important;
+}
+html.xmf-theme .composer-surface-chrome::before {height:15px;top:1px;opacity:1;mask:var(--xmf-tracery) center/contain no-repeat}
+html.xmf-theme .composer-surface-chrome::after {animation:xmf-thread 7s ease-in-out infinite;opacity:.45}
+html.xmf-theme .composer-surface-chrome:focus-within::after {animation-duration:2.8s;opacity:1}
+.xmf-composer-charm {animation:xmf-drift 8s ease-in-out infinite}
+.xmf-heart-pendant {display:block;filter:drop-shadow(0 1px 2px var(--xmf-solid))}
+.xmf-heart-halo,.xmf-heart-jewel {transform-box:view-box;transform-origin:48px 43px}
+.xmf-heart-halo {animation:xmf-rock 10s ease-in-out infinite}
+.xmf-heart-jewel {animation:xmf-kindle 5s ease-in-out infinite}
+.xmf-drop {transform-origin:0 24px;animation:xmf-wind 5s ease-in-out infinite}
+html:has(.composer-surface-chrome:focus-within) .xmf-heart-jewel {filter:drop-shadow(0 0 4px var(--xmf-gold));animation-duration:2s}
+html.xmf-theme .composer-surface-chrome button:active:not(:disabled) {filter:brightness(.88)}
+html.xmf-theme {--xmf-tracery:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%2014%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.3%22%20d%3D%22M0%208H53L58%203H80L84%207H90M110%207H116L120%203H142L147%208H200M92%207L100%201L108%207L100%2013ZM100%202V12M96%207H104M61%207H74M126%207H139%22/%3E%3C/svg%3E")}
+html.xmf-theme.electron-dark {--xmf-tracery:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%2014%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.3%22%20d%3D%22M1%207H54Q67%200%2078%207H93M107%207H122Q133%200%20146%207H199M96%203Q90%207%2096%2011H104Q110%207%20104%203ZM100%201V13M94%203H106M94%2011H106M74%204L78%207L74%2010L70%207Z%20M126%204L130%207L126%2010L122%207Z%22/%3E%3C/svg%3E")}
+
+/* 对称音列向心收拢，和首页的行灯错开。 */
+.xmf-covenant-flames .xmf-step {animation:none}
+.xmf-chime {animation:xmf-resonate 3.6s cubic-bezier(.2,.6,.3,1) calc(var(--beat)*-.17s + .85s) infinite}
+.xmf-ripple {animation:xmf-water 5s ease-in-out infinite}
+.xmf-arch {animation:xmf-reveal 6s ease-in-out infinite}
+.xmf-kicker::after {content:"";width:92px;height:12px;background:linear-gradient(90deg,var(--xmf-blue),var(--xmf-metal));mask:var(--xmf-tracery) left center/170px 12px no-repeat}
+.xmf-hero-copy .xmf-kicker i {transform:none;border-radius:0}
+.electron-dark .xmf-hero-copy h1 em {background-size:185% 100%;animation:xmf-dawn 9s ease-in-out infinite}
+.xmf-home .group\/home-suggestions button::before {clip-path:var(--xmf-emblem);background:var(--xmf-blue);box-shadow:none;border:0}
+.xmf-home .group\/home-suggestions button {transition:box-shadow .3s,transform .3s}
+html.xmf-theme .composer-surface-chrome [class*="_footer_"] button:not(:disabled,[aria-disabled="true"],[class~="bg-token-foreground"],[aria-label*="发送"],[aria-label*="send" i],[aria-label*="停止"],[aria-label*="stop" i]):hover {background:color-mix(in srgb,var(--edge-b) 12%,transparent)!important;color:var(--edge-a)!important}
+html.xmf-theme:is([data-tessalume-motion="off"],[data-tessalume-motion="reduced"]) :is(.xmf-stage,.xmf-composer-charm,.xmf-heart-covenant,.xmf-identity,.xmf-memory,.xmf-task-card) * {animation:none!important}
+html.xmf-theme:is([data-tessalume-motion="off"],[data-tessalume-motion="reduced"]) .xmf-project-heading::before {animation:none!important}
+@media(prefers-reduced-motion:reduce) {
+  html.xmf-theme .xmf-project-heading::before {animation:none!important}
+  html.xmf-theme :is(.xmf-stage,.xmf-composer-charm,.xmf-heart-covenant,.xmf-identity,.xmf-memory,.xmf-task-card) * {animation:none!important}
+}
+html.xmf-theme:is([data-tessalume-motion="off"],[data-tessalume-motion="reduced"]) .xmf-heart-covenant::before,
+html.xmf-theme:not(.electron-dark) .xmf-night *,
+html.xmf-theme.electron-dark .xmf-day * {animation:none!important}
+.electron-dark .xmf-hero-copy h1.xmf-dark-only {display:block!important}
+.xmf-heart-pendant .xmf-heart-halo {transform-box:fill-box;transform-origin:center}
+.xmf-covenant-flames .xmf-chime {transform-origin:0 0}
+@media(max-width:1000px) {
+  .xmf-kicker::after {display:none}
+  .xmf-hero-copy .xmf-phases {margin-top:12px}
+  .xmf-hero-copy .xmf-oracle-note {margin-top:8px}
+}
+html.xmf-theme .composer-surface-chrome [class*="_footer_"] button:is([class~="bg-token-foreground"],[aria-label*="发送"],[aria-label*="send" i],[aria-label*="停止"],[aria-label*="stop" i]) {
+  background:linear-gradient(130deg,#b77a12,#805009)!important;color:#fff6e5!important;border:1px solid #f4bd76!important;
+  box-shadow:0 2px 8px #84203844!important;
+}
+html.xmf-theme.electron-dark .composer-surface-chrome [class*="_footer_"] button:is([class~="bg-token-foreground"],[aria-label*="发送"],[aria-label*="send" i],[aria-label*="停止"],[aria-label*="stop" i]) {
+  background:linear-gradient(130deg,#d73d2f,#831127)!important;color:#ffefc8!important;
+}
+html.xmf-theme .composer-surface-chrome [class*="_footer_"] button:is([class~="bg-token-foreground"],[aria-label*="发送"],[aria-label*="send" i],[aria-label*="停止"],[aria-label*="stop" i]):enabled:hover {filter:brightness(1.18)}
+html.xmf-theme:not(.electron-dark) .xmf-hero-copy h1 em {
+  background:linear-gradient(115deg,#794505,#c88910 46%,#895209);
+  background-clip:text;color:transparent;text-shadow:none;
+}
+html.xmf-theme.electron-dark .xmf-hero-copy h1 em {text-shadow:none}
+html.xmf-theme.electron-dark .xmf-heart-covenant {background:linear-gradient(115deg,#280b10,#510e19 55%,#270b12)}
+html.xmf-theme.electron-dark .xmf-covenant-flames svg {color:#ff9766}
+html.xmf-theme.electron-dark .xmf-identity {border-color:#d64834}
+html.xmf-theme:not(.electron-dark) .xmf-task-card::before {border-color:#ffdc87bb}
+html.xmf-theme.electron-dark .xmf-task-card::before {border-color:#ff8262aa}
 /* 12 Theme-only media behavior */
 /* 12 主题专属响应式与动效降级：尺寸适配与减少动效。 */
 @media(max-width:1320px) {
@@ -1898,310 +1804,49 @@ html.xmf-theme.electron-dark .composer-surface-chrome {
   }
 }
 
+/* The native composer lives outside the theme root. */
+html.xmf-theme:is([data-tessalume-motion="off"],[data-tessalume-motion="reduced"]) .composer-surface-chrome::before,
+html.xmf-theme:is([data-tessalume-motion="off"],[data-tessalume-motion="reduced"]) .composer-surface-chrome::after {
+  animation:none!important;
+}
+@media (prefers-reduced-motion:reduce) {
+  html.xmf-theme .composer-surface-chrome::before,
+  html.xmf-theme .composer-surface-chrome::after,
+  html.xmf-theme #tessalume-theme-root *,
+  html.xmf-theme #tessalume-theme-root *::before,
+  html.xmf-theme #tessalume-theme-root *::after {animation:none!important}
+}
+
+.xmf-flight {animation:xmf-crossing 11s ease-in-out infinite}
+.xmf-reflection {stroke-dasharray:9 3 4 2;animation:xmf-shallows 8s linear infinite}
+.xmf-lamp,.xmf-wick {animation-delay:var(--phase,0s)}
+.xmf-wick {animation-name:xmf-lighting;animation-duration:4.8s;animation-iteration-count:infinite}
+.xmf-inlay {stroke-dasharray:9 42;animation:xmf-converge 3.6s ease-in-out infinite}
+.xmf-imprint {animation:xmf-seal 3.6s ease-in-out infinite}
+.xmf-filigree {animation:xmf-turn 24s ease-in-out infinite}
+.electron-dark .xmf-filigree {animation:xmf-rock 13s ease-in-out infinite reverse}
+html:has(.composer-surface-chrome:focus-within) .xmf-heart-pendant .xmf-filigree {stroke:var(--xmf-blue);filter:drop-shadow(0 0 2px var(--xmf-gold))}
+.xmf-memory .xmf-bird {animation-duration:8.6s}
+.xmf-memory .xmf-arch {animation:xmf-reveal 7s ease-in-out infinite}
 /* 13 Character keyframes */
 /* 13 角色专属关键帧：主题动画时间轴。 */
-@keyframes xmf-pulse {
-  0%,100% {
-    opacity:.45;
-    transform:scale(.82);
-  }
+@keyframes xmf-wind {0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes xmf-wingbeat {0%,40%,70%,100%{transform:scaleY(1)}47%,61%{transform:scaleY(-.44)}54%{transform:scaleY(.85)}}
+@keyframes xmf-glide {50%{transform:translate(2px,-2px)}}
+@keyframes xmf-lift {0%,70%,100%{transform:translateY(1px)}35%{transform:translateY(-3px);filter:brightness(1.3)}}
+@keyframes xmf-kindle {0%,100%{opacity:.8}45%{opacity:1;filter:brightness(1.15)}}
+@keyframes xmf-weave {to{stroke-dashoffset:-104}}
+@keyframes xmf-drift {0%,100%{transform:translateY(-3px)}50%{transform:translateY(3px)}}
+@keyframes xmf-rock {0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes xmf-thread {0%,100%{transform:scaleX(.54)}50%{transform:scaleX(1)}}
+@keyframes xmf-resonate {0%,52%,100%{transform:scaleY(.6);opacity:.75}22%{transform:scaleY(1.12);opacity:1}}
+@keyframes xmf-water {50%{transform:translateX(3px);opacity:.5}}
+@keyframes xmf-reveal {50%{transform:translateY(-3px)}}
+@keyframes xmf-dawn {50%{background-position:100% center}}
 
-  50% {
-    opacity:1;
-    transform:scale(1.14);
-  }
-}
-
-@keyframes xmf-phase {
-  0% {
-    left:-7px;
-  }
-
-  33% {
-    left:54px;
-  }
-
-  66% {
-    left:108px;
-  }
-
-  100% {
-    left:164px;
-  }
-}
-
-@keyframes xmf-moon-turn {
-  to {
-    transform:rotate(360deg);
-  }
-}
-
-@keyframes xmf-card-left {
-  0%,100% {
-    transform:translateY(0) rotate(1deg);
-  }
-
-  50% {
-    transform:translateY(-8px) rotate(-.4deg);
-  }
-}
-
-@keyframes xmf-card-right {
-  0%,100% {
-    transform:translateY(-7px) rotate(-.4deg);
-  }
-
-  50% {
-    transform:translateY(2px) rotate(.55deg);
-  }
-}
-
-@keyframes xmf-bowline {
-  0%,100% {
-    transform:scaleX(.50);
-    opacity:.26;
-  }
-
-  50% {
-    transform:scaleX(1);
-    opacity:.70;
-  }
-}
-
-@keyframes xmf-card-human-alt {
-  0%,100% {
-    transform:translate3d(0,-24px,0) rotate(-1deg);
-    filter:saturate(1.12);
-    box-shadow:0 34px 72px rgba(181,35,48,.36);
-  }
-
-  50% {
-    transform:translate3d(-4px,14px,0) rotate(.8deg);
-    filter:saturate(.94);
-    box-shadow:0 14px 38px rgba(0,0,0,.27);
-  }
-}
-
-@keyframes xmf-card-fox-alt {
-  0%,100% {
-    transform:translate3d(4px,14px,0) rotate(.8deg);
-    filter:saturate(.94);
-    box-shadow:0 14px 38px rgba(0,0,0,.27);
-  }
-
-  50% {
-    transform:translate3d(0,-24px,0) rotate(-1deg);
-    filter:saturate(1.12);
-    box-shadow:0 34px 72px rgba(215,170,94,.36);
-  }
-}
-
-@keyframes xmf-covenant-scan {
-  0%,12% {
-    left:-36%;
-    opacity:0;
-  }
-
-  20% {
-    opacity:1;
-  }
-
-  72% {
-    opacity:.92;
-  }
-
-  84%,100% {
-    left:112%;
-    opacity:0;
-  }
-}
-
-@keyframes xmf-covenant-orbit {
-  to {
-    transform:rotate(360deg);
-  }
-}
-
-@keyframes xmf-covenant-heart {
-  0%,100% {
-    opacity:.66;
-    transform:scale(.9);
-  }
-
-  45% {
-    opacity:1;
-    transform:scale(1.08);
-  }
-
-  58% {
-    opacity:.78;
-    transform:scale(.98);
-  }
-
-  72% {
-    opacity:1;
-    transform:scale(1.04);
-  }
-}
-
-@keyframes xmf-covenant-flame {
-  0% {
-    height:5px;
-    opacity:.42;
-    transform:scaleX(.72);
-  }
-
-  100% {
-    height:var(--h);
-    opacity:1;
-    transform:scaleX(1);
-  }
-}
-
-@keyframes xmf-heart-pendant-float {
-  0%,100% {
-    transform:translate3d(0,1px,0) rotate(-1deg);
-  }
-
-  50% {
-    transform:translate3d(1px,-5px,0) rotate(1deg);
-  }
-}
-
-@keyframes xmf-heart-halo {
-  to {
-    transform:rotate(360deg);
-  }
-}
-
-@keyframes xmf-heart-crescent {
-  0%,100% {
-    transform:rotate(-2deg);
-    opacity:.86;
-  }
-
-  50% {
-    transform:rotate(3deg);
-    opacity:1;
-  }
-}
-
-@keyframes xmf-heart-jewel {
-  0%,100% {
-    transform:scale(.94);
-    filter:saturate(.9);
-  }
-
-  50% {
-    transform:scale(1.05);
-    filter:saturate(1.24);
-  }
-}
-
-@keyframes xmf-heart-tassels {
-  0%,100% {
-    transform:rotate(-2deg) scaleY(.96);
-  }
-
-  50% {
-    transform:rotate(3deg) scaleY(1.04);
-  }
-}
-
-@keyframes xmf-heart-sparks {
-  0%,100% {
-    opacity:.28;
-    transform:scale(.8);
-  }
-
-  50% {
-    opacity:1;
-    transform:scale(1.18);
-  }
-}
-
-@keyframes xmf-fox-eclipse {
-  0%,9% {
-    transform:translateX(108%);
-  }
-
-  30%,42% {
-    transform:translateX(16%);
-  }
-
-  54%,66% {
-    transform:translateX(-16%);
-  }
-
-  87%,100% {
-    transform:translateX(-108%);
-  }
-}
-
-@keyframes xmf-fox-moon {
-  0%,100% {
-    filter:saturate(.84) brightness(.88);
-    transform:translateY(1px) scale(.91);
-  }
-
-  42%,58% {
-    filter:saturate(1.2) brightness(1.18);
-    transform:translateY(-2px) scale(1.08);
-  }
-
-  74% {
-    filter:saturate(.96) brightness(1);
-    transform:translateY(0) scale(.98);
-  }
-}
-
-@keyframes xmf-fox-seal {
-  0%,8% {
-    transform:translateX(0) rotate(45deg) scale(.56);
-    opacity:.48;
-  }
-
-  20%,78% {
-    opacity:1;
-  }
-
-  92%,100% {
-    transform:translateX(274px) rotate(405deg) scale(.82);
-    opacity:.35;
-  }
-}
-
-@keyframes xmf-seven-eclipse {
-  0%,12% {
-    transform:translateX(105%);
-  }
-
-  32%,43% {
-    transform:translateX(18%);
-  }
-
-  55%,67% {
-    transform:translateX(-18%);
-  }
-
-  88%,100% {
-    transform:translateX(-105%);
-  }
-}
-
-@keyframes xmf-seven-moons {
-  0%,100% {
-    transform:translateY(1px) scale(.84);
-    filter:brightness(.78) saturate(.82);
-  }
-
-  42%,57% {
-    transform:translateY(-2px) scale(1.16);
-    filter:brightness(1.22) saturate(1.28);
-  }
-
-  74% {
-    transform:translateY(0) scale(.98);
-    filter:brightness(1);
-  }
-}
+@keyframes xmf-crossing {0%,100%{transform:translate(-25px,3px) rotate(-9deg)}42%{transform:translate(12px,-5px) rotate(5deg)}64%{transform:translate(24px,1px) rotate(9deg)}}
+@keyframes xmf-shallows {0%,100%{opacity:.35}50%{opacity:.85}100%{stroke-dashoffset:-36}}
+@keyframes xmf-lighting {0%,100%{opacity:.65}40%,60%{opacity:1;filter:drop-shadow(0 0 4px #ffae52)}}
+@keyframes xmf-converge {0%{stroke-dashoffset:9;opacity:0}12%{opacity:1}45%,100%{stroke-dashoffset:-42;opacity:0}}
+@keyframes xmf-seal {0%,25%,70%,100%{transform:scale(.86)}44%{transform:scale(1.07);filter:drop-shadow(0 0 3px var(--xmf-metal))}}
+@keyframes xmf-turn {0%,18%{transform:rotate(0)}40%,68%{transform:rotate(45deg)}90%,100%{transform:rotate(90deg)}}

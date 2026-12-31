@@ -269,11 +269,25 @@ def run_case(cdp, source, width, dark):
     assert blocked, "The cross-origin WindowProxy fixture did not reproduce Codex 26.1103."
     cdp.evaluate(source)
     cdp.settle()
-    cdp.evaluate("""document.querySelector('.thread-scroll-container').insertAdjacentHTML('afterbegin', `
-      <div data-content-search-unit-key="a"><div data-user-message-bubble="true">Prompt</div></div>
+    frames = cdp.evaluate("""(async () => {
+      const thread = document.querySelector('.thread-scroll-container');
+      thread.insertAdjacentHTML('afterbegin', `
+      <div data-content-search-unit-key="a"><div data-user-message-bubble="true"
+        style="background:orange;transition:background-color .3s">Prompt</div></div>
       <div data-content-search-unit-key="b"><div data-markdown-text-style="assistant-message">Reply</div></div>
       <div data-content-search-unit-key="c:msg_1"><div class="MarkdownRoot-abc">Reply</div></div>
-      <div data-content-search-unit-key="d:msg_2"><div class="_MarkdownRoot_old">Reply</div></div>`)""")
+      <div data-content-search-unit-key="d:msg_2"><div class="_MarkdownRoot_old">Reply</div></div>`);
+      const read = () => getComputedStyle(thread.querySelector('[data-user-message-bubble]')).backgroundColor;
+      const colors = [read()];
+      await new Promise(requestAnimationFrame);
+      colors.push(read());
+      const bubble = thread.querySelector('[data-user-message-bubble]');
+      bubble.parentElement.replaceWith(bubble.parentElement.cloneNode(true));
+      colors.push(read());
+      await new Promise(requestAnimationFrame);
+      return [...colors, read()];
+    })()""")
+    assert all(color == "rgba(0, 0, 0, 0)" for color in frames), frames
     cdp.settle()
     assert cdp.evaluate("""Array.from(document.querySelectorAll('[data-content-search-unit-key]'),
       e=>e.dataset.tessalumeMessage)""") == ["user", "assistant", "assistant", "assistant"]

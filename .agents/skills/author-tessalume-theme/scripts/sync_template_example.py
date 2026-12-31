@@ -12,7 +12,6 @@ TOKENS = {
     "__SCHEMA__": "../schemas/theme-manifest-v2.schema.json",
     "__THEME_ID__": "example.template-v1",
     "__THEME_NAME__": "旗舰主题模板 1.0",
-    "__AUTHOR__": "GitHub username",
     "__NS__": "example",
 }
 

@@ -24,7 +24,7 @@ public partial class ProductDialogWindow : Window
         bool dangerous)
     {
         InitializeComponent();
-        ApplyTheme(darkMode);
+        ApplyTheme(Resources, darkMode);
         Title = title;
         DialogTitleText.Text = title;
         DialogMessageText.Text = message;
@@ -105,16 +105,16 @@ public partial class ProductDialogWindow : Window
         }
     }
 
-    private void ApplyTheme(bool darkMode)
+    internal static void ApplyTheme(ResourceDictionary resources, bool darkMode)
     {
-        Resources["DialogSurfaceBrush"] = Brush(darkMode ? "#152332" : "#F9FBFD");
-        Resources["DialogSurfaceAltBrush"] = Brush(darkMode ? "#203244" : "#EDF2F6");
-        Resources["DialogBorderBrush"] = Brush(darkMode ? "#42586A" : "#CFDBE3");
-        Resources["DialogActionTextBrush"] = darkMode ? Brush("#092536") : Brushes.White;
-        Resources["DialogTextBrush"] = Brush(darkMode ? "#EFF8F8" : "#17262E");
-        Resources["DialogMutedBrush"] = Brush(darkMode ? "#C4D4E2" : "#405567");
-        Resources["DialogAccentBrush"] = Brush(darkMode ? "#89F5DF" : "#096C68");
-        Resources["DialogAccentSoftBrush"] = Brush(darkMode ? "#23394A" : "#E6F1F4");
+        resources["DialogSurfaceBrush"] = Brush(darkMode ? "#152332" : "#F9FBFD");
+        resources["DialogSurfaceAltBrush"] = Brush(darkMode ? "#203244" : "#EDF2F6");
+        resources["DialogBorderBrush"] = Brush(darkMode ? "#42586A" : "#CFDBE3");
+        resources["DialogActionTextBrush"] = darkMode ? Brush("#092536") : Brushes.White;
+        resources["DialogTextBrush"] = Brush(darkMode ? "#EFF8F8" : "#17262E");
+        resources["DialogMutedBrush"] = Brush(darkMode ? "#C4D4E2" : "#405567");
+        resources["DialogAccentBrush"] = Brush(darkMode ? "#89F5DF" : "#096C68");
+        resources["DialogAccentSoftBrush"] = Brush(darkMode ? "#23394A" : "#E6F1F4");
     }
 
     private static SolidColorBrush Brush(string color) =>

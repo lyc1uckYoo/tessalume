@@ -9,8 +9,7 @@ internal static partial class TestSuite
         var root = ArtworkLibraryTestDirectory();
         try
         {
-            var package = (await new ThemePackageLoader().LoadAsync(Path.Combine(
-                FindRepositoryRoot(), "themes", "xin.moonfox-sovereign"))).Package!;
+            var package = (await new ThemePackageLoader().LoadAsync(ArtworkSampleDirectory())).Package!;
             var imagePath = Path.Combine(root, "personalization", "images", "old-personal.png");
             Directory.CreateDirectory(Path.GetDirectoryName(imagePath)!);
             await File.WriteAllBytesAsync(imagePath, OnePixelPng);
@@ -30,7 +29,8 @@ internal static partial class TestSuite
             Ensure(snapshot.Items.Count(item => item.IsBuiltIn) == originals,
                 "Gallery must discover all declared character originals and the existing personal picture.");
             var migrated = snapshot.Items.Single(item => !item.IsBuiltIn);
-            Ensure(migrated.CharacterId == "xin" && migrated.CharacterName == "心" &&
+            var character = ArtworkLibraryService.GetCharacter(package);
+            Ensure(migrated.CharacterId == character.Id && migrated.CharacterName == character.Name &&
                    migrated.Usages.Single().Region == ArtworkRegion.Chat && migrated.Usages.Single().Mode == ArtworkColorMode.Dark,
                 "Migration must infer the current character and derive the actual target usage.");
             Ensure(JsonSerializer.Serialize(settings) == before && await File.ReadAllTextAsync(settingsPath) == before,

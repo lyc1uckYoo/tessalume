@@ -163,8 +163,6 @@ internal static partial class TestSuite
                         {
                             Id = "editor.probe",
                             Name = "编辑器探针",
-                            Version = "1.0.0",
-                            Author = "Tessalume",
                             Capabilities = new ThemeCapabilities { Light = true, Dark = true },
                         },
                         null,

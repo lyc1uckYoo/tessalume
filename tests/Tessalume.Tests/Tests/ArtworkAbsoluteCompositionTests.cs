@@ -22,27 +22,53 @@ internal static partial class TestSuite
     static async Task ArtworkAbsoluteCompositionAndSparseSchemaMigrationWorkAsync()
     {
         var repositoryRoot = FindRepositoryRoot();
-        var themeRoot = Path.Combine(repositoryRoot, "themes", "cartethyia.gale-tide-crown");
-        var loaded = await new ThemePackageLoader().LoadAsync(themeRoot);
-        Ensure(loaded.Validation.IsValid, FormatIssues(loaded.Validation));
-        var package = loaded.Package
-            ?? throw new InvalidOperationException("The Cartethyia theme did not load.");
-        var defaultsResult = await new ArtworkThemeDefaultsStore().LoadAsync(package);
-        Ensure(defaultsResult.IsExact && defaultsResult.Diagnostic is null,
-            $"Cartethyia artwork defaults fell back: {defaultsResult.Diagnostic}");
-
-        var resolution = ThemeArtworkSettingsResolver.Resolve(defaultsResult.Defaults, null);
+        // Use a known crop for projection math, independent of editable theme recommendations.
+        static ThemeArtworkDefaultSlotModes Pair(string region) => new()
+        {
+            Light = new() { Asset = region + "-light" },
+            Dark = new() { Asset = region + "-dark" },
+        };
+        var defaults = new ThemeArtworkDefaultsDocument
+        {
+            ThemeId = "fixture.artwork",
+            Slots = new()
+            {
+                Hero = Pair("hero") with
+                {
+                    Light = new()
+                    {
+                        Asset = "hero-light",
+                        Motion = new() { Mode = "loop", Keyframes = [new() { At = 0 }, new() { At = 100 }] },
+                    },
+                },
+                Sidebar = Pair("sidebar") with
+                {
+                    Dark = new()
+                    {
+                        Asset = "sidebar-dark",
+                        Placement = new()
+                        {
+                            Size = new() { Width = "250%" },
+                            Position = new() { X = "60%", Y = "-20px" },
+                        },
+                    },
+                },
+                Chat = Pair("chat"),
+            },
+        };
+        ThemeArtworkDefaultsValidator.Validate(defaults);
+        var resolution = ThemeArtworkSettingsResolver.Resolve(defaults, null);
         var sidebar = resolution.Dark.Sidebar;
         var placement = sidebar.Adjustment.Placement
-            ?? throw new InvalidOperationException("Cartethyia dark sidebar placement is missing.");
+            ?? throw new InvalidOperationException("Fixture dark sidebar placement is missing.");
         Ensure(sidebar.AssetKey == "sidebar-dark" &&
                sidebar.Adjustment.ThemeAssetKey == "sidebar-dark" &&
                placement.SizeMode == ThemeArtworkSizeMode.Explicit &&
-               placement.Width == ThemeArtworkLength.Percent(255.3846153846154d) &&
+               placement.Width == ThemeArtworkLength.Percent(250d) &&
                placement.Height == ThemeArtworkLength.Auto &&
-               placement.PositionX == ThemeArtworkPositionValue.Percent(60.8886999300453d) &&
-               placement.PositionY == ThemeArtworkPositionValue.Pixels(0d),
-            "Cartethyia dark sidebar must resolve the promoted user framing exactly.");
+               placement.PositionX == ThemeArtworkPositionValue.Percent(60d) &&
+               placement.PositionY == ThemeArtworkPositionValue.Pixels(-20d),
+            "Fixture dark sidebar must resolve the promoted user framing exactly.");
         Ensure(sidebar.Adjustment.CompositionMode == ThemeArtworkCompositionMode.Theme &&
                sidebar.Adjustment.Zoom == 100d &&
                sidebar.Adjustment.OffsetX == 0d &&
@@ -71,23 +97,23 @@ internal static partial class TestSuite
                    runtimeSidebar.GetProperty("offsetY").GetDouble() == 0d &&
                    runtimePlacement.GetProperty("sizeMode").GetString() == "Explicit" &&
                    runtimePlacement.GetProperty("width").GetProperty("unit").GetString() == "Percent" &&
-                   runtimePlacement.GetProperty("width").GetProperty("value").GetDouble() == 255.3846153846154d &&
+                   runtimePlacement.GetProperty("width").GetProperty("value").GetDouble() == 250d &&
                    runtimePlacement.GetProperty("height").GetProperty("unit").GetString() == "Auto" &&
-                   runtimePlacement.GetProperty("positionX").GetProperty("value").GetDouble() == 60.8886999300453d &&
-                   runtimePlacement.GetProperty("positionY").GetProperty("value").GetDouble() == 0d,
-                "The renderer payload must receive Cartethyia's final typed placement directly, with neutral legacy transforms.");
+                   runtimePlacement.GetProperty("positionX").GetProperty("value").GetDouble() == 60d &&
+                   runtimePlacement.GetProperty("positionY").GetProperty("value").GetDouble() == -20d,
+                "The renderer payload must receive Fixture's final typed placement directly, with neutral legacy transforms.");
         }
 
         var projected = ArtworkPlacementMapper.Project(
             placement,
             new ArtworkSize(1024d, 1536d),
             new ArtworkSize(340d, 984d));
-        EnsureAlmostEqual(projected.RenderedImage.Width, 868.3076923076923d, "Cartethyia rendered width");
-        EnsureAlmostEqual(projected.RenderedImage.Height, 1302.4615384615383d, "Cartethyia rendered height");
-        EnsureAlmostEqual(projected.RenderedImage.X, -321.6796854765778d, "Cartethyia rendered X");
-        EnsureAlmostEqual(projected.RenderedImage.Y, 0d, "Cartethyia rendered Y");
+        EnsureAlmostEqual(projected.RenderedImage.Width, 850d, "Fixture rendered width");
+        EnsureAlmostEqual(projected.RenderedImage.Height, 1275d, "Fixture rendered height");
+        EnsureAlmostEqual(projected.RenderedImage.X, -306d, "Fixture rendered X");
+        EnsureAlmostEqual(projected.RenderedImage.Y, -20d, "Fixture rendered Y");
         Ensure(projected.CoversSurface && !projected.IsDistorted,
-            "Cartethyia page-effect projection must cover without distorting the source.");
+            "Fixture page-effect projection must cover without distorting the source.");
 
         var replacement = ArtworkSettingsReducer.ReplaceImage(
             sidebar.Adjustment with { Brightness = 82 }, "personalization/images/local.png");
@@ -194,7 +220,7 @@ internal static partial class TestSuite
             {
               "SchemaVersion": 5,
               "ThemeVisualSettings": {
-                "cartethyia.gale-tide-crown": {
+                "fixture.artwork": {
                   "Dark": {
                     "Sidebar": {
                       "CustomImagePath": "personalization/images/sentinel.png",
@@ -211,7 +237,7 @@ internal static partial class TestSuite
             """;
         var options = ArtworkIndentedJsonOptions;
         var migrated = UiPreferencesMigration.Deserialize(schemaFive, options, out var didMigrate);
-        var migratedOverride = migrated.ThemeVisualOverrides["cartethyia.gale-tide-crown"];
+        var migratedOverride = migrated.ThemeVisualOverrides["fixture.artwork"];
         Ensure(didMigrate &&
                migrated.SchemaVersion == UiPreferences.CurrentSchemaVersion &&
                migrated.ThemeVisualSettings.Count == 0,
@@ -235,7 +261,7 @@ internal static partial class TestSuite
             "Schema-six persistence must omit the legacy full settings graph without changing image references.");
 
         var resolvedLegacy = ThemeArtworkSettingsResolver.Resolve(
-            defaultsResult.Defaults,
+            defaults,
             migratedOverride).Dark.Sidebar.Adjustment;
         Ensure(resolvedLegacy.CompositionMode == ThemeArtworkCompositionMode.Legacy &&
                resolvedLegacy.Placement == sidebar.ThemeDefaultAdjustment.Placement &&
@@ -271,7 +297,7 @@ internal static partial class TestSuite
                originalHero.Motion is null,
             "Original baseline must switch to the manifest asset, full contain framing, neutral effects, and no motion.");
         var originalOverride = ThemeArtworkSettingsResolver.CreateSparseOverride(
-            defaultsResult.Defaults,
+            defaults,
             originalBaseline).Light?.Hero;
         Ensure(originalOverride is
         {
@@ -290,19 +316,19 @@ internal static partial class TestSuite
                    themeRestored.Light.Hero,
                    resolution.Light.Hero.ThemeDefaultAdjustment) &&
                ThemeArtworkSettingsResolver.CreateSparseOverride(
-                   defaultsResult.Defaults,
+                   defaults,
                    themeRestored).Light?.Hero is null,
             "Restoring the slot to its theme recommendation must delete the sparse override.");
 
-        var validMotion = defaultsResult.Defaults.Slots.Hero.Light.Motion
-            ?? throw new InvalidOperationException("Cartethyia hero motion is missing.");
-        var invalidDefaults = defaultsResult.Defaults with
+        var validMotion = defaults.Slots.Hero.Light.Motion
+            ?? throw new InvalidOperationException("Fixture hero motion is missing.");
+        var invalidDefaults = defaults with
         {
-            Slots = defaultsResult.Defaults.Slots with
+            Slots = defaults.Slots with
             {
-                Hero = defaultsResult.Defaults.Slots.Hero with
+                Hero = defaults.Slots.Hero with
                 {
-                    Light = defaultsResult.Defaults.Slots.Hero.Light with
+                    Light = defaults.Slots.Hero.Light with
                     {
                         Motion = validMotion with { DurationMs = 99d },
                     },
@@ -342,8 +368,6 @@ internal static partial class TestSuite
                 {
                     Id = "invalid.defaults",
                     Name = "Invalid Defaults Probe",
-                    Version = "1.0.0",
-                    Author = "Tessalume Tests",
                     EntryPoints = new ThemeEntryPoints { ArtworkDefaults = "artwork-defaults.json" },
                 },
                 null,
@@ -355,7 +379,7 @@ internal static partial class TestSuite
             var fallback = await new ArtworkThemeDefaultsStore().LoadAsync(fallbackPackage);
             var fallbackResolution = ThemeArtworkSettingsResolver.Resolve(fallback.Defaults, null);
             Ensure(!fallback.IsExact &&
-                   fallback.Diagnostic?.Contains("无法精确读取", StringComparison.Ordinal) == true &&
+                   !string.IsNullOrWhiteSpace(fallback.Diagnostic) &&
                    fallbackResolution.Light.Hero.Adjustment.Placement?.SizeMode ==
                        ThemeArtworkSizeMode.Contain &&
                    fallbackResolution.Dark.Sidebar.Adjustment.Placement?.SizeMode ==

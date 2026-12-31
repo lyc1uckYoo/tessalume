@@ -31,12 +31,12 @@
                           Fill="Transparent" Stretch="Uniform" />
                 </Border>
                 <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                    <TextBlock Text="本机保存，即时生效" Foreground="{DynamicResource PrimaryText}" FontWeight="SemiBold" FontSize="13.5" />
-                    <TextBlock Text="仅对当前主题生效，原始主题包保持不变。"
-                               TextWrapping="Wrap" Foreground="{DynamicResource MutedText}" FontSize="11.5" LineHeight="18" Margin="0,3,16,0" />
+                    <TextBlock Text="自动保存到当前主题" Foreground="{DynamicResource PrimaryText}" FontWeight="SemiBold" FontSize="13.5" />
+                    <TextBlock Text="切换主题时，会载入对应的阅读设置。"
+                               TextWrapping="Wrap" Foreground="{DynamicResource MutedText}" FontSize="13" LineHeight="18" Margin="0,3,16,0" />
                 </StackPanel>
                 <Button Grid.Column="2" Style="{DynamicResource SecondaryActionButton}"
-                        Height="40" Padding="16,0" FontSize="12"
+                        Height="40" Padding="16,0" FontSize="14"
                         Content="调整主题图像" ContentTemplate="{DynamicResource CropLabel}" Click="ArtworkStudio_Click" />
             </Grid>
         </Border>

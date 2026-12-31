@@ -124,6 +124,7 @@ public partial class App : Application, IDisposable
                     if (MainWindow is MainWindow mainWindow)
                     {
                         mainWindow.ShowMainInterface();
+                        mainWindow.OpenQuickSwitchWindow();
                     }
                 });
             }

@@ -95,13 +95,13 @@ public partial class MainWindow
         {
             AboutPage.SetUpdateProgress(0, string.Empty, visible: false);
         }
-        _updateStatusMessage = automatic ? "正在自动检查更新…" : "正在连接 GitHub Releases…";
+        _updateStatusMessage = automatic ? "正在自动检查更新…" : "正在检查更新…";
         UpdateUpdateControls();
         try
         {
             _lastUpdateCheckAt = DateTimeOffset.Now;
             await SavePreferencesAsync();
-            var result = await _aboutUpdateService.CheckAsync(_updateCancellation.Token);
+            var result = await _aboutUpdateService.CheckAsync(automatic, _updateCancellation.Token);
             var compatibilityInstall = result.CompatibilityUpdate;
             var compatibilityUpdateError = result.CompatibilityError;
             if (compatibilityUpdateError is not null)

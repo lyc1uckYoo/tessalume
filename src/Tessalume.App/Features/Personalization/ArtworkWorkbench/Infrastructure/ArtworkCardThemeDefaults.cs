@@ -16,26 +16,27 @@ internal static class ArtworkCardThemeDefaults
         {
             Slots = document.Slots with
             {
-                TaskLeft = Modes(package, ArtworkRegion.TaskLeft),
-                Memory = Modes(package, ArtworkRegion.Memory),
-                TaskRightSecondary = Modes(package, ArtworkRegion.TaskRightSecondary),
-                TaskRightPrimary = Modes(package, ArtworkRegion.TaskRightPrimary),
+                TaskLeft = Modes(package, ArtworkRegion.TaskLeft, document.Slots.TaskLeft),
+                Memory = Modes(package, ArtworkRegion.Memory, document.Slots.Memory),
+                TaskRightSecondary = Modes(package, ArtworkRegion.TaskRightSecondary, document.Slots.TaskRightSecondary),
+                TaskRightPrimary = Modes(package, ArtworkRegion.TaskRightPrimary, document.Slots.TaskRightPrimary),
             },
         };
 
-    private static ThemeArtworkDefaultSlotModes Modes(ThemePackage package, ArtworkRegion region) => new()
-    {
-        Light = Slot(package, region, ArtworkColorMode.Light),
-        Dark = Slot(package, region, ArtworkColorMode.Dark),
-    };
-
-    private static ThemeArtworkDefaultSlot Slot(ThemePackage package, ArtworkRegion region, ArtworkColorMode mode) => new()
-    {
-        Asset = ArtworkImageSourceResolver.GetAssetKey(package, region, mode),
-        Placement = new ThemeArtworkCssPlacement
+    private static ThemeArtworkDefaultSlotModes Modes(
+        ThemePackage package, ArtworkRegion region, ThemeArtworkDefaultSlotModes defaults) => new()
         {
-            Size = new ThemeArtworkCssSize { Width = "cover", Height = "auto" },
-            Position = new ThemeArtworkCssPosition { X = "center", Y = "center" },
-        },
-    };
+            Light = Slot(defaults.Light, ArtworkColorMode.Light, package, region),
+            Dark = Slot(defaults.Dark, ArtworkColorMode.Dark, package, region),
+        };
+
+    private static ThemeArtworkDefaultSlot Slot(
+        ThemeArtworkDefaultSlot slot, ArtworkColorMode mode, ThemePackage package, ArtworkRegion region) => slot with
+        {
+            Asset = ArtworkImageSourceResolver.GetAssetKey(package, region, mode),
+            Placement = slot.CustomPlacement ? slot.Placement : new ThemeArtworkCssPlacement
+            {
+                Position = new ThemeArtworkCssPosition { X = "center", Y = "center" },
+            },
+        };
 }

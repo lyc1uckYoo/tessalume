@@ -9,7 +9,7 @@
     <StackPanel VerticalAlignment="Top" Margin="0,0,0,4">
         <Grid>
             <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-            <StackPanel><TextBlock Text="运行与诊断" Style="{DynamicResource PageTitleText}" /><TextBlock Text="检查 Codex、主题运行时与本地资源状态，不会访问互联网。" Style="{DynamicResource PageDescriptionText}" /></StackPanel>
+            <StackPanel><TextBlock Text="运行与诊断" Style="{DynamicResource PageTitleText}" /><TextBlock Text="查看 Codex 连接、主题包和兼容规则的状态。" Style="{DynamicResource PageDescriptionText}" /></StackPanel>
             <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
                 <Button x:Name="DiagnosticsRefreshButton" ContentTemplate="{DynamicResource UpdateLabel}" Style="{DynamicResource SecondaryActionButton}" Click="Refresh_Click" Content="重新检查"></Button>
             </StackPanel>
@@ -124,7 +124,7 @@
             <Grid>
                 <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
                 <StackPanel VerticalAlignment="Center">
-                    <TextBlock Text="自助恢复" Foreground="{DynamicResource PrimaryText}" FontSize="11.5" FontWeight="SemiBold" />
+                    <TextBlock Text="恢复与日志" Foreground="{DynamicResource PrimaryText}" FontSize="15" FontWeight="SemiBold" />
                     <TextBlock TextWrapping="Wrap" Text="找回被删除的内置主题，或打开本地日志查看最近运行记录。" Foreground="{DynamicResource MutedText}" FontSize="12" Margin="0,4,0,0" />
                 </StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">

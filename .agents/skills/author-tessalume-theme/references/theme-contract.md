@@ -8,7 +8,7 @@ The Studio runtime owns:
 - the persistent main, sidebar, home, window-bar, chat, message, output, and task-header bindings;
 - mutation observation, resize handling, debounce timing, periodic repair, data cleanup, and unmount cleanup;
 - stage geometry, composer-accessory placement, and optional panel-above-cards placement.
-- resolution of original assets, versioned theme recommendations and sparse
+- resolution of original assets, theme recommendations and sparse
   per-user light/dark artwork overrides for the home hero, sidebar artwork and
   stable chat background;
 - the single final background size/position, effects and veil applied to those
@@ -20,8 +20,8 @@ The theme package owns:
 
 - manifest metadata and declared local assets;
 - light/dark color variables and the six original artwork assets plus their
-  versioned recommendations; the shared runtime performs final asset selection;
-- the original hero/sidebar/chat assets and a versioned `artwork-defaults.json`
+  recommendations; the shared runtime performs final asset selection;
+- the original hero/sidebar/chat assets and an `artwork-defaults.json`
   recommendation for all three regions in light and dark mode;
 - markup inside `#tessalume-theme-root`;
 - character-specific home effects, sidebar art, cards, message frames, memory
@@ -41,10 +41,7 @@ with sparse user overrides and paints one final result. Decorative borders,
 symbols and character animation belong on separate identity layers so user
 correction never changes text, controls or card surfaces.
 
-`defaultsVersion` versions the theme recommendation, not user data. Increment it
-when any shipped six-slot placement, effect, veil, responsive variant or motion
-changes. Never derive a recommendation by reading a user's sparse overrides,
-and never modify personalization state from a theme authoring workflow.
+The repository build promotes saved developer adjustments only. Keep personal files and paths out of themes.
 
 ## Artwork motion invariant
 
@@ -71,8 +68,8 @@ alignment and adaptive priorities. Read
 Each `theme.js` must:
 
 1. Call `registerTheme({ mount, unmount })`.
-2. Render one stage with `data-theme-stage`.
-3. Add the semantic roles below.
+2. Call `context.renderTemplateV1(...)` once. The runtime creates the stage and roles.
+3. Supply canonical slots and inner parts. Do not create role wrappers manually.
 4. Call `context.mountCanonicalTheme(...)` exactly once with:
    - `namespace`;
    - `themeClass`;
@@ -90,19 +87,6 @@ Forbidden in theme packages:
 - background artwork on `.*-chat-paper::before`;
 - remote assets, network fetching, or undeclared files;
 - hard-coded local paths, usernames, repository paths, build output paths, or ports.
-
-## New-theme production invariant
-
-Every publishable package starts from `assets/theme-template/` and replaces its
-entire draft visual layer. The starter's circles, scan line, sample copy,
-placeholder assets and generic keyframes demonstrate DOM ownership only; they
-are not an acceptable first version of a character theme.
-
-Before coding, complete the character research gate and eleven-slot art matrix
-in [flagship-completeness.md](flagship-completeness.md). Before building,
-complete every native and theme-owned visual surface in that checklist. Treat
-missing deep selectors, generic starter components and unresolved draft markers
-as contract failures, not later polish.
 
 ## Required semantic roles
 
@@ -152,16 +136,15 @@ also be transparent, but their state text and boundaries remain legible.
 - `schemaVersion`: `2`
 - `engineVersion`: `2`
 - `type`: `advanced`
-- version for this repository: `"1.0"`
-- author for official themes: the repository owner's GitHub name
+- omit theme author and version fields. Keep the shared template declaration.
 - every asset and preview must be relative, declared, present, and inside the package
 - `entryPoints.artworkDefaults` must be `artwork-defaults.json`; it must validate
   against `theme-artwork-defaults-v1.schema.json`, match the manifest theme id,
   and define all six hero/sidebar/chat light/dark slots using their original
   manifest asset keys
 - legacy imported themes may still receive an application fallback at runtime,
-  but Creator toolchain 2.0 must not export a Template 1.0 project without an
-  exact six-slot contract or while CSS owns any adjustable image value
+  but authored themes require the six base recommendations. Additional task card,
+  memory, and display settings are optional. Asset keys identify slots independently of filenames
 - every `var(--tessalume-asset-<name>)` reference in CSS must map to a manifest asset
   key `<name>`; when preserving legacy CSS, keep its old asset keys as aliases
   or deliberately rename every CSS reference
@@ -171,27 +154,4 @@ also be transparent, but their state text and boundaries remain legible.
 
 ## Verification
 
-For every theme change:
-
-1. Parse all JSON.
-2. Run `node --check theme.js`.
-3. Validate CSS braces and required selectors.
-4. Verify every declared asset exists.
-5. Run `validate_theme_contract.py`.
-6. For Template 1.0, run `sync_template_geometry.py --check`.
-7. Complete the blocking first-pass audit in
-   [flagship-completeness.md](flagship-completeness.md).
-8. In the application repository, run the repository-root `一键构建EXE.ps1`;
-   the build owns portable synchronization and optimized assets. In a portable
-   creator workspace marked by `TESSALUME_CREATOR_WORKSPACE.md`, skip the EXE
-   build and hand the validated `themes/<theme>` folder to Tessalume for import.
-9. Reapply the current source or current build to Codex before visual
-   inspection. Verify a change-specific DOM node, asset or computed style to
-   prove the running page is not an older injected payload.
-10. Navigate task → task → home → task in both light and dark mode when visual
-    QA is in scope. Check every item in the flagship runtime QA matrix,
-    including deep environment-panel and composer-footer states.
-
-Do not hand-copy files into portable output.
-For runtime, C#, XAML or build-script changes, also run the tests relevant to
-that code in addition to the complete build.
+Follow [the workflow](../SKILL.md) and [visual checklist](flagship-completeness.md). For runtime, C#, XAML or build-script changes run targeted tests in addition to the full build.

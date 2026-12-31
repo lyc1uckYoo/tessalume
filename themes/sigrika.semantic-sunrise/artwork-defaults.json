@@ -2,7 +2,6 @@
   "$schema": "../../schemas/theme-artwork-defaults-v1.schema.json",
   "schemaVersion": 1,
   "themeId": "sigrika.semantic-sunrise",
-  "defaultsVersion": "1.1.2",
   "slots": {
     "hero": {
       "light": {
@@ -151,12 +150,12 @@
         "asset": "sidebar-light",
         "placement": {
           "size": {
-            "width": "215.5953257269047%",
+            "width": "271.5880189620906%",
             "height": "auto"
           },
           "position": {
-            "x": "58.413345217792354%",
-            "y": "0px"
+            "x": "60.48070125479074%",
+            "y": "-150.04243155452454px"
           },
           "scale": 1,
           "origin": {
@@ -199,12 +198,12 @@
         "asset": "sidebar-dark",
         "placement": {
           "size": {
-            "width": "215.72434746581962%",
+            "width": "271.75054919486274%",
             "height": "auto"
           },
           "position": {
-            "x": "62.15385848917381%",
-            "y": "0px"
+            "x": "63.56484354447499%",
+            "y": "-169.01004295127638px"
           },
           "scale": 1,
           "origin": {

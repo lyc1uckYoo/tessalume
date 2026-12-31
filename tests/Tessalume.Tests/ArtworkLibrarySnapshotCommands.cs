@@ -83,7 +83,7 @@ internal static partial class TestSuite
                     InvokeMainWindowMethod(window, "EnsureMainUiInitialized");
                     // Use current source assets and a selected, unapplied theme. No
                     // runtime application or user's portable settings are involved.
-                    await AttachArtworkSnapshotThemeAsync(window, repositoryRoot);
+                    var cardPackage = await AttachArtworkSnapshotThemeAsync(window);
                     await InvokeMainWindowTaskAsync(window, "ResolveThemeArtworkDefaultsAsync", CancellationToken.None);
                     var catalog = await new ThemeCatalog(new ThemePackageLoader())
                         .ScanAsync(Path.Combine(repositoryRoot, "themes"));
@@ -94,7 +94,7 @@ internal static partial class TestSuite
                     var service = window.LibraryService;
                     var view = window.ArtworkLibraryPage;
                     view.Configure(service, packages, settings,
-                        "cartethyia.gale-tide-crown", ArtworkRegion.Hero, ArtworkColorMode.Light);
+                        cardPackage.Manifest.Id, ArtworkRegion.Hero, ArtworkColorMode.Light);
                     await view.RefreshAsync();
                     if (paths.CharactersLight is not null)
                         await RenderArtworkLibrarySurfaceAsync(window, false, new Size(1280, 820),
@@ -102,8 +102,7 @@ internal static partial class TestSuite
                     if (paths.CharactersDark is not null)
                         await RenderArtworkLibrarySurfaceAsync(window, true, new Size(1280, 820),
                             paths.CharactersDark, ArtworkLibrarySnapshotSurface.Characters);
-                    var character = ArtworkLibraryService.GetCharacter(packages.Single(package =>
-                        package.Manifest.Id == "cartethyia.gale-tide-crown"));
+                    var character = ArtworkLibraryService.GetCharacter(cardPackage);
                     await view.OpenCharacterAsync(character.Id);
                     await view.SelectBrowseRegionAsync(null);
                     var albumSize = paths.AlbumSize ?? new Size(1280, 820);
@@ -120,11 +119,11 @@ internal static partial class TestSuite
                     if (paths.Hero is not null)
                     {
                         var hero = library.Items.FirstOrDefault(item =>
-                            item.SourceThemeId == "cartethyia.gale-tide-crown" &&
+                            item.SourceThemeId == cardPackage.Manifest.Id &&
                             item.Regions.Contains(ArtworkRegion.Hero) && item.Modes.Contains(ArtworkColorMode.Light))
                             ?? throw new InvalidOperationException("The current source library is missing the light home artwork.");
                         await view.SelectItemAsync(hero);
-                        await view.SelectTargetAsync("cartethyia.gale-tide-crown", ArtworkRegion.Hero, ArtworkColorMode.Light);
+                        await view.SelectTargetAsync(cardPackage.Manifest.Id, ArtworkRegion.Hero, ArtworkColorMode.Light);
                         await RenderArtworkLibrarySurfaceAsync(window, false, new Size(1280, 820), paths.Hero);
                         view.BackToGallery();
                     }
@@ -132,26 +131,25 @@ internal static partial class TestSuite
                     if (paths.Chat is not null)
                     {
                         var chat = library.Items.FirstOrDefault(item =>
-                            item.SourceThemeId == "cartethyia.gale-tide-crown" &&
+                            item.SourceThemeId == cardPackage.Manifest.Id &&
                             item.Regions.Contains(ArtworkRegion.Chat) && item.Modes.Contains(ArtworkColorMode.Dark))
                             ?? throw new InvalidOperationException("The current source library is missing the dark chat artwork.");
                         await view.SelectItemAsync(chat);
-                        await view.SelectTargetAsync("cartethyia.gale-tide-crown", ArtworkRegion.Chat, ArtworkColorMode.Dark);
+                        await view.SelectTargetAsync(cardPackage.Manifest.Id, ArtworkRegion.Chat, ArtworkColorMode.Dark);
                         await RenderArtworkLibrarySurfaceAsync(window, true, new Size(1280, 820), paths.Chat);
                         view.BackToGallery();
                     }
                     if (paths.Compact is not null)
                     {
                         var sidebar = library.Items.FirstOrDefault(item =>
-                            item.SourceThemeId == "cartethyia.gale-tide-crown" &&
+                            item.SourceThemeId == cardPackage.Manifest.Id &&
                             item.Regions.Contains(ArtworkRegion.Sidebar) && item.Modes.Contains(ArtworkColorMode.Light))
                             ?? throw new InvalidOperationException("The current source library is missing the light sidebar artwork.");
                         await view.SelectItemAsync(sidebar);
-                        await view.SelectTargetAsync("cartethyia.gale-tide-crown", ArtworkRegion.Sidebar, ArtworkColorMode.Light);
+                        await view.SelectTargetAsync(cardPackage.Manifest.Id, ArtworkRegion.Sidebar, ArtworkColorMode.Light);
                         await RenderArtworkLibrarySurfaceAsync(window, false, new Size(1080, 820), paths.Compact);
                         view.BackToGallery();
                     }
-                    var cardPackage = packages.Single(package => package.Manifest.Id == "cartethyia.gale-tide-crown");
                     if (paths.CardLight is not null)
                         await RenderArtworkLibraryCardDetailAsync(window, library.Items, cardPackage,
                             ArtworkRegion.TaskRightPrimary, ArtworkColorMode.Light, paths.CardLight);

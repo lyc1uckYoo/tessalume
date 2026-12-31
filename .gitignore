@@ -19,18 +19,11 @@ optimized-themes/
 tmp/
 artifacts/
 previews/
-!pets/**/previews/
-!pets/**/previews/*.png
 backups/
-/Prompt.md
+/.agents/Prompt.md
 AGENTS.md
 
-# Codex owns the pet project sources; generated candidates stay local until a
-# reviewed package is explicitly promoted into pets/.
-/pet-projects/*/build/
-/pet-projects/*/tmp/
-/pet-projects/**/__pycache__/
-/pet-projects/**/*.pyc
+/pet-projects/
 
 # Local project records (intentionally excluded from the public repository)
 docs/

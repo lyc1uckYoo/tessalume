@@ -61,8 +61,6 @@ internal static partial class TestSuite
                     {
                         Id = themeId,
                         Name = "工作台布局探针",
-                        Version = "1.0.0",
-                        Author = "Tessalume Tests",
                         Capabilities = new ThemeCapabilities { Light = true, Dark = true },
                     },
                     null,

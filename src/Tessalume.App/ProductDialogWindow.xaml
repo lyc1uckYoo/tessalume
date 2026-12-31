@@ -7,71 +7,9 @@
         FontFamily="Microsoft YaHei UI" UseLayoutRounding="True" KeyDown="Window_KeyDown"
         TextOptions.TextFormattingMode="Display" TextOptions.TextRenderingMode="Grayscale" TextOptions.TextHintingMode="Fixed">
     <Window.Resources>
-        <Style x:Key="DialogButton" TargetType="Button">
-            <Setter Property="Height" Value="38" />
-            <Setter Property="MinWidth" Value="90" />
-            <Setter Property="Padding" Value="15,0" />
-            <Setter Property="Background" Value="{DynamicResource DialogSurfaceAltBrush}" />
-            <Setter Property="Foreground" Value="{DynamicResource DialogTextBrush}" />
-            <Setter Property="BorderBrush" Value="{DynamicResource DialogBorderBrush}" />
-            <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="FontSize" Value="14" />
-            <Setter Property="FontWeight" Value="SemiBold" />
-            <Setter Property="Cursor" Value="Hand" />
-            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Border x:Name="Chrome" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="7" Padding="{TemplateBinding Padding}">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Chrome" Property="Opacity" Value="0.86" /></Trigger>
-                            <Trigger Property="IsPressed" Value="True"><Setter TargetName="Chrome" Property="Opacity" Value="0.68" /></Trigger>
-                            <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Chrome" Property="BorderBrush" Value="{DynamicResource DialogAccentBrush}" /></Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-        <Style x:Key="DialogCloseButton" TargetType="Button">
-            <Setter Property="Width" Value="26" />
-            <Setter Property="Height" Value="26" />
-            <Setter Property="Background" Value="Transparent" />
-            <Setter Property="Foreground" Value="{DynamicResource DialogMutedBrush}" />
-            <Setter Property="BorderThickness" Value="0" />
-            <Setter Property="Cursor" Value="Hand" />
-            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Border x:Name="CloseChrome" Background="{TemplateBinding Background}" CornerRadius="8">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="CloseChrome" Property="Background" Value="{DynamicResource DialogSurfaceAltBrush}" />
-                                <Setter Property="Foreground" Value="{DynamicResource DialogTextBrush}" />
-                            </Trigger>
-                            <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="CloseChrome" Property="Opacity" Value="0.65" />
-                            </Trigger>
-                            <Trigger Property="IsKeyboardFocused" Value="True">
-                                <Setter TargetName="CloseChrome" Property="Background" Value="{DynamicResource DialogAccentSoftBrush}" />
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
+        <ResourceDictionary Source="Styles/DialogResources.xaml"/>
     </Window.Resources>
-
-    <Border x:Name="DialogSurface" Margin="10" Background="{DynamicResource DialogSurfaceBrush}" BorderBrush="{DynamicResource DialogBorderBrush}"
-            BorderThickness="1" CornerRadius="12" Padding="22,15,22,16">
-        <Border.Effect>
-            <DropShadowEffect Color="#081014" BlurRadius="14" ShadowDepth="3" Opacity="0.24" />
-        </Border.Effect>
+    <Border x:Name="DialogSurface" Style="{StaticResource DialogPanel}" Padding="22,15,22,16">
         <Grid>
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
@@ -89,7 +27,7 @@
                            Foreground="{DynamicResource DialogTextBrush}" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center" />
                 <Button x:Name="CloseButton" Grid.Column="2" Style="{StaticResource DialogCloseButton}" HorizontalAlignment="Right" VerticalAlignment="Top"
                         AutomationProperties.Name="关闭提示" ToolTip="关闭" Click="Cancel_Click">
-                    <Path Data="M1,1 L12,12 M12,1 L1,12" Stroke="{DynamicResource DialogMutedBrush}" StrokeThickness="1.6" />
+                    <Path Data="M1,1 L12,12 M12,1 L1,12" Stroke="{Binding Foreground, ElementName=CloseButton}" StrokeThickness="1.6" />
                 </Button>
             </Grid>
             <ScrollViewer x:Name="DialogMessageScrollViewer" Grid.Row="1" Margin="0,12,0,0" MaxHeight="340"
@@ -98,11 +36,14 @@
                 <TextBlock x:Name="DialogMessageText" Text="请确认是否继续。" Foreground="{DynamicResource DialogMutedBrush}" FontSize="14"
                            TextWrapping="Wrap" LineHeight="23" />
             </ScrollViewer>
-            <Border Grid.Row="2" Height="1" Background="{DynamicResource DialogBorderBrush}" Margin="0,13,0,13" VerticalAlignment="Center" />
+            <Grid Grid.Row="2" Margin="0,10">
+                <Border Height="1" Background="{DynamicResource DialogBorderBrush}"/>
+                <Path Data="M0 4 L4 0 8 4 4 8 Z" Stroke="{DynamicResource DialogSymbolBrush}" Fill="{DynamicResource DialogSurfaceBrush}" HorizontalAlignment="Left" Margin="20,0"/>
+            </Grid>
             <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right">
                 <Button x:Name="CancelButton" Style="{StaticResource DialogButton}" Content="取消" IsCancel="True" Click="Cancel_Click" />
-                <Button x:Name="ConfirmButton" Style="{StaticResource DialogButton}" Content="确认" IsDefault="True" Margin="9,0,0,0"
-                        Background="{DynamicResource DialogAccentBrush}" Foreground="{DynamicResource DialogActionTextBrush}" BorderBrush="Transparent" Click="Confirm_Click" />
+                <Button x:Name="ConfirmButton" Style="{StaticResource DialogPrimary}" Content="确认" IsDefault="True" Margin="9,0,0,0"
+                        Click="Confirm_Click" />
             </StackPanel>
         </Grid>
     </Border>

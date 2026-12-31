@@ -7,6 +7,7 @@ namespace Tessalume.App.Features.About;
 
 internal sealed class AboutUpdateService : IDisposable
 {
+    private readonly string _dataDirectory;
     private readonly ReleaseUpdateClient _applicationClient;
     private readonly CompatibilityUpdateClient _compatibilityClient;
     private readonly CompatibilityPackStore _compatibilityPacks;
@@ -20,6 +21,7 @@ internal sealed class AboutUpdateService : IDisposable
     {
         var executablePath = ResolveExecutablePath(layout, processPath ?? Environment.ProcessPath);
         var executableName = Path.GetFileName(executablePath);
+        _dataDirectory = layout.DataDirectory;
         _compatibilityPacks = compatibilityPacks;
         _applicationClient = new ReleaseUpdateClient(
             BrandInfo.RepositoryOwner,
@@ -64,12 +66,14 @@ internal sealed class AboutUpdateService : IDisposable
         return fallback;
     }
 
-    public async Task<AboutUpdateCheckResult> CheckAsync(CancellationToken cancellationToken)
+    public async Task<AboutUpdateCheckResult> CheckAsync(bool automatic, CancellationToken cancellationToken)
     {
         CompatibilityPackInstallResult? compatibilityUpdate = null;
         Exception? compatibilityError = null;
-        var compatibilityTask = CheckCompatibilityAsync(cancellationToken);
-        var applicationTask = _applicationClient.CheckLatestAsync(cancellationToken);
+        var feed = await VersionFeed.LoadAsync(
+            $"{BrandInfo.RepositoryOwner}/{BrandInfo.RepositoryName}", _dataDirectory, automatic, null, cancellationToken);
+        var compatibilityTask = CheckCompatibilityAsync(feed, cancellationToken);
+        var applicationTask = _applicationClient.CheckLatestAsync(feed, cancellationToken);
         try
         {
             compatibilityUpdate = await compatibilityTask;
@@ -113,12 +117,12 @@ internal sealed class AboutUpdateService : IDisposable
             cancellationToken);
 
     private async Task<CompatibilityPackInstallResult?> CheckCompatibilityAsync(
-        CancellationToken cancellationToken)
+        VersionFeed? feed, CancellationToken cancellationToken)
     {
         var currentPack = _compatibilityPacks.Resolve();
         var release = await _compatibilityClient.CheckLatestAsync(
             currentPack.PackVersion,
-            cancellationToken);
+            feed, cancellationToken);
         if (release is null) return null;
 
         var downloaded = await _compatibilityClient.DownloadAsync(

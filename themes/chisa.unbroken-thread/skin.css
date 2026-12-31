@@ -1,0 +1,839 @@
+/* 01 Light and dark tokens */
+/* 01 亮暗色令牌：统一管理亮色与暗色主题变量。 */
+html.chisa-theme {
+  --chisa-bg:#fff5f2;
+  --chisa-bg-2:#fffaf8;
+  --chisa-solid:#fff;
+  --chisa-panel:rgba(255,255,255,.94);
+  --chisa-sidebar:#faeceb;
+  --chisa-text:#191423;
+  --chisa-text-2:#453745;
+  --chisa-text-3:#715468;
+  --chisa-accent:#a51239;
+  --chisa-accent-2:#733951;
+  --chisa-gold:#87502d;
+  --chisa-line:rgba(80,94,138,.24);
+  --chisa-line-strong:rgba(164,33,63,.48);
+  --chisa-shadow:0 18px 48px rgba(41,51,86,.18);
+  --chisa-memory-art:var(--tessalume-asset-memory-light);
+  --chisa-display:"Microsoft YaHei UI","Segoe UI",sans-serif;
+  --chisa-serif:"STKaiti","KaiTi",serif;
+  --chisa-mono:"Cascadia Code",Consolas,monospace;
+  color-scheme:light;
+}
+
+html.chisa-theme.electron-dark {
+  --chisa-bg:#0d0c14;
+  --chisa-bg-2:#191621;
+  --chisa-solid:#201a26;
+  --chisa-panel:rgba(28,21,33,.95);
+  --chisa-sidebar:#16121b;
+  --chisa-text:#fff8f4;
+  --chisa-text-2:#f4dfe3;
+  --chisa-text-3:#ddbcc8;
+  --chisa-accent:#ff809c;
+  --chisa-accent-2:#ffb5af;
+  --chisa-gold:#f6cb92;
+  --chisa-line:rgba(113,130,205,.28);
+  --chisa-line-strong:rgba(255,117,150,.54);
+  --chisa-shadow:0 20px 58px rgba(0,0,0,.58);
+  --chisa-memory-art:var(--tessalume-asset-memory-dark);
+  color-scheme:dark;
+}
+
+html.chisa-theme:not(.electron-dark) .chisa-dark-only,
+html.chisa-theme.electron-dark .chisa-light-only {
+  display:none!important;
+}
+
+.chisa-theme {
+  --color-background:var(--chisa-bg)!important;
+  --color-background-secondary:var(--chisa-bg-2)!important;
+  --color-background-surface:var(--chisa-bg)!important;
+  --color-background-panel:var(--chisa-panel)!important;
+  --color-background-elevated-primary:var(--chisa-solid)!important;
+  --color-background-elevated-secondary:var(--chisa-bg-2)!important;
+  --color-border:var(--chisa-line)!important;
+  --color-text-foreground:var(--chisa-text)!important;
+  --color-text-foreground-secondary:var(--chisa-text-2)!important;
+  --color-text-foreground-tertiary:var(--chisa-text-3)!important;
+  --color-accent-blue:var(--chisa-accent)!important;
+  --color-text-accent:var(--chisa-accent-2)!important;
+  --token-main-surface-background:var(--chisa-bg)!important;
+  --token-sidebar-background:var(--chisa-sidebar)!important;
+}
+
+/* 02 App and native planes */
+/* 02 应用与原生平面：应用底色、窗口栏与原生页面承载层。 */
+/* hero/sidebar/chat 原图、构图、图像效果和遮罩由 artwork-defaults.json + 共享运行时绘制。 */
+html.chisa-theme,.chisa-theme body,.chisa-theme #root {
+  background:var(--chisa-bg)!important;
+  color:var(--chisa-text)!important;
+}
+
+.chisa-theme body {
+  font-family:var(--chisa-display);
+}
+
+html.chisa-theme main.chisa-main {
+  background:radial-gradient(circle at 78% 12%,color-mix(in srgb,var(--chisa-accent) 12%,transparent),transparent 28%),
+    linear-gradient(145deg,var(--chisa-bg-2),var(--chisa-bg))!important;
+}
+
+html.chisa-theme aside.app-shell-left-panel {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  border-right:1px solid var(--chisa-line)!important;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--chisa-sidebar) 98%,transparent),color-mix(in srgb,var(--chisa-sidebar) 72%,transparent) 30%,transparent 100%)!important;
+  box-shadow:12px 0 40px color-mix(in srgb,var(--chisa-accent) 14%,transparent)!important;
+}
+
+html.chisa-theme aside.app-shell-left-panel>* {
+  position:relative;
+  z-index:1;
+}
+
+html.chisa-theme aside.app-shell-left-panel::after {
+  content:"";
+  position:absolute;
+  z-index:0;
+  inset:0;
+  pointer-events:none;
+}
+
+html.chisa-theme.chisa-is-task main.chisa-main {
+  background:linear-gradient(145deg,var(--chisa-bg-2),var(--chisa-bg))!important;
+}
+
+html.chisa-theme.electron-dark.chisa-is-task main.chisa-main {
+  background:linear-gradient(145deg,var(--chisa-bg),var(--chisa-bg-2))!important;
+}
+
+html.chisa-theme.chisa-is-settings .chisa-settings-surface {
+  background:transparent!important;
+}
+
+/* 03 Sidebar skin */
+/* 03 左栏皮肤：只设计导航平面、项目行、会话行与分组标题，不在 CSS 中绘制左栏图片或遮罩。 */
+html.chisa-theme aside [data-app-action-sidebar-project-row] {
+  --phase:var(--chisa-accent);
+  border:1px solid color-mix(in srgb,var(--phase) 45%,var(--chisa-line))!important;
+  border-radius:18px 3px 18px 3px!important;
+  background:linear-gradient(100deg,color-mix(in srgb,var(--phase) 10%,var(--chisa-solid)),color-mix(in srgb,var(--chisa-solid) 76%,transparent))!important;
+  box-shadow:inset 3px 0 var(--phase),0 8px 23px color-mix(in srgb,var(--phase) 12%,transparent)!important;
+}
+
+html.chisa-theme aside [data-app-action-sidebar-thread-row] {
+  border:1px solid transparent!important;
+  border-left-color:color-mix(in srgb,var(--chisa-accent) 58%,var(--chisa-line))!important;
+  background:color-mix(in srgb,var(--chisa-solid) 69%,transparent)!important;
+  border-radius:2px 13px 13px 2px!important;
+  color:var(--chisa-text-2)!important;
+}
+
+html.chisa-theme aside [data-app-action-sidebar-thread-row]:hover,html.chisa-theme aside [data-app-action-sidebar-thread-row][aria-current="page"],html.chisa-theme aside [data-app-action-sidebar-thread-active="true"] {
+  color:var(--chisa-text)!important;
+  border-color:var(--chisa-line-strong)!important;
+  background:color-mix(in srgb,var(--chisa-solid) 82%,transparent)!important;
+}
+
+html.chisa-theme aside [data-app-action-sidebar-project-row] :is(button,svg),
+html.chisa-theme aside [data-app-action-sidebar-thread-row] :is(button,svg) {
+  color:inherit!important;
+}
+
+html.chisa-theme aside :is([data-sidebar-section-heading],[class*="sectionHeading"],[class*="section-title"]) {
+  color:var(--chisa-text-3)!important;
+  font-family:var(--chisa-mono)!important;
+  letter-spacing:.08em;
+}
+
+/* 04 Home skin */
+/* 04 首页皮肤：只设计主标题、角色装饰与快捷卡片；首页原图与最终构图由共享运行时负责。 */
+.chisa-theme .chisa-home>div:first-child>div:first-child>div:first-child::before {
+  content:"";
+}
+
+.chisa-theme .chisa-home>div:first-child>div:first-child>div:first-child::after {
+  content:"";
+  border:1px solid color-mix(in srgb,var(--chisa-gold) 44%,transparent);
+  border-radius:20px 2px 20px 2px;
+}
+
+.chisa-home .group\/home-suggestions button {
+  border:1px solid var(--chisa-line)!important;
+  border-radius:18px 3px 18px 3px!important;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--chisa-solid) 93%,transparent),color-mix(in srgb,var(--chisa-accent) 7%,var(--chisa-bg-2)))!important;
+  box-shadow:0 10px 29px color-mix(in srgb,var(--chisa-accent) 15%,transparent)!important;
+}
+
+.chisa-hero-copy {
+  color:var(--chisa-text);
+}
+
+.chisa-hero-copy {text-shadow:0 1px 3px var(--chisa-solid),0 0 6px var(--chisa-solid)}
+.chisa-hero-kicker {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  color:var(--chisa-accent);
+  font:700 clamp(13px,.85vw,15px)/1.35 var(--chisa-mono);
+  letter-spacing:.1em;
+}
+
+.chisa-hero-kicker i {
+  width:7px;
+  height:7px;
+  border:1px solid var(--chisa-accent-2);
+  border-radius:50%;
+  background:var(--chisa-accent);
+  box-shadow:0 0 13px var(--chisa-accent-2);
+  animation:chisa-glint 1.9s ease-in-out infinite;
+}
+
+.chisa-hero-copy h1 {
+  margin:24px 0 13px;
+  color:var(--chisa-text);
+  font:800 clamp(44px,4.2vw,74px)/1.02 var(--chisa-serif);
+  letter-spacing:.04em;
+}
+
+.chisa-hero-copy h1 em {
+  color:var(--chisa-accent);
+  font-style:normal;
+}
+
+.chisa-hero-copy>p {
+  max-width:500px;
+  margin:0;
+  color:var(--chisa-text-2);
+  font-size:clamp(16px,1.05vw,18px);
+  font-weight:500;
+  line-height:1.55;
+}
+
+.chisa-hero-motion,.chisa-sync-meter {color:var(--chisa-accent);display:flex;align-items:center}
+.chisa-hero-motion svg {width:min(216px,100%);height:24px}
+.chisa-stitch {animation:chisa-sew 7s linear infinite}
+
+.chisa-hero-note {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:5px 12px;
+}
+
+.chisa-hero-note small {
+  color:var(--chisa-gold);
+  font:700 clamp(13px,.85vw,15px)/1.35 var(--chisa-serif);
+  letter-spacing:.08em;
+}
+
+.chisa-hero-note strong {
+  padding-left:12px;
+  border-left:2px solid var(--chisa-accent);
+  color:var(--chisa-text);
+  font:700 clamp(15px,1vw,17px)/1.35 var(--chisa-serif);
+}
+
+/* 05 Identity skin */
+/* 05 身份组件皮肤：主题身份牌与状态标记。 */
+html.chisa-theme .chisa-window-bar {
+  border-bottom:1px solid var(--chisa-line)!important;
+  background:color-mix(in srgb,var(--chisa-solid) 94%,transparent)!important;
+  box-shadow:0 4px 22px color-mix(in srgb,var(--chisa-accent) 10%,transparent);
+  backdrop-filter:blur(20px);
+}
+
+.chisa-identity {
+  border:1px solid var(--chisa-line-strong);
+  border-radius:20px 4px 20px 4px;
+  background:color-mix(in srgb,var(--chisa-solid) 92%,transparent);
+  box-shadow:var(--chisa-shadow);
+  backdrop-filter:blur(17px);
+}
+
+.chisa-identity [data-theme-part="identity-emblem"],.chisa-sync-core {display:grid;place-items:center;color:var(--chisa-accent)}
+.chisa-identity svg,.chisa-sync-core svg {width:88%;height:88%}
+.chisa-blade {transform-origin:24px 24px;animation:chisa-snip 6s ease infinite}
+
+.chisa-identity [data-theme-part="identity-copy"] {
+  display:flex;
+  flex-direction:column;
+}
+
+.chisa-identity [data-theme-part="identity-copy"] b {
+  color:var(--chisa-text);
+  display:block;
+  font-size:13px;
+  line-height:1.15;
+}
+
+.chisa-identity [data-theme-part="identity-copy"] small {
+  display:block;
+  margin-top:1px;
+  color:var(--chisa-text-3);
+  font:700 11px/1.1 var(--chisa-mono);
+  letter-spacing:.09em;
+}
+
+.chisa-identity [data-theme-part="identity-status"] {
+  width:7px;
+  height:7px;
+  margin-left:auto;
+  border-radius:50%;
+  background:var(--chisa-accent-2);
+  box-shadow:0 0 12px var(--chisa-accent-2);
+  animation:chisa-glint 1.7s ease-in-out infinite;
+}
+
+/* 06 Task-card skin */
+/* 06 任务卡皮肤：左卡与右侧双任务卡。 */
+.chisa-task-card {
+  overflow:hidden;
+  border:1px solid var(--chisa-line-strong);
+  background:var(--chisa-panel);
+  box-shadow:0 22px 56px rgba(0,0,0,.29);
+}
+
+.chisa-task-card [data-theme-part="task-card-art"] {
+  position:absolute;
+  inset:0;
+  background-repeat:no-repeat;
+  background-size:cover;
+  filter:saturate(1.05) contrast(1.03);
+}
+
+.chisa-task-card-left [data-theme-part="task-card-art"] {
+  background-image:var(--tessalume-asset-task-left);
+  background-position:50% 18%;
+}
+
+.chisa-task-card-secondary [data-theme-part="task-card-art"] {
+  background-image:var(--tessalume-asset-task-right-secondary);
+  background-position:50% 18%;
+}
+
+.chisa-task-card-primary [data-theme-part="task-card-art"] {
+  background-image:var(--tessalume-asset-task-right-primary);
+  background-position:50% 18%;
+}
+
+.chisa-task-card::before {
+  content:"";
+  position:absolute;
+  z-index:2;
+  inset:8px;
+  border:1px solid color-mix(in srgb,var(--chisa-gold) 64%,transparent);
+  border-radius:inherit;
+  pointer-events:none;
+}
+
+.chisa-task-card-secondary::before {
+  border-color:color-mix(in srgb,var(--chisa-accent) 62%,transparent);
+}
+
+.chisa-task-card::after {
+  content:"";
+  position:absolute;
+  z-index:1;
+  inset:0;
+  background:linear-gradient(180deg,transparent 53%,rgba(5,8,20,.94));
+}
+
+.chisa-task-card [data-theme-part="task-card-caption"] {
+  color:#f7f7ff;
+}
+
+.chisa-task-card [data-theme-part="task-card-caption"] b {
+  font:800 12px/1 var(--chisa-serif);
+  letter-spacing:.12em;
+}
+
+.chisa-task-card [data-theme-part="task-card-caption"] small {
+  margin-top:5px;
+  color:#ffdadf;
+  font:700 8px/1.2 var(--chisa-mono);
+  letter-spacing:.1em;
+}
+
+.chisa-task-card-left {
+  animation:chisa-card-left 7s ease-in-out infinite;
+}
+
+.chisa-task-card-secondary {
+  animation:chisa-card-secondary 6.4s ease-in-out infinite;
+}
+
+.chisa-task-card-primary {
+  animation:chisa-card-primary 6.4s ease-in-out infinite;
+}
+
+/* 07 Memory skin */
+/* 07 记忆组件皮肤：记忆卡、心印 SVG 与相关动效样式。 */
+/* 赤线手记 */
+.chisa-memory {
+  border:1px solid var(--chisa-line-strong);
+  border-radius:18px 3px 18px 3px;
+  background:var(--chisa-memory-art) center top/auto 92% no-repeat,
+    linear-gradient(115deg,var(--chisa-solid),color-mix(in srgb,var(--chisa-accent) 7%,var(--chisa-solid)));
+  box-shadow:var(--chisa-shadow);
+}
+.chisa-memory::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(transparent 59%,var(--chisa-solid) 92%);
+  box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--chisa-solid) 28%,transparent);
+  border-radius:inherit;
+  pointer-events:none;
+}
+.chisa-memory>* {position:relative;z-index:1}
+.chisa-memory > small:first-child {
+  position:absolute;
+  left:10px;
+  bottom:-1px;
+  z-index:2;
+  font:700 6px/1 var(--chisa-mono);
+  letter-spacing:.09em;
+  color:var(--chisa-text);
+  white-space:nowrap;
+}
+.chisa-memory [data-theme-part="memory-meter"] {
+  position:absolute;
+  inset:auto 0 10px;
+  height:44px;
+  color:var(--chisa-accent);
+  pointer-events:none;
+  filter:drop-shadow(0 1px 1px var(--chisa-solid));
+}
+
+.chisa-memory svg {display:block;width:100%;height:44px;overflow:visible}
+.chisa-silk {transform-origin:72px 19px;animation:chisa-tie 7s ease-in-out infinite}
+.chisa-charm {transform-origin:72px 16px;animation:chisa-swing 7s ease-in-out infinite}
+@keyframes chisa-tie {
+  0%,100% {transform:scaleY(.88)}
+  42%,86% {transform:scaleY(1)}
+}
+@keyframes chisa-swing {
+  0%,35%,90%,100% {transform:none}
+  46% {transform:rotate(10deg)}
+  59% {transform:rotate(-8deg)}
+  71% {transform:rotate(8deg)}
+}
+
+/* 08 Sync-panel skin */
+/* 08 同步面板皮肤：同步率、核心环、频谱与状态读数。 */
+.chisa-sync-panel {
+  border:1px solid color-mix(in srgb,var(--chisa-accent) 58%,var(--chisa-gold));
+  border-radius:5px 20px 5px 20px;
+  background:linear-gradient(108deg,color-mix(in srgb,var(--chisa-solid) 98%,transparent),color-mix(in srgb,var(--chisa-accent) 8%,var(--chisa-solid)),color-mix(in srgb,var(--chisa-gold) 10%,var(--chisa-solid)));
+  box-shadow:0 13px 34px color-mix(in srgb,var(--chisa-accent) 22%,transparent);
+}
+
+.chisa-sync-panel::before {
+  content:"";
+  position:absolute;
+  left:-36%;
+  top:0;
+  width:30%;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--chisa-accent),#fff,var(--chisa-accent-2),transparent);
+  box-shadow:0 0 11px var(--chisa-accent);
+  animation:chisa-filament 5.6s ease-in-out infinite;
+}
+
+.chisa-sync-copy small,.chisa-sync-state small {
+  color:var(--chisa-text-3);
+  display:block;
+  margin-bottom:3px;
+  font:700 8px/1.2 var(--chisa-mono);
+}
+
+.chisa-sync-copy b {
+  color:var(--chisa-text);
+  font:700 8px/1 var(--chisa-serif);
+}
+
+.chisa-sync-copy strong {
+  color:var(--chisa-accent);
+  font:800 13px/1 var(--chisa-mono);
+}
+
+.chisa-sync-copy em {
+  color:var(--chisa-text-3);
+  font:700 7px/1 var(--chisa-mono);
+  font-style:normal;
+}
+
+.chisa-sync-meter svg {width:100%;height:26px}
+.chisa-knot {animation:chisa-stitches 6s ease-in-out calc(var(--i)*.14s) infinite;transform-box:fill-box;transform-origin:center}
+
+.chisa-sync-state b {
+  color:var(--chisa-gold);
+  font:800 9px/1 var(--chisa-serif);
+}
+
+.chisa-sync-state b i {
+  display:inline-block;
+  width:6px;
+  height:6px;
+  margin-right:4px;
+  border-radius:50%;
+  background:var(--chisa-accent-2);
+  box-shadow:0 0 8px var(--chisa-accent-2);
+  animation:chisa-glint 2.4s ease-in-out infinite;
+}
+
+/* 09 Message and output frames */
+/* 09 消息与输出框架：任务标题、消息气泡、聊天背景与环境信息。 */
+/* 聊天原图与可读性遮罩只来自 artwork-defaults.json；消息填充保持透明但保留角色边框。 */
+.chisa-task-header {
+  border:1px solid var(--chisa-line-strong)!important;
+  border-radius:18px 3px 18px 3px!important;
+  background:color-mix(in srgb,var(--chisa-solid) 90%,transparent)!important;
+}
+
+html.chisa-theme .chisa-task-title {
+  color:var(--chisa-text)!important;
+  border:1px solid var(--chisa-line-strong)!important;
+  border-radius:16px 3px 16px 3px!important;
+  background:linear-gradient(100deg,color-mix(in srgb,var(--chisa-accent) 10%,var(--chisa-solid)),color-mix(in srgb,var(--chisa-gold) 8%,transparent))!important;
+  box-shadow:inset 3px 0 var(--chisa-accent),0 6px 20px color-mix(in srgb,var(--chisa-accent) 16%,transparent)!important;
+}
+
+html.chisa-theme .chisa-task-title::after {
+  content:"RIBBON / VI";
+  display:inline-flex!important;
+  position:static!important;
+  flex:none!important;
+  margin-left:10px!important;
+  padding-left:12px;
+  background:linear-gradient(var(--chisa-accent) 50%,transparent 50%) left center/2px 4px repeat-y;
+  color:var(--chisa-accent);
+  font:700 8px/1.25 var(--chisa-mono);
+  letter-spacing:.1em;
+  white-space:nowrap;
+  pointer-events:none;
+}
+html.chisa-theme.electron-dark .chisa-task-title::after {content:"RED THREAD / VI"}
+html.chisa-theme .chisa-task-title svg {flex:none!important}
+html.chisa-theme .chisa-task-title:focus-visible {outline:2px solid var(--chisa-accent);outline-offset:2px}
+@media (max-width:920px) {
+  html.chisa-theme .chisa-task-title::after {display:none!important}
+}
+
+html.chisa-theme .chisa-task-title :is(button,svg) {
+  color:inherit!important;
+}
+
+html.chisa-theme .chisa-task-title button:hover,
+html.chisa-theme .chisa-task-title button:focus-visible {
+  color:var(--chisa-accent)!important;
+}
+
+html.chisa-theme .chisa-task-header {
+  background:linear-gradient(105deg,var(--chisa-solid),color-mix(in srgb,var(--chisa-accent) 9%,var(--chisa-solid)),var(--chisa-solid))!important;
+  box-shadow:inset 0 -1px var(--chisa-line-strong),0 6px 18px color-mix(in srgb,var(--chisa-accent) 12%,transparent);
+}
+
+html.chisa-theme .chisa-task-title svg {
+  color:var(--chisa-gold)!important;
+  filter:drop-shadow(0 1px 3px var(--chisa-line));
+}
+
+html.chisa-theme .chisa-task-title :is([role="status"],[class*="badge"]) {
+  color:var(--chisa-gold)!important;
+  border:1px solid var(--chisa-line);
+  border-radius:3px 9px;
+}
+
+html.chisa-theme .chisa-task-title button:focus-visible {
+  outline:2px solid var(--chisa-accent);
+  outline-offset:2px;
+}
+
+.chisa-message-assistant .chisa-markdown {
+  padding:21px 34px 38px!important;
+  color:var(--chisa-text)!important;
+  border:1px solid var(--chisa-line-strong)!important;
+  border-left:3px solid var(--chisa-accent-2)!important;
+  border-radius:5px 20px 20px 20px!important;
+}
+
+.chisa-message-user [data-user-message-bubble="true"] {
+  padding:28px 30px 22px!important;
+  color:var(--chisa-text)!important;
+  border:1px solid var(--chisa-line-strong)!important;
+  border-right:3px double var(--chisa-gold)!important;
+  border-radius:24px 6px 24px 24px!important;
+}
+
+.chisa-chat-paper {
+  border-left:1px solid color-mix(in srgb,var(--chisa-accent) 30%,transparent);
+  border-right:1px solid color-mix(in srgb,var(--chisa-gold) 34%,transparent);
+}
+
+.chisa-output-panel {
+  color:var(--chisa-text)!important;
+  border:1px solid var(--chisa-line-strong)!important;
+  border-radius:22px 5px 22px 5px!important;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--chisa-solid) 94%,var(--chisa-accent) 6%),color-mix(in srgb,var(--chisa-panel) 92%,var(--chisa-gold) 8%))!important;
+  box-shadow:var(--chisa-shadow)!important;
+}
+
+.chisa-output-panel>div>section {
+  border:1px solid var(--chisa-line)!important;
+  border-radius:15px 3px 15px 3px!important;
+  background:color-mix(in srgb,var(--chisa-panel) 92%,transparent)!important;
+}
+
+.chisa-output-panel>div>section>header {
+  color:var(--chisa-gold)!important;
+  border-bottom:1px solid color-mix(in srgb,var(--chisa-gold) 42%,var(--chisa-line))!important;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--chisa-accent) 10%,var(--chisa-solid)),color-mix(in srgb,var(--chisa-gold) 8%,var(--chisa-panel)))!important;
+}
+
+.chisa-output-panel [data-slot="thread-summary-panel-item-button"] {
+  color:var(--chisa-text-2)!important;
+  border:1px solid transparent!important;
+  border-left:2px solid var(--chisa-accent-2)!important;
+  border-radius:9px 3px 9px 3px!important;
+  background:color-mix(in srgb,var(--chisa-solid) 76%,transparent)!important;
+}
+
+.chisa-output-panel [data-slot="thread-summary-panel-item-button"]:hover {
+  color:var(--chisa-text)!important;
+  border-color:var(--chisa-line-strong)!important;
+}
+
+.chisa-message-assistant .chisa-markdown,
+.chisa-message-user [data-user-message-bubble="true"] {
+  position:relative;
+  text-shadow:0 0 1px var(--chisa-solid),0 0 1px var(--chisa-solid),0 0 2px var(--chisa-solid),0 0 4px var(--chisa-solid),0 1px 3px var(--chisa-solid);
+  box-shadow:0 8px 24px color-mix(in srgb,var(--chisa-accent) 10%,transparent)!important;
+}
+
+.chisa-message-assistant .chisa-markdown :is(pre,code),
+.chisa-message-user [data-user-message-bubble="true"] code {text-shadow:inherit}
+
+.chisa-output-panel>div>section>header {
+  background:linear-gradient(105deg,var(--chisa-line),transparent 85%);
+  box-shadow:inset 3px 0 var(--chisa-gold);
+}
+
+.chisa-output-panel :is([data-slot="thread-summary-panel-item"],[data-slot="thread-summary-panel-item-link"]) {
+  color:var(--chisa-text-2)!important;
+  border-radius:3px 10px;
+}
+
+.chisa-output-panel :is([data-slot="thread-summary-panel-item-button"],[data-slot="thread-summary-panel-item-link"]):is(:hover,:focus-visible) {
+  background:color-mix(in srgb,var(--chisa-accent) 10%,var(--chisa-solid))!important;
+  box-shadow:inset 2px 0 var(--chisa-accent);
+}
+
+.chisa-output-panel [data-slot="thread-summary-panel-item-button"] svg {color:var(--chisa-gold)!important}
+
+/* 10 Composer skin */
+/* 10 输入框皮肤：输入区、占位文字与发送控件。 */
+
+.chisa-composer-accessory svg {width:100%;height:100%;filter:drop-shadow(0 4px 4px #20071845);animation:chisa-nap 5s ease-in-out infinite;transform-origin:50% 80%}
+.chisa-eyes {transform-origin:50px 52px;animation:chisa-blink 6s infinite}
+
+html.chisa-theme .composer-surface-chrome {
+  --rim:color-mix(in srgb,var(--chisa-accent) 68%,var(--chisa-gold));
+  --metal:var(--chisa-gold);
+  color:var(--chisa-text)!important;
+  border:1px solid var(--rim)!important;
+  border-radius:24px 4px 24px 4px!important;
+  background:linear-gradient(115deg,color-mix(in srgb,var(--chisa-solid) 92%,var(--chisa-accent)),var(--chisa-solid) 42%,color-mix(in srgb,var(--chisa-solid) 91%,var(--chisa-gold)))!important;
+  box-shadow:inset 3px 0 var(--rim),inset 0 1px var(--chisa-line),0 0 0 1px var(--chisa-line),var(--chisa-shadow)!important;
+  transition:border-color .24s,box-shadow .24s;
+}
+
+html.chisa-theme .composer-surface-chrome:focus-within {
+  border-color:var(--metal)!important;
+  box-shadow:inset 3px 0 var(--rim),0 0 0 2px var(--chisa-line),0 0 22px var(--chisa-line-strong),var(--chisa-shadow)!important;
+}
+
+.chisa-theme .composer-surface-chrome::after {
+  content:"";position:absolute;inset:3px 5% auto;height:7px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,var(--rim),transparent) center/100% 1px no-repeat,
+    repeating-linear-gradient(110deg,var(--rim) 0 1px,transparent 1px 8px) left center/100% 4px no-repeat;
+  opacity:.5
+}
+html.chisa-theme .composer-surface-chrome:focus-within::after {opacity:1;animation:chisa-spool 3s linear infinite}
+html.chisa-theme .composer-surface-chrome:focus-within {--rim:var(--chisa-accent)}
+
+html.chisa-theme .composer-surface-chrome :is(textarea,input,[contenteditable="true"],[class*="placeholder"]) {
+  color:var(--chisa-text)!important;
+  caret-color:var(--chisa-accent-2)!important;
+}
+
+html.chisa-theme .composer-surface-chrome :is(textarea,input)::placeholder,
+html.chisa-theme .composer-surface-chrome [contenteditable="true"]:empty::before {
+  color:var(--chisa-text-3)!important;
+  opacity:1!important;
+}
+
+html.chisa-theme .composer-surface-chrome [class*="_footer_"] button {
+  border:1px solid var(--chisa-line-strong)!important;
+  border-radius:999px!important;
+  color:var(--chisa-text-2)!important;
+}
+
+html.chisa-theme .composer-surface-chrome [class*="_footer_"] button:where(:not(:disabled,[aria-disabled="true"])):hover {
+  color:var(--chisa-accent)!important;
+  border-color:var(--chisa-line-strong)!important;
+}
+
+html.chisa-theme .composer-surface-chrome button:has([class*="_ModelPickerTrigger"]),
+html.chisa-theme .composer-surface-chrome button:has([class*="_labelXs_"]) {
+  color:var(--chisa-text)!important;
+  background:color-mix(in srgb,var(--chisa-solid) 88%,var(--chisa-accent) 12%)!important;
+}
+
+html.chisa-theme .composer-surface-chrome button:is([aria-label*="添加"],[aria-label*="Add" i]) {
+  color:var(--chisa-accent)!important;
+}
+
+html.chisa-theme .composer-surface-chrome :is([role="img"][aria-label*="上下文"],[role="img"][aria-label*="context" i],[role="img"][aria-label*="%"]):has(svg) {
+  border-radius:50%;box-shadow:0 0 0 1px var(--chisa-line-strong);
+  color:var(--chisa-gold)!important;
+}
+
+html.chisa-theme .composer-surface-chrome button:is([aria-label*="听写"],[aria-label*="dictation" i]) {
+  color:var(--chisa-accent-2)!important;
+}
+
+html.chisa-theme .composer-surface-chrome [class*="_footer_"] {
+  border-top:1px solid var(--chisa-line);
+  background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--chisa-gold) 6%,transparent),transparent);
+}
+html.chisa-theme .composer-surface-chrome [class*="_footer_"] button:where(:not(:disabled,[aria-disabled="true"])):is(:hover,:focus-visible,[aria-expanded="true"],[data-state="open"]) {
+  box-shadow:inset 0 -2px var(--chisa-gold);
+  color:var(--chisa-accent)!important;
+}
+html.chisa-theme .composer-surface-chrome [class*="_footer_"] button:is([class~="bg-token-foreground"],[aria-label*="发送"],[aria-label*="send" i],[aria-label*="停止"],[aria-label*="stop" i]) {
+  background:linear-gradient(145deg,color-mix(in srgb,var(--chisa-accent) 70%,black),color-mix(in srgb,var(--chisa-accent-2) 55%,black))!important;
+  color:white!important;
+  border-color:var(--chisa-gold)!important;
+  box-shadow:0 2px 9px var(--chisa-line-strong);
+}
+
+html.chisa-theme .composer-surface-chrome :is([class*="_footer_"] button,button:has([class*="_ModelPickerTrigger"]),button[aria-label*="添加"],button[aria-label*="听写"]) {
+  transition:box-shadow .18s,border-color .18s,filter .18s;
+}
+html.chisa-theme .composer-surface-chrome :is(button,[role="button"]):not(:disabled,[aria-disabled="true"]):is(:hover,:focus-visible) {
+  border-color:var(--metal)!important;
+  box-shadow:0 0 9px var(--chisa-line-strong);
+}
+html.chisa-theme .composer-surface-chrome button:enabled:active {filter:brightness(.86)}
+html.chisa-theme .composer-surface-chrome button:is(:disabled,[aria-disabled="true"]) {filter:saturate(.45);box-shadow:none!important}
+html.chisa-theme .composer-surface-chrome [role="img"][aria-label*="%"] svg {filter:drop-shadow(0 0 3px var(--rim))}
+html.chisa-theme .composer-surface-chrome :is(textarea,input)::placeholder {color:var(--chisa-text-2)!important}
+
+html.chisa-theme .composer-surface-chrome [class*="_footer_"] button:focus-visible {outline:2px solid var(--chisa-gold)!important;outline-offset:2px}
+
+html.chisa-theme .composer-surface-chrome [class*="_footer_"] :is([data-composer-navigation-target="permissions"],[data-composer-navigation-target="reasoning"],button:has([class*="_ModelPickerTrigger"])) span {
+  border:0!important;
+  box-shadow:none!important;
+}
+
+html.chisa-theme .composer-surface-chrome :is(textarea,[contenteditable="true"]):focus-visible {
+  outline:none!important;
+}
+
+/* 11 Character components */
+/* 11 角色专属组件：角色专属装饰与组件。 */
+.chisa-theme .chisa-hero-kicker i,.chisa-identity [data-theme-part="identity-status"] {border-radius:0;transform:rotate(45deg)}
+.chisa-theme .chisa-message-assistant .chisa-markdown {border-left:3px double var(--chisa-accent)!important}
+.chisa-theme .chisa-message-user [data-user-message-bubble="true"] {border-right:3px solid var(--chisa-accent-2)!important}
+.chisa-theme .chisa-task-title {box-shadow:inset 3px 0 var(--chisa-accent)}
+.chisa-theme .chisa-output-panel>div>section>header {border-bottom:1px dashed var(--chisa-accent)!important}
+.chisa-theme aside [data-app-action-sidebar-thread-row]:hover {box-shadow:inset 2px 0 var(--chisa-accent)}
+.chisa-theme .chisa-home button:focus-visible {outline:2px solid var(--chisa-accent)}
+html:is([data-tessalume-motion="off"],[data-tessalume-motion="reduced"]) #tessalume-theme-root * {animation:none!important}
+.chisa-theme .chisa-output-panel,.chisa-theme .chisa-output-panel>div>section {background:transparent!important}
+.chisa-theme aside.app-shell-left-panel {text-shadow:0 0 2px var(--chisa-solid),0 1px 3px var(--chisa-solid)}
+.chisa-theme .chisa-sync-meter>span {display:flex;width:100%}
+html:is([data-tessalume-motion="off"],[data-tessalume-motion="reduced"]) #tessalume-theme-root *::before {animation:none!important}
+@media (prefers-reduced-motion:reduce) {
+  #tessalume-theme-root *::before {animation:none!important}
+}
+@media (max-width:1300px) {
+  .chisa-hero-copy h1 {font-size:clamp(30px,3.4vw,44px);margin:12px 0 8px}
+  .chisa-hero-copy>p {max-width:18em}
+}
+/* 12 Theme-only media behavior */
+/* 12 主题专属响应式与动效降级：尺寸适配与减少动效。 */
+html[data-tessalume-motion="off"].chisa-theme .composer-surface-chrome::before,
+html[data-tessalume-motion="off"].chisa-theme .composer-surface-chrome::after,
+html[data-tessalume-motion="reduced"].chisa-theme .composer-surface-chrome::before,
+html[data-tessalume-motion="reduced"].chisa-theme .composer-surface-chrome::after {animation:none}
+
+@media (prefers-reduced-motion:reduce) {
+  html.chisa-theme .composer-surface-chrome::before,
+  html.chisa-theme .composer-surface-chrome::after {animation:none!important}
+  #tessalume-theme-root[data-tessalume-template-version="1.0"] * {
+    animation:none!important;
+  }
+}
+
+/* 13 Character keyframes */
+/* 13 角色专属关键帧：主题动画时间轴。 */
+@keyframes chisa-sew {to{stroke-dashoffset:-54}}
+.chisa-counter {--snip:17deg}
+@keyframes chisa-snip {0%,68%,100%{transform:rotate(0)}82%{transform:rotate(var(--snip,-17deg))}}
+@keyframes chisa-stitches {0%,66%,100%{transform:scale(.82);opacity:.8}78%{transform:scale(1.08) rotate(20deg);color:var(--chisa-gold)}85%{transform:scale(.78,.64)}}
+@keyframes chisa-nap {50%{transform:translateY(-3px) rotate(-3deg)}}
+@keyframes chisa-blink {0%,80%,85%,100%{transform:scaleY(1)}83%{transform:scaleY(.08)}}
+@keyframes chisa-spool {to{background-position:center,24px center}}
+@keyframes chisa-glint {50%{opacity:.56}}
+
+@keyframes chisa-card-left {
+  0%,100% {
+    transform:translateY(0) rotate(1deg);
+  }
+
+  50% {
+    transform:translateY(-8px) rotate(-.4deg);
+  }
+}
+
+@keyframes chisa-card-secondary {
+  0%,100% {
+    transform:translate3d(0,-24px,0) rotate(-1deg);
+  }
+
+  50% {
+    transform:translate3d(-4px,14px,0) rotate(.8deg);
+  }
+}
+
+@keyframes chisa-card-primary {
+  0%,100% {
+    transform:translate3d(4px,14px,0) rotate(.8deg);
+  }
+
+  50% {
+    transform:translate3d(0,-24px,0) rotate(-1deg);
+  }
+}
+
+@keyframes chisa-filament {
+  0%,12% {
+    left:-36%;
+    opacity:0;
+  }
+
+  20%,72% {
+    opacity:1;
+  }
+
+  84%,100% {
+    left:112%;
+    opacity:0;
+  }
+}

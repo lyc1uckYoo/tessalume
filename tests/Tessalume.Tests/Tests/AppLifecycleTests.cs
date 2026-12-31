@@ -519,6 +519,10 @@ internal static partial class TestSuite
         Ensure(startupStart >= 0 && startupEnd > startupStart,
             "Quick-mode startup must remain a distinct testable block.");
         var startupBlock = source[startupStart..startupEnd];
+        Ensure(!startupBlock.Contains("_quickSwitchVisible", StringComparison.Ordinal) &&
+               startupBlock.Split("OpenQuickSwitchWindow();").Length == 3 &&
+               source.Contains("OpenQuickSwitchWindow(initialPosition:", StringComparison.Ordinal),
+            "Preview, onboarding and normal launches must open the switcher even after a manual close.");
         var loadStateIndex = startupBlock.IndexOf("var state = await _stateStore.LoadAsync();", StringComparison.Ordinal);
         var firstRunIndex = startupBlock.IndexOf("if (state is null && !_onboardingCompleted)", StringComparison.Ordinal);
         var onboardingIndex = startupBlock.IndexOf("FirstRunWindow.Show", StringComparison.Ordinal);

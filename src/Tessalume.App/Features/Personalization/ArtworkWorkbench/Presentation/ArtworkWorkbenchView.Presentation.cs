@@ -281,23 +281,24 @@ public partial class ArtworkWorkbenchView
     {
         if (SyncStatusText is null) return;
         _applyState = state;
-        (SyncStatusText.Text, SyncStatusDetailText.Text) = state switch
+        SyncStatusBadge.ToolTip = detail;
+        SyncStatusText.Text = state switch
         {
-            ArtworkApplyState.Loading => ("正在加载", detail),
-            ArtworkApplyState.Connected => ("已连接", detail),
-            ArtworkApplyState.Saving => ("正在保存", detail),
-            ArtworkApplyState.Pending => ("等待应用", detail),
-            ArtworkApplyState.Applying => ("正在应用", detail),
-            ArtworkApplyState.Applied => ("应用成功", detail),
-            ArtworkApplyState.SaveFailed => ("保存失败", detail),
-            ArtworkApplyState.PreviewFailed => ("预览失败", detail),
-            ArtworkApplyState.ImportFailed => ("导入失败", detail),
-            ArtworkApplyState.Failed => ("应用失败", detail),
-            _ => ("未连接", detail),
+            ArtworkApplyState.Loading => "正在加载",
+            ArtworkApplyState.Connected => "已连接",
+            ArtworkApplyState.Saving => "正在保存",
+            ArtworkApplyState.Pending => "等待应用",
+            ArtworkApplyState.Applying => "正在应用",
+            ArtworkApplyState.Applied => "应用成功",
+            ArtworkApplyState.SaveFailed => "保存失败",
+            ArtworkApplyState.PreviewFailed => "预览失败",
+            ArtworkApplyState.ImportFailed => "导入失败",
+            ArtworkApplyState.Failed => "应用失败",
+            _ => "未连接",
         };
         AutomationProperties.SetName(
             SyncStatusBadge,
-            $"工作台应用状态：{SyncStatusText.Text}，{SyncStatusDetailText.Text}");
+            $"工作台应用状态：{SyncStatusText.Text}，{detail}");
         var resource = state switch
         {
             ArtworkApplyState.Applied or ArtworkApplyState.Connected => "Positive",
@@ -343,9 +344,6 @@ public partial class ArtworkWorkbenchView
             InspectorScroller.MaxHeight = double.PositiveInfinity;
         }
 
-        SyncStatusDetailText.Visibility = width < 560
-            ? Visibility.Collapsed
-            : Visibility.Visible;
     }
 
     private void SetSelectionButton(Button button, bool active)

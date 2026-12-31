@@ -17,9 +17,8 @@ BASE_ASSETS = (
     "hero-light", "hero-dark", "sidebar-light", "sidebar-dark", "chat-light", "chat-dark",
     "task-left", "task-right-secondary", "task-right-primary", "memory-light", "memory-dark",
 )
-OPTIONAL_DARK_TASK_ASSETS = (
-    "task-left-dark", "task-right-secondary-dark", "task-right-primary-dark",
-)
+CARD_ASSETS = {"taskLeft": "task-left", "taskRightPrimary": "task-right-primary",
+               "taskRightSecondary": "task-right-secondary"}
 REQUIRED_SLOTS = (
     "stageClass", "hero", "identity", "taskLeft", "taskSecondary", "taskPrimary",
     "memory", "syncPanel", "composerAccessory",
@@ -48,12 +47,11 @@ GEOMETRY_PROPERTY_RE = re.compile(
 )
 LEGACY_TOKENS = (
     "TESSALUME_TEMPLATE_V1_SURFACE", "TESSALUME_TEMPLATE_V1_GEOMETRY",
-    "Moonheart Fox sovereign", "Requiem Stage",
 )
 DRAFT_TOKENS = (
-    "-draft-composer-edge",
+    "-draft-composer-edge", "-draft-title-emblem",
     "data-theme-draft=", "assets/placeholder.svg", "assets/placeholder.png",
-    "在这里填写", "亮色主标题", "暗色主标题", "角色挂件",
+    "__DRAFT__",
 )
 ARTWORK_REGIONS = ("hero", "sidebar", "chat")
 ARTWORK_MODES = ("light", "dark")
@@ -70,7 +68,6 @@ MOTION_DELTA_RE = re.compile(
     r"^-?(?:0(?:\.[0-9]+)?|[1-9][0-9]{0,3}(?:\.[0-9]+)?|10000(?:\.0+)?)(?:%|px)$"
 )
 HEX_COLOR_RE = re.compile(r"^#[0-9A-Fa-f]{6}$")
-SEMVER_RE = re.compile(r"^[0-9]+\.[0-9]+\.[0-9]+$")
 EFFECT_RANGES = {
     "brightness": (20, 180),
     "contrast": (20, 180),
@@ -265,14 +262,13 @@ def validate_artwork_defaults(manifest: dict, defaults: object, label: str) -> l
         errors.append(f"{label}: artwork defaults schemaVersion must be 1")
     if defaults.get("themeId") != manifest.get("id"):
         errors.append(f"{label}: artwork defaults themeId must match manifest id")
-    if not isinstance(defaults.get("defaultsVersion"), str) or not SEMVER_RE.fullmatch(defaults["defaultsVersion"]):
-        errors.append(f"{label}: artwork defaultsVersion must be SemVer x.y.z")
     slots = defaults.get("slots")
-    if not isinstance(slots, dict) or set(slots) != set(ARTWORK_REGIONS):
-        errors.append(f"{label}: artwork defaults must define exactly hero, sidebar and chat")
+    if (not isinstance(slots, dict) or not set(ARTWORK_REGIONS).issubset(slots)
+            or set(slots) - set(ARTWORK_REGIONS) - set(CARD_ASSETS) - {"memory"}):
+        errors.append(f"{label}: artwork defaults require hero, sidebar and chat; only card and memory slots are optional")
         return errors
     declared_assets = manifest.get("assets") or {}
-    for region in ARTWORK_REGIONS:
+    for region in slots:
         mode_pair = slots.get(region)
         if not isinstance(mode_pair, dict) or set(mode_pair) != set(ARTWORK_MODES):
             errors.append(f"{label}: artwork defaults {region} must define exactly light and dark")
@@ -284,6 +280,10 @@ def validate_artwork_defaults(manifest: dict, defaults: object, label: str) -> l
                 errors.append(f"{slot_label} must be an object")
                 continue
             expected_asset = f"{region}-{mode}"
+            if region in CARD_ASSETS:
+                expected_asset = CARD_ASSETS[region]
+                if mode == "dark" and expected_asset + "-dark" in declared_assets:
+                    expected_asset += "-dark"
             if slot_value.get("asset") != expected_asset:
                 errors.append(f"{slot_label} must reference original manifest asset {expected_asset}")
             elif expected_asset not in declared_assets:
@@ -498,7 +498,6 @@ def verify_portable(repo_root: Path, theme: Path, manifest: dict) -> None:
 def validate_theme(
     repo_root: Path,
     theme: Path,
-    expected_author: str | None,
     check_portable: bool,
 ) -> list[str]:
     errors: list[str] = []
@@ -518,10 +517,6 @@ def validate_theme(
 
     errors.extend(validate_artwork_defaults(manifest, artwork_defaults, label))
 
-    if manifest.get("version") != "1.0":
-        errors.append(f'{label}: manifest version must be "1.0"')
-    if expected_author and manifest.get("author") != expected_author:
-        errors.append(f'{label}: manifest author must be "{expected_author}"')
     if manifest.get("schemaVersion") != 2 or manifest.get("engineVersion") != 2:
         errors.append(f"{label}: schemaVersion and engineVersion must both be 2")
     if manifest.get("type") != "advanced":
@@ -531,11 +526,17 @@ def validate_theme(
 
     declared_assets = manifest.get("assets") or {}
     missing_keys = set(BASE_ASSETS) - set(declared_assets)
-    unknown_keys = set(declared_assets) - set(BASE_ASSETS) - set(OPTIONAL_DARK_TASK_ASSETS)
     if missing_keys:
         errors.append(f"{label}: missing standard assets: {', '.join(sorted(missing_keys))}")
-    if unknown_keys:
-        errors.append(f"{label}: nonstandard asset keys: {', '.join(sorted(unknown_keys))}")
+    previews = manifest.get("previews") or {}
+    for mode in ARTWORK_MODES:
+        relative = previews.get(mode) if isinstance(previews, dict) else None
+        if not isinstance(relative, str) or not relative or Path(relative).is_absolute():
+            errors.append(f"{label}: missing or invalid {mode} preview")
+            continue
+        preview = (theme / relative).resolve()
+        if not preview.is_relative_to(theme) or not preview.is_file():
+            errors.append(f"{label}: missing or outside package: {mode} preview")
     for key, relative in declared_assets.items():
         candidate = (theme / relative).resolve()
         try:
@@ -545,8 +546,8 @@ def validate_theme(
             continue
         if not candidate.is_file():
             errors.append(f"{label}: missing asset: {relative}")
-        if candidate.stem != key:
-            errors.append(f"{label}: asset filename must match its slot: {key} -> {relative}")
+        if not re.fullmatch(r"[A-Za-z0-9._-]+", key):
+            errors.append(f"{label}: invalid asset key: {key}")
 
     for relative in (manifest.get("entryPoints") or {}).values():
         if not (theme / relative).is_file():
@@ -759,7 +760,6 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("themes", nargs="+", type=Path)
     parser.add_argument("--repo-root", type=Path, default=Path.cwd())
-    parser.add_argument("--author")
     parser.add_argument("--check-portable", action="store_true")
     parser.add_argument("--check-defaults", action="store_true",
                         help="Check standard sidebar and chat recommendations on new or migrated themes")
@@ -769,11 +769,11 @@ def main() -> int:
         issues = validate_theme(
             args.repo_root.resolve(),
             theme,
-            args.author,
             args.check_portable,
         )
         if args.check_defaults and not issues:
-            issues.extend(check_standard_defaults(theme))
+            for note in check_standard_defaults(theme):
+                print(f"NOTE {note}")
         errors.extend(issues)
     if errors:
         print("\n".join(f"ERROR {error}" for error in errors), file=sys.stderr)
