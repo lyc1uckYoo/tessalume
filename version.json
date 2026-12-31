@@ -26,15 +26,15 @@
     ]
   },
   "compatibility": {
-    "tag_name": "compat-v3.0.17",
-    "html_url": "https://github.com/lyc1uckYoo/tessalume/releases/tag/compat-v3.0.17",
-    "body": "Tessalume 页面兼容规则 3.0.17。软件会自动校验并安装此小型补丁；不会替换用户主题、data 数据或 Codex 安装文件。",
+    "tag_name": "compat-v3.0.18",
+    "html_url": "https://github.com/lyc1uckYoo/tessalume/releases/tag/compat-v3.0.18",
+    "body": "Tessalume 页面兼容规则 3.0.18。软件会自动校验并安装此小型补丁；不会替换用户主题、data 数据或 Codex 安装文件。",
     "assets": [
       {
         "name": "Tessalume-Compatibility.zip",
-        "size": 35776,
-        "digest": "sha256:de2e79fd22a1f9e6bc43f7271a9f689c38e8636dd6bb8d8bfce71741400ca7b1",
-        "browser_download_url": "https://github.com/lyc1uckYoo/tessalume/releases/download/compat-v3.0.17/Tessalume-Compatibility.zip"
+        "size": 35871,
+        "digest": "sha256:6c22d887c175962eea32460009fef382b6f4994fc59aa08b3d27fb954179bf83",
+        "browser_download_url": "https://github.com/lyc1uckYoo/tessalume/releases/download/compat-v3.0.18/Tessalume-Compatibility.zip"
       }
     ]
   }
