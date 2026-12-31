@@ -1,27 +1,27 @@
 {
   "schemaVersion": 1,
   "application": {
-    "tag_name": "v2.5.0",
-    "html_url": "https://github.com/lyc1uckYoo/tessalume/releases/tag/v2.5.0",
-    "body": "- 全新首页与应用图标，统一工作台、设置、浮窗和弹窗的亮暗样式。\n- 默认内置爱弥斯、安娜、心和穗穗，首页记住上次选择。\n- 修复部分主题下载失败、点击闪退和小窗口文字截断。\r\n",
+    "tag_name": "v2.6.0",
+    "html_url": "https://github.com/lyc1uckYoo/tessalume/releases/tag/v2.6.0",
+    "body": "- 修复发送消息时用户气泡短暂闪橙的问题。\n- 新增长离、千咲主题，优化人物预览，支持在首页切换上一个和下一个主题。\n- 改进更新检查，移除宠物模块。\r\n",
     "assets": [
       {
-        "name": "Tessalume-2.4.0-to-2.5.0.delta",
-        "size": 14249494,
-        "digest": "sha256:1d7092720576679d493b4c11b0b7964007b2876a84e7592af848c8e305b2d32e",
-        "browser_download_url": "https://github.com/lyc1uckYoo/tessalume/releases/download/v2.5.0/Tessalume-2.4.0-to-2.5.0.delta"
+        "name": "Tessalume-2.5.0-to-2.6.0.delta",
+        "size": 7221740,
+        "digest": "sha256:619cd39d27fe653d1fa0f940c26bbc75051ba096d2fbbb9418e7401a7c234497",
+        "browser_download_url": "https://github.com/lyc1uckYoo/tessalume/releases/download/v2.6.0/Tessalume-2.5.0-to-2.6.0.delta"
       },
       {
         "name": "Tessalume.exe",
-        "size": 134212753,
-        "digest": "sha256:c3f8de30b142da52fb08340bf9cd4da48bcc1bc47a4c68885bc416122d5557d5",
-        "browser_download_url": "https://github.com/lyc1uckYoo/tessalume/releases/download/v2.5.0/Tessalume.exe"
+        "size": 92467390,
+        "digest": "sha256:8c5c42bce645e70ccfe4a5b49d52cea06ddadefbd85675170fdf075c091e826b",
+        "browser_download_url": "https://github.com/lyc1uckYoo/tessalume/releases/download/v2.6.0/Tessalume.exe"
       },
       {
         "name": "Tessalume.update.json",
-        "size": 573,
-        "digest": "sha256:07095265af263b2d9952979fb51569ebfb599c1b6584e2e350a0c5ce7da6a430",
-        "browser_download_url": "https://github.com/lyc1uckYoo/tessalume/releases/download/v2.5.0/Tessalume.update.json"
+        "size": 571,
+        "digest": "sha256:646bab5663e7b87d5440f600dd882652dca7bb9c5c989f4f323846087fa2e51f",
+        "browser_download_url": "https://github.com/lyc1uckYoo/tessalume/releases/download/v2.6.0/Tessalume.update.json"
       }
     ]
   },
