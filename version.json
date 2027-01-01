@@ -1,27 +1,27 @@
 {
   "schemaVersion": 1,
   "application": {
-    "tag_name": "v2.6.0",
-    "html_url": "https://github.com/lyc1uckYoo/tessalume/releases/tag/v2.6.0",
-    "body": "- 修复发送消息时用户气泡短暂闪橙的问题。\n- 新增长离、千咲主题，优化人物预览，支持在首页切换上一个和下一个主题。\n- 改进更新检查，移除宠物模块。\r\n",
+    "tag_name": "v2.6.1",
+    "html_url": "https://github.com/lyc1uckYoo/tessalume/releases/tag/v2.6.1",
+    "body": "- 新增「哀莫西什 · 我走向我」，随软件内置，无需单独下载。\r\n",
     "assets": [
       {
-        "name": "Tessalume-2.5.0-to-2.6.0.delta",
-        "size": 7221740,
-        "digest": "sha256:619cd39d27fe653d1fa0f940c26bbc75051ba096d2fbbb9418e7401a7c234497",
-        "browser_download_url": "https://github.com/lyc1uckYoo/tessalume/releases/download/v2.6.0/Tessalume-2.5.0-to-2.6.0.delta"
+        "name": "Tessalume-2.6.0-to-2.6.1.delta",
+        "size": 5610770,
+        "digest": "sha256:c1a4f602d82dcbbf02863eea20077fe7ec8b47928d45d0f2121fd310d925233a",
+        "browser_download_url": "https://github.com/lyc1uckYoo/tessalume/releases/download/v2.6.1/Tessalume-2.6.0-to-2.6.1.delta"
       },
       {
         "name": "Tessalume.exe",
-        "size": 92467390,
-        "digest": "sha256:8c5c42bce645e70ccfe4a5b49d52cea06ddadefbd85675170fdf075c091e826b",
-        "browser_download_url": "https://github.com/lyc1uckYoo/tessalume/releases/download/v2.6.0/Tessalume.exe"
+        "size": 97262278,
+        "digest": "sha256:967744eda0095e4d34ffac4be202b010c85b8ae99654bd6f2b4cf5a5cd72c863",
+        "browser_download_url": "https://github.com/lyc1uckYoo/tessalume/releases/download/v2.6.1/Tessalume.exe"
       },
       {
         "name": "Tessalume.update.json",
         "size": 571,
-        "digest": "sha256:646bab5663e7b87d5440f600dd882652dca7bb9c5c989f4f323846087fa2e51f",
-        "browser_download_url": "https://github.com/lyc1uckYoo/tessalume/releases/download/v2.6.0/Tessalume.update.json"
+        "digest": "sha256:9696b113360ca10fb54dcced56284edd722cde632b491b7ced25cbd6b5e4e81b",
+        "browser_download_url": "https://github.com/lyc1uckYoo/tessalume/releases/download/v2.6.1/Tessalume.update.json"
       }
     ]
   },
