@@ -1,0 +1,482 @@
+{
+  "$schema": "../../schemas/theme-artwork-defaults-v1.schema.json",
+  "schemaVersion": 1,
+  "themeId": "amoshi.mobius-dawn",
+  "slots": {
+    "hero": {
+      "light": {
+        "asset": "hero-light",
+        "placement": {
+          "size": {
+            "width": "cover",
+            "height": "auto"
+          },
+          "position": {
+            "x": "65%",
+            "y": "0%"
+          },
+          "scale": 1,
+          "origin": {
+            "x": "50%",
+            "y": "50%"
+          },
+          "mirrorX": false,
+          "mirrorY": false
+        },
+        "effects": {
+          "brightness": 100,
+          "contrast": 100,
+          "saturation": 100,
+          "opacity": 100,
+          "grayscale": 0,
+          "hueRotate": 0,
+          "blur": 0,
+          "blendMode": "normal",
+          "overlay": {
+            "color": "#000000",
+            "opacity": 0
+          },
+          "gradientVeil": {
+            "enabled": true,
+            "strength": 65,
+            "layers": [
+              {
+                "directionDeg": 90,
+                "start": 0,
+                "end": 100,
+                "stops": [
+                  {
+                    "position": 0,
+                    "opacity": 92,
+                    "color": "#f4fbff"
+                  },
+                  {
+                    "position": 27,
+                    "opacity": 74,
+                    "color": "#f4fbff"
+                  },
+                  {
+                    "position": 55,
+                    "opacity": 0,
+                    "color": "#f4fbff"
+                  },
+                  {
+                    "position": 100,
+                    "opacity": 0,
+                    "color": "#f4fbff"
+                  }
+                ]
+              }
+            ]
+          },
+          "vignette": 0,
+          "readabilityVeil": {
+            "enabled": false,
+            "color": "#000000",
+            "opacity": 0,
+            "directionDeg": 90,
+            "rangeStart": 0,
+            "rangeEnd": 100
+          }
+        },
+        "motion": {
+          "mode": "none"
+        }
+      },
+      "dark": {
+        "asset": "hero-dark",
+        "placement": {
+          "size": {
+            "width": "cover",
+            "height": "auto"
+          },
+          "position": {
+            "x": "73%",
+            "y": "0%"
+          },
+          "scale": 1,
+          "origin": {
+            "x": "50%",
+            "y": "50%"
+          },
+          "mirrorX": false,
+          "mirrorY": false
+        },
+        "effects": {
+          "brightness": 100,
+          "contrast": 100,
+          "saturation": 100,
+          "opacity": 100,
+          "grayscale": 0,
+          "hueRotate": 0,
+          "blur": 0,
+          "blendMode": "normal",
+          "overlay": {
+            "color": "#000000",
+            "opacity": 0
+          },
+          "gradientVeil": {
+            "enabled": true,
+            "strength": 65,
+            "layers": [
+              {
+                "directionDeg": 90,
+                "start": 0,
+                "end": 100,
+                "stops": [
+                  {
+                    "position": 0,
+                    "opacity": 92,
+                    "color": "#06132e"
+                  },
+                  {
+                    "position": 27,
+                    "opacity": 74,
+                    "color": "#06132e"
+                  },
+                  {
+                    "position": 55,
+                    "opacity": 0,
+                    "color": "#06132e"
+                  },
+                  {
+                    "position": 100,
+                    "opacity": 0,
+                    "color": "#06132e"
+                  }
+                ]
+              }
+            ]
+          },
+          "vignette": 0,
+          "readabilityVeil": {
+            "enabled": false,
+            "color": "#000000",
+            "opacity": 0,
+            "directionDeg": 90,
+            "rangeStart": 0,
+            "rangeEnd": 100
+          }
+        },
+        "motion": {
+          "mode": "none"
+        }
+      }
+    },
+    "sidebar": {
+      "light": {
+        "asset": "sidebar-light",
+        "placement": {
+          "size": {
+            "width": "160.85553230769239%",
+            "height": "auto"
+          },
+          "position": {
+            "x": "53.268044021914086%",
+            "y": "-72.50325382830644px"
+          },
+          "scale": 1,
+          "origin": {
+            "x": "center",
+            "y": "center"
+          },
+          "mirrorX": false,
+          "mirrorY": false
+        },
+        "effects": {
+          "brightness": 100,
+          "contrast": 100,
+          "saturation": 100,
+          "opacity": 100,
+          "grayscale": 0,
+          "hueRotate": 0,
+          "blur": 0,
+          "blendMode": "normal",
+          "overlay": {
+            "color": "#000000",
+            "opacity": 0
+          },
+          "gradientVeil": {
+            "enabled": true,
+            "strength": 85,
+            "layers": [
+              {
+                "directionDeg": 90,
+                "start": 0,
+                "end": 100,
+                "stops": [
+                  {
+                    "position": 0,
+                    "opacity": 34,
+                    "color": "#f4fbff"
+                  },
+                  {
+                    "position": 50,
+                    "opacity": 15,
+                    "color": "#f4fbff"
+                  },
+                  {
+                    "position": 100,
+                    "opacity": 30,
+                    "color": "#f4fbff"
+                  }
+                ]
+              }
+            ]
+          },
+          "vignette": 0,
+          "readabilityVeil": {
+            "enabled": false,
+            "color": "#000000",
+            "opacity": 0,
+            "directionDeg": 90,
+            "rangeStart": 0,
+            "rangeEnd": 100
+          }
+        },
+        "motion": {
+          "mode": "none"
+        }
+      },
+      "dark": {
+        "asset": "sidebar-dark",
+        "placement": {
+          "size": {
+            "width": "148.94030769230773%",
+            "height": "auto"
+          },
+          "position": {
+            "x": "22.089789215832845%",
+            "y": "-70.07403062645069px"
+          },
+          "scale": 1,
+          "origin": {
+            "x": "center",
+            "y": "center"
+          },
+          "mirrorX": false,
+          "mirrorY": false
+        },
+        "effects": {
+          "brightness": 100,
+          "contrast": 100,
+          "saturation": 100,
+          "opacity": 100,
+          "grayscale": 0,
+          "hueRotate": 0,
+          "blur": 0,
+          "blendMode": "normal",
+          "overlay": {
+            "color": "#000000",
+            "opacity": 0
+          },
+          "gradientVeil": {
+            "enabled": true,
+            "strength": 85,
+            "layers": [
+              {
+                "directionDeg": 90,
+                "start": 0,
+                "end": 100,
+                "stops": [
+                  {
+                    "position": 0,
+                    "opacity": 34,
+                    "color": "#06132e"
+                  },
+                  {
+                    "position": 50,
+                    "opacity": 15,
+                    "color": "#06132e"
+                  },
+                  {
+                    "position": 100,
+                    "opacity": 30,
+                    "color": "#06132e"
+                  }
+                ]
+              }
+            ]
+          },
+          "vignette": 0,
+          "readabilityVeil": {
+            "enabled": false,
+            "color": "#000000",
+            "opacity": 0,
+            "directionDeg": 90,
+            "rangeStart": 0,
+            "rangeEnd": 100
+          }
+        },
+        "motion": {
+          "mode": "none"
+        }
+      }
+    },
+    "chat": {
+      "light": {
+        "asset": "chat-light",
+        "placement": {
+          "size": {
+            "width": "cover",
+            "height": "auto"
+          },
+          "position": {
+            "x": "1.0568877407760886%",
+            "y": "47.192513368984066%"
+          },
+          "scale": 1.0800000000000003,
+          "origin": {
+            "x": "1.0568877407760886%",
+            "y": "47.192513368984066%"
+          },
+          "mirrorX": false,
+          "mirrorY": false
+        },
+        "effects": {
+          "brightness": 100,
+          "contrast": 100,
+          "saturation": 100,
+          "opacity": 100,
+          "grayscale": 0,
+          "hueRotate": 0,
+          "blur": 0,
+          "blendMode": "normal",
+          "overlay": {
+            "color": "#000000",
+            "opacity": 0
+          },
+          "gradientVeil": {
+            "enabled": true,
+            "strength": 65,
+            "layers": [
+              {
+                "directionDeg": 90,
+                "start": 0,
+                "end": 100,
+                "stops": [
+                  {
+                    "position": 0,
+                    "opacity": 22,
+                    "color": "#f4fbff"
+                  },
+                  {
+                    "position": 24,
+                    "opacity": 42,
+                    "color": "#f4fbff"
+                  },
+                  {
+                    "position": 39,
+                    "opacity": 94,
+                    "color": "#f4fbff"
+                  },
+                  {
+                    "position": 75,
+                    "opacity": 85,
+                    "color": "#f4fbff"
+                  },
+                  {
+                    "position": 100,
+                    "opacity": 42,
+                    "color": "#f4fbff"
+                  }
+                ]
+              }
+            ]
+          },
+          "vignette": 0,
+          "readabilityVeil": {
+            "enabled": false,
+            "color": "#000000",
+            "opacity": 0,
+            "directionDeg": 90,
+            "rangeStart": 0,
+            "rangeEnd": 100
+          }
+        },
+        "motion": {
+          "mode": "none"
+        }
+      },
+      "dark": {
+        "asset": "chat-dark",
+        "placement": {
+          "size": {
+            "width": "cover",
+            "height": "auto"
+          },
+          "position": {
+            "x": "100%",
+            "y": "60.45608802961733%"
+          },
+          "scale": 1.166400000000001,
+          "origin": {
+            "x": "100%",
+            "y": "60.45608802961733%"
+          },
+          "mirrorX": false,
+          "mirrorY": false
+        },
+        "effects": {
+          "brightness": 100,
+          "contrast": 100,
+          "saturation": 100,
+          "opacity": 100,
+          "grayscale": 0,
+          "hueRotate": 0,
+          "blur": 0,
+          "blendMode": "normal",
+          "overlay": {
+            "color": "#000000",
+            "opacity": 0
+          },
+          "gradientVeil": {
+            "enabled": true,
+            "strength": 88,
+            "layers": [
+              {
+                "directionDeg": 90,
+                "start": 0,
+                "end": 100,
+                "stops": [
+                  {
+                    "position": 0,
+                    "opacity": 25,
+                    "color": "#06132e"
+                  },
+                  {
+                    "position": 56,
+                    "opacity": 46,
+                    "color": "#06132e"
+                  },
+                  {
+                    "position": 80,
+                    "opacity": 24,
+                    "color": "#06132e"
+                  },
+                  {
+                    "position": 100,
+                    "opacity": 40,
+                    "color": "#06132e"
+                  }
+                ]
+              }
+            ]
+          },
+          "vignette": 0,
+          "readabilityVeil": {
+            "enabled": false,
+            "color": "#000000",
+            "opacity": 0,
+            "directionDeg": 90,
+            "rangeStart": 0,
+            "rangeEnd": 100
+          }
+        },
+        "motion": {
+          "mode": "none"
+        }
+      }
+    }
+  }
+}

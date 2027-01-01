@@ -1,0 +1,74 @@
+{
+  "$schema": "../../schemas/theme-manifest-v2.schema.json",
+  "schemaVersion": 2,
+  "id": "amoshi.mobius-dawn",
+  "name": "哀莫西什 · 我走向我",
+  "description": "哀莫西什第一形态 · 先导篇。循晶弦走过云海与星湖，见证荒原初明。",
+  "engineVersion": 2,
+  "type": "advanced",
+  "template": {
+    "id": "flagship",
+    "version": "1.0",
+    "style": "shared"
+  },
+  "capabilities": {
+    "light": true,
+    "dark": true
+  },
+  "entryPoints": {
+    "css": "skin.css",
+    "script": "theme.js",
+    "artworkDefaults": "artwork-defaults.json"
+  },
+  "previews": {
+    "light": "assets/hero-light.png",
+    "dark": "assets/hero-dark.png"
+  },
+  "assets": {
+    "hero-light": "assets/hero-light.png",
+    "hero-dark": "assets/hero-dark.png",
+    "sidebar-light": "assets/sidebar-light.png",
+    "sidebar-dark": "assets/sidebar-dark.png",
+    "chat-light": "assets/chat-light.png",
+    "chat-dark": "assets/chat-dark.png",
+    "task-left": "assets/task-left.png",
+    "task-right-secondary": "assets/task-right-secondary.png",
+    "task-right-primary": "assets/task-right-primary.png",
+    "memory-light": "assets/memory-light.png",
+    "memory-dark": "assets/memory-dark.png",
+    "task-left-dark": "assets/task-left-dark.png",
+    "task-right-secondary-dark": "assets/task-right-secondary-dark.png",
+    "task-right-primary-dark": "assets/task-right-primary-dark.png"
+  },
+  "config": {
+    "title": "哀莫西什",
+    "status": "MÖBIUS · 冷凝",
+    "subtitle": "我目睹，荒原走向文明，我走向我。",
+    "kickerLight": "MÖBIUS  /  DAWN",
+    "kickerDark": "MÖBIUS  /  NOCTURNE",
+    "headingLight": "荒原",
+    "headingLightAccent": "初光",
+    "headingDark": "无限",
+    "headingDarkAccent": "归途",
+    "motionLabel": "折光沿莫比乌斯晶带回旋",
+    "noteLabel": "共鸣者",
+    "noteLight": "哀莫西什 · 晨曦",
+    "noteDark": "哀莫西什 · 星海",
+    "leftCardTitle": "潮汐来信",
+    "leftCardMeta": "TIDE  /  01",
+    "secondaryCardTitle": "静听",
+    "secondaryCardMeta": "ECHO  /  02",
+    "primaryCardTitle": "成为新我",
+    "primaryCardMeta": "SELF  /  03",
+    "memoryLabel": "PRISM  /  MEMORY",
+    "syncLabel": "MÖBIUS",
+    "syncTitle": "相位共鸣",
+    "syncStateLabel": "RESONANCE",
+    "syncState": "晶弦",
+    "pinnedSection": "星标",
+    "projectSection": "项目"
+  },
+  "compatibility": {
+    "petOverlay": false
+  }
+}
