@@ -37,5 +37,247 @@
         "browser_download_url": "https://github.com/lyc1uckYoo/tessalume/releases/download/compat-v3.0.18/Tessalume-Compatibility.zip"
       }
     ]
-  }
+  },
+  "history": [
+    {
+      "tag_name": "v2.6.0",
+      "html_url": "https://github.com/lyc1uckYoo/tessalume/releases/tag/v2.6.0",
+      "assets": [
+        {
+          "name": "Tessalume-2.5.0-to-2.6.0.delta",
+          "size": 7221740,
+          "digest": "sha256:619cd39d27fe653d1fa0f940c26bbc75051ba096d2fbbb9418e7401a7c234497",
+          "browser_download_url": "https://github.com/lyc1uckYoo/tessalume/releases/download/v2.6.0/Tessalume-2.5.0-to-2.6.0.delta"
+        },
+        {
+          "name": "Tessalume.exe",
+          "size": 92467390,
+          "digest": "sha256:8c5c42bce645e70ccfe4a5b49d52cea06ddadefbd85675170fdf075c091e826b",
+          "browser_download_url": "https://github.com/lyc1uckYoo/tessalume/releases/download/v2.6.0/Tessalume.exe"
+        },
+        {
+          "name": "Tessalume.update.json",
+          "size": 571,
+          "digest": "sha256:646bab5663e7b87d5440f600dd882652dca7bb9c5c989f4f323846087fa2e51f",
+          "browser_download_url": "https://github.com/lyc1uckYoo/tessalume/releases/download/v2.6.0/Tessalume.update.json"
+        }
+      ]
+    },
+    {
+      "tag_name": "v2.5.0",
+      "html_url": "https://github.com/lyc1uckYoo/tessalume/releases/tag/v2.5.0",
+      "assets": [
+        {
+          "name": "Tessalume-2.4.0-to-2.5.0.delta",
+          "size": 14249494,
+          "digest": "sha256:1d7092720576679d493b4c11b0b7964007b2876a84e7592af848c8e305b2d32e",
+          "browser_download_url": "https://github.com/lyc1uckYoo/tessalume/releases/download/v2.5.0/Tessalume-2.4.0-to-2.5.0.delta"
+        },
+        {
+          "name": "Tessalume.exe",
+          "size": 134212753,
+          "digest": "sha256:c3f8de30b142da52fb08340bf9cd4da48bcc1bc47a4c68885bc416122d5557d5",
+          "browser_download_url": "https://github.com/lyc1uckYoo/tessalume/releases/download/v2.5.0/Tessalume.exe"
+        },
+        {
+          "name": "Tessalume.update.json",
+          "size": 573,
+          "digest": "sha256:07095265af263b2d9952979fb51569ebfb599c1b6584e2e350a0c5ce7da6a430",
+          "browser_download_url": "https://github.com/lyc1uckYoo/tessalume/releases/download/v2.5.0/Tessalume.update.json"
+        }
+      ]
+    },
+    {
+      "tag_name": "v2.4.0",
+      "html_url": "https://github.com/lyc1uckYoo/tessalume/releases/tag/v2.4.0",
+      "assets": [
+        {
+          "name": "Tessalume-2.3.0-to-2.4.0.delta",
+          "size": 4118595,
+          "digest": "sha256:53a858b77eca05585095dbb1b3e7b0b4dabaa698968084faadfd082c0eb303e8",
+          "browser_download_url": "https://github.com/lyc1uckYoo/tessalume/releases/download/v2.4.0/Tessalume-2.3.0-to-2.4.0.delta"
+        },
+        {
+          "name": "Tessalume.exe",
+          "size": 123049619,
+          "digest": "sha256:4a5b563dc8e303cd6ff5ed7c55953063fa1a057429f0f93d58ae4c8cd20cb9ed",
+          "browser_download_url": "https://github.com/lyc1uckYoo/tessalume/releases/download/v2.4.0/Tessalume.exe"
+        },
+        {
+          "name": "Tessalume.update.json",
+          "size": 572,
+          "digest": "sha256:59489dc0cab1dc8d4a4079c41cf968e6e1b5af67e106b0b1af5fe4ecb12fbeee",
+          "browser_download_url": "https://github.com/lyc1uckYoo/tessalume/releases/download/v2.4.0/Tessalume.update.json"
+        }
+      ]
+    },
+    {
+      "tag_name": "v2.3.0",
+      "html_url": "https://github.com/lyc1uckYoo/tessalume/releases/tag/v2.3.0",
+      "assets": [
+        {
+          "name": "Tessalume-2.2.3-to-2.3.0.delta",
+          "size": 9727642,
+          "digest": "sha256:cefb4b04f18d24ab88ae0b30952584ad3afba3520d1ff1562c763bcb4874eb70",
+          "browser_download_url": "https://github.com/lyc1uckYoo/tessalume/releases/download/v2.3.0/Tessalume-2.2.3-to-2.3.0.delta"
+        },
+        {
+          "name": "Tessalume.exe",
+          "size": 174648346,
+          "digest": "sha256:8c3f6d24a52210268e324169a356a8db9831419f77e31199dcc0febec264d718",
+          "browser_download_url": "https://github.com/lyc1uckYoo/tessalume/releases/download/v2.3.0/Tessalume.exe"
+        },
+        {
+          "name": "Tessalume.update.json",
+          "size": 572,
+          "digest": "sha256:a45296ef1d457f0e0163aa41a7f14e852b28853306f80479e3447aeaf7486939",
+          "browser_download_url": "https://github.com/lyc1uckYoo/tessalume/releases/download/v2.3.0/Tessalume.update.json"
+        }
+      ]
+    },
+    {
+      "tag_name": "v2.2.3",
+      "html_url": "https://github.com/lyc1uckYoo/tessalume/releases/tag/v2.2.3",
+      "assets": [
+        {
+          "name": "Tessalume-2.2.2-to-2.2.3.delta",
+          "size": 922659,
+          "digest": "sha256:4811ff20928d68e1f37516706d9573073b90868d5e3b921a0a2707825d4390f8",
+          "browser_download_url": "https://github.com/lyc1uckYoo/tessalume/releases/download/v2.2.3/Tessalume-2.2.2-to-2.2.3.delta"
+        },
+        {
+          "name": "Tessalume.exe",
+          "size": 167137803,
+          "digest": "sha256:885eaca5ffee6073ed2a1bf3741add2e4c7e55d857caa0afeb6ad41b9b59e799",
+          "browser_download_url": "https://github.com/lyc1uckYoo/tessalume/releases/download/v2.2.3/Tessalume.exe"
+        },
+        {
+          "name": "Tessalume.update.json",
+          "size": 571,
+          "digest": "sha256:856c8ae1776133d10091747dda684dd497ecd6b51b14f2ea6223ec410c1a9370",
+          "browser_download_url": "https://github.com/lyc1uckYoo/tessalume/releases/download/v2.2.3/Tessalume.update.json"
+        }
+      ]
+    },
+    {
+      "tag_name": "v2.2.2",
+      "html_url": "https://github.com/lyc1uckYoo/tessalume/releases/tag/v2.2.2",
+      "assets": [
+        {
+          "name": "Tessalume-2.2.0-to-2.2.2.delta",
+          "size": 805796,
+          "digest": "sha256:f5bde754c291f191205a50fb5b10180a9383e74839872f282265ef4bfe1c36ee",
+          "browser_download_url": "https://github.com/lyc1uckYoo/tessalume/releases/download/v2.2.2/Tessalume-2.2.0-to-2.2.2.delta"
+        },
+        {
+          "name": "Tessalume.exe",
+          "size": 167135628,
+          "digest": "sha256:de06408c7922a429142ea9a37fd7a7de325aa604b26d3ed932b26f30df1dcba1",
+          "browser_download_url": "https://github.com/lyc1uckYoo/tessalume/releases/download/v2.2.2/Tessalume.exe"
+        },
+        {
+          "name": "Tessalume.update.json",
+          "size": 571,
+          "digest": "sha256:2cea9dc5902869b79bfa0747d516f4cfbebc64914b9ca3a8a4f26092279cc6c4",
+          "browser_download_url": "https://github.com/lyc1uckYoo/tessalume/releases/download/v2.2.2/Tessalume.update.json"
+        }
+      ]
+    },
+    {
+      "tag_name": "v2.2.0",
+      "html_url": "https://github.com/lyc1uckYoo/tessalume/releases/tag/v2.2.0",
+      "assets": [
+        {
+          "name": "Tessalume-2.1.3-to-2.2.0.delta",
+          "size": 17359424,
+          "digest": "sha256:6620a47a172d8149156df62abb48ac4645aadd60475b811dd4e49336519877ac",
+          "browser_download_url": "https://github.com/lyc1uckYoo/tessalume/releases/download/v2.2.0/Tessalume-2.1.3-to-2.2.0.delta"
+        },
+        {
+          "name": "Tessalume.exe",
+          "size": 167125136,
+          "digest": "sha256:9aeb0979cb396a12a642a8d24cb741cfe8bdc9018fd4550ee151d363c78d8cdd",
+          "browser_download_url": "https://github.com/lyc1uckYoo/tessalume/releases/download/v2.2.0/Tessalume.exe"
+        },
+        {
+          "name": "Tessalume.update.json",
+          "size": 573,
+          "digest": "sha256:c9eded256b0a06e6147c22f7b0e3438bed110f2cd4dc7c24315229aa7732e539",
+          "browser_download_url": "https://github.com/lyc1uckYoo/tessalume/releases/download/v2.2.0/Tessalume.update.json"
+        }
+      ]
+    },
+    {
+      "tag_name": "v2.1.3",
+      "html_url": "https://github.com/lyc1uckYoo/tessalume/releases/tag/v2.1.3",
+      "assets": [
+        {
+          "name": "Tessalume-2.1.2-to-2.1.3.delta",
+          "size": 1555759,
+          "digest": "sha256:93c3b8ac16231946dcf990a55f36e6a9cf2c402bac3ec46e45c9030b380f6b55",
+          "browser_download_url": "https://github.com/lyc1uckYoo/tessalume/releases/download/v2.1.3/Tessalume-2.1.2-to-2.1.3.delta"
+        },
+        {
+          "name": "Tessalume.exe",
+          "size": 151550457,
+          "digest": "sha256:cf5752cf2c6b7ddd3ae9f196b01a377fb4a1ac1f44f2d58e881fb861599beb81",
+          "browser_download_url": "https://github.com/lyc1uckYoo/tessalume/releases/download/v2.1.3/Tessalume.exe"
+        },
+        {
+          "name": "Tessalume.update.json",
+          "size": 572,
+          "digest": "sha256:dd4380a900f87bbb92531f9e2b81f4bfa655805d2587a0a1a21308c55a56728a",
+          "browser_download_url": "https://github.com/lyc1uckYoo/tessalume/releases/download/v2.1.3/Tessalume.update.json"
+        }
+      ]
+    },
+    {
+      "tag_name": "v2.1.2",
+      "html_url": "https://github.com/lyc1uckYoo/tessalume/releases/tag/v2.1.2",
+      "assets": [
+        {
+          "name": "Tessalume-2.1.1-to-2.1.2.delta",
+          "size": 1603516,
+          "digest": "sha256:e568eb07dac0aa8317844ea7fb878ac9795974d9f2d6af74a28f9979e6b0236a",
+          "browser_download_url": "https://github.com/lyc1uckYoo/tessalume/releases/download/v2.1.2/Tessalume-2.1.1-to-2.1.2.delta"
+        },
+        {
+          "name": "Tessalume.exe",
+          "size": 151516632,
+          "digest": "sha256:f6857f125d6b0925a949dac7dd8298435eae86102b0564f7ce22fd32bc155f5e",
+          "browser_download_url": "https://github.com/lyc1uckYoo/tessalume/releases/download/v2.1.2/Tessalume.exe"
+        },
+        {
+          "name": "Tessalume.update.json",
+          "size": 572,
+          "digest": "sha256:962317a2d4206b27f6b70601c142d5fa97915a3fc00279ef28f76ccd58309e63",
+          "browser_download_url": "https://github.com/lyc1uckYoo/tessalume/releases/download/v2.1.2/Tessalume.update.json"
+        }
+      ]
+    },
+    {
+      "tag_name": "v2.1.1",
+      "html_url": "https://github.com/lyc1uckYoo/tessalume/releases/tag/v2.1.1",
+      "assets": [
+        {
+          "name": "Tessalume-2.1.0-to-2.1.1.delta",
+          "size": 33171682,
+          "digest": "sha256:91a74768438d2105f70ce6e3617cf195f61c4365f9796739e0b9dc167add765f",
+          "browser_download_url": "https://github.com/lyc1uckYoo/tessalume/releases/download/v2.1.1/Tessalume-2.1.0-to-2.1.1.delta"
+        },
+        {
+          "name": "Tessalume.exe",
+          "size": 151512024,
+          "digest": "sha256:aafe0c93c797e0bfcd432877f98d42fec0f14815e5f09a6203905e7f348aacf4",
+          "browser_download_url": "https://github.com/lyc1uckYoo/tessalume/releases/download/v2.1.1/Tessalume.exe"
+        },
+        {
+          "name": "Tessalume.update.json",
+          "size": 573,
+          "digest": "sha256:1a0fdc7aab8141d913da8489b1c175de13ac229acc4702f3ec736197cfeef37e",
+          "browser_download_url": "https://github.com/lyc1uckYoo/tessalume/releases/download/v2.1.1/Tessalume.update.json"
+        }
+      ]
+    }
+  ]
 }

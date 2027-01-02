@@ -372,6 +372,7 @@ internal static partial class TestSuite
             ("static update feed shares discovery and falls back safely", StaticUpdateFeedAsync),
             ("release updater checks downloads and verifies SHA-256", ReleaseUpdaterChecksAndDownloadsAsync),
             ("release updater applies verified deltas with full fallback", ReleaseUpdaterUsesVerifiedDeltaAndFallsBackAsync),
+            ("cross-version delta selection, cancellation and fallback", CrossVersionDeltasAsync),
             ("incremental update packs are deterministic and exact", DeltaUpdatePackIsDeterministicAndExactAsync),
             ("compatibility updater discovers dedicated verified packs", CompatibilityUpdaterFindsDedicatedVerifiedPacksAsync),
             ("compatibility updater paginates and ignores prereleases", CompatibilityUpdaterPaginatesAndIgnoresPrereleasesAsync),

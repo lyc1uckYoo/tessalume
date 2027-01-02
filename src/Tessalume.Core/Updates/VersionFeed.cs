@@ -5,6 +5,8 @@ namespace Tessalume.Core.Updates;
 
 public sealed record VersionFeed(JsonElement Application, JsonElement Compatibility)
 {
+    public IReadOnlyList<JsonElement> History { get; init; } = [];
+
     private static readonly HttpClient Client = new() { MaxResponseContentBufferSize = 512 * 1024 };
 
     public static async Task<VersionFeed?> LoadAsync(
@@ -60,7 +62,13 @@ public sealed record VersionFeed(JsonElement Application, JsonElement Compatibil
             !Valid(app, "v", "Tessalume.exe") ||
             !Valid(pack, "compat-v", CompatibilityUpdateClient.ArchiveAssetName))
             return null;
-        return new(app.Clone(), pack.Clone());
+        var history = new List<JsonElement>();
+        if (root.TryGetProperty("history", out var items) && items.ValueKind == JsonValueKind.Array)
+        {
+            foreach (var item in items.EnumerateArray())
+                if (Valid(item, "v", "Tessalume.exe")) history.Add(item.Clone());
+        }
+        return new(app.Clone(), pack.Clone()) { History = history };
 
         bool Valid(JsonElement release, string prefix, string required)
         {

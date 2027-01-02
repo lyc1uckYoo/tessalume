@@ -15,10 +15,14 @@ public sealed record ReleaseUpdate(
     long DownloadSize,
     string Sha256)
 {
-    public ReleaseDeltaAsset? Delta { get; init; }
+    public IReadOnlyList<DeltaStep> Steps { get; init; } = [];
+    public string? FullDownloadReason { get; init; }
+    public ReleaseDeltaAsset? Delta => Steps.Count == 0 ? null : Steps[0].Asset;
     public bool UsesDelta => Delta is not null;
-    public long PreferredDownloadSize => Delta?.DownloadSize ?? DownloadSize;
+    public long PreferredDownloadSize => UsesDelta ? Steps.Sum(step => step.Asset.DownloadSize) : DownloadSize;
 }
+
+public sealed record DeltaStep(ReleaseDeltaAsset Asset, string Version, long Size, string Sha256);
 
 public enum UpdateDownloadPhase
 {
@@ -31,7 +35,10 @@ public enum UpdateDownloadPhase
 public sealed record UpdateDownloadProgress(
     long BytesReceived,
     long TotalBytes,
-    UpdateDownloadPhase Phase = UpdateDownloadPhase.DownloadingFull);
+    UpdateDownloadPhase Phase = UpdateDownloadPhase.DownloadingFull,
+    int Step = 1,
+    int StepCount = 1,
+    string? Reason = null);
 
 public sealed partial class ReleaseUpdateClient : IDisposable
 {
@@ -143,14 +150,14 @@ public sealed partial class ReleaseUpdateClient : IDisposable
         _currentExecutablePath = string.IsNullOrWhiteSpace(currentExecutablePath)
             ? string.Empty
             : Path.GetFullPath(currentExecutablePath);
-        _currentVersion = currentVersion;
+        _currentVersion = Version.Parse(NormalizeVersionLabel(currentVersion.ToString()));
         _userAgent = $"Tessalume/{currentVersion}";
     }
 
     public async Task<ReleaseUpdate?> CheckLatestAsync(VersionFeed? feed = null, CancellationToken cancellationToken = default)
     {
         ThrowIfDisposed();
-        if (feed is not null) return await ReadReleaseAsync(feed.Application, cancellationToken);
+        if (feed is not null) return await PlanUpdateAsync(feed.Application, feed.History, cancellationToken);
         using var request = CreateRequest(_latestReleaseUri);
         using var response = await _httpClient.SendAsync(
             request,
@@ -166,10 +173,12 @@ public sealed partial class ReleaseUpdateClient : IDisposable
         response.EnsureSuccessStatusCode();
         await using var responseStream = await response.Content.ReadAsStreamAsync(cancellationToken);
         using var document = await JsonDocument.ParseAsync(responseStream, cancellationToken: cancellationToken);
-        return await ReadReleaseAsync(document.RootElement, cancellationToken);
+        return await PlanUpdateAsync(document.RootElement, null, cancellationToken);
     }
 
-    private async Task<ReleaseUpdate?> ReadReleaseAsync(JsonElement root, CancellationToken cancellationToken)
+    private sealed record ReleaseMetadata(ReleaseUpdate Release, Dictionary<string, JsonElement> Assets);
+
+    private async Task<ReleaseMetadata?> ReadReleaseAsync(JsonElement root, CancellationToken cancellationToken)
     {
         if (root.TryGetProperty("draft", out var draft) && draft.GetBoolean() ||
             root.TryGetProperty("prerelease", out var prerelease) && prerelease.GetBoolean())
@@ -196,7 +205,7 @@ public sealed partial class ReleaseUpdateClient : IDisposable
         foreach (var asset in assets.EnumerateArray())
         {
             var name = RequiredString(asset, "name");
-            if (!assetsByName.TryAdd(name, asset.Clone()))
+            if (!assetsByName.TryAdd(name, asset))
             {
                 throw new InvalidDataException($"GitHub Release 包含重复资产：{name}。");
             }
@@ -225,19 +234,7 @@ public sealed partial class ReleaseUpdateClient : IDisposable
             downloadUri,
             downloadSize,
             sha256);
-        if (assetsByName.TryGetValue(UpdateDeltaManifest.FileName, out var manifestAsset))
-        {
-            release = release with
-            {
-                Delta = await TryResolveDeltaAsync(
-                    release,
-                    manifestAsset,
-                    checksum,
-                    assetsByName,
-                    cancellationToken),
-            };
-        }
-        return release;
+        return new ReleaseMetadata(release, assetsByName);
     }
 
     private HttpRequestMessage CreateRequest(Uri uri)

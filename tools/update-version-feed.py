@@ -36,4 +36,20 @@ feed = {
     "application": release(api("releases/latest"), "Tessalume.exe"),
     "compatibility": release(api("releases/tags/" + compat), "Tessalume-Compatibility.zip"),
 }
+# Retain only updater metadata. Historical EXEs and patches stay on Releases.
+history = []
+for item in api("releases?per_page=100"):
+    tag = item["tag_name"]
+    if (item["draft"] or item["prerelease"] or tag == feed["application"]["tag_name"]
+            or not re.fullmatch(r"v\d+\.\d+\.\d+", tag)
+            or not any(a["name"].endswith(".delta") for a in item["assets"])):
+        continue
+    try:
+        previous = release(item, "Tessalume.exe")
+    except ValueError as exc:
+        print(f"Skipping incomplete history {tag}: {exc}")
+        continue
+    previous.pop("body")
+    history.append(previous)
+feed["history"] = history
 Path("version.json").write_text(json.dumps(feed, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")

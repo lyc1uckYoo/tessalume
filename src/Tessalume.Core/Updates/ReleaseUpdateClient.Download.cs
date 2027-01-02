@@ -14,7 +14,7 @@ public sealed partial class ReleaseUpdateClient
         ThrowIfDisposed();
         ArgumentNullException.ThrowIfNull(release);
         Directory.CreateDirectory(_downloadDirectory);
-        if (release.Delta is not null && File.Exists(_currentExecutablePath))
+        if (release.UsesDelta)
         {
             try
             {
@@ -24,12 +24,13 @@ public sealed partial class ReleaseUpdateClient
             {
                 throw;
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                cancellationToken.ThrowIfCancellationRequested();
                 progress?.Report(new UpdateDownloadProgress(
                     0,
                     release.DownloadSize,
-                    UpdateDownloadPhase.FallingBackToFull));
+                    UpdateDownloadPhase.FallingBackToFull, Reason: ex.Message));
             }
         }
 
@@ -41,60 +42,56 @@ public sealed partial class ReleaseUpdateClient
         IProgress<UpdateDownloadProgress>? progress,
         CancellationToken cancellationToken)
     {
-        var delta = release.Delta ?? throw new InvalidOperationException("没有可用的增量更新描述。");
-        var basisHash = await BinaryDeltaCodec.ComputeSha256Async(_currentExecutablePath, cancellationToken);
-        if (!string.Equals(basisHash, delta.FromSha256, StringComparison.OrdinalIgnoreCase))
-        {
-            throw new InvalidDataException("当前 EXE 与增量包基线不一致。");
-        }
-
-        var safeFromVersion = NormalizeVersionLabel(delta.FromVersion).Replace('.', '-');
-        var safeTargetVersion = NormalizeVersionLabel(release.VersionLabel).Replace('.', '-');
-        var deltaPath = Path.Combine(
-            _downloadDirectory,
-            $"Tessalume-{safeFromVersion}-to-{safeTargetVersion}.delta.download");
+        var basis = _currentExecutablePath;
+        var hash = await BinaryDeltaCodec.ComputeSha256Async(basis, cancellationToken);
         var destination = GetExecutableDestination(release);
-        var partialOutput = destination + ".partial";
-        File.Delete(partialOutput);
+        var scratch = Directory.CreateDirectory(Path.Combine(_downloadDirectory, Guid.NewGuid().ToString("N")));
+        var patch = Path.Combine(scratch.FullName, "patch.delta");
+        long offset = 0;
+        var total = release.PreferredDownloadSize;
         try
         {
-            await DownloadVerifiedAssetAsync(
-                delta.DownloadUri,
-                delta.DownloadSize,
-                delta.Sha256,
-                MaximumDeltaBytes,
-                deltaPath,
-                UpdateDownloadPhase.DownloadingDelta,
-                progress,
-                cancellationToken);
-            progress?.Report(new UpdateDownloadProgress(
-                delta.DownloadSize,
-                delta.DownloadSize,
-                UpdateDownloadPhase.ApplyingDelta));
-            await BinaryDeltaCodec.ApplyAsync(
-                _currentExecutablePath,
-                deltaPath,
-                partialOutput,
-                cancellationToken);
-            var outputInfo = new FileInfo(partialOutput);
-            if (outputInfo.Length != release.DownloadSize)
+            for (var i = 0; i < release.Steps.Count; i++)
             {
-                throw new InvalidDataException("增量重建后的 EXE 大小与正式版本不一致。");
+                var step = release.Steps[i];
+                var delta = step.Asset;
+                if (!string.Equals(hash, delta.FromSha256, StringComparison.OrdinalIgnoreCase))
+                    throw new InvalidDataException($"v{delta.FromVersion} 与增量包基线不一致。");
+
+                var output = Path.Combine(scratch.FullName, $"{i}.tmp");
+                var part = new StepProgress(progress, offset, total, i + 1, release.Steps.Count);
+                await DownloadVerifiedAssetAsync(
+                    delta.DownloadUri, delta.DownloadSize, delta.Sha256, MaximumDeltaBytes,
+                    patch, UpdateDownloadPhase.DownloadingDelta, part, cancellationToken);
+                part.Report(new(delta.DownloadSize, delta.DownloadSize, UpdateDownloadPhase.ApplyingDelta));
+                await BinaryDeltaCodec.ApplyAsync(basis, patch, output, cancellationToken);
+                hash = await BinaryDeltaCodec.ComputeSha256Async(output, cancellationToken);
+                if (new FileInfo(output).Length != step.Size || !string.Equals(hash, step.Sha256, StringComparison.OrdinalIgnoreCase))
+                    throw new InvalidDataException($"v{step.Version} 增量重建校验失败。");
+                if (i > 0) File.Delete(basis);
+                basis = output;
+                offset += delta.DownloadSize;
             }
-            var outputHash = await BinaryDeltaCodec.ComputeSha256Async(partialOutput, cancellationToken);
-            if (!string.Equals(outputHash, release.Sha256, StringComparison.OrdinalIgnoreCase))
-            {
-                throw new InvalidDataException("增量重建后的 EXE 未通过目标 SHA-256 校验。");
-            }
-            File.Move(partialOutput, destination, overwrite: true);
+            cancellationToken.ThrowIfCancellationRequested();
+            if (new FileInfo(basis).Length != release.DownloadSize || !string.Equals(hash, release.Sha256, StringComparison.OrdinalIgnoreCase))
+                throw new InvalidDataException("增量更新目标校验失败。");
+            File.Move(basis, destination, overwrite: true);
             return destination;
         }
         finally
         {
-            TryDeleteTemporaryFile(deltaPath);
-            TryDeleteTemporaryFile(deltaPath + ".partial");
-            TryDeleteTemporaryFile(partialOutput);
+            // A locked temporary file must not trigger another download after a valid reconstruction.
+            try { scratch.Delete(recursive: true); }
+            catch (IOException) { }
+            catch (UnauthorizedAccessException) { }
         }
+    }
+
+    private sealed class StepProgress(IProgress<UpdateDownloadProgress>? progress, long offset,
+        long total, int index, int count) : IProgress<UpdateDownloadProgress>
+    {
+        public void Report(UpdateDownloadProgress value) =>
+            progress?.Report(new(offset + value.BytesReceived, total, value.Phase, index, count));
     }
 
     private Task<string> DownloadFullAsync(
@@ -137,7 +134,7 @@ public sealed partial class ReleaseUpdateClient
                 cancellationToken);
             response.EnsureSuccessStatusCode();
             var contentLength = response.Content.Headers.ContentLength ?? declaredSize;
-            if (contentLength <= 0 || contentLength > maximumBytes)
+            if (contentLength != declaredSize)
             {
                 throw new InvalidDataException("服务器返回的更新资产大小无效或超出安全限制。");
             }
@@ -160,7 +157,7 @@ public sealed partial class ReleaseUpdateClient
                     var read = await input.ReadAsync(buffer.AsMemory(0, buffer.Length), cancellationToken);
                     if (read == 0) break;
                     received += read;
-                    if (received > maximumBytes)
+                    if (received > declaredSize)
                     {
                         throw new InvalidDataException("更新资产超过安全大小限制。");
                     }
